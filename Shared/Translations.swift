@@ -498,6 +498,8 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 ≈ %.1f ГБ/ч‖≈ %.1f ГБ/год‖≈ %.1f GB/h
 Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
 буфер‖буфер‖buffer
+Нижнее меню‖Нижнє меню‖Bottom menu
+Песни, радио и настройки остаются всегда. Эквалайзер и текст песни есть и в настройках, громкость меняется кнопками iPhone.‖Пісні, радіо й налаштування лишаються завжди. Еквалайзер і текст пісні є й у налаштуваннях, гучність змінюється кнопками iPhone.‖Songs, radio and settings always stay. The equaliser and lyrics are also in the settings; the iPhone buttons change the volume.
 Спокойная‖Спокійна‖Chill & Relax
 Христианская‖Християнська‖Christian
 Рождество‖Різдво‖Christmas

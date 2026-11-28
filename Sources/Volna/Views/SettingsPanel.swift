@@ -595,10 +595,29 @@ private struct ThemePage: View {
             MenuBar()
                 .allowsHitTesting(false)
         }
+        Block(tr("Нижнее меню")) {
+            menuSwitch(tr("Очередь"), "queue")
+            menuSwitch(tr("Текст песни"), "lyrics")
+            menuSwitch(tr("Эквалайзер"), "eq")
+            menuSwitch(tr("Громкость"), "volume")
+            Hint(tr("Песни, радио и настройки остаются всегда. Эквалайзер и текст песни есть и в настройках, громкость меняется кнопками iPhone."))
+        }
         Block(tr("Отклик")) {
             SwitchRow(label: tr("Лёгкая вибрация при нажатиях"), on: $settings.v.haptics)
             Hint(tr("Телефон слегка отзывается на кнопки плеера, смахивание обложки и лайк."))
         }
+    }
+}
+
+extension ThemePage {
+    /// A button of the bottom menu shown or taken away.
+    fileprivate func menuSwitch(_ label: String, _ key: String) -> some View {
+        SwitchRow(label: label, on: Binding(
+            get: { !settings.v.menuHidden.contains(key) },
+            set: { on in
+                settings.v.menuHidden.removeAll { $0 == key }
+                if !on { settings.v.menuHidden.append(key) }
+            }))
     }
 }
 

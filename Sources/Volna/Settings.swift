@@ -107,6 +107,8 @@ final class Settings: ObservableObject {
         var buttons = "classic"
         /// How much one sees through the glass buttons, 0…1.
         var glass: Double = 0.4
+        /// Buttons taken away from the menu at the bottom: queue, lyrics, eq, volume.
+        var menuHidden: [String] = []
         var sort = "added"
         var gapless = true
         var matchRate = true

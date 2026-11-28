@@ -732,13 +732,14 @@ struct MenuBar: View {
     var body: some View {
         ZStack {
             HStack(spacing: 0) {
+                let hidden = Set(settings.v.menuHidden)
                 item(tr("Песни"), "music.note", count: library.tracks.count) { ui.panel = .list }
-                item(tr("Очередь"), "list.bullet", count: player.queue.count) { ui.panel = .queue }
+                if !hidden.contains("queue") { item(tr("Очередь"), "list.bullet", count: player.queue.count) { ui.panel = .queue } }
                 item(tr("Радио"), "dot.radiowaves.left.and.right", on: player.radio != nil) { ui.panel = .radio }
-                item(tr("Текст песни"), "text.bubble", on: settings.v.lyricsOn) { settings.v.lyricsOn.toggle() }
-                item(tr("Эквалайзер"), "slider.vertical.3", dot: settings.eqActive) { ui.panel = .eq }
+                if !hidden.contains("lyrics") { item(tr("Текст песни"), "text.bubble", on: settings.v.lyricsOn) { settings.v.lyricsOn.toggle() } }
+                if !hidden.contains("eq") { item(tr("Эквалайзер"), "slider.vertical.3", dot: settings.eqActive) { ui.panel = .eq } }
                 item(tr("Настройки"), "gearshape", dot: settings.fxActive) { ui.panel = .fx }
-                item(tr("Громкость"), "speaker.wave.2") { showVolume() }
+                if !hidden.contains("volume") { item(tr("Громкость"), "speaker.wave.2") { showVolume() } }
             }
             .modifier(SwipeUp())
             .opacity(volume ? 0 : 1)

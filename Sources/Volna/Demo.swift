@@ -38,6 +38,7 @@ enum Demo {
         if let t = value("-theme") { settings.v.themeMode = t }
         // the simulator keeps the settings from the screenshot before
         settings.v.buttons = value("-buttons") ?? "classic"
+        settings.v.menuHidden = value("-menuhidden")?.split(separator: ",").map(String.init) ?? []
         settings.v.glass = value("-glass").flatMap(Double.init) ?? 0.4
         settings.v.accent = value("-accent") ?? "amber"
         WakeAlarm.dryRun = true
