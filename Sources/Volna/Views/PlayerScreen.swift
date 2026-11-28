@@ -733,7 +733,7 @@ struct MenuBar: View {
         ZStack {
             HStack(spacing: 0) {
                 let hidden = Set(settings.v.menuHidden)
-                item(tr("Песни"), "music.note", count: library.tracks.count) { ui.panel = .list }
+                item(tr("Песни"), "music.note", count: library.tracks.count, on: player.radio == nil && player.current != nil) { ui.panel = .list }
                 if !hidden.contains("queue") { item(tr("Очередь"), "list.bullet", count: player.queue.count) { ui.panel = .queue } }
                 item(tr("Радио"), "dot.radiowaves.left.and.right", on: player.radio != nil) { ui.panel = .radio }
                 if !hidden.contains("lyrics") { item(tr("Текст песни"), "text.bubble", on: settings.v.lyricsOn) { settings.v.lyricsOn.toggle() } }
