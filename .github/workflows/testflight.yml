@@ -19,7 +19,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'LICENSE*', '.gitignore', '.gitattributes', '.github/**', 'UITests/**']
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE*', '.gitignore', '.gitattributes', '.github/**', 'UITests/**']
 
 jobs:
   build:
