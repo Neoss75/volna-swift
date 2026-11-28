@@ -1,21 +1,10 @@
-# Security Policy
+# Безопасность / Security
 
-## Supported Versions
+Исправления выходят только для последней версии в TestFlight.
+Security fixes go to the latest TestFlight build only.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Если вы нашли уязвимость, не публикуйте её в Issues. Напишите на **volna_player@siteprofree.email**: что случилось, как это повторить и в какой версии.
+If you find a vulnerability, please do not open a public issue. Write to **volna_player@siteprofree.email** with what happens, how to repeat it and the version.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Ответ обычно приходит в течение недели.
+You will usually get an answer within a week.

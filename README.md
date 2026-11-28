@@ -1,19 +1,107 @@
-# Волна (Swift)
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Волна">
+</p>
 
-Нативная версия музыкального плеера «Волна» для iPhone: SwiftUI + AVAudioEngine.
-Со временем заменит обёртку на Capacitor ([volna-ios](https://github.com/Neoss75/volna-ios)).
+<h1 align="center">Волна</h1>
 
-- Проект Xcode описан в `project.yml` (XcodeGen) и создаётся на сборочном Mac, `.xcodeproj` в репозитории нет.
-- Сборка: GitHub Actions, `.github/workflows/testflight.yml` (macOS 15, Xcode 26). Без ключей Apple только проверяет сборку и сохраняет неподписанный `Volna-swift.ipa`; с ключами подписывает и отправляет в TestFlight.
+<p align="center">
+  Музыкальный плеер для iPhone: ваши файлы без потерь и интернет-радио.<br>
+  <i>A music player for iPhone: your own lossless files and internet radio.</i>
+</p>
+
+<p align="center">
+  <a href="https://testflight.apple.com/join/PwKdBktx"><img src="https://img.shields.io/badge/TestFlight-открытый%20тест-0D96F6?logo=apple&logoColor=white" alt="TestFlight"></a>
+  <img src="https://img.shields.io/badge/iOS-26%2B-black?logo=apple" alt="iOS 26+">
+  <img src="https://img.shields.io/badge/SwiftUI-AVAudioEngine-F05138?logo=swift&logoColor=white" alt="SwiftUI">
+  <a href="https://github.com/Neoss75/volna-swift/actions/workflows/check.yml"><img src="https://github.com/Neoss75/volna-swift/actions/workflows/check.yml/badge.svg" alt="Проверка"></a>
+</p>
+
+<p align="center">
+  <img src="docs/player.png" width="200" alt="Плеер">
+  <img src="docs/list.png" width="200" alt="Список песен">
+  <img src="docs/radio.png" width="200" alt="Радио">
+  <img src="docs/eq.png" width="200" alt="Эквалайзер">
+</p>
+
+## Установка
+
+Волна сейчас в открытом бета-тесте: **[присоединиться через TestFlight](https://testflight.apple.com/join/PwKdBktx)**.
+Нужен iPhone с iOS 26 или новее.
+
+## Возможности
+
+**Музыка**
+- FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG (Vorbis) и Opus, CUE-листы для альбомов одним файлом.
+- Файлы и папки прямо из «Файлов» и iCloud Drive: ничего не копируется. Новые песни в добавленной папке появляются сами.
+- Передача с компьютера по Wi-Fi: перетащите файлы в браузер.
+- Альбомы, исполнители, папки, избранное, плейлисты и подборки, которые собираются сами: «Утро», «Вечер», «Давно не слушали».
+- Значок у песни показывает, где она лежит: на iPhone, в iCloud, пришла по Wi-Fi или на внешнем диске.
+
+**Воспроизведение**
+- Переход без пауз, кроссфейд до 12 секунд, пропуск тишины в начале и в конце песни.
+- Повтор отрезка A–B, скорость от 0,5× до 2×, тональность отдельно от скорости.
+- Таймер сна на время или к нужному часу.
+- Будильник: звонит началом выбранной песни, «Слушать» включает музыку, которая становится громче понемногу.
+
+**Радио**
+- Каталог: 173 страны и 60 жанров, станции добавляются группой с флагом и логотипами.
+- Свои списки .m3u и .pls или ссылка на поток. MP3, AAC и HLS.
+- Название, обложка и текст песни, которая играет на станции. Проверка, какие станции отвечают.
+
+**Звук**
+- Эквалайзер на 10 полос и точный эквалайзер до 20 фильтров.
+- Профили для 6000 с лишним моделей наушников из AutoEq.
+- Hi-Res на внешнем ЦАП, прямой вывод без обработки.
+- «Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.
+
+**Внешний вид и управление**
+- Тёмная и светлая темы, 6 цветов. Кнопки обычные, стеклянные, матовые или хромированные, с настройкой прозрачности.
+- 22 визуализации и заставка на весь экран. Тексты песен с подсветкой строки.
+- Нижнее меню настраивается: лишние кнопки можно убрать.
+- Виджет, Пункт управления, экран блокировки, Siri и «Команды».
+- Русский, украинский и английский.
+
+**Приватность.** Файлы, статистика и плейлисты остаются на телефоне. В интернет уходят только названия песен, если включён поиск обложек и текстов, и запросы к станциям и каталогу радио.
+
+## English
+
+Volna plays your own music files and internet radio on iPhone.
+- **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG and Opus, plus CUE sheets.
+- **Library:** files stay where they are in the Files app and iCloud Drive.
+- **Radio:** a catalog of 173 countries and 60 genres, and your own .m3u and .pls lists.
+- **Sound:** a 10-band and a parametric equaliser, AutoEq profiles for 6,000+ headphones, Hi-Res output to external DACs and bit-perfect direct output.
+- **More:** gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
+- **Languages:** Russian, Ukrainian and English.
+- **How to get it:** [public TestFlight beta](https://testflight.apple.com/join/PwKdBktx), iOS 26 or later.
+
+## Отзывы и поддержка
+
+Пишите на **volna_player@siteprofree.email** или в [Issues](https://github.com/Neoss75/volna-swift/issues).
+Ошибки также можно присылать прямо из TestFlight: снимок экрана → «Отправить отзыв».
+
+## Для разработчиков
+
+- Swift и SwiftUI, звук через AVAudioEngine. Проект Xcode описан в `project.yml` (XcodeGen), `.xcodeproj` в репозитории нет.
+- Сборка идёт на GitHub Actions, Mac не нужен:
+  - `check.yml` собирает плеер для симулятора, запускает самопроверку и тесты касаний и снимает экраны;
+  - `testflight.yml` подписывает плеер и отправляет его в TestFlight, а заодно сохраняет неподписанный `.ipa` на 14 дней.
 - Bundle id `com.neoss75.volna.swift`, iOS 26+, только iPhone.
-- Все текстовые файлы с переносами строк LF (`.gitattributes`, проверка в сборке).
+- Тексты лежат в `Shared/Translations.swift` строками `ru‖uk‖en`, их полноту проверяет `scripts/check-texts.py`.
+- Все текстовые файлы с переносами строк LF, это проверяется при сборке.
 
-## Что внутри
-
-| Файл | Что делает |
+| Папка | Что внутри |
 |---|---|
-| `Sources/Volna/Player.swift` | воспроизведение через AVAudioEngine, 10-полосный эквалайзер, фон, прерывания |
-| `Sources/Volna/NowPlaying.swift` | экран блокировки и пульт: play/pause, предыдущая/следующая, перемотка |
-| `Sources/Volna/Library.swift` | список песен; файлы остаются в «Файлах», хранятся закладки (bookmarks) |
-| `Sources/Volna/MetadataReader.swift` | теги и обложки через AVAsset |
-| `Sources/Volna/Views/` | экраны: список, мини-плеер, большой плеер, эквалайзер |
+| `Sources/Volna/` | воспроизведение, библиотека, радио, звук, будильник |
+| `Sources/Volna/Views/` | экраны и настройки |
+| `Sources/Vorbis/` | декодер OGG Vorbis (stb_vorbis) |
+| `Widget/` | виджет и кнопки Пункта управления |
+| `Shared/` | тексты на трёх языках |
+| `UITests/` | тесты касаний и жестов |
+| `scripts/` | снимки экрана в симуляторе, проверка текстов |
+
+## Благодарности
+
+- [AutoEq](https://github.com/jaakkopasanen/AutoEq): профили наушников (`Resources/AutoEq-LICENSE.txt`).
+- [Radio Browser](https://www.radio-browser.info) и [radio-playlists](https://github.com/AlonDrilich/radio-playlists): каталог станций (CC0).
+- [stb_vorbis](https://github.com/nothings/stb): декодер OGG Vorbis (public domain).
+- [lrclib.net](https://lrclib.net): тексты песен.
