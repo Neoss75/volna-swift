@@ -33,10 +33,15 @@ struct RadioPanel: View {
             if stations.all.isEmpty {
                 Spacer()
                 Image(systemName: "dot.radiowaves.left.and.right").font(.system(size: 44)).foregroundStyle(settings.accent)
-                Text(tr("Станций пока нет. Добавьте список .m3u или .pls из «Файлов» или вставьте ссылку."))
+                Text(tr("Станций пока нет. Выберите страну или жанр в каталоге, добавьте список .m3u или .pls из «Файлов» или вставьте ссылку."))
                     .foregroundStyle(Theme.muted)
                     .multilineTextAlignment(.center)
                     .padding(24)
+                Button(tr("Каталог станций"), systemImage: "globe") { ui.catalog = true }
+                    .font(.system(size: 15, weight: .semibold))
+                    .buttonStyle(.glassProminent)
+                    .tint(settings.accent)
+                    .padding(.bottom, 10)
                 HStack(spacing: 10) {
                     Button(tr("Список"), systemImage: "plus") { ui.add(.stations) }
                     Button(tr("Ссылка"), systemImage: "link") { ui.stationSheet = StationSheet() }

@@ -20,6 +20,7 @@ struct PanelView: View {
                         if panel == .list { Text("\(library.tracks.count)").font(.mono(12)).foregroundStyle(Theme.muted) }
                         Spacer()
                         if panel == .radio {
+                            addButton(tr("Каталог станций"), "globe") { ui.catalog = true }
                             addButton(tr("Добавить по ссылке"), "link") { ui.stationSheet = StationSheet() }
                             addButton(tr("Добавить список станций"), "plus") { ui.add(.stations) }
                         }

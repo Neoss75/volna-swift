@@ -912,6 +912,9 @@ struct Dialogs: ViewModifier {
             .sheet(item: Binding(get: { active ? ui.stationSheet : nil }, set: { if $0 == nil { ui.stationSheet = nil } })) { s in
                 StationEditor(station: stations.station(s.station))
             }
+            .sheet(isPresented: Binding(get: { active && ui.catalog }, set: { if !$0 { ui.catalog = false } })) {
+                CatalogView().presentationDetents([.large])
+            }
     }
 
     private var types: [UTType] {

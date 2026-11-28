@@ -23,6 +23,8 @@ final class UIState: ObservableObject {
     @Published var editing: UUID?
     /// The sheet for a new station, or for changing one.
     @Published var stationSheet: StationSheet?
+    /// The catalog of stations by country and genre.
+    @Published var catalog = false
     @Published var listTab = ListTab.songs
     @Published var collection = SongCollection.all
     /// The full-screen visualisation is shown.
@@ -30,7 +32,7 @@ final class UIState: ObservableObject {
     private(set) var lastTouch = Date()
     private(set) var touching = false
 
-    var nothingOpen: Bool { panel == nil && importing == nil && prompt == nil && coverFor == nil && editing == nil && stationSheet == nil }
+    var nothingOpen: Bool { panel == nil && importing == nil && prompt == nil && coverFor == nil && editing == nil && stationSheet == nil && !catalog }
 
     func touch(_ down: Bool) {
         touching = down

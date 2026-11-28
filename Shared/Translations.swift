@@ -373,7 +373,7 @@ Hi-res и вывод‖Hi-res і вивід‖Hi-res and output
 Из самого файла, из файла .lrc с тем же именем, с сайта lrclib.net по вашему нажатию «Найти в интернете» или вставленный вручную. На lrclib.net отправляются название, исполнитель и длительность песни.‖Із самого файлу, з файлу .lrc з тим самим ім’ям, із сайту lrclib.net за вашим натисканням «Знайти в інтернеті» або вставлений вручну. На lrclib.net надсилаються назва, виконавець і тривалість пісні.‖From the file itself, from a .lrc file with the same name, from lrclib.net when you tap “Find online”, or pasted by hand. The title, artist and length of the song are sent to lrclib.net.
 Музыкальный плеер для файлов на вашем iPhone.‖Музичний плеєр для файлів на вашому iPhone.‖A music player for the files on your iPhone.
 Что уходит в интернет‖Що йде в інтернет‖What goes online
-Только названия песен и исполнителей: в iTunes для поиска обложек, если он включён, и на lrclib.net, когда вы ищете текст, включён его автопоиск или тексты для радио. Радио подключается к серверам станций. Сами файлы, статистика и плейлисты остаются на телефоне.‖Лише назви пісень і виконавців: в iTunes для пошуку обкладинок, якщо його увімкнено, і на lrclib.net, коли ви шукаєте текст, увімкнено його автопошук або тексти для радіо. Радіо підключається до серверів станцій. Самі файли, статистика та плейлисти залишаються на телефоні.‖Only names of songs and artists: to iTunes for cover search, if it is on, and to lrclib.net when you look for lyrics, or their automatic search or lyrics for the radio are on. The radio connects to the servers of the stations. Files, statistics and playlists stay on the phone.
+Только названия песен и исполнителей: в iTunes для поиска обложек, если он включён, и на lrclib.net, когда вы ищете текст, включён его автопоиск или тексты для радио. Радио подключается к серверам станций, каталог станций скачивается с GitHub, только когда вы его открываете. Сами файлы, статистика и плейлисты остаются на телефоне.‖Лише назви пісень і виконавців: в iTunes для пошуку обкладинок, якщо його увімкнено, і на lrclib.net, коли ви шукаєте текст, увімкнено його автопошук або тексти для радіо. Радіо підключається до серверів станцій, каталог станцій завантажується з GitHub, лише коли ви його відкриваєте. Самі файли, статистика та плейлисти залишаються на телефоні.‖Only names of songs and artists: to iTunes for cover search, if it is on, and to lrclib.net when you look for lyrics, or their automatic search or lyrics for the radio are on. The radio connects to the servers of the stations; the station catalog is downloaded from GitHub only when you open it. Files, statistics and playlists stay on the phone.
 Ничего не играет‖Нічого не грає‖Nothing is playing
 Предыдущая‖Попередня‖Previous
 Следующая‖Наступна‖Next
@@ -498,6 +498,33 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 ≈ %.1f ГБ/ч‖≈ %.1f ГБ/год‖≈ %.1f GB/h
 Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
 буфер‖буфер‖buffer
+Спокойная‖Спокійна‖Chill & Relax
+Христианская‖Християнська‖Christian
+Рождество‖Різдво‖Christmas
+Лёгкая музыка‖Легка музика‖Easy Listening
+Фолк‖Фолк‖Folk
+Инструментальная‖Інструментальна‖Instrumental
+Детское‖Дитяче‖Kids
+Новости‖Новини‖News
+Старые хиты‖Старі хіти‖Oldies
+Религиозное‖Релігійне‖Religious
+Спорт‖Спорт‖Sports
+Разговорное‖Розмовне‖Talk
+Хиты‖Хіти‖Top 40 & Hits
+Музыка мира‖Музика світу‖World Music
+Каталог станций‖Каталог станцій‖Station catalog
+Страны‖Країни‖Countries
+Жанры‖Жанри‖Genres
+Поиск жанра…‖Пошук жанру…‖Search genres…
+Поиск страны…‖Пошук країни…‖Search countries…
+Каталог не открылся. Есть ли интернет?‖Каталог не відкрився. Чи є інтернет?‖The catalog did not open. Is there internet?
+Ещё раз‖Ще раз‖Try again
+Списки собраны из открытого каталога Radio Browser и обновляются раз в неделю: github.com/AlonDrilich/radio-playlists. Станции принадлежат их владельцам.‖Списки зібрано з відкритого каталогу Radio Browser, вони оновлюються раз на тиждень: github.com/AlonDrilich/radio-playlists. Станції належать їхнім власникам.‖The lists come from the open Radio Browser directory and are rebuilt every week: github.com/AlonDrilich/radio-playlists. Stations belong to their owners.
+Обновить список‖Оновити список‖Update the list
+Добавлено‖Додано‖Added
+Список не скачался. Есть ли интернет?‖Список не завантажився. Чи є інтернет?‖The list did not download. Is there internet?
+«{}»: новых станций {}, убрано {}‖«{}»: нових станцій {}, прибрано {}‖“{}”: {} new stations, {} removed
+«{}»: добавлено станций {}‖«{}»: додано станцій {}‖“{}”: {} stations added
 Радио: буфер‖Радіо: буфер‖Radio: buffer
 Столько звука плеер набирает, прежде чем заиграть. Больше буфер: реже прерывается при плохой связи, но станция дольше включается.‖Стільки звуку плеєр набирає, перш ніж заграти. Більший буфер: рідше переривається за поганого зв’язку, але станція довше вмикається.‖The player collects this much sound before it plays. A bigger buffer means fewer breaks on a poor connection, but stations take longer to start.
 Связь пропала, подключаюсь снова…‖Зв’язок зник, підключаюся знову…‖Connection lost, connecting again…
@@ -510,6 +537,7 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Подходит ссылка на поток (MP3, AAC, HLS) или на целый список .m3u или .pls. Название можно не писать.‖Підійде посилання на потік (MP3, AAC, HLS) або на цілий список .m3u чи .pls. Назву можна не писати.‖A link to a stream (MP3, AAC, HLS) or to a whole .m3u or .pls list will do. The name may be left empty.
 Открываю ссылку…‖Відкриваю посилання…‖Opening the link…
 Станций пока нет. Добавьте список .m3u или .pls из «Файлов» или вставьте ссылку.‖Станцій поки немає. Додайте список .m3u або .pls із «Файлів» чи вставте посилання.‖No stations yet. Add a .m3u or .pls list from Files, or paste a link.
+Станций пока нет. Выберите страну или жанр в каталоге, добавьте список .m3u или .pls из «Файлов» или вставьте ссылку.‖Станцій поки немає. Виберіть країну чи жанр у каталозі, додайте список .m3u або .pls з «Файлів» або вставте посилання.‖No stations yet. Pick a country or a genre in the catalog, add an .m3u or .pls list from Files, or paste a link.
 Поиск станции…‖Пошук станції…‖Search stations…
 станция‖станція‖station
 станции‖станції‖stations

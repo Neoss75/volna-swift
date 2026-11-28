@@ -121,6 +121,15 @@ enum Demo {
             if let t = library.tracks.last(where: { $0.cueStart != nil }) { player.play(t.id, from: library.tracks.map(\.id)) }
         }
         if args.contains("-newstation") { ui.stationSheet = StationSheet() }
+        if args.contains("-catalog") {
+            CatalogView.demo = RadioCatalog.decode(Data(catalogSample.utf8))
+            if args.contains("-catalogadded"), let e = CatalogView.demo?.first(where: { $0.id == "ua" }) {
+                _ = stations.take(RadioCatalog.stations(catalogM3U, group: e.group), from: e)
+            }
+            ui.panel = .radio
+            try? await Task.sleep(for: .seconds(1))
+            ui.catalog = true
+        }
         if args.contains("-wifisent") { Task { await wifiShow() } }
         if args.contains("-still") { player.pause() }
         if args.contains("-eqrock") { settings.v.bands = EQPreset.all[2].bands }
@@ -328,6 +337,7 @@ enum Demo {
         await smartTest(library, player, check, wait)
         await fourTest(library, player, settings, check, wait)
         await alarmTest(library, player, settings, check, wait)
+        catalogTest(stations, check)
         let formats = await addFormats(library)
         check("formats added", formats.map(\.kind) == ["FLAC", "ALAC", "M4A"], "\(formats.map(\.formatLine))")
         check("lossless mark", formats.map(\.isLossless) == [true, true, false], "\(formats.map { $0.bits ?? 0 })")
