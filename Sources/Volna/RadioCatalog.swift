@@ -94,8 +94,10 @@ extension Stations {
         set { UserDefaults.standard.set(newValue, forKey: Self.catalogKey) }
     }
 
+    /// The group of this list, while any of its stations are still in the player: stations removed by hand do not leave it "added".
     func group(of e: RadioCatalog.Entry) -> String? {
-        catalogGroups.first { $0.value == e.type + ":" + e.id }?.key
+        guard let g = catalogGroups.first(where: { $0.value == e.type + ":" + e.id })?.key else { return nil }
+        return all.contains { $0.group == g } ? g : nil
     }
 
     /// Adds a list from the catalog, or brings an added one up to date:

@@ -54,6 +54,10 @@ extension Demo {
         let fav = Array(found.dropFirst(2)) + [next.last!]
         let r = stations.take(fav, from: ua)
         check("catalog: update keeps the favourite", r.added == 1 && r.removed == 1 && stations.all.count == 3 && stations.all.contains { $0.favourite == true }, "\(r) \(stations.all.count)")
+        let kept = stations.all
+        stations.remove(Set(kept.map(\.id)))
+        check("catalog: not added once its stations are removed by hand", stations.group(of: ua) == nil, "")
+        stations.replace(kept)
         stations.drop(ua)
         check("catalog: group taken away", stations.all.isEmpty && stations.group(of: ua) == nil, "\(stations.all.count)")
 
