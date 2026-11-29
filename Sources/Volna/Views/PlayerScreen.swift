@@ -313,6 +313,7 @@ struct CoverView: View {
     var corner: CGFloat = 10
     var letter: CGFloat = 16
     var thumbnail = false
+    @State private var thumb: UIImage?
 
     var body: some View {
         Color.clear
@@ -328,11 +329,22 @@ struct CoverView: View {
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+            .task(id: thumbKey) {
+                guard thumbnail, let t = track, t.hasArtwork else { return thumb = nil }
+                thumb = await ArtworkStore.thumbnail(for: t.id)
+            }
+    }
+
+    /// A new cover of the same song brings a new small one.
+    private var thumbKey: String {
+        guard let t = track else { return "" }
+        return "\(t.id) \(t.hasArtwork) \(t.artOnline ?? false) \(t.artTried ?? 0)"
     }
 
     private var image: UIImage? {
         guard let t = track, t.hasArtwork else { return nil }
-        return thumbnail ? ArtworkStore.thumbnail(for: t.id) : ArtworkStore.image(for: t.id)
+        if thumbnail { return ArtworkStore.cachedThumbnail(for: t.id) ?? thumb }
+        return ArtworkStore.image(for: t.id)
     }
 }
 

@@ -61,9 +61,9 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='^05k|^05l|^05-settings'
+ONLY='^02-list|^81-radio-list|^83b|^store-ru-2|^store-ru-4'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
-TOUCH=0
+TOUCH=1
 shot() { # shot <name> <arguments…>
   local name="$1"; shift
   [[ "$name" =~ $ONLY ]] || return 0

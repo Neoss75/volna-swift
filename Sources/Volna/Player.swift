@@ -886,13 +886,19 @@ final class Player: ObservableObject {
 
     // MARK: - Session
 
+    /// The lists as last written: the place in the song is saved every 5 seconds, a queue of thousands only when it changes.
+    private var savedLists: (queue: [UUID], orig: [UUID], radio: [UUID])?
+
     func save() {
         let d = UserDefaults.standard
         d.set(radio?.id.uuidString, forKey: "session.radio")
-        d.set(radioList.map(\.uuidString), forKey: "session.radioList")
         lastSave = Date()
-        d.set(queue.map(\.uuidString), forKey: "session.queue")
-        d.set(orig.map(\.uuidString), forKey: "session.orig")
+        if savedLists?.queue != queue || savedLists?.orig != orig || savedLists?.radio != radioList {
+            d.set(radioList.map(\.uuidString), forKey: "session.radioList")
+            d.set(queue.map(\.uuidString), forKey: "session.queue")
+            d.set(orig.map(\.uuidString), forKey: "session.orig")
+            savedLists = (queue, orig, radioList)
+        }
         d.set(qi, forKey: "session.qi")
         d.set(position, forKey: "session.time")
         d.set(shuffle, forKey: "session.shuffle")

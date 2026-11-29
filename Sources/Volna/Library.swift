@@ -642,7 +642,11 @@ final class Library: ObservableObject {
         return try? JSONDecoder().decode(T.self, from: data)
     }
 
-    private func write<T: Encodable>(_ value: T, _ name: String) {
+    /// Files are written one after another, away from the screen's thread: with thousands of songs and their waves
+    /// the list is megabytes.
+    private static let io = DispatchQueue(label: "volna.library.save", qos: .utility)
+
+    nonisolated private static func write<T: Encodable>(_ value: T, _ name: String, _ dir: URL) {
         guard let data = try? JSONEncoder().encode(value) else { return }
         try? data.write(to: dir.appendingPathComponent(name), options: .atomic)
     }
@@ -655,14 +659,19 @@ final class Library: ObservableObject {
         }
     }
 
-    func saveNow() {
+    /// `wait` when the app goes to the background: the files must be written before iOS may stop it.
+    func saveNow(wait: Bool = false) {
         saveTask?.cancel()
         saveTask = nil
-        write(tracks, "library.json")
-        write(favourites, "favourites.json")
-        write(playlists, "playlists.json")
-        write(folders, "folders.json")
-        write(hidden, "hidden.json")
-        write(waiting, "waiting.json")
+        let dir = dir, t = tracks, f = favourites, p = playlists, fo = folders, h = hidden, w = waiting
+        let job: @Sendable () -> Void = {
+            Self.write(t, "library.json", dir)
+            Self.write(f, "favourites.json", dir)
+            Self.write(p, "playlists.json", dir)
+            Self.write(fo, "folders.json", dir)
+            Self.write(h, "hidden.json", dir)
+            Self.write(w, "waiting.json", dir)
+        }
+        if wait { Self.io.sync(execute: job) } else { Self.io.async(execute: job) }
     }
 }

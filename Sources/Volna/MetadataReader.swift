@@ -1,4 +1,5 @@
 import AVFoundation
+import ImageIO
 import UIKit
 
 struct AudioHeader: Sendable {
@@ -197,7 +198,11 @@ enum TagCleaner {
 @MainActor
 enum ArtworkStore {
     private static let full = NSCache<NSString, UIImage>()
-    private static let small = NSCache<NSString, UIImage>()
+    private static let small: NSCache<NSString, UIImage> = {
+        let c = NSCache<NSString, UIImage>()
+        c.countLimit = 400 // about 100 KB each
+        return c
+    }()
     private static let folder: URL = {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Artwork", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -218,15 +223,26 @@ enum ArtworkStore {
         return image
     }
 
-    static func thumbnail(for id: UUID) -> UIImage? {
-        let key = id.uuidString as NSString
-        if let c = small.object(forKey: key) { return c }
-        guard let image = UIImage(contentsOfFile: fileURL(id).path) else { return nil }
-        let side: CGFloat = 140
-        let k = side / max(1, min(image.size.width, image.size.height))
-        let thumb = image.preparingThumbnail(of: CGSize(width: image.size.width * k, height: image.size.height * k)) ?? image
-        small.setObject(thumb, forKey: key)
-        return thumb
+    /// The small cover of a row, when it is ready in memory.
+    static func cachedThumbnail(for id: UUID) -> UIImage? { small.object(forKey: id.uuidString as NSString) }
+
+    /// The small cover of a row: from its own small file, or made once from the big one, away from the screen's thread,
+    /// so a long list scrolls without stops.
+    static func thumbnail(for id: UUID) async -> UIImage? {
+        if let c = cachedThumbnail(for: id) { return c }
+        let big = fileURL(id), little = smallURL(id)
+        let image = await Task.detached(priority: .userInitiated) { () -> UIImage? in
+            if let d = try? Data(contentsOf: little), let i = UIImage(data: d) { return i.preparingForDisplay() ?? i }
+            guard let src = CGImageSourceCreateWithURL(big as CFURL, nil) else { return nil }
+            let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 160,
+                                            kCGImageSourceCreateThumbnailWithTransform: true]
+            guard let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, options as CFDictionary) else { return nil }
+            let i = UIImage(cgImage: cg)
+            if let jpg = i.jpegData(compressionQuality: 0.8) { try? jpg.write(to: little, options: .atomic) }
+            return i
+        }.value
+        if let image { small.setObject(image, forKey: id.uuidString as NSString) }
+        return image
     }
 
     static func delete(id: UUID) {
@@ -237,7 +253,15 @@ enum ArtworkStore {
     private static func forget(_ id: UUID) {
         full.removeObject(forKey: id.uuidString as NSString)
         small.removeObject(forKey: id.uuidString as NSString)
+        try? FileManager.default.removeItem(at: smallURL(id))
     }
 
     private static func fileURL(_ id: UUID) -> URL { folder.appendingPathComponent(id.uuidString + ".jpg") }
+    /// Small covers can be made again: they live in the cache folder.
+    private static let smallFolder: URL = {
+        let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Thumbnails", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }()
+    private static func smallURL(_ id: UUID) -> URL { smallFolder.appendingPathComponent(id.uuidString + ".jpg") }
 }

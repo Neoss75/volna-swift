@@ -365,7 +365,8 @@ extension Demo {
             check("HLS goes on \(path)", live.state == .playing && live.stored > 2 && live.stored < 25 && live.title == "Тартак - Понад хмарами", String(format: "%.1f s, ", live.stored) + live.title)
         }
         let kyiv = stations.all.first { $0.url.hasSuffix("/kyiv/master.m3u8") }
-        check("traffic of HLS", kyiv?.facts?.kbps == 128 && (kyiv?.facts?.total ?? 0) > 135, kyiv?.facts?.text ?? "none")
+        // the test pieces are cut from different places of one AAC file with a varying bitrate: the first piece says 112 or 128
+        check("traffic of HLS", (96...160).contains(kyiv?.facts?.kbps ?? 0) && (kyiv?.facts?.total ?? 0) > 135, kyiv?.facts?.text ?? "none")
         let silent = Station(name: "x", url: server.url("/kyiv/master.m3u8"))
         let answer = await StationProbe.ask(silent, StationProbe.session())
         check("traffic of HLS before playing", answer.error == nil && answer.facts?.kind == "HLS" && (answer.facts?.total ?? 0) > 135, answer.facts?.text ?? "none")

@@ -98,11 +98,12 @@ struct VolnaApp: App {
                 .task { await Demo.run(library: library, player: player, settings: settings, ui: ui, stations: stations, headphones: headphones) }
             #endif
         }
-        .onChange(of: library.tracks.count) { _, _ in VolnaShortcuts.updateAppShortcutParameters() }
-        .onChange(of: stations.all.count) { _, _ in VolnaShortcuts.updateAppShortcutParameters() }
-        .onChange(of: library.playlists.count) { _, _ in VolnaShortcuts.updateAppShortcutParameters() }
+        .onChange(of: library.tracks.count) { _, _ in ShortcutRefresh.soon() }
+        .onChange(of: stations.all.count) { _, _ in ShortcutRefresh.soon() }
+        .onChange(of: library.playlists.count) { _, _ in ShortcutRefresh.soon() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { VolnaShortcuts.updateAppShortcutParameters() }
+            if phase == .active { player.graph.show(true) } else if phase == .background { player.graph.show(false) }
             if phase == .active, settings.v.refreshFolders {
                 Task { await library.refreshFolders(quiet: true) }
             }
@@ -110,9 +111,25 @@ struct VolnaApp: App {
             if phase != .active {
                 player.save()
                 headphones.write()
-                library.saveNow()
+                library.saveNow(wait: true)
+                stations.saveNow()
                 stats.flush(keepTicking: true)
             }
+        }
+    }
+}
+
+/// Siri learns the names of songs, playlists and stations once after a change, not after every one of
+/// the hundreds of songs a folder brings.
+@MainActor
+enum ShortcutRefresh {
+    private static var waiting: Task<Void, Never>?
+
+    static func soon() {
+        waiting?.cancel()
+        waiting = Task {
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled { VolnaShortcuts.updateAppShortcutParameters() }
         }
     }
 }

@@ -223,6 +223,16 @@ final class AudioGraph {
         rebuild()
     }
 
+    /// The pictures are drawn only while the app is on the screen: in the background or with the screen off
+    /// the sound is not collected for them, which saves a little battery.
+    private(set) var showing = true
+
+    func show(_ on: Bool) {
+        guard on != showing else { return }
+        showing = on
+        if !on { tap.remove(from: limiter) } else if busFormat != nil { tap.install(on: limiter) }
+    }
+
     /// The shared part of the chain runs at the rate of the current output (speaker, headphones, Bluetooth).
     func rebuild(rate: Double? = nil) {
         let hw = rate ?? AVAudioSession.sharedInstance().sampleRate
@@ -245,7 +255,7 @@ final class AudioGraph {
         connectOut(format)
         engine.connect(engine.mainMixerNode, to: engine.outputNode, format: format)
         busFormat = format
-        tap.install(on: limiter)
+        if showing { tap.install(on: limiter) }
         engine.prepare()
     }
 

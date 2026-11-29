@@ -522,49 +522,87 @@ final class Stations: ObservableObject {
         save()
     }
 
+    /// Written one after another, away from the screen's thread: catalogs make the list long.
+    private static let io = DispatchQueue(label: "volna.stations.save", qos: .utility)
+
     private func save() {
-        if let data = try? JSONEncoder().encode(all) { try? data.write(to: file, options: .atomic) }
+        let list = all, file = file
+        Self.io.async {
+            if let data = try? JSONEncoder().encode(list) { try? data.write(to: file, options: .atomic) }
+        }
         onChange?()
     }
+
+    /// Waits until everything is on disk, when the app goes to the background.
+    func saveNow() { Self.io.sync {} }
 }
 
-/// Pictures of the stations: downloaded once, kept in the cache folder.
+/// Pictures of the stations: downloaded once, kept in the cache folder. In memory there are small ones for the lists
+/// and a few big ones for the playing station, so hundreds of stations from the catalog do not fill the memory.
 @MainActor
 final class Logos: ObservableObject {
     static let shared = Logos()
-    @Published private var images: [String: UIImage] = [:]
-    private var tried: Set<String> = []
+    /// Bumped when a picture is ready, to redraw what shows it.
+    @Published private var ready = 0
+    private let small = NSCache<NSString, UIImage>()
+    private let big = NSCache<NSString, UIImage>()
+    private var loading: Set<String> = []
+    /// Links that gave no picture: asked again only after a restart.
+    private var failed: Set<String> = []
+    static let smallSide: CGFloat = 160
+    static let bigSide: CGFloat = 600
 
-    func image(_ s: Station?) -> UIImage? {
+    init() {
+        small.countLimit = 250 // about 100 KB each
+        big.countLimit = 6
+    }
+
+    /// `big` for the cover of the playing station, the lock screen and the widget; small for rows.
+    func image(_ s: Station?, big wantBig: Bool = true) -> UIImage? {
         guard let link = s?.logo else { return nil }
-        if let i = images[link] { return i }
-        if tried.insert(link).inserted { Task { await load(link) } }
+        let cache = wantBig ? big : small, key = link as NSString
+        if let i = cache.object(forKey: key) { return i }
+        // a big one already here serves a row too
+        if !wantBig, let b = big.object(forKey: key) { return b }
+        let job = (wantBig ? "b " : "s ") + link
+        if !failed.contains(link), loading.insert(job).inserted { Task { await load(link, wantBig, job) } }
         return nil
     }
 
-    private func load(_ link: String) async {
-        guard let url = URL(string: link) else { return }
-        let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("logos")
+    private static func file(_ link: String) -> URL {
         var hash: UInt64 = 5381
         for b in link.utf8 { hash = hash &* 33 &+ UInt64(b) }
-        let file = dir.appendingPathComponent(String(hash, radix: 16))
-        var data = try? Data(contentsOf: file)
+        return FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("logos").appendingPathComponent(String(hash, radix: 16))
+    }
+
+    private func load(_ link: String, _ wantBig: Bool, _ job: String) async {
+        defer { loading.remove(job) }
+        guard let url = URL(string: link) else { failed.insert(link); return }
+        let file = Self.file(link)
+        var data = await Task.detached(priority: .utility) { try? Data(contentsOf: file) }.value
         if data == nil {
             guard let (d, r) = try? await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 15)),
-                  (r as? HTTPURLResponse)?.statusCode == 200, d.count < 3_000_000 else { return }
+                  (r as? HTTPURLResponse)?.statusCode == 200, d.count < 3_000_000 else { failed.insert(link); return }
             data = d
-            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
             try? d.write(to: file)
         }
-        guard let data, let full = UIImage(data: data), min(full.size.width, full.size.height) >= 40 else { return } // tiny site icons look bad
-        images[link] = await full.byPreparingThumbnail(ofSize: Self.fit(full.size)) ?? full
-        onChange?()
+        let side = wantBig ? Self.bigSide : Self.smallSide, bytes = data
+        // decoded and made small away from the screen's thread
+        let image = await Task.detached(priority: .utility) { () -> UIImage? in
+            guard let bytes, let full = UIImage(data: bytes), min(full.size.width, full.size.height) >= 40 else { return nil } // tiny site icons look bad
+            return full.preparingThumbnail(of: Self.fit(full.size, side)) ?? full
+        }.value
+        guard let image else { failed.insert(link); return }
+        (wantBig ? big : small).setObject(image, forKey: link as NSString)
+        ready += 1
+        if wantBig { onChange?() }
     }
 
     var onChange: (() -> Void)?
 
-    private static func fit(_ s: CGSize) -> CGSize {
-        let k = min(1, 600 / max(s.width, s.height, 1))
+    nonisolated static func fit(_ s: CGSize, _ side: CGFloat) -> CGSize {
+        let k = min(1, side / max(s.width, s.height, 1))
         return CGSize(width: max(1, s.width * k), height: max(1, s.height * k))
     }
 }
@@ -579,7 +617,7 @@ struct StationLogo: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                if let i = logos.image(station) {
+                if let i = logos.image(station, big: geo.size.width > 100) {
                     Color.white
                     Image(uiImage: i).resizable().scaledToFit().padding(geo.size.width * 0.06)
                 } else {
