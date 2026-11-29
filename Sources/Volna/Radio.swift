@@ -135,7 +135,8 @@ final class Radio: ObservableObject {
             lastSound = Date()
             deck.feed(b)
             tick()
-        case .title(let t):
+        case .title(let raw):
+            let t = Self.entities(raw)
             guard t != title else { return }
             title = t
             onTitle?()
@@ -257,4 +258,35 @@ final class Radio: ObservableObject {
             break
         }
     }
+
+    /// Some stations send their songs as web page text: "&#1053;&#1040;&#1044;" for "НАД", "&amp;" for "&".
+    nonisolated static func entities(_ s: String) -> String {
+        guard s.contains("&"), s.contains(";") else { return s }
+        let named = ["amp": "&", "quot": "\"", "apos": "'", "lt": "<", "gt": ">", "nbsp": " "]
+        var out = "", rest = Substring(s)
+        while let a = rest.firstIndex(of: "&") {
+            out += rest[..<a]
+            let tail = rest[rest.index(after: a)...]
+            if let b = tail.prefix(10).firstIndex(of: ";") {
+                let name = tail[..<b]
+                var char: String?
+                if name.hasPrefix("#x") || name.hasPrefix("#X") {
+                    char = UInt32(name.dropFirst(2), radix: 16).flatMap(Unicode.Scalar.init).map { String(Character($0)) }
+                } else if name.hasPrefix("#") {
+                    char = UInt32(name.dropFirst()).flatMap(Unicode.Scalar.init).map { String(Character($0)) }
+                } else {
+                    char = named[name.lowercased()]
+                }
+                if let char {
+                    out += char
+                    rest = tail[tail.index(after: b)...]
+                    continue
+                }
+            }
+            out += "&"
+            rest = tail
+        }
+        return out + rest
+    }
+
 }

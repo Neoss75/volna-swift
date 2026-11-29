@@ -498,6 +498,7 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 ≈ %.1f ГБ/ч‖≈ %.1f ГБ/год‖≈ %.1f GB/h
 Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
 буфер‖буфер‖buffer
+Открыть в плеере‖Відкрити в плеєрі‖Open in the player
 Справка‖Довідка‖Help
 Что умеет Волна и где это найти.‖Що вміє Волна і де це знайти.‖What Volna can do and where to find it.
 Главный экран‖Головний екран‖Main screen

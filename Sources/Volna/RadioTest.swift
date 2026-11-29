@@ -243,6 +243,8 @@ extension Demo {
         for b in Data([1, 2, 3, 2]) + text + Data([4, 5, 6, 0, 7]) { parts += icy.feed(Data([b])) }
         let bytes = parts.reduce(into: Data()) { if case .sound(let d) = $1 { $0 += d } }
         check("song names in the stream", bytes == Data([1, 2, 3, 4, 5, 6, 7]) && parts.contains(.title("It's A - B")), "\(parts.count)")
+        let coded = Radio.entities("&#1053;&#1040;&#1044; &#x416; Rock &amp; Roll &bogus; 5 & 6")
+        check("song names as web text", coded == "НАД Ж Rock & Roll &bogus; 5 & 6", coded)
 
         guard let server = await makeServer() else { return check("radio server", false, "") }
         func until(_ seconds: Double, _ ok: () -> Bool) async -> Bool {

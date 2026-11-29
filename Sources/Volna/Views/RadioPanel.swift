@@ -95,6 +95,10 @@ struct RadioPanel: View {
                             StationRow(station: st) {
                                 // found by the search or not, the next one is next in the whole list
                                 player.play(st, from: stations.ordered.map(\.id))
+                            } open: {
+                                // the logo goes to the player: the station plays there
+                                if player.radio?.id != st.id || !player.isPlaying { player.play(st, from: stations.ordered.map(\.id)) }
+                                ui.panel = nil
                             }
                             .id(st.id)
                             Divider().overlay(Theme.line)
@@ -190,13 +194,18 @@ private struct StationRow: View {
     @EnvironmentObject private var ui: UIState
     let station: Station
     let play: () -> Void
+    let open: () -> Void
 
     var body: some View {
         let on = player.radio?.id == station.id, fav = station.favourite == true
         HStack(spacing: 12) {
+            Button(action: open) {
+                StationLogo(station: station, corner: 10, letter: 18).frame(width: 46, height: 46)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(tr("Открыть в плеере"))
             Button(action: play) {
                 HStack(spacing: 12) {
-                    StationLogo(station: station, corner: 10, letter: 18).frame(width: 46, height: 46)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(station.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(on ? settings.accent : Theme.fg)
                         Text(subtitle(on)).font(.system(size: 13)).foregroundStyle(stations.problems[station.id] != nil && !on ? Theme.danger : Theme.muted)
