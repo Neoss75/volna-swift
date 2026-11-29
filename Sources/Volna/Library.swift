@@ -33,6 +33,8 @@ final class Library: ObservableObject {
     private var index: [UUID: Int] = [:]
     private let dir: URL
     private var saveTask: Task<Void, Never>?
+    /// Told once that saving failed, until it works again.
+    private var saveWarned = false
 
     var onRemove: ((Set<UUID>) -> Void)?
 
@@ -646,9 +648,26 @@ final class Library: ObservableObject {
     /// the list is megabytes.
     private static let io = DispatchQueue(label: "volna.library.save", qos: .utility)
 
-    nonisolated private static func write<T: Encodable>(_ value: T, _ name: String, _ dir: URL) {
-        guard let data = try? JSONEncoder().encode(value) else { return }
-        try? data.write(to: dir.appendingPathComponent(name), options: .atomic)
+    /// False when the file could not be written, for example when the phone is full. The old file stays whole.
+    @discardableResult
+    nonisolated static func write<T: Encodable>(_ value: T, _ name: String, _ dir: URL) -> Bool {
+        guard let data = try? JSONEncoder().encode(value) else { return false }
+        return (try? data.write(to: dir.appendingPathComponent(name), options: .atomic)) != nil
+    }
+
+    /// A failed save is said once and tried again a little later.
+    private func saved(_ ok: Bool) {
+        if ok { saveWarned = false; return }
+        if !saveWarned {
+            saveWarned = true
+            toast(tr("Не получилось сохранить изменения. Возможно, на iPhone мало места. Попробую ещё раз"))
+        }
+        guard saveTask == nil else { return }
+        saveTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(30))
+            guard !Task.isCancelled else { return }
+            self?.saveNow()
+        }
     }
 
     private func scheduleSave() {
@@ -664,14 +683,19 @@ final class Library: ObservableObject {
         saveTask?.cancel()
         saveTask = nil
         let dir = dir, t = tracks, f = favourites, p = playlists, fo = folders, h = hidden, w = waiting
-        let job: @Sendable () -> Void = {
-            Self.write(t, "library.json", dir)
-            Self.write(f, "favourites.json", dir)
-            Self.write(p, "playlists.json", dir)
-            Self.write(fo, "folders.json", dir)
-            Self.write(h, "hidden.json", dir)
-            Self.write(w, "waiting.json", dir)
+        let job: @Sendable () -> Bool = {
+            // each file is tried even when one before it failed
+            let results = [Self.write(t, "library.json", dir), Self.write(f, "favourites.json", dir), Self.write(p, "playlists.json", dir),
+                           Self.write(fo, "folders.json", dir), Self.write(h, "hidden.json", dir), Self.write(w, "waiting.json", dir)]
+            return !results.contains(false)
         }
-        if wait { Self.io.sync(execute: job) } else { Self.io.async(execute: job) }
+        if wait {
+            saved(Self.io.sync(execute: job))
+        } else {
+            Self.io.async { [weak self] in
+                let ok = job()
+                Task { @MainActor in self?.saved(ok) }
+            }
+        }
     }
 }

@@ -21,6 +21,10 @@ final class WifiServer: @unchecked Sendable {
     fileprivate let queue = DispatchQueue(label: "volna.wifi")
     private var listener: NWListener?
     private var connections: [ObjectIdentifier: Connection] = [:]
+    /// Room promised to the files that are coming now, so two at once cannot both take the last free space.
+    fileprivate var reserved: Int64 = 0
+    /// What stays free on the phone after any file.
+    static let spare: Int64 = 100_000_000
 
     init(folder: URL, page: String, onEvent: @escaping @Sendable (Event) -> Void) {
         self.folder = folder
@@ -185,7 +189,8 @@ private final class Connection: @unchecked Sendable {
             guard WifiServer.allowed.contains((rel as NSString).pathExtension.lowercased()) else { return answer(415, ["error": tr("Это не музыка")]) }
             guard let total = headers["content-length"].flatMap({ Int64($0) }), total >= 0 else { return answer(411, ["error": "Length Required"]) }
             let free = (try? server.folder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage ?? .max
-            guard total + 100_000_000 < free else {
+            // subtracted, not added: a made-up huge length cannot overflow
+            guard total < free - WifiServer.spare - server.reserved else {
                 server.onEvent(.failed(name: rel, reason: tr("на телефоне нет места")))
                 return answer(507, ["error": tr("На телефоне нет места")])
             }
@@ -194,6 +199,7 @@ private final class Connection: @unchecked Sendable {
                 return answer(500, ["error": tr("Не получилось сохранить файл")])
             }
             upload = Upload(handle: h, temp: temp, rel: rel, total: total)
+            server.reserved += total
             server.onEvent(.progress(name: rel, done: 0, total: total))
             if total == 0 { finish() } else if !rest.isEmpty { write(rest) }
         default:
@@ -221,6 +227,7 @@ private final class Connection: @unchecked Sendable {
     private func finish() {
         guard let u = upload, let server else { return }
         upload = nil
+        server.reserved -= u.total
         try? u.handle.close()
         let fm = FileManager.default
         var dest = server.folder.appendingPathComponent(u.rel), rel = u.rel
@@ -262,6 +269,7 @@ private final class Connection: @unchecked Sendable {
     private func drop() {
         guard let u = upload else { return }
         upload = nil
+        server?.reserved -= u.total
         try? u.handle.close()
         try? FileManager.default.removeItem(at: u.temp)
     }

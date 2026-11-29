@@ -12,6 +12,18 @@ extension Demo {
         return ((resp as? HTTPURLResponse)?.statusCode ?? 0, (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] ?? [:])
     }
 
+    /// Only the head of a PUT with any length, as a broken or hostile browser could send; the status, if one comes.
+    static func wifiRaw(_ port: UInt16, _ path: String, _ length: Int64, answer: Bool = true) async -> (status: Int, task: URLSessionStreamTask?) {
+        let t = URLSession.shared.streamTask(withHostName: "127.0.0.1", port: Int(port))
+        t.resume()
+        let head = "PUT /upload?path=\(path) HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: \(length)\r\n\r\n"
+        try? await t.write(Data(head.utf8), timeout: 5)
+        guard answer else { return (0, t) }
+        let reply = (try? await t.readData(ofMinLength: 12, maxLength: 4096, timeout: 5))?.0 ?? Data()
+        let words = String(decoding: reply, as: UTF8.self).split(separator: " ")
+        return (words.count > 1 ? Int(words[1]) ?? 0 : 0, t)
+    }
+
     static func wifiTest(_ library: Library, _ settings: Settings, _ check: (String, Bool, String) -> Void, _ wait: (Double) async -> Void) async {
         let wifi = WifiTransfer.shared, fm = FileManager.default
         await wifi.start(library, accent: settings.v.accent)
@@ -39,6 +51,26 @@ extension Demo {
         check("wifi stays in its folder", sneaky.1["name"] as? String == "Library/x.wav" && fm.fileExists(atPath: Library.wifiFolder.appendingPathComponent("Library/x.wav").path), "\(sneaky.1)")
         let exe = await wifiSend(port, "setup.exe", Data(count: 10))
         check("wifi takes only music", exe.0 == 415, "\(exe.0)")
+
+        // a made-up length does not crash the phone; two files at once cannot both take the last room
+        let huge = await wifiRaw(port, "huge.flac", Int64.max)
+        check("wifi huge length", huge.status == 507, "\(huge.status)")
+        let free = (try? Library.wifiFolder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage ?? 0
+        let half = (free - WifiServer.spare) * 6 / 10
+        let first = await wifiRaw(port, "first.flac", half, answer: false)
+        await wait(0.5)
+        let second = await wifiRaw(port, "second.flac", half)
+        first.task?.cancel()
+        second.task?.cancel()
+        check("wifi room for two at once", second.status == 507, "\(second.status) \(half)")
+        await wait(0.5)
+        let after = await wifiSend(port, "after.flac", Data(count: 1000))
+        check("wifi room comes back", after.0 == 200, "\(after.0)")
+        try? fm.removeItem(at: Library.wifiFolder.appendingPathComponent("after.flac"))
+
+        // a failed save says false
+        check("save tells when it fails", !Library.write([1], "x.json", fm.temporaryDirectory.appendingPathComponent("no-such-folder/deeper"))
+              && Library.write([1], "volna-save-test.json", fm.temporaryDirectory), "")
 
         // a big file arrives in many pieces
         var big = Data(count: 24_000_000)
