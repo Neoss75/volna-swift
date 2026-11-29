@@ -88,6 +88,12 @@ for l in ru uk en; do
   shot store-$l-5-lyrics -store -lang $l -lyrics
   shot store-$l-6-path -store -lang $l -panel fx -page path -port usb
 done
+# the showcase songs must not stay for the usual screens and the touch tests: a clean player again
+if ls shots/store-*.png > /dev/null 2>&1; then
+  xcrun simctl uninstall "$DEV" $ID
+  xcrun simctl install "$DEV" "$APP"
+  t 60 xcrun simctl launch "$DEV" $ID -demo > /dev/null; sleep 25; t 30 xcrun simctl terminate "$DEV" $ID > /dev/null 2>&1
+fi
 shot 01-player
 shot 01b-loop -loop
 shot 01c-loop-uk -loop -lang uk
