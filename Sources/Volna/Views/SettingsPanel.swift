@@ -8,7 +8,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     case path, headphones, sound, eq, loudness, playback, hires
     case theme, viz
     case library, wifi, covers, lyrics
-    case alarm, siri, language, stats, backup, about
+    case alarm, siri, language, stats, backup, help, about
 
     var title: String {
         switch self {
@@ -30,6 +30,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .language: tr("Язык")
         case .stats: tr("Статистика")
         case .backup: tr("Резервная копия")
+        case .help: tr("Справка")
         case .about: tr("О приложении")
         }
     }
@@ -54,6 +55,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .language: "globe"
         case .stats: "chart.xyaxis.line"
         case .backup: "externaldrive"
+        case .help: "questionmark.circle"
         case .about: "info.circle"
         }
     }
@@ -62,7 +64,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         ("Аудио", [.path, .headphones, .eq, .sound, .loudness, .playback, .hires]),
         ("Графика", [.theme, .viz]),
         ("Музыка", [.library, .wifi, .covers, .lyrics]),
-        ("Прочее", [.alarm, .siri, .language, .stats, .backup, .about]),
+        ("Прочее", [.help, .alarm, .siri, .language, .stats, .backup, .about]),
     ]
 }
 
@@ -192,6 +194,8 @@ private struct SettingsRoot: View {
             return stats.data.total < 1 ? tr("Пока ничего не прослушано") : tr("Всего ") + formatSpan(stats.data.total)
         case .backup:
             return library.waiting.isEmpty ? tr("Всё, кроме музыки, в одном файле") : tr("Ждут своих файлов: ") + plural(library.waiting.count, tr("песня"), tr("песни"), tr("песен"))
+        case .help:
+            return tr("Что умеет Волна и где это найти.")
         case .about:
             return tr("Волна ") + AppInfo.version
         }
@@ -260,6 +264,7 @@ private struct SettingsPageView: View {
                         case .siri: SiriPage()
                         case .language: LanguagePage()
                         case .backup: BackupPage()
+                        case .help: HelpPage()
                         default: AboutPage()
                         }
                     }
