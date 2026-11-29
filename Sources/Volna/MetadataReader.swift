@@ -19,6 +19,7 @@ struct TrackMeta: Sendable {
     var artwork: Data?
     var lyrics: String?
     var trackNo: Int?
+    var genre: String?
     var header = AudioHeader()
 }
 
@@ -57,6 +58,7 @@ enum MetadataReader {
             }
         }
         if meta.trackNo == 0 { meta.trackNo = nil }
+        meta.genre = await genre(items)
         if let text = try? await asset.load(.lyrics), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { meta.lyrics = text }
 
         if let file = try? AVAudioFile(forReading: url) {
@@ -72,6 +74,21 @@ enum MetadataReader {
             }
         }
         return meta
+    }
+
+    /// ID3 "TCON", iTunes "©gen" or its number, the GENRE of FLAC.
+    private static func genre(_ items: [AVMetadataItem]) async -> String? {
+        for item in items {
+            let id = item.identifier?.rawValue.lowercased() ?? ""
+            if item.identifier == .iTunesMetadataPredefinedGenre, let d = try? await item.load(.dataValue), d.count >= 2 {
+                let n = Int(d[d.startIndex]) << 8 | Int(d[d.startIndex + 1])
+                if let g = GenreEQ.id3(n - 1) { return g }
+            } else if item.identifier == .id3MetadataContentType || item.identifier == .iTunesMetadataUserGenre
+                        || item.identifier == .quickTimeMetadataGenre || id.hasSuffix("genre") || id.hasSuffix("tcon") {
+                if let s = try? await item.load(.stringValue), let g = GenreEQ.name(s) { return g }
+            }
+        }
+        return nil
     }
 
     private static func clean(_ s: String?) -> String? {

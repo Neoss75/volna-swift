@@ -109,6 +109,10 @@ final class Settings: ObservableObject {
         var glass: Double = 0.4
         /// Buttons taken away from the menu at the bottom: queue, lyrics, eq, volume.
         var menuHidden: [String] = []
+        /// The equaliser follows the genre in the song's tags.
+        var eqGenre = false
+        /// Your own equaliser setting, kept aside while the genre chooses.
+        var ownBands: [Double]?
         var sort = "added"
         var gapless = true
         var matchRate = true

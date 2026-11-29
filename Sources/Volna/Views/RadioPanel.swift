@@ -215,6 +215,9 @@ private struct StationRow: View {
             .accessibilityLabel(fav ? tr("Убрать из избранного") : tr("Добавить в избранное"))
             Menu {
                 Button(tr("Изменить…"), systemImage: "pencil") { ui.stationSheet = StationSheet(station: station.id) }
+                if station.logo == nil {
+                    Button(tr("Найти логотип"), systemImage: "photo") { stations.findLogo(station.id, site: nil, manual: true) }
+                }
                 Button(tr("Удалить из плеера"), systemImage: "trash", role: .destructive) { stations.remove([station.id]) }
             } label: {
                 Image(systemName: "ellipsis").font(.system(size: 16)).foregroundStyle(Theme.muted).frame(width: 34, height: 40).contentShape(Rectangle())

@@ -97,6 +97,7 @@ final class Player: ObservableObject {
         live.onFacts = { [weak self] f in
             guard let self, let s = self.radio else { return }
             self.stations.learn(s.id, f)
+            self.stations.findLogo(s.id, site: self.live.info.site)
         }
         live.onTitle = { [weak self] in self?.radioTitleChanged() }
         extras.onChange = { [weak self] in if self?.radio != nil { self?.publish() } }
@@ -467,8 +468,16 @@ final class Player: ObservableObject {
         save()
     }
 
+    /// With "by genre" on, every song gets the setting of its genre; songs without one and the radio get your own setting back.
+    func genreEQ(_ t: Track?) {
+        guard settings.v.eqGenre else { return }
+        let target = GenreEQ.preset(for: t?.genre)?.bands ?? settings.v.ownBands ?? settings.v.bands
+        if settings.v.bands != target { settings.v.bands = target }
+    }
+
     private func prepare(_ d: Deck, _ t: Track) {
         d.fade = 1
+        genreEQ(t)
         d.gainDb = settings.v.effectiveNormalize ? (t.gainDb ?? 0) : 0
         stats.trackStarted()
         if t.bad == true { library.update(t.id) { $0.bad = false } }
@@ -541,6 +550,7 @@ final class Player: ObservableObject {
         }
         radio = s
         radioList = list
+        genreEQ(nil)
         startRadio()
     }
 

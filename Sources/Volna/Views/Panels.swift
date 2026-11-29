@@ -343,6 +343,7 @@ struct QueuePanel: View {
 
 struct EQPanel: View {
     @EnvironmentObject private var settings: Settings
+    @EnvironmentObject private var player: Player
 
     var body: some View {
         ScrollView {
@@ -382,10 +383,21 @@ struct EQPanel: View {
                     }
                 }
                 SliderRow(label: tr("Предусилитель"), value: $settings.v.preamp, range: -12...6, step: 0.5, format: formatDb)
+                SwitchRow(label: tr("Подбирать по жанру песни"), on: Binding(get: { settings.v.eqGenre },
+                                                                         set: { settings.setGenreEQ($0, current: player.current) }))
+                Hint(genreHint)
                 Hint(tr("10 полос, ±12 дБ. Двойное нажатие на полосу сбрасывает её в ноль. Крайние полосы поднимают весь самый низ и весь верх, до 20 кГц."))
             }
             .padding(16)
         }
+    }
+
+    private var genreHint: String {
+        let base = tr("Жанр берётся из тегов песни: рок, поп, джаз, классика, электроника, хип-хоп, вокал. Песни без жанра и радио играют с вашей настройкой, она вернётся, когда выключите.")
+        guard settings.v.eqGenre, let t = player.current else { return base }
+        guard let g = GenreEQ.name(t.genre) else { return tr("У этой песни жанр не записан.") + " " + base }
+        guard let p = GenreEQ.preset(for: t.genre) else { return tr("Жанр «{}»: своей настройки для него нет.", g) + " " + base }
+        return tr("Жанр «{}» → «{}».", g, tr(p.name)) + " " + base
     }
 }
 

@@ -494,6 +494,7 @@ struct OggInfo {
         m.artist = tag("ARTIST", "ALBUMARTIST", "PERFORMER")
         m.album = tag("ALBUM")
         m.trackNo = tag("TRACKNUMBER").flatMap { Int($0.prefix { $0.isNumber }) }
+        m.genre = GenreEQ.name(tag("GENRE"))
         m.lyrics = tag("LYRICS", "UNSYNCEDLYRICS")
         m.artwork = OggTags.picture(i.tags).flatMap { MetadataReader.downscale($0) }
         m.duration = i.duration

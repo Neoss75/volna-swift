@@ -361,6 +361,7 @@ final class Library: ObservableObject {
         t.kbps = meta.header.kbps
         t.vbr = meta.header.vbr
         t.tagBytes = t.cueStart != nil ? 0 : meta.header.tagBytes
+        t.genre = meta.genre
         t.metaVersion = Track.currentMeta
     }
 

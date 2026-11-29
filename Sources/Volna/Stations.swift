@@ -481,6 +481,18 @@ final class Stations: ObservableObject {
         if new != s.facts { change(id) { $0.facts = new } }
     }
 
+    private var logoTried: Set<UUID> = []
+
+    /// A station without a logo gets one, when the directory or its own site has it. Once per station while the app runs.
+    func findLogo(_ id: UUID, site: String?, manual: Bool = false) {
+        guard let s = station(id), s.logo == nil, manual || logoTried.insert(id).inserted else { return }
+        Task {
+            let found = await LogoFinder.find(stream: s.url, site: site)
+            if let found { change(id) { $0.logo = found } }
+            if manual { toast(found != nil ? tr("Логотип найден") : tr("Логотип не найден")) }
+        }
+    }
+
     func toggleFavourite(_ id: UUID) { change(id) { $0.favourite = $0.favourite == true ? nil : true } }
 
     func edit(_ id: UUID, name: String, url: String) {

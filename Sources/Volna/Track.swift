@@ -33,6 +33,8 @@ struct Track: Identifiable, Codable, Equatable {
     var metaVersion: Int?
     var bad: Bool?
     var trackNo: Int?
+    /// As written in the tags, for the equaliser by genre.
+    var genre: String?
     var addedAt: Date?
     /// Title, artist and album were corrected by hand: tags from the file do not replace them.
     var edited: Bool?
@@ -50,7 +52,7 @@ struct Track: Identifiable, Codable, Equatable {
     /// lrclib.net was asked about this song by itself already.
     var lyricsTried: Bool?
 
-    static let currentMeta = 4
+    static let currentMeta = 5
 
     /// Better than CD: more than 48 kHz or at least 24 bits.
     var isHiRes: Bool { (sampleRate ?? 0) > 48000 || (bits ?? 0) >= 24 }

@@ -47,6 +47,8 @@ struct StreamInfo: Equatable {
     var rate: Double = 0
     var channels = 2
     var name: String?
+    /// The station's site, when it says so (icy-url): its icon can be the logo.
+    var site: String?
     /// All that is downloaded, when it is more than the sound.
     var total: Double?
 
@@ -263,6 +265,7 @@ final class StreamReader: NSObject, URLSessionDataDelegate, SoundSource, @unchec
         icy = IcySplitter(interval: header("icy-metaint").flatMap { Int($0.trimmingCharacters(in: .whitespaces)) } ?? 0)
         info.kbps = header("icy-br")?.split(separator: ",").first.flatMap { Double($0.trimmingCharacters(in: .whitespaces)) }
         info.name = header("icy-name").map(Self.repair)
+        info.site = header("icy-url")
     }
 }
 

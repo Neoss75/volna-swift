@@ -134,6 +134,7 @@ enum Demo {
         if args.contains("-wifisent") { Task { await wifiShow() } }
         if args.contains("-still") { player.pause() }
         if args.contains("-eqrock") { settings.v.bands = EQPreset.all[2].bands }
+        if args.contains("-eqgenre") { settings.v.eqGenre = true }
         if args.contains("-landscape"), let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
             scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
         }
@@ -339,6 +340,7 @@ enum Demo {
         await fourTest(library, player, settings, check, wait)
         await alarmTest(library, player, settings, check, wait)
         catalogTest(stations, check)
+        genreTest(settings, check)
         let formats = await addFormats(library)
         check("formats added", formats.map(\.kind) == ["FLAC", "ALAC", "M4A"], "\(formats.map(\.formatLine))")
         check("lossless mark", formats.map(\.isLossless) == [true, true, false], "\(formats.map { $0.bits ?? 0 })")
