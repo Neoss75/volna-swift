@@ -45,11 +45,13 @@
 
 **Радио**
 - Каталог: 173 страны и 60 жанров, станции добавляются группой с флагом и логотипами.
+- Логотип для станции без картинки находится сам: в каталоге Radio Browser или на сайте станции.
 - Свои списки .m3u и .pls или ссылка на поток. MP3, AAC и HLS.
 - Название, обложка и текст песни, которая играет на станции. Проверка, какие станции отвечают.
 
 **Звук**
 - Эквалайзер на 10 полос и точный эквалайзер до 20 фильтров.
+- Эквалайзер по жанру: настройка подбирается по жанру из тегов песни, по желанию.
 - Профили для 6000 с лишним моделей наушников из AutoEq.
 - Hi-Res на внешнем ЦАП, прямой вывод без обработки.
 - «Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.
@@ -59,17 +61,18 @@
 - 22 визуализации и заставка на весь экран. Тексты песен с подсветкой строки.
 - Нижнее меню настраивается: лишние кнопки можно убрать.
 - Виджет, Пункт управления, экран блокировки, Siri и «Команды».
+- Справка в настройках: что умеет Волна и где это найти.
 - Русский, украинский и английский.
 
-**Приватность.** Файлы, статистика и плейлисты остаются на телефоне. В интернет уходят только названия песен, если включён поиск обложек и текстов, и запросы к станциям и каталогу радио.
+**Приватность.** Файлы, статистика и плейлисты остаются на телефоне. В интернет уходят только названия песен, если включён поиск обложек и текстов, запросы к станциям и каталогу радио и поиск логотипов для станций без картинки.
 
 ## English
 
 Volna plays your own music files and internet radio on iPhone.
 - **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG and Opus, plus CUE sheets.
 - **Library:** files stay where they are in the Files app and iCloud Drive.
-- **Radio:** a catalog of 173 countries and 60 genres, and your own .m3u and .pls lists.
-- **Sound:** a 10-band and a parametric equaliser, AutoEq profiles for 6,000+ headphones, Hi-Res output to external DACs and bit-perfect direct output.
+- **Radio:** a catalog of 173 countries and 60 genres, your own .m3u and .pls lists, logos found for stations without one.
+- **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, Hi-Res output to external DACs and bit-perfect direct output.
 - **More:** gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
 - **Languages:** Russian, Ukrainian and English.
 - **How to get it:** [public TestFlight beta](https://testflight.apple.com/join/PwKdBktx), iOS 26 or later.
