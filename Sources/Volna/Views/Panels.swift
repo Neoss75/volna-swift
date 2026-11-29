@@ -218,6 +218,7 @@ struct SongRow: View {
     let track: Track
     let on: Bool
     let play: () -> Void
+    var open: (() -> Void)?
 
     /// Where the file lies: sent over Wi-Fi, in iCloud Drive, on a drive plugged into the phone, or on the phone itself.
     private var source: (icon: String, label: String) {
@@ -230,9 +231,14 @@ struct SongRow: View {
 
     var body: some View {
         HStack(spacing: 2) {
+            Button(action: open ?? play) {
+                CoverView(track: track, corner: 9, letter: 16, thumbnail: true).frame(width: 46, height: 46)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(tr("Открыть в плеере"))
+            .padding(.trailing, 10)
             Button(action: play) {
                 HStack(spacing: 12) {
-                    CoverView(track: track, corner: 9, letter: 16, thumbnail: true).frame(width: 46, height: 46)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(track.title)
                             .font(.system(size: 15, weight: .semibold))

@@ -134,7 +134,11 @@ struct ListPanel: View {
                         LazyVStack(spacing: 0) {
                             if ui.collection.isGroup { header(base) }
                             ForEach(list) { t in
-                                SongRow(track: t, on: t.id == player.current?.id) { player.play(t.id, from: ids) }
+                                SongRow(track: t, on: t.id == player.current?.id) { player.play(t.id, from: ids) } open: {
+                                    // the cover goes to the player: the song plays there
+                                    if player.current?.id != t.id || player.radio != nil || !player.isPlaying { player.play(t.id, from: ids) }
+                                    ui.panel = nil
+                                }
                                     .id(t.id)
                                 Divider().overlay(Theme.line)
                             }
