@@ -125,7 +125,7 @@ final class CarPlayMenu {
         let playing = player?.current?.id
         let items = list.prefix(Self.cap).map { t -> CPListItem in
             let item = CPListItem(text: t.title, detailText: t.artist.isEmpty ? nil : t.artist,
-                                  image: MetadataReader.cachedThumbnail(for: t.id) ?? UIImage(systemName: "music.note"))
+                                  image: ArtworkStore.cachedThumbnail(for: t.id) ?? UIImage(systemName: "music.note"))
             item.isPlaying = t.id == playing
             item.handler = { [weak self] _, done in
                 self?.player?.play(t.id, from: ids)
@@ -135,11 +135,11 @@ final class CarPlayMenu {
             return item
         }
         // covers come a moment later, made away from the screen's thread
-        let pairs = zip(list.prefix(Self.cap), items).filter { $0.0.hasArtwork && MetadataReader.cachedThumbnail(for: $0.0.id) == nil }
+        let pairs = zip(list.prefix(Self.cap), items).filter { $0.0.hasArtwork && ArtworkStore.cachedThumbnail(for: $0.0.id) == nil }
         if !pairs.isEmpty {
             Task {
                 for (t, item) in pairs {
-                    if let image = await MetadataReader.thumbnail(for: t.id) { item.setImage(image) }
+                    if let image = await ArtworkStore.thumbnail(for: t.id) { item.setImage(image) }
                 }
             }
         }
@@ -176,7 +176,7 @@ final class CarPlayMenu {
         }
         let items = groups.prefix(Self.cap).map { g -> CPListItem in
             let item = CPListItem(text: g.title, detailText: g.detail,
-                                  image: MetadataReader.cachedThumbnail(for: g.first.id) ?? UIImage(systemName: albums ? "square.stack" : "music.mic"))
+                                  image: ArtworkStore.cachedThumbnail(for: g.first.id) ?? UIImage(systemName: albums ? "square.stack" : "music.mic"))
             item.accessoryType = .disclosureIndicator
             item.handler = { [weak self] _, done in
                 guard let self else { return done() }
