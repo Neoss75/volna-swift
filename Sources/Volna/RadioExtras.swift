@@ -1,17 +1,20 @@
 import UIKit
 
 /// The cover and the lyrics of the song a station is playing now. Off by default: only with the switch on
-/// are the artist and the title sent to iTunes and lrclib.net.
+/// are the artist and the title sent to iTunes, and to lrclib.net only while the lyrics are open.
 @MainActor
 final class RadioExtras: ObservableObject {
+    /// What the lyrics view shows.
     enum State: Equatable {
         /// The switch is off.
         case off
         /// The station does not say what is playing, or says only the title.
         case unknown
+        /// A song is known; its lyrics are looked for only when they are opened.
+        case ready
         case searching
         case done
-        /// No internet: tried again with the next song.
+        /// No internet: tried again when the lyrics are opened next time.
         case failed
     }
 
@@ -22,21 +25,23 @@ final class RadioExtras: ObservableObject {
     @Published private(set) var song: (artist: String, title: String)?
     var onChange: (() -> Void)?
 
-    private struct Found {
-        let cover: UIImage?
-        let lyrics: String?
-    }
-
     private let covers: CoverFinder
     private let settings: Settings
     private var key = ""
-    private var task: Task<Void, Never>?
-    private var memo: [String: Found] = [:]
+    private var coverTask: Task<Void, Never>?
+    private var lyricsTask: Task<Void, Never>?
+    /// The lyrics view is on screen.
+    private var lyricsWanted = false
+    /// Found or surely missing (nil inside), per song.
+    private var coverMemo: [String: UIImage?] = [:]
+    private var lyricsMemo: [String: String?] = [:]
     private var order: [String] = []
 
     #if DEBUG
     /// Screenshots in the cloud: these instead of the internet.
     static var fake: (UIImage?, String?)?
+    /// How many times lrclib.net was asked, for the self-test.
+    private(set) var lyricsAsked = 0
     #endif
 
     init(covers: CoverFinder, settings: Settings) {
@@ -52,70 +57,125 @@ final class RadioExtras: ObservableObject {
         guard k != key else { return }
         key = k
         song = now
+        let had = cover != nil
         cover = nil
         lyrics = nil
-        task?.cancel()
-        if let f = memo[k] { return show(f) }
-        state = .searching
-        task = Task { [weak self] in
-            // stations sometimes send the name twice in a row with a small fix: wait a moment first
-            try? await Task.sleep(for: .seconds(1.5))
-            guard !Task.isCancelled, let self else { return }
-            await self.search(now, k)
+        state = .ready
+        coverTask?.cancel()
+        lyricsTask?.cancel()
+        lyricsTask = nil
+        if let c = coverMemo[k] {
+            cover = c
+            if had || c != nil { onChange?() }
+        } else {
+            if had { onChange?() }
+            coverTask = Task { [weak self] in
+                // stations sometimes send the name twice in a row with a small fix: wait a moment first
+                try? await Task.sleep(for: .seconds(1.5))
+                guard !Task.isCancelled, let self else { return }
+                await self.findCover(now, k)
+            }
         }
+        lookLyrics(wait: true)
     }
 
-    private func search(_ now: (artist: String, title: String), _ k: String) async {
-        #if DEBUG
-        if let fake = Self.fake { return remember(Found(cover: fake.0, lyrics: fake.1.map(Self.plain)), k) }
-        #endif
-        let t = Track(id: UUID(), bookmark: Data(), path: "", title: now.title, artist: now.artist, album: "", duration: 0, hasArtwork: false)
-        var failed = false
-        var words: String?
-        do {
-            words = try await LyricsSearch.find(t).map { Self.plain($0.text) }
-        } catch {
-            failed = true
-        }
-        guard key == k, !Task.isCancelled else { return }
-        lyrics = words
-        var image: UIImage?
-        do {
-            if let best = try await covers.candidates(t, thorough: false).first(where: \.sure), let url = best.url(600) {
-                let (raw, response) = try await URLSession.shared.data(from: url)
-                if (response as? HTTPURLResponse)?.statusCode == 200, let data = MetadataReader.downscale(raw) { image = UIImage(data: data) }
-            }
-        } catch {
-            failed = true
-        }
-        guard key == k, !Task.isCancelled else { return }
-        if failed, words == nil, image == nil {
-            state = .failed
-            // the next time the same song comes, try again
-            key = ""
+    /// The lyrics view opened or closed: lyrics are searched only while it is open.
+    func lyricsShown(_ on: Bool) {
+        lyricsWanted = on
+        if on { lookLyrics(wait: false) }
+    }
+
+    private func lookLyrics(wait: Bool) {
+        guard lyricsWanted, !key.isEmpty, let now = song, lyricsTask == nil else { return }
+        let k = key
+        if let l = lyricsMemo[k] {
+            lyrics = l
+            state = .done
             return
         }
-        remember(Found(cover: image, lyrics: words), k)
+        state = .searching
+        lyricsTask = Task { [weak self] in
+            if wait { try? await Task.sleep(for: .seconds(1.5)) }
+            guard !Task.isCancelled, let self else { return }
+            await self.findLyrics(now, k)
+        }
     }
 
-    private func remember(_ f: Found, _ k: String) {
-        memo[k] = f
-        order.append(k)
-        if order.count > 40 { memo[order.removeFirst()] = nil }
-        guard key == k else { return }
-        show(f)
+    private static func track(_ now: (artist: String, title: String)) -> Track {
+        Track(id: UUID(), bookmark: Data(), path: "", title: now.title, artist: now.artist, album: "", duration: 0, hasArtwork: false)
     }
 
-    private func show(_ f: Found) {
-        cover = f.cover
-        lyrics = f.lyrics
+    private func findLyrics(_ now: (artist: String, title: String), _ k: String) async {
+        var words: String?
+        var failed = false
+        #if DEBUG
+        lyricsAsked += 1
+        if let fake = Self.fake {
+            words = fake.1.map(Self.plain)
+        } else {
+            do { words = try await LyricsSearch.find(Self.track(now)).map { Self.plain($0.text) } } catch { failed = true }
+        }
+        #else
+        do { words = try await LyricsSearch.find(Self.track(now)).map { Self.plain($0.text) } } catch { failed = true }
+        #endif
+        guard key == k, !Task.isCancelled else { return }
+        lyricsTask = nil
+        if failed { state = .failed; return }
+        remember(k)
+        lyricsMemo[k] = .some(words)
+        lyrics = words
         state = .done
-        onChange?()
+    }
+
+    private func findCover(_ now: (artist: String, title: String), _ k: String) async {
+        var image: UIImage?
+        #if DEBUG
+        if let fake = Self.fake {
+            image = fake.0
+        } else {
+            guard let found = await Self.downloadCover(now, covers) else { return }
+            image = found
+        }
+        #else
+        // no internet: not remembered, the next time the same song comes it is tried again
+        guard let found = await Self.downloadCover(now, covers) else { return }
+        image = found
+        #endif
+        guard key == k, !Task.isCancelled else { return }
+        remember(k)
+        coverMemo[k] = .some(image)
+        cover = image
+        if image != nil { onChange?() }
+    }
+
+    /// nil when the internet failed; (nil) when no sure cover was found.
+    private static func downloadCover(_ now: (artist: String, title: String), _ covers: CoverFinder) async -> (UIImage?)? {
+        do {
+            guard let best = try await covers.candidates(track(now), thorough: false).first(where: \.sure), let url = best.url(600) else { return .some(nil) }
+            let (raw, response) = try await URLSession.shared.data(from: url)
+            guard (response as? HTTPURLResponse)?.statusCode == 200, let data = MetadataReader.downscale(raw) else { return .some(nil) }
+            return .some(UIImage(data: data))
+        } catch {
+            return nil
+        }
+    }
+
+    /// Keeps the last 40 songs.
+    private func remember(_ k: String) {
+        guard !order.contains(k) else { return }
+        order.append(k)
+        if order.count > 40 {
+            let old = order.removeFirst()
+            coverMemo[old] = nil
+            lyricsMemo[old] = nil
+        }
     }
 
     private func reset(_ s: State) {
         guard state != s || !key.isEmpty else { return }
-        task?.cancel()
+        coverTask?.cancel()
+        lyricsTask?.cancel()
+        lyricsTask = nil
         let had = cover != nil
         key = ""
         song = nil

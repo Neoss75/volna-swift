@@ -57,10 +57,12 @@ struct RadioLyricsView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.raise, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        // lrclib.net is asked only while the lyrics are on screen
+        .onAppear { extras.lyricsShown(true) }
+        .onDisappear { extras.lyricsShown(false) }
     }
 
     @ViewBuilder private var content: some View {
-        // the lyrics come before the cover: show them while the cover is still being looked for
         if let words = extras.lyrics {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
@@ -89,7 +91,7 @@ struct RadioLyricsView: View {
                     Button(tr("Включить")) { settings.v.radioExtras = true }
                         .buttonStyle(.glassProminent)
                         .foregroundStyle(Theme.accentInk)
-                    Text(tr("В iTunes и на lrclib.net отправятся только исполнитель и название песни. Выключить можно в настройках, в разделе «Обложки»."))
+                    Text(tr("В iTunes и, когда вы открываете текст, на lrclib.net отправятся только исполнитель и название песни. Выключить можно в настройках, в разделе «Обложки»."))
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.muted)
                         .multilineTextAlignment(.center)
@@ -98,7 +100,7 @@ struct RadioLyricsView: View {
                 .padding(.horizontal, 20)
             case .unknown:
                 message(tr("Станция не сообщает, какая песня сейчас играет."))
-            case .searching:
+            case .ready, .searching:
                 Spacer()
                 ProgressView(tr("Ищу текст на lrclib.net…"))
                 Spacer()
