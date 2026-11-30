@@ -6,5 +6,7 @@
 	<array>
 		<string>group.com.neoss75.volna</string>
 	</array>
+	<key>com.apple.developer.carplay-audio</key>
+	<true/>
 </dict>
 </plist>

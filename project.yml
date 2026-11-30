@@ -50,7 +50,7 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_ENTITLEMENTS: Config/Volna.entitlements
+        CODE_SIGN_ENTITLEMENTS: Config/Widget.entitlements
         ENABLE_PREVIEWS: NO
   # presses and swipes the real screen in the simulator, only for the check
   VolnaUITests:

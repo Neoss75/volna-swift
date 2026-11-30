@@ -499,6 +499,13 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
 буфер‖буфер‖buffer
 Открыть в плеере‖Відкрити в плеєрі‖Open in the player
+Песен пока нет‖Пісень поки немає‖No songs yet
+Добавьте музыку в Волну на iPhone.‖Додайте музику у Волну на iPhone.‖Add music to Volna on the iPhone.
+Плейлистов пока нет‖Плейлистів поки немає‖No playlists yet
+Станций пока нет‖Станцій поки немає‖No stations yet
+Добавьте станции в Волну на iPhone.‖Додайте станції у Волну на iPhone.‖Add stations to Volna on the iPhone.
+Здесь пока пусто‖Тут поки порожньо‖Nothing here yet
+В машине с CarPlay Волна показывает песни, альбомы, исполнителей, плейлисты и радиостанции. Нажатие включает песню или станцию и открывает экран «Сейчас играет».‖В авто з CarPlay Волна показує пісні, альбоми, виконавців, плейлисти й радіостанції. Натискання вмикає пісню чи станцію і відкриває екран «Зараз грає».‖In a car with CarPlay, Volna shows songs, albums, artists, playlists and radio stations. A tap plays the song or station and opens the Now Playing screen.
 В iTunes и, когда вы ищете текст, на lrclib.net отправятся только исполнитель и название песни. Выключить можно в настройках, в разделе «Обложки».‖В iTunes і, коли ви шукаєте текст, на lrclib.net надішлються лише виконавець і назва пісні. Вимкнути можна в налаштуваннях, у розділі «Обкладинки».‖Only the artist and the song title go to iTunes, and to lrclib.net when you search for the lyrics. You can turn it off in Settings, under Covers.
 Поиск отправит исполнителя и название песни на сайт lrclib.net.‖Пошук надішле виконавця й назву пісні на сайт lrclib.net.‖The search sends the artist and the song title to lrclib.net.
 Когда станция сообщает, какая песня играет, Волна ищет её обложку в iTunes. Текст ищется на lrclib.net, только когда вы нажимаете «Найти в интернете» на экране текста (кнопка с облачком). Отправляются только исполнитель и название. По умолчанию выключено.‖Коли станція повідомляє, яка пісня грає, Волна шукає її обкладинку в iTunes. Текст шукається на lrclib.net, лише коли ви натискаєте «Знайти в інтернеті» на екрані тексту (кнопка з хмаринкою). Надсилаються лише виконавець і назва. Типово вимкнено.‖When a station says what is playing, Volna looks for the cover in iTunes. The lyrics are looked for on lrclib.net only when you tap Find online on the lyrics screen (the speech bubble button). Only the artist and the title are sent. Off by default.

@@ -340,6 +340,7 @@ enum Demo {
         await smartTest(library, player, check, wait)
         await fourTest(library, player, settings, check, wait)
         await alarmTest(library, player, settings, check, wait)
+        await carPlayTest(library, player, stations, check, wait)
         catalogTest(stations, check)
         genreTest(settings, check)
         let formats = await addFormats(library)

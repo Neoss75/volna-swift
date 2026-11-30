@@ -73,6 +73,7 @@ struct VolnaApp: App {
         SiriBridge.player = player
         SiriBridge.stations = stations
         SiriBridge.settings = settings
+        SiriBridge.stats = stats
         library.onAdopt = { [weak stats] in stats?.rename($0) }
     }
 

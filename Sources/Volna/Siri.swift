@@ -9,6 +9,8 @@ enum SiriBridge {
     static var player: Player?
     static var stations: Stations?
     static var settings: Settings?
+    /// Also for CarPlay, which may open without the phone's screen.
+    static var stats: Stats?
 }
 
 // MARK: - What can be named

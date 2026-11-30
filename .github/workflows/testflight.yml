@@ -117,7 +117,7 @@ jobs:
           fi
           tail -n 10 build.log
           APP=build/Volna.xcarchive/Products/Applications/Volna.app
-          codesign --force --sign - --entitlements Config/Volna.entitlements "$APP/PlugIns/VolnaWidget.appex"
+          codesign --force --sign - --entitlements Config/Widget.entitlements "$APP/PlugIns/VolnaWidget.appex"
           codesign --force --sign - --entitlements Config/Volna.entitlements "$APP"
           # the same app as an unsigned .ipa, to sign with AltStore or Sideloadly
           mkdir -p Payload
@@ -152,6 +152,8 @@ jobs:
             codesign -dvv "$B" 2>&1 | grep -q 'Authority=Apple Distribution' || { echo "::error::$(basename "$B") is not signed for distribution"; exit 1; }
             echo "$(basename "$B"): signed for distribution, the app group is there"
           done
+          codesign -d --entitlements :- build/ipa/Payload/Volna.app 2>/dev/null | grep -q 'com.apple.developer.carplay-audio' || { echo "::error::Volna.app has no CarPlay entitlement"; exit 1; }
+          echo "Volna.app: CarPlay is there"
 
       - name: Upload to TestFlight
         if: steps.keys.outputs.ok == 'true'
