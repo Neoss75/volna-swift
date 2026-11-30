@@ -57,9 +57,6 @@ struct RadioLyricsView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.raise, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        // lrclib.net is asked only while the lyrics are on screen
-        .onAppear { extras.lyricsShown(true) }
-        .onDisappear { extras.lyricsShown(false) }
     }
 
     @ViewBuilder private var content: some View {
@@ -91,7 +88,7 @@ struct RadioLyricsView: View {
                     Button(tr("Включить")) { settings.v.radioExtras = true }
                         .buttonStyle(.glassProminent)
                         .foregroundStyle(Theme.accentInk)
-                    Text(tr("В iTunes и, когда вы открываете текст, на lrclib.net отправятся только исполнитель и название песни. Выключить можно в настройках, в разделе «Обложки»."))
+                    Text(tr("В iTunes и, когда вы ищете текст, на lrclib.net отправятся только исполнитель и название песни. Выключить можно в настройках, в разделе «Обложки»."))
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.muted)
                         .multilineTextAlignment(.center)
@@ -100,16 +97,42 @@ struct RadioLyricsView: View {
                 .padding(.horizontal, 20)
             case .unknown:
                 message(tr("Станция не сообщает, какая песня сейчас играет."))
-            case .ready, .searching:
+            case .ready:
+                find(nil)
+            case .searching:
                 Spacer()
                 ProgressView(tr("Ищу текст на lrclib.net…"))
                 Spacer()
             case .failed:
-                message(tr("Не удалось связаться с lrclib.net. Проверьте интернет"))
+                find(tr("Не удалось связаться с lrclib.net. Проверьте интернет"))
             case .done:
                 message(tr("Текста для этой песни не нашлось."))
             }
         }
+    }
+
+    /// The song and the button, as on the lyrics of a song; the warning when the last try failed.
+    private func find(_ warning: String?) -> some View {
+        VStack(spacing: 14) {
+            Spacer()
+            if let song = extras.song {
+                VStack(spacing: 2) {
+                    Text(song.title).font(.display(19, .semibold)).foregroundStyle(Theme.fg)
+                    Text(song.artist).font(.system(size: 14)).foregroundStyle(Theme.muted)
+                }
+                .multilineTextAlignment(.center)
+            }
+            Text(warning ?? tr("Текста для этой песни пока нет.")).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+            Button(tr("Найти в интернете")) { extras.searchLyrics() }
+                .buttonStyle(.glassProminent)
+                .foregroundStyle(Theme.accentInk)
+            Text(tr("Поиск отправит исполнителя и название песни на сайт lrclib.net."))
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+            Spacer()
+        }
+        .padding(.horizontal, 20)
     }
 
     private func message(_ s: String) -> some View {

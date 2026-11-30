@@ -1,7 +1,7 @@
 import UIKit
 
 /// The cover and the lyrics of the song a station is playing now. Off by default: only with the switch on
-/// are the artist and the title sent to iTunes, and to lrclib.net only while the lyrics are open.
+/// are the artist and the title sent to iTunes, and to lrclib.net only with a tap on "Find online".
 @MainActor
 final class RadioExtras: ObservableObject {
     /// What the lyrics view shows.
@@ -10,11 +10,11 @@ final class RadioExtras: ObservableObject {
         case off
         /// The station does not say what is playing, or says only the title.
         case unknown
-        /// A song is known; its lyrics are looked for only when they are opened.
+        /// A song is known; its lyrics are looked for only with a tap.
         case ready
         case searching
         case done
-        /// No internet: tried again when the lyrics are opened next time.
+        /// No internet: the button tries again.
         case failed
     }
 
@@ -30,8 +30,6 @@ final class RadioExtras: ObservableObject {
     private var key = ""
     private var coverTask: Task<Void, Never>?
     private var lyricsTask: Task<Void, Never>?
-    /// The lyrics view is on screen.
-    private var lyricsWanted = false
     /// Found or surely missing (nil inside), per song.
     private var coverMemo: [String: UIImage?] = [:]
     private var lyricsMemo: [String: String?] = [:]
@@ -40,6 +38,8 @@ final class RadioExtras: ObservableObject {
     #if DEBUG
     /// Screenshots in the cloud: these instead of the internet.
     static var fake: (UIImage?, String?)?
+    /// Screenshots: the lyrics come without the button.
+    static var fakeAuto = false
     /// How many times lrclib.net was asked, for the self-test.
     private(set) var lyricsAsked = 0
     #endif
@@ -76,17 +76,18 @@ final class RadioExtras: ObservableObject {
                 await self.findCover(now, k)
             }
         }
-        lookLyrics(wait: true)
+        if let l = lyricsMemo[k] {
+            lyrics = l
+            state = .done
+        }
+        #if DEBUG
+        if Self.fakeAuto { searchLyrics() }
+        #endif
     }
 
-    /// The lyrics view opened or closed: lyrics are searched only while it is open.
-    func lyricsShown(_ on: Bool) {
-        lyricsWanted = on
-        if on { lookLyrics(wait: false) }
-    }
-
-    private func lookLyrics(wait: Bool) {
-        guard lyricsWanted, !key.isEmpty, let now = song, lyricsTask == nil else { return }
+    /// The "Find online" button on the lyrics of the radio: only then is lrclib.net asked.
+    func searchLyrics() {
+        guard !key.isEmpty, let now = song, lyricsTask == nil else { return }
         let k = key
         if let l = lyricsMemo[k] {
             lyrics = l
@@ -95,8 +96,7 @@ final class RadioExtras: ObservableObject {
         }
         state = .searching
         lyricsTask = Task { [weak self] in
-            if wait { try? await Task.sleep(for: .seconds(1.5)) }
-            guard !Task.isCancelled, let self else { return }
+            guard let self else { return }
             await self.findLyrics(now, k)
         }
     }

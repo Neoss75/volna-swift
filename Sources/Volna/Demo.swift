@@ -63,6 +63,7 @@ enum Demo {
                 UIColor.white.withAlphaComponent(0.85).setFill()
                 UIBezierPath(ovalIn: CGRect(x: 150, y: 150, width: 300, height: 300)).fill()
             }
+            RadioExtras.fakeAuto = !args.contains("-find")
             RadioExtras.fake = (image, "Перший рядок пісні\nДругий рядок\n\nПриспів, перший рядок\nПриспів, другий рядок")
         }
         if args.contains("-folder"), library.folders.isEmpty {

@@ -201,6 +201,7 @@ shot 87-radio-check -radio -stationcheck -panel radio
 shot 88-radio-uk -lang uk -radio
 shot 89a-radio-cover -radio -radioextras
 shot 89b-radio-lyrics -radio -radioextras -lyrics
+shot 89e-radio-find -radio -radioextras -lyrics -find
 shot 89c-radio-lyrics-off -radio -lyrics
 shot 89d-radio-ring -radio -radioextras -viz ring
 shot 82-radio-land -landscape -radio

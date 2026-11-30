@@ -277,14 +277,12 @@ extension Demo {
         RadioExtras.fake = (UIImage(systemName: "music.note"), "[ar:X]\n[00:01.00]Один\n[00:02.50] Два")
         settings.v.radioExtras = true
         check("radio extras: cover by itself", await until(5) { extras.cover != nil } && extras.song?.title == "Обійми", "\(extras.state)")
-        check("radio extras: lyrics wait to be opened", extras.state == .ready && extras.lyrics == nil && extras.lyricsAsked == 0, "\(extras.state) \(extras.lyricsAsked)")
-        extras.lyricsShown(true)
-        check("radio extras: lyrics when opened", await until(5) { extras.state == .done } && extras.lyrics == "Один\nДва" && extras.lyricsAsked == 1,
+        check("radio extras: lyrics wait for the button", extras.state == .ready && extras.lyrics == nil && extras.lyricsAsked == 0, "\(extras.state) \(extras.lyricsAsked)")
+        extras.searchLyrics()
+        check("radio extras: lyrics after the button", await until(5) { extras.state == .done } && extras.lyrics == "Один\nДва" && extras.lyricsAsked == 1,
               "\(extras.state) \(extras.lyrics ?? "-")")
-        extras.lyricsShown(false)
-        extras.lyricsShown(true)
+        extras.searchLyrics()
         check("radio extras: lyrics asked once", extras.state == .done && extras.lyricsAsked == 1, "\(extras.lyricsAsked)")
-        extras.lyricsShown(false)
         check("radio extras: no artist, no ads", RadioExtras.isNotSong(("Реклама", "Скидки")) && !RadioExtras.isNotSong(("Океан Ельзи", "Обійми")), "")
         settings.v.radioExtras = false
         check("radio extras switched off", extras.state == .off && extras.cover == nil && extras.lyrics == nil, "\(extras.state)")

@@ -131,6 +131,7 @@ enum StoreDemo {
         first[3].favourite = true
         stations.add(first)
         settings.v.radioExtras = true
+        RadioExtras.fakeAuto = true
         RadioExtras.fake = (cover(6).flatMap(UIImage.init(data:)), lyrics)
         player.play(first[0], from: stations.ordered.map(\.id))
     }
