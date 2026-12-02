@@ -10,7 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://testflight.apple.com/join/PwKdBktx"><img src="https://img.shields.io/badge/TestFlight-открытый%20тест-0D96F6?logo=apple&logoColor=white" alt="TestFlight"></a>
+  <a href="https://apps.apple.com/app/id6838443443"><img src="https://img.shields.io/badge/App%20Store-Волна%20плеер-0D96F6?logo=appstore&logoColor=white" alt="App Store"></a>
+  <a href="https://testflight.apple.com/join/PwKdBktx"><img src="https://img.shields.io/badge/TestFlight-открытый%20тест-6E6E73?logo=apple&logoColor=white" alt="TestFlight"></a>
+  <img src="https://img.shields.io/badge/CarPlay-да-34C759?logo=apple&logoColor=white" alt="CarPlay">
   <img src="https://img.shields.io/badge/iOS-26%2B-black?logo=apple" alt="iOS 26+">
   <img src="https://img.shields.io/badge/SwiftUI-AVAudioEngine-F05138?logo=swift&logoColor=white" alt="SwiftUI">
   <a href="https://github.com/Neoss75/volna-swift/actions/workflows/check.yml"><img src="https://github.com/Neoss75/volna-swift/actions/workflows/check.yml/badge.svg" alt="Проверка"></a>
@@ -25,8 +27,9 @@
 
 ## Установка
 
-Волна сейчас в открытом бета-тесте: **[присоединиться через TestFlight](https://testflight.apple.com/join/PwKdBktx)**.
-Нужен iPhone с iOS 26 или новее.
+**[Скачать в App Store](https://apps.apple.com/app/id6838443443)**, бесплатно, без рекламы и регистрации. Нужен iPhone с iOS 26 или новее.
+
+Новые версии сначала выходят в открытом бета-тесте: **[присоединиться через TestFlight](https://testflight.apple.com/join/PwKdBktx)**.
 
 ## Возможности
 
@@ -36,6 +39,7 @@
 - Передача с компьютера по Wi-Fi: перетащите файлы в браузер.
 - Альбомы, исполнители, папки, избранное, плейлисты и подборки, которые собираются сами: «Утро», «Вечер», «Давно не слушали».
 - Значок у песни показывает, где она лежит: на iPhone, в iCloud, пришла по Wi-Fi или на внешнем диске.
+- Нажатие на название включает песню, нажатие на обложку включает её и открывает плеер.
 
 **Воспроизведение**
 - Переход без пауз, кроссфейд до 12 секунд, пропуск тишины в начале и в конце песни.
@@ -47,7 +51,7 @@
 - Каталог: 173 страны и 60 жанров, станции добавляются группой с флагом и логотипами.
 - Логотип для станции без картинки находится сам: в каталоге Radio Browser или на сайте станции.
 - Свои списки .m3u и .pls или ссылка на поток. MP3, AAC и HLS.
-- Название, обложка и текст песни, которая играет на станции. Проверка, какие станции отвечают.
+- Название и обложка песни, которая играет на станции, текст — по кнопке «Найти в интернете». Проверка, какие станции отвечают.
 
 **Звук**
 - Эквалайзер на 10 полос и точный эквалайзер до 20 фильтров.
@@ -55,6 +59,10 @@
 - Профили для 6000 с лишним моделей наушников из AutoEq.
 - Hi-Res на внешнем ЦАП, прямой вывод без обработки.
 - «Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.
+
+**CarPlay**
+- Песни, альбомы, исполнители, плейлисты и радио на экране машины.
+- Нажатие включает песню или станцию и открывает экран «Сейчас играет».
 
 **Внешний вид и управление**
 - Тёмная и светлая темы, 6 цветов. Кнопки обычные, стеклянные, матовые или хромированные, с настройкой прозрачности.
@@ -73,9 +81,10 @@ Volna plays your own music files and internet radio on iPhone.
 - **Library:** files stay where they are in the Files app and iCloud Drive.
 - **Radio:** a catalog of 173 countries and 60 genres, your own .m3u and .pls lists, logos found for stations without one.
 - **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, Hi-Res output to external DACs and bit-perfect direct output.
+- **CarPlay:** songs, albums, artists, playlists and radio on the car's screen.
 - **More:** gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
 - **Languages:** Russian, Ukrainian and English.
-- **How to get it:** [public TestFlight beta](https://testflight.apple.com/join/PwKdBktx), iOS 26 or later.
+- **How to get it:** [App Store](https://apps.apple.com/app/id6838443443) (free, no ads, no account), iOS 26 or later. New versions come first to the [public TestFlight beta](https://testflight.apple.com/join/PwKdBktx).
 
 ## Отзывы и поддержка
 
@@ -94,7 +103,7 @@ Volna plays your own music files and internet radio on iPhone.
 
 | Папка | Что внутри |
 |---|---|
-| `Sources/Volna/` | воспроизведение, библиотека, радио, звук, будильник |
+| `Sources/Volna/` | воспроизведение, библиотека, радио, звук, будильник, CarPlay |
 | `Sources/Volna/Views/` | экраны и настройки |
 | `Sources/Vorbis/` | декодер OGG Vorbis (stb_vorbis) |
 | `Widget/` | виджет и кнопки Пункта управления |
