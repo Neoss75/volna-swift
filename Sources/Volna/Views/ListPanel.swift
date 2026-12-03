@@ -450,7 +450,7 @@ struct ListPanel: View {
         switch ui.collection {
         case .favourites: return tr("В избранном пока пусто. Нажмите ♥ у песни, чтобы добавить её сюда.")
         case .playlist: return tr("Плейлист пуст. Добавьте песни через «⋯» → «Добавить в плейлист».")
-        case .lossless: return tr("Песен без потерь пока нет. Это файлы FLAC, ALAC, WAV и AIFF.")
+        case .lossless: return tr("Песен без потерь пока нет. Это файлы FLAC, ALAC, WAV, AIFF, WavPack, APE и TTA.")
         case .often: return tr("Здесь появятся песни, которые вы слушаете чаще всего.")
         case .month: return tr("Здесь появятся песни, которые вы чаще всего слушаете в этом месяце.")
         case .dayPart: return tr("Здесь появятся песни, которые вы обычно слушаете в это время суток.")

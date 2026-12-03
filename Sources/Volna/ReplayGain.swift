@@ -76,7 +76,8 @@ enum ReplayGain {
     }
 
     /// The user texts (TXXX) of an ID3v2.3 or 2.4 tag, the whole tag with its header.
-    static func id3(_ b: [UInt8]) -> [String: String] {
+    /// With `texts` the text frames come too, under their names (TIT2, TPE1…).
+    static func id3(_ b: [UInt8], texts: Bool = false) -> [String: String] {
         guard b.count > 10, b[0] == 0x49, b[1] == 0x44, b[2] == 0x33, b[3] == 3 || b[3] == 4 else { return [:] }
         let v4 = b[3] == 4
         func be(_ o: Int) -> Int { Int(b[o]) << 24 | Int(b[o + 1]) << 16 | Int(b[o + 2]) << 8 | Int(b[o + 3]) }
@@ -90,8 +91,10 @@ enum ReplayGain {
             let start = o + 10, end = start + size
             guard size > 0, end <= b.count else { break }
             if id == "TXXX", size > 1 {
-                let texts = strings(Array(b[(start + 1)..<end]), encoding: b[start])
-                if texts.count >= 2 { out[texts[0].uppercased()] = texts[1] }
+                let parts = strings(Array(b[(start + 1)..<end]), encoding: b[start])
+                if parts.count >= 2 { out[parts[0].uppercased()] = parts[1] }
+            } else if texts, id.hasPrefix("T"), size > 1, out[id] == nil {
+                if let first = strings(Array(b[(start + 1)..<end]), encoding: b[start]).first { out[id] = first }
             }
             o = end
         }

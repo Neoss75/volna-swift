@@ -35,6 +35,15 @@ targets:
         ENABLE_PREVIEWS: NO
         CODE_SIGN_ENTITLEMENTS: Config/Volna.entitlements
         SWIFT_OBJC_BRIDGING_HEADER: Sources/Vorbis/Volna-Bridging-Header.h
+        # the decoders of Sources/Codecs and their own headers
+        HEADER_SEARCH_PATHS:
+          - $(SRCROOT)/Sources/Codecs
+          - $(SRCROOT)/Sources/Codecs/WavPack/include
+          - $(SRCROOT)/Sources/Codecs/Musepack/include
+          - $(SRCROOT)/Sources/Codecs/MonkeysAudio/Shared
+          - $(SRCROOT)/Sources/Codecs/MonkeysAudio/MACLib
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        GCC_WARN_INHIBIT_ALL_WARNINGS: NO
     scheme: {}
   VolnaWidget:
     type: app-extension

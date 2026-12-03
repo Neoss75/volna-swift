@@ -42,6 +42,28 @@ DOCS="$(xcrun simctl get_app_container "$DEV" $ID data)/Documents"
 mkdir -p "$DOCS"
 oggenc -Q -q 3 -t "Тест Vorbis" -a "Волна" -o "$DOCS/Тест Vorbis.ogg" build/tone.wav || echo "::warning::no oggenc"
 opusenc --quiet --title "Тест Opus" --artist "Волна" build/tone.wav "$DOCS/Тест Opus.opus" || echo "::warning::no opusenc"
+
+# WavPack, Monkey's Audio, Musepack and TTA files of the same tones and noise: the lossless ones must come back bit for bit
+say "more formats test files"
+command -v ffmpeg > /dev/null || t 900 brew install --quiet ffmpeg > /dev/null 2>&1 || true
+command -v mac > /dev/null || t 300 brew install --quiet mac > /dev/null 2>&1 || true
+command -v mpcenc > /dev/null || t 300 brew install --quiet musepack > /dev/null 2>&1 || true
+python3 - << 'PY'
+import math, struct, wave
+x = 12345
+def noise():
+    global x
+    x = (x * 1103515245 + 12345) & 0x7fffffff
+    return (x >> 8) % 6000 - 3000
+with wave.open("build/mix.wav", "wb") as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100)
+    w.writeframes(b"".join(struct.pack("<hh", int(12000 * math.sin(2 * math.pi * 440 * i / 44100)) + noise(), int(9000 * math.sin(2 * math.pi * 1250 * i / 44100)) + noise()) for i in range(44100 * 3)))
+PY
+cp build/mix.wav "$DOCS/Формат.wav"
+ffmpeg -loglevel error -y -i build/mix.wav -c:a wavpack -metadata title="Формат WV" -metadata artist="Волна" "$DOCS/Формат.wv" || echo "::warning::no WavPack file"
+ffmpeg -loglevel error -y -i build/mix.wav -c:a tta -metadata title="Формат TTA" -metadata artist="Волна" "$DOCS/Формат.tta" || echo "::warning::no TTA file"
+mac build/mix.wav "$DOCS/Формат.ape" -c2000 -t "Artist=Волна|Title=Формат APE" > /dev/null 2>&1 || mac build/mix.wav "$DOCS/Формат.ape" -c2000 > /dev/null 2>&1 || echo "::warning::no APE file"
+mpcenc --silent --overwrite --artist "Волна" --title "Формат MPC" build/mix.wav "$DOCS/Формат.mpc" > /dev/null 2>&1 || echo "::warning::no MPC file"
 ls -l "$DOCS"
 
 say self-test
@@ -61,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='02c-artists|05a-sound|05g-covers|05k-help'
+ONLY='02e-lossless|05k-help'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 shot() { # shot <name> <arguments…>

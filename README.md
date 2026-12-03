@@ -34,7 +34,7 @@
 ## Возможности
 
 **Музыка**
-- FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG (Vorbis) и Opus, CUE-листы для альбомов одним файлом.
+- FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG (Vorbis), Opus, WavPack, APE (Monkey's Audio), Musepack и TTA, CUE-листы для альбомов одним файлом.
 - Файлы и папки прямо из «Файлов» и iCloud Drive: ничего не копируется. Новые песни в добавленной папке появляются сами.
 - Передача с компьютера по Wi-Fi: перетащите файлы в браузер.
 - Альбомы, исполнители с фото из Deezer, папки, избранное, плейлисты и подборки, которые собираются сами: «Утро», «Вечер», «Давно не слушали».
@@ -82,7 +82,7 @@
 ## English
 
 Volna plays your own music files and internet radio on iPhone.
-- **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG and Opus, plus CUE sheets. Playlists from a computer: .m3u, .m3u8, .pls, .wpl, .xspf.
+- **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack and TTA, plus CUE sheets. Playlists from a computer: .m3u, .m3u8, .pls, .wpl, .xspf.
 - **Library:** files stay where they are in the Files app and iCloud Drive.
 - **Radio:** a catalog of 173 countries and 60 genres, your own .m3u and .pls lists, logos found for stations without one.
 - **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, treble, stereo width and reverb, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
@@ -111,6 +111,7 @@ Volna plays your own music files and internet radio on iPhone.
 | `Sources/Volna/` | воспроизведение, библиотека, радио, звук, будильник, CarPlay |
 | `Sources/Volna/Views/` | экраны и настройки |
 | `Sources/Vorbis/` | декодер OGG Vorbis (stb_vorbis) |
+| `Sources/Codecs/` | декодеры WavPack, Monkey's Audio и Musepack (BSD) и общий вход к ним |
 | `Widget/` | виджет и кнопки Пункта управления |
 | `Shared/` | тексты на трёх языках |
 | `UITests/` | тесты касаний и жестов |
@@ -121,4 +122,6 @@ Volna plays your own music files and internet radio on iPhone.
 - [AutoEq](https://github.com/jaakkopasanen/AutoEq): профили наушников (`Resources/AutoEq-LICENSE.txt`).
 - [Radio Browser](https://www.radio-browser.info) и [radio-playlists](https://github.com/AlonDrilich/radio-playlists): каталог станций (CC0).
 - [stb_vorbis](https://github.com/nothings/stb): декодер OGG Vorbis (public domain).
+- [WavPack](https://github.com/dbry/WavPack) 5.9.0, [Monkey's Audio](https://monkeysaudio.com) SDK 13.51, [Musepack](https://www.musepack.net) r475: декодеры, лицензия BSD (`Resources/*-LICENSE.txt`).
+- [Deezer](https://www.deezer.com): фото исполнителей.
 - [lrclib.net](https://lrclib.net): тексты песен.

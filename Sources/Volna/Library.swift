@@ -38,7 +38,8 @@ final class Library: ObservableObject {
 
     var onRemove: ((Set<UUID>) -> Void)?
 
-    nonisolated static let audioExtensions: Set<String> = ["mp3", "m4a", "m4b", "aac", "flac", "wav", "aif", "aiff", "alac", "caf", "opus", "ogg", "oga"]
+    nonisolated static let audioExtensions: Set<String> = ["mp3", "m4a", "m4b", "aac", "flac", "wav", "aif", "aiff", "alac", "caf", "opus", "ogg", "oga",
+                                                                  "wv", "ape", "mpc", "mp+", "mpp", "tta"]
 
     /// Songs sent from a computer over Wi-Fi live inside the player, in «Files» → «On My iPhone» → «Volna» → «Wi-Fi».
     static let wifiID = UUID(uuidString: "5A1F0000-0000-4000-8000-00000000F1F1")!

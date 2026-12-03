@@ -946,7 +946,7 @@ struct Dialogs: ViewModifier {
         case .folder?: return [.folder]
         case .profile?: return [.plainText]
         case .stations?: return [.m3uPlaylist] + ext(["m3u", "m3u8", "pls"])
-        default: return [.audio, .m3uPlaylist] + ext(["lrc", "cue", "ogg", "oga", "opus", "m3u", "m3u8", "pls", "wpl", "xspf"])
+        default: return [.audio, .m3uPlaylist] + ext(["lrc", "cue", "ogg", "oga", "opus", "wv", "ape", "mpc", "tta", "m3u", "m3u8", "pls", "wpl", "xspf"])
         }
     }
 

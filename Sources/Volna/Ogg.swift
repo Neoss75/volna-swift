@@ -514,7 +514,8 @@ enum OggFile {
     /// The cache stays under this size; the songs not played for the longest go first.
     static let budget = 2_000_000_000
 
-    static func handles(_ path: String) -> Bool { extensions.contains((path as NSString).pathExtension.lowercased()) }
+    /// Ogg and the formats of `MoreFormats`: all of them are played from a decoded copy.
+    static func handles(_ path: String) -> Bool { extensions.contains((path as NSString).pathExtension.lowercased()) || MoreFormats.handles(path) }
 
     static var folder: URL {
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Decoded", isDirectory: true)
@@ -551,6 +552,7 @@ enum OggFile {
     }
 
     static func decode(_ url: URL, to dest: URL) throws {
+        if MoreFormats.handles(url.path) { return try MoreFormats.decode(url, to: dest) }
         let info = OggInfo.read(url)
         let d = OggDecoder()
         d.limit = info?.frames

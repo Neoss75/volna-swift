@@ -28,6 +28,7 @@ struct TrackMeta: Sendable {
 /// Reads tags and the embedded cover with AVFoundation, plus the format details from the file header.
 enum MetadataReader {
     static func read(url: URL) async -> TrackMeta {
+        if MoreFormats.handles(url.path) { return MoreFormats.meta(url) ?? TrackMeta(header: header(of: url)) }
         if OggFile.handles(url.path), let m = OggInfo.meta(url) { return m }
         let asset = AVURLAsset(url: url)
         var meta = TrackMeta()

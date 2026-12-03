@@ -68,7 +68,7 @@ struct Track: Identifiable, Codable, Equatable {
     /// Nothing was thrown away when the file was made. WAV, AIFF and CAF may also hold compressed sound: then the bit depth is small or unknown.
     var isLossless: Bool {
         switch kind {
-        case "FLAC", "ALAC": true
+        case "FLAC", "ALAC", "WV", "APE", "TTA": true
         case "WAV", "AIF", "AIFF", "CAF": (bits ?? 0) >= 16
         default: false
         }
