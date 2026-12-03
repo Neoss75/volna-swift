@@ -37,7 +37,7 @@
 - FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG (Vorbis) и Opus, CUE-листы для альбомов одним файлом.
 - Файлы и папки прямо из «Файлов» и iCloud Drive: ничего не копируется. Новые песни в добавленной папке появляются сами.
 - Передача с компьютера по Wi-Fi: перетащите файлы в браузер.
-- Альбомы, исполнители, папки, избранное, плейлисты и подборки, которые собираются сами: «Утро», «Вечер», «Давно не слушали».
+- Альбомы, исполнители с фото из Deezer, папки, избранное, плейлисты и подборки, которые собираются сами: «Утро», «Вечер», «Давно не слушали».
 - Плейлисты с компьютера и из других плееров: .m3u, .m3u8, .pls, .wpl, .xspf.
 - Редактор тегов: название, исполнитель, альбом, номер, жанр и обложка из «Фото». Файл не меняется.
 - Значок у песни показывает, где она лежит: на iPhone, в iCloud, пришла по Wi-Fi или на внешнем диске.
@@ -60,6 +60,7 @@
 - Эквалайзер на 10 полос и точный эквалайзер до 20 фильтров.
 - Эквалайзер по жанру: настройка подбирается по жанру из тегов песни, по желанию.
 - Профили для 6000 с лишним моделей наушников из AutoEq.
+- Бас и высокие, ширина стерео, реверберация с пресетами помещений.
 - Выравнивание громкости: своё измерение или теги ReplayGain (по песне или по альбому).
 - Hi-Res на внешнем ЦАП, прямой вывод без обработки.
 - «Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.
@@ -76,7 +77,7 @@
 - Справка в настройках: что умеет Волна и где это найти.
 - Русский, украинский и английский.
 
-**Приватность.** Файлы, статистика и плейлисты остаются на телефоне. В интернет уходят только названия песен, если включён поиск обложек и текстов, запросы к станциям и каталогу радио и поиск логотипов для станций без картинки.
+**Приватность.** Файлы, статистика и плейлисты остаются на телефоне. В интернет уходят только названия песен, если включён поиск обложек и текстов, имена исполнителей для их фото, запросы к станциям и каталогу радио и поиск логотипов для станций без картинки.
 
 ## English
 
@@ -84,7 +85,7 @@ Volna plays your own music files and internet radio on iPhone.
 - **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG and Opus, plus CUE sheets. Playlists from a computer: .m3u, .m3u8, .pls, .wpl, .xspf.
 - **Library:** files stay where they are in the Files app and iCloud Drive.
 - **Radio:** a catalog of 173 countries and 60 genres, your own .m3u and .pls lists, logos found for stations without one.
-- **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
+- **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, treble, stereo width and reverb, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
 - **CarPlay:** songs, albums, artists, playlists and radio on the car's screen.
 - **More:** a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
 - **Languages:** Russian, Ukrainian and English.

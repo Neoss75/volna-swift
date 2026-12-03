@@ -153,6 +153,9 @@ private struct SettingsRoot: View {
         case .sound:
             var p: [String] = []
             if v.bass > 0 { p.append(tr("бас +") + String(format: "%g", v.bass) + tr(" дБ")) }
+            if v.treble != 0 { p.append(tr("высокие ") + formatDb(v.treble)) }
+            if v.width != 100 { p.append(tr("ширина ") + FXFormat.width(v.width)) }
+            if let r = ReverbRoom(rawValue: v.reverb) { p.append(r.name.lowercased()) }
             if v.balance != 0 { p.append(FXFormat.balance(v.balance)) }
             if v.mono { p.append(tr("моно")) }
             p.append(v.limiter ? tr("лимитер включён") : tr("лимитер выключен"))
@@ -213,6 +216,7 @@ enum FXFormat {
     static func balance(_ v: Double) -> String { v == 0 ? tr("центр") : (v < 0 ? tr("Л ") : tr("П ")) + "\(Int(abs(v)))%" }
     static func rate(_ v: Double) -> String { String(format: "%.2f×", v) }
     static func semitones(_ v: Double) -> String { v == 0 ? tr("обычная") : String(format: "%+d", Int(v)) }
+    static func width(_ v: Double) -> String { v == 0 ? tr("моно") : v == 100 ? tr("обычная") : "\(Int(v))%" }
 }
 
 /// A titled block inside a settings page.
@@ -284,12 +288,27 @@ private struct SoundPage: View {
     var body: some View {
         Block(tr("Тембр")) {
             SliderRow(label: tr("Усиление баса"), value: $settings.v.bass, range: 0...12, step: 0.5, format: formatDb)
+            SliderRow(label: tr("Высокие"), value: $settings.v.treble, range: -9...9, step: 0.5, format: formatDb)
             NavigationLink(value: SettingsPage.eq) { Text(tr("Открыть эквалайзер")) }.buttonStyle(.glass)
         }
         Block(tr("Стерео")) {
             SliderRow(label: tr("Баланс"), value: $settings.v.balance, range: -100...100, step: 5, format: FXFormat.balance)
+            SliderRow(label: tr("Ширина стерео"), value: $settings.v.width, range: 0...200, step: 10, format: FXFormat.width)
+                .disabled(settings.v.mono)
+            Hint(tr("Больше 100% — звук шире, инструменты расходятся по сторонам. Меньше — уже, 0% — почти моно."))
             SwitchRow(label: tr("Моно"), on: $settings.v.mono)
             Hint(tr("Оба наушника играют одно и то же: удобно с одним наушником или когда одно ухо слышит хуже."))
+        }
+        Block(tr("Реверберация")) {
+            Picker(tr("Помещение"), selection: $settings.v.reverb) {
+                Text(tr("Выключена")).tag("off")
+                ForEach(ReverbRoom.allCases) { Text($0.name).tag($0.rawValue) }
+            }
+            .pickerStyle(.menu)
+            if settings.v.reverb != "off" {
+                SliderRow(label: tr("Сила эха"), value: $settings.v.reverbMix, range: 5...60, step: 5) { "\(Int($0))%" }
+            }
+            Hint(tr("Добавляет эхо помещения: от маленькой комнаты до собора."))
         }
         Block(tr("Защита от искажений")) {
             SwitchRow(label: tr("Лимитер"), on: $settings.v.limiter)
@@ -297,6 +316,10 @@ private struct SoundPage: View {
         }
         Button(tr("Сбросить обработку")) {
             settings.v.bass = 0
+            settings.v.treble = 0
+            settings.v.width = 100
+            settings.v.reverb = "off"
+            settings.v.reverbMix = 20
             settings.v.balance = 0
             settings.v.mono = false
             settings.v.limiter = true
@@ -785,7 +808,22 @@ private struct CoversPage: View {
             }
             Button(tr("Найти для всей библиотеки")) { covers.findAll() }.buttonStyle(.glass)
         }
+        ArtistPhotosBlock()
         RadioExtrasBlock()
+    }
+}
+
+private struct ArtistPhotosBlock: View {
+    @EnvironmentObject private var settings: Settings
+    @ObservedObject private var photos = ArtistPhotos.shared
+
+    var body: some View {
+        Block(tr("Фото исполнителей")) {
+            SwitchRow(label: tr("Искать фото исполнителей"), on: $settings.v.artistPhotos)
+            Hint(tr("Во вкладке «Исполнители» плеер показывает фото из каталога Deezer. Туда отправляется только имя исполнителя. Найденное фото сохраняется на телефоне."))
+            Hint(tr("Найдено фото: {}", "\(photos.found)"))
+            Button(tr("Искать заново")) { photos.reset() }.buttonStyle(.glass)
+        }
     }
 }
 

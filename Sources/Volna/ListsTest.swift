@@ -133,6 +133,52 @@ extension Demo {
     }
 }
 
+extension Demo {
+    /// Treble, stereo width, reverberation and photos of artists.
+    static func effectsTest(_ library: Library, _ player: Player, _ settings: Settings, _ check: (String, Bool, String) -> Void, _ wait: (Double) async -> Void) async {
+        let g = player.graph
+        settings.v.treble = 3
+        settings.v.width = 150
+        settings.v.reverb = "hall"
+        check("effects: set", g.trebleNow == 3 && g.widthNow == 1.5 && g.reverbNow == .hall, "\(g.trebleNow) \(String(describing: g.widthNow)) \(String(describing: g.reverbNow))")
+        var v = Settings.Values()
+        v.treble = 6
+        check("effects: treble on the curve", AudioGraph.response(v, at: 12000) > 4 && abs(AudioGraph.response(v, at: 100)) < 0.5, "")
+        settings.v.direct = true
+        check("effects: direct output skips them", g.widthNow == nil && g.reverbNow == nil, "")
+        settings.v.direct = false
+        settings.v.width = 200
+        if let t = library.tracks.first {
+            player.play(t.id, from: [t.id])
+            await wait(1.5)
+            let a = player.position
+            await wait(1)
+            check("effects: the sound goes through them", player.isPlaying && player.position > a + 0.5, String(format: "%.2f → %.2f", a, player.position))
+            player.pause()
+        }
+        settings.v.width = 100
+        settings.v.reverb = "off"
+        settings.v.treble = 0
+        check("effects: off", g.widthNow == nil && g.reverbNow == nil && g.trebleNow == 0, "")
+
+        // photos of artists, with a pretend Deezer
+        let photos = ArtistPhotos.shared
+        ArtistPhotos.fake = { $0 == "Океан Ельзи" ? UIImageMaker.square() : nil }
+        photos.reset()
+        photos.want("Океан Ельзи")
+        photos.want("Нікого немає")
+        await wait(2)
+        check("artist photos: found and not found", photos.image("ОКЕАН ЕЛЬЗИ") != nil && photos.image("Нікого немає") == nil && photos.found == 1, "\(photos.found)")
+        settings.v.artistPhotos = false
+        photos.want("Ще один")
+        await wait(1)
+        check("artist photos: off asks nothing", photos.found == 1 && photos.image("Ще один") == nil, "")
+        settings.v.artistPhotos = true
+        ArtistPhotos.fake = nil
+        photos.reset()
+    }
+}
+
 /// A small picture for the cover test.
 enum UIImageMaker {
     static func square() -> Data? {

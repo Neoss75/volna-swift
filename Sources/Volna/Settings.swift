@@ -68,6 +68,14 @@ final class Settings: ObservableObject {
         var bands: [Double] = Array(repeating: 0, count: 10)
         var preamp: Double = 0
         var bass: Double = 0
+        /// The highs, −9…+9 dB.
+        var treble: Double = 0
+        /// Stereo width in percent: 0 = mono, 100 = as recorded, 200 = twice as wide.
+        var width: Double = 100
+        /// A preset of `ReverbRoom`, or off.
+        var reverb = "off"
+        /// How much of the echo is heard, percent.
+        var reverbMix: Double = 20
         var balance: Double = 0
         var limiter = true
         var normalize = false
@@ -82,6 +90,8 @@ final class Settings: ObservableObject {
         /// Skip the silence at the start and the end of songs.
         var trimSilence = true
         var onlineArt = true
+        /// Photos of artists from Deezer, for the artists tab.
+        var artistPhotos = true
         /// Cover and lyrics of the song on the radio, from the internet.
         var radioExtras = false
         var themeMode = "system"
@@ -204,7 +214,7 @@ final class Settings: ObservableObject {
     var preset: EQPreset? { EQPreset.all.first { $0.bands == v.bands } }
 
     /// Anything on the settings screen that changes the sound, for the mark under the icon.
-    var fxActive: Bool { v.direct || v.bass != 0 || v.balance != 0 || v.mono || v.rate != 1 || v.semitones != 0 || v.normalize || v.crossfade > 0 }
+    var fxActive: Bool { v.direct || v.bass != 0 || v.treble != 0 || v.width != 100 || v.reverb != "off" || v.balance != 0 || v.mono || v.rate != 1 || v.semitones != 0 || v.normalize || v.crossfade > 0 }
     var eqActive: Bool { v.eqOn && !v.direct && preset?.id != "flat" }
 
     /// The next preset of the equaliser, from the widget and the Control Centre.

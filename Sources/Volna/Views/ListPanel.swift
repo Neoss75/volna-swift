@@ -310,6 +310,8 @@ struct ListPanel: View {
                             HStack(spacing: 12) {
                                 if ui.listTab == .folders {
                                     Image(systemName: "folder.fill").font(.system(size: 22)).foregroundStyle(settings.accent).frame(width: 46, height: 46)
+                                } else if case .artist(let k) = g.id, !k.isEmpty {
+                                    ArtistPhoto(name: g.title, cover: g.cover).frame(width: 46, height: 46)
                                 } else {
                                     CoverView(track: g.cover, corner: 23, letter: 16, thumbnail: true).frame(width: 46, height: 46)
                                 }
@@ -369,7 +371,11 @@ struct ListPanel: View {
             }
             .buttonStyle(.plain)
             HStack(spacing: 14) {
-                CoverView(track: list.first { $0.hasArtwork } ?? list.first, corner: 16, letter: 34).frame(width: 104, height: 104)
+                if case .artist(let k) = ui.collection, !k.isEmpty, let first = list.first {
+                    ArtistPhoto(name: first.artist, cover: list.first { $0.hasArtwork } ?? first, corner: 52, letter: 34).frame(width: 104, height: 104)
+                } else {
+                    CoverView(track: list.first { $0.hasArtwork } ?? list.first, corner: 16, letter: 34).frame(width: 104, height: 104)
+                }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title).font(.display(17, .semibold)).foregroundStyle(Theme.fg).lineLimit(2)
                     if !subtitle.isEmpty { Text(subtitle).font(.system(size: 14)).foregroundStyle(Theme.muted).lineLimit(1) }

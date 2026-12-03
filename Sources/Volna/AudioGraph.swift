@@ -177,13 +177,20 @@ enum OpenError: LocalizedError {
 final class AudioGraph {
     static let frequencies: [Double] = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
     static let labels = ["31", "62", "125", "250", "500", "1k", "2k", "4k", "8k", "16k+"]
-    static let lowShelf = 45.0, highShelf = 12000.0, bassShelf = 90.0
+    static let lowShelf = 45.0, highShelf = 12000.0, bassShelf = 90.0, trebleShelf = 6000.0
 
     let engine = AVAudioEngine()
     let decks = [Deck(), Deck()]
     let tap = VizTap()
     private let bus = AVAudioMixerNode()
-    private let eq = AVAudioUnitEQ(numberOfBands: 11)
+    private let eq = AVAudioUnitEQ(numberOfBands: 12)
+    /// Narrower or wider stereo, see `StereoWidthUnit`.
+    private let width: AVAudioUnitEffect = {
+        StereoWidthUnit.register()
+        return AVAudioUnitEffect(audioComponentDescription: StereoWidthUnit.description)
+    }()
+    private let reverb = AVAudioUnitReverb()
+    private var room: ReverbRoom?
     /// The correction of the headphones, before the equaliser.
     private let correction = AVAudioUnitEQ(numberOfBands: HeadphoneProfile.maxFilters)
     private var corrected = false
@@ -208,14 +215,19 @@ final class AudioGraph {
         engine.attach(correction)
         correction.bypass = true
         engine.attach(eq)
+        engine.attach(width)
+        engine.attach(reverb)
+        width.bypass = true
+        reverb.bypass = true
         engine.attach(limiter)
         engine.attach(out)
-        for i in 0..<11 {
+        for i in 0..<12 {
             let b = eq.bands[i]
             switch i {
             case 0: b.filterType = .lowShelf; b.frequency = Float(Self.lowShelf)
             case 9: b.filterType = .highShelf; b.frequency = Float(Self.highShelf)
             case 10: b.filterType = .lowShelf; b.frequency = Float(Self.bassShelf)
+            case 11: b.filterType = .highShelf; b.frequency = Float(Self.trebleShelf)
             default: b.filterType = .parametric; b.frequency = Float(Self.frequencies[i]); b.bandwidth = 1
             }
             b.bypass = false
@@ -247,10 +259,12 @@ final class AudioGraph {
             engine.connect(d.gain, to: bus, fromBus: 0, toBus: i, format: format)
             if d.format == nil { connect(d, format) }
         }
-        for n in [bus, correction, eq, limiter, out, engine.mainMixerNode] as [AVAudioNode] { engine.disconnectNodeOutput(n) }
+        for n in [bus, correction, eq, width, reverb, limiter, out, engine.mainMixerNode] as [AVAudioNode] { engine.disconnectNodeOutput(n) }
         engine.connect(bus, to: correction, format: format)
         engine.connect(correction, to: eq, format: format)
-        engine.connect(eq, to: limiter, format: format)
+        engine.connect(eq, to: width, format: format)
+        engine.connect(width, to: reverb, format: format)
+        engine.connect(reverb, to: limiter, format: format)
         engine.connect(limiter, to: out, format: format)
         connectOut(format)
         engine.connect(engine.mainMixerNode, to: engine.outputNode, format: format)
@@ -351,6 +365,11 @@ final class AudioGraph {
         correction.bypass = !corrected || direct
     }
 
+    /// For the test: the effects as they are set now.
+    var widthNow: Float? { width.bypass ? nil : (width.auAudioUnit as? StereoWidthUnit)?.width }
+    var reverbNow: ReverbRoom? { reverb.bypass ? nil : room }
+    var trebleNow: Float { eq.bands[11].gain }
+
     /// For the test: what the bands of the correction do right now.
     var correctionOn: Bool { !correction.bypass }
 
@@ -358,6 +377,14 @@ final class AudioGraph {
         correction.bypass = !corrected || v.direct
         for i in 0..<10 { eq.bands[i].gain = v.eqOn ? Float(v.bands[i]) : 0 }
         eq.bands[10].gain = Float(v.bass)
+        eq.bands[11].gain = Float(v.treble)
+        (width.auAudioUnit as? StereoWidthUnit)?.width = Float(v.width / 100)
+        width.bypass = v.direct || v.width == 100
+        let r = v.direct ? nil : ReverbRoom(rawValue: v.reverb)
+        if let r, r != room { reverb.loadFactoryPreset(r.preset) }
+        room = r
+        reverb.wetDryMix = Float(v.reverbMix)
+        reverb.bypass = r == nil
         eq.globalGain = v.eqOn ? Float(v.preamp) : 0
         eq.bypass = v.direct
         limiter.bypass = !v.limiter || v.direct
@@ -385,7 +412,7 @@ final class AudioGraph {
                 }
             }
         }
-        return db + shelf(f, bassShelf, v.bass, low: true)
+        return db + shelf(f, bassShelf, v.bass, low: true) + shelf(f, trebleShelf, v.treble, low: false)
     }
 
     private static func magnitude(_ b: [Double], _ a: [Double], _ w: Double) -> Double {

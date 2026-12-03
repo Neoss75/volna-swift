@@ -499,6 +499,29 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
 буфер‖буфер‖buffer
 Открыть в плеере‖Відкрити в плеєрі‖Open in the player
+Во вкладке «Исполнители» видны их фото из Deezer. Это выключается там же, в Настройки → Обложки.‖У вкладці «Виконавці» видно їхні фото з Deezer. Це вимикається там само, у Налаштування → Обкладинки.‖The Artists tab shows their photos from Deezer. This is turned off in Settings → Covers too.
+Больше 100% — звук шире, инструменты расходятся по сторонам. Меньше — уже, 0% — почти моно.‖Більше 100% — звук ширший, інструменти розходяться по боках. Менше — вужчий, 0% — майже моно.‖Above 100% the sound is wider, instruments move apart to the sides. Below it is narrower, 0% is almost mono.
+Большой зал‖Великий зал‖Large hall
+Во вкладке «Исполнители» плеер показывает фото из каталога Deezer. Туда отправляется только имя исполнителя. Найденное фото сохраняется на телефоне.‖У вкладці «Виконавці» плеєр показує фото з каталогу Deezer. Туди надсилається лише ім’я виконавця. Знайдене фото зберігається на телефоні.‖The Artists tab shows photos from the Deezer catalogue. Only the artist's name is sent there. A photo found is kept on the phone.
+Выключена‖Вимкнена‖Off
+Высокие‖Високі‖Treble
+Добавляет эхо помещения: от маленькой комнаты до собора.‖Додає луну приміщення: від маленької кімнати до собору.‖Adds the echo of a room: from a small room to a cathedral.
+Зал‖Зал‖Hall
+Искать заново‖Шукати заново‖Search again
+Искать фото исполнителей‖Шукати фото виконавців‖Look for artist photos
+Комната‖Кімната‖Room
+Маленькая комната‖Маленька кімната‖Small room
+Найдено фото: {}‖Знайдено фото: {}‖Photos found: {}
+Пластина‖Пластина‖Plate
+Помещение‖Приміщення‖Room
+Реверберация‖Реверберація‖Reverb
+Сила эха‖Сила луни‖Echo level
+Собор‖Собор‖Cathedral
+Фото исполнителей‖Фото виконавців‖Artist photos
+Ширина стерео‖Ширина стерео‖Stereo width
+высокие ‖високі ‖treble 
+реверберация «{}»‖реверберація «{}»‖reverb “{}”
+ширина ‖ширина ‖width 
 Плейлист с компьютера или из другого плеера (.m3u, .m3u8, .pls, .wpl, .xspf) добавляется через «+», как файл. Песни из него должны уже быть в Волне.‖Плейлист із комп’ютера чи з іншого плеєра (.m3u, .m3u8, .pls, .wpl, .xspf) додається через «+», як файл. Пісні з нього мають уже бути у Волні.‖A playlist from a computer or another player (.m3u, .m3u8, .pls, .wpl, .xspf) is added with "+", like a file. Its songs must already be in Volna.
 Теги и обложка меняются только в Волне, сам файл остаётся как есть. «Вернуть из файла» отменяет правку.‖Теги й обкладинка змінюються лише у Волні, сам файл лишається як є. «Повернути з файлу» скасовує правку.‖Tags and cover change only in Volna, the file itself stays as it is. "Restore from the file" undoes the change.
 Песню, альбом, исполнителя, папку или плейлист можно поставить следующими или в конец очереди. Очередь сохраняется как плейлист.‖Пісню, альбом, виконавця, теку чи плейлист можна поставити наступними або в кінець черги. Черга зберігається як плейлист.‖A song, album, artist, folder or playlist can play next or go to the end of the queue. The queue can be saved as a playlist.
@@ -573,7 +596,7 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Звук‖Звук‖Sound
 Эквалайзер: 10 полос и готовые настройки. «Подбирать по жанру песни» ставит настройку по жанру из тегов.‖Еквалайзер: 10 смуг і готові налаштування. «Добирати за жанром пісні» ставить налаштування за жанром із тегів.‖Equaliser: 10 bands and ready settings. “Follow the song's genre” picks a setting by the genre in the tags.
 Наушники: профили AutoEq для 6000 с лишним моделей. Профиль меняется сам вместе с наушниками.‖Навушники: профілі AutoEq для понад 6000 моделей. Профіль змінюється сам разом із навушниками.‖Headphones: AutoEq profiles for over 6,000 models. The profile changes by itself with the headphones.
-Обработка звука: бас, баланс, моно, лимитер. Выравнивание громкости делает песни одинаково громкими и берёт теги ReplayGain, если они есть.‖Обробка звуку: бас, баланс, моно, лімітер. Вирівнювання гучності робить пісні однаково гучними й бере теги ReplayGain, якщо вони є.‖Sound processing: bass, balance, mono, limiter. Loudness levelling makes songs equally loud and uses ReplayGain tags when there are any.
+Обработка звука: бас, высокие, ширина стерео, реверберация, баланс, моно, лимитер. Выравнивание громкости делает песни одинаково громкими и берёт теги ReplayGain, если они есть.‖Обробка звуку: бас, високі, ширина стерео, реверберація, баланс, моно, лімітер. Вирівнювання гучності робить пісні однаково гучними й бере теги ReplayGain, якщо вони є.‖Sound processing: bass, treble, stereo width, reverb, balance, mono, limiter. Loudness levelling makes songs equally loud and uses ReplayGain tags when there are any.
 Hi-res и вывод: внешний ЦАП переходит на частоту песни, прямой вывод выключает всю обработку.‖Hi-res і вивід: зовнішній ЦАП переходить на частоту пісні, прямий вивід вимикає всю обробку.‖Hi-res and output: an external DAC follows the song's sample rate, direct output turns all processing off.
 «Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.‖«Шлях звуку» показує по кроках, що відбувається зі звуком від файлу до навушників.‖“Sound path” shows step by step what happens to the sound from the file to the headphones.
 Тексты и обложки‖Тексти й обкладинки‖Lyrics and covers
