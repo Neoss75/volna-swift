@@ -50,7 +50,7 @@ extern "C" int32_t volna_ape_read(void *h, float *out, int32_t frames) {
     size_t need = static_cast<size_t>(frames) * static_cast<size_t>(f->align);
     if (f->buf.size() < need) f->buf.resize(need);
     int64 got = 0;
-    if (f->decoder->GetData(f->buf.data(), frames, &got) != ERROR_SUCCESS || got <= 0) return 0;
+    if (f->decoder->GetData(f->buf.data(), frames, &got) != APE_ERROR_SUCCESS || got <= 0) return 0;
     const unsigned char *b = f->buf.data();
     const size_t total = static_cast<size_t>(got) * static_cast<size_t>(f->channels);
     switch (f->bits) {

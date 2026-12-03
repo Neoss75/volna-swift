@@ -161,6 +161,8 @@ extension Demo {
         settings.v.treble = 0
         check("effects: off", g.widthNow == nil && g.reverbNow == nil && g.trebleNow == 0, "")
 
+        check("artist photos: names in two alphabets", SongReading.sameName("Okean Elzy", "Океан Ельзи") && SongReading.sameName("Кино", "Kino")
+              && !SongReading.sameName("Okean Elzy", "Ocean") && !SongReading.sameName("ABBA", "Abbey"), "")
         // photos of artists, with a pretend Deezer
         let photos = ArtistPhotos.shared
         ArtistPhotos.fake = { $0 == "Океан Ельзи" ? UIImageMaker.square() : nil }

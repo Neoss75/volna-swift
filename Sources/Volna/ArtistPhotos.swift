@@ -105,7 +105,7 @@ final class ArtistPhotos: ObservableObject {
         guard let url = c.url, let got = try? await URLSession.shared.data(from: url), (got.1 as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         guard let answer = try? JSONDecoder().decode(Answer.self, from: got.0) else { return Data() }
         // the same artist, and a real photo: Deezer's grey placeholder has no picture id in its address
-        guard let a = answer.data.first(where: { SongReading.normal($0.name) == Self.key(name) }) ?? answer.data.first(where: { SongReading.match($0.name, name) }),
+        guard let a = answer.data.first(where: { SongReading.normal($0.name) == Self.key(name) }) ?? answer.data.first(where: { SongReading.sameName($0.name, name) }),
               let link = a.picture_xl ?? a.picture_big, !link.contains("/artist//"), let pic = URL(string: link) else { return Data() }
         guard let img = try? await URLSession.shared.data(from: pic), (img.1 as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         return img.0

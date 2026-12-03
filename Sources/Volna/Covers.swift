@@ -25,6 +25,29 @@ struct SongReading: Equatable {
         return TagCleaner.replace(t, #"\s+"#, " ").trimmingCharacters(in: .whitespaces)
     }
 
+    /// The name in Latin letters, the loose way: «Океан Ельзи» → "okean elzi".
+    static func latin(_ s: String) -> String { normal(s).map { letters[$0] ?? String($0) }.joined() }
+
+    /// The same name spelled in another alphabet or a little differently: a letter or two may differ ("elzi" and "elzy").
+    static func sameName(_ a: String, _ b: String) -> Bool {
+        let x = Array(latin(a)), y = Array(latin(b))
+        guard !x.isEmpty, !y.isEmpty else { return false }
+        if x == y { return true }
+        guard abs(x.count - y.count) <= 2 else { return false }
+        // edit distance, row by row
+        var row = Array(0...y.count)
+        for i in 1...x.count {
+            var prev = row[0]
+            row[0] = i
+            for j in 1...y.count {
+                let keep = row[j]
+                row[j] = x[i - 1] == y[j - 1] ? prev : 1 + min(prev, row[j], row[j - 1])
+                prev = keep
+            }
+        }
+        return row[y.count] <= max(1, min(x.count, y.count) / 5)
+    }
+
     static func score(_ a: String, _ b: String) -> Double {
         let x = normal(a).map { letters[$0] ?? String($0) }.joined(), y = normal(b).map { letters[$0] ?? String($0) }.joined()
         if x.isEmpty || y.isEmpty { return 0 }
