@@ -338,7 +338,7 @@ struct CoverView: View {
     /// A new cover of the same song brings a new small one.
     private var thumbKey: String {
         guard let t = track else { return "" }
-        return "\(t.id) \(t.hasArtwork) \(t.artOnline ?? false) \(t.artTried ?? 0)"
+        return "\(t.id) \(t.hasArtwork) \(t.artOnline ?? false) \(t.artTried ?? 0) \(t.artStamp ?? 0)"
     }
 
     private var image: UIImage? {
@@ -412,7 +412,7 @@ struct TitleBlock: View {
     private func placeLine(_ t: Track) -> String {
         var p: [String] = []
         if player.qi >= 0 { p.append(tr("{} из {}", "\(player.qi + 1)", "\(player.queue.count)")) }
-        if settings.v.effectiveNormalize, let g = t.gainDb, g != 0 { p.append(tr("выравн. ") + formatDb(g)) }
+        if settings.v.effectiveNormalize, let g = settings.v.gain(t), g != 0 { p.append(tr("выравн. ") + formatDb(g)) }
         return p.joined(separator: " · ")
     }
 }
@@ -889,10 +889,20 @@ struct Dialogs: ViewModifier {
             ) { result in
                 guard case .success(let urls) = result else { return }
                 if kind == .profile { return urls.forEach { headphones.add(file: $0) } }
-                let lists = urls.filter { StationList.extensions.contains($0.pathExtension.lowercased()) }
-                if !lists.isEmpty { stations.add(files: lists) }
-                let songs = urls.filter { !lists.contains($0) }
-                if !songs.isEmpty { Task { await library.add(urls: songs) } }
+                let lists = urls.filter { MusicList.extensions.contains($0.pathExtension.lowercased()) }
+                // a list of stations goes to the radio, a list of songs becomes a playlist
+                let radio = kind == .stations ? lists : lists.filter { Self.isRadio($0) }
+                if !radio.isEmpty { stations.add(files: radio) }
+                let music = lists.filter { !radio.contains($0) }, songs = urls.filter { !lists.contains($0) }
+                if !songs.isEmpty || !music.isEmpty {
+                    Task {
+                        if !songs.isEmpty { await library.add(urls: songs) }
+                        if let p = library.importPlaylists(music) {
+                            ui.listTab = .songs
+                            ui.collection = .playlist(p.id)
+                        }
+                    }
+                }
             }
             .alert(promptTitle, isPresented: Binding(get: { active && ui.prompt != nil }, set: { if !$0 { ui.prompt = nil } }), presenting: ui.prompt) { prompt in
                 TextField(tr("Название"), text: $name)
@@ -936,8 +946,15 @@ struct Dialogs: ViewModifier {
         case .folder?: return [.folder]
         case .profile?: return [.plainText]
         case .stations?: return [.m3uPlaylist] + ext(["m3u", "m3u8", "pls"])
-        default: return [.audio] + ext(["lrc", "cue", "ogg", "oga", "opus"])
+        default: return [.audio, .m3uPlaylist] + ext(["lrc", "cue", "ogg", "oga", "opus", "m3u", "m3u8", "pls", "wpl", "xspf"])
         }
+    }
+
+    private static func isRadio(_ url: URL) -> Bool {
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        guard let d = try? Data(contentsOf: url), d.count < 20_000_000 else { return false }
+        return MusicList.isRadio(StationList.text(d))
     }
 
     private var promptTitle: String {

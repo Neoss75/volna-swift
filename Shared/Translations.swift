@@ -499,6 +499,35 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
 буфер‖буфер‖buffer
 Открыть в плеере‖Відкрити в плеєрі‖Open in the player
+Плейлист с компьютера или из другого плеера (.m3u, .m3u8, .pls, .wpl, .xspf) добавляется через «+», как файл. Песни из него должны уже быть в Волне.‖Плейлист із комп’ютера чи з іншого плеєра (.m3u, .m3u8, .pls, .wpl, .xspf) додається через «+», як файл. Пісні з нього мають уже бути у Волні.‖A playlist from a computer or another player (.m3u, .m3u8, .pls, .wpl, .xspf) is added with "+", like a file. Its songs must already be in Volna.
+Теги и обложка меняются только в Волне, сам файл остаётся как есть. «Вернуть из файла» отменяет правку.‖Теги й обкладинка змінюються лише у Волні, сам файл лишається як є. «Повернути з файлу» скасовує правку.‖Tags and cover change only in Volna, the file itself stays as it is. "Restore from the file" undoes the change.
+Песню, альбом, исполнителя, папку или плейлист можно поставить следующими или в конец очереди. Очередь сохраняется как плейлист.‖Пісню, альбом, виконавця, теку чи плейлист можна поставити наступними або в кінець черги. Черга зберігається як плейлист.‖A song, album, artist, folder or playlist can play next or go to the end of the queue. The queue can be saved as a playlist.
+ (из тегов ReplayGain)‖ (з тегів ReplayGain)‖ (from the ReplayGain tags)
+, не найдено: {}‖, не знайдено: {}‖, not found: {}
+В конец очереди: ‖У кінець черги: ‖To the end of the queue: 
+В очередь‖У чергу‖To the queue
+В этом файле нет песен‖У цьому файлі немає пісень‖There are no songs in this file
+Выбрать из «Фото»‖Вибрати з «Фото»‖Choose from Photos
+Если громкость уже записана в файле (foobar2000, MusicBrainz Picard и другие программы), Волна возьмёт её оттуда. «По альбому» сохраняет разницу между тихими и громкими песнями одного альбома. Где тегов нет, работает своё измерение.‖Якщо гучність уже записана у файлі (foobar2000, MusicBrainz Picard та інші програми), Волна візьме її звідти. «За альбомом» зберігає різницю між тихими й гучними піснями одного альбому. Де тегів немає, працює власне вимірювання.‖If the loudness is already written in the file (foobar2000, MusicBrainz Picard and other programs), Volna takes it from there. By album keeps the difference between quiet and loud songs of one album. Where there are no tags, the player measures by itself.
+Жанр‖Жанр‖Genre
+Играть следующими‖Грати наступними‖Play next
+Изменить теги и обложку…‖Змінити теги й обкладинку…‖Edit tags and cover…
+Не использовать‖Не використовувати‖Off
+Не удалось открыть картинку‖Не вдалося відкрити картинку‖Could not open the picture
+Номер в альбоме‖Номер в альбомі‖Track number
+Обложка‖Обкладинка‖Cover
+Очередь {}‖Черга {}‖Queue {}
+Очередь очищена‖Чергу очищено‖Queue cleared
+Очистить‖Очистити‖Clear
+Песен из «{}» нет в плеере. Сначала добавьте их файлы или папку‖Пісень із «{}» немає в плеєрі. Спершу додайте їхні файли або теку‖The songs of “{}” are not in the player. Add their files or folder first
+Плейлист «{}»: {}‖Плейлист «{}»: {}‖Playlist “{}”: {}
+По альбому‖За альбомом‖By album
+По песне‖За піснею‖By song
+Сохранить как плейлист‖Зберегти як плейлист‖Save as a playlist
+Сыграют следующими: ‖Заграють наступними: ‖Playing next: 
+Теги ReplayGain‖Теги ReplayGain‖ReplayGain tags
+Теги есть у {} из {}‖Теги є в {} із {}‖Tags in {} of {}
+Убрать обложку‖Прибрати обкладинку‖Remove the cover
 Песен пока нет‖Пісень поки немає‖No songs yet
 Добавьте музыку в Волну на iPhone.‖Додайте музику у Волну на iPhone.‖Add music to Volna on the iPhone.
 Плейлистов пока нет‖Плейлистів поки немає‖No playlists yet
@@ -531,7 +560,7 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Значок перед длительностью песни показывает, где она лежит: телефон, Wi-Fi, iCloud или внешний диск.‖Значок перед тривалістю пісні показує, де вона лежить: телефон, Wi-Fi, iCloud чи зовнішній диск.‖The mark before a song's length shows where it lies: the phone, Wi-Fi, iCloud or an external drive.
 Разделы: песни, альбомы, исполнители, папки. Вверху поиск и сортировка.‖Розділи: пісні, альбоми, виконавці, теки. Угорі пошук і сортування.‖Tabs: songs, albums, artists, folders. Search and sorting are at the top.
 Подборки: избранное, без потерь, недавние, часто играют, давно не слушали. Со временем появляются «Утро», «Вечер» и песни месяца.‖Добірки: улюблене, без втрат, нещодавні, часто грають, давно не слухали. З часом з’являються «Ранок», «Вечір» і пісні місяця.‖Collections: favourites, lossless, recent, often played, not heard for long. Morning, Evening and songs of the month appear with time.
-«…» у песни: добавить в плейлист, найти обложку, изменить название, удалить. Удаление убирает песню только из плеера; файл, присланный по Wi-Fi, удаляется тоже.‖«…» біля пісні: додати до плейлиста, знайти обкладинку, змінити назву, видалити. Видалення прибирає пісню лише з плеєра; файл, надісланий через Wi-Fi, видаляється теж.‖“…” by a song: add to a playlist, find a cover, rename, delete. Deleting takes the song out of the player only; a file sent over Wi-Fi is deleted too.
+«…» у песни: добавить в плейлист, найти обложку, изменить теги и обложку, удалить. Удаление убирает песню только из плеера; файл, присланный по Wi-Fi, удаляется тоже.‖«…» у пісні: додати в плейлист, знайти обкладинку, змінити теги й обкладинку, видалити. Видалення прибирає пісню лише з плеєра; файл, надісланий через Wi-Fi, видаляється теж.‖"…" next to a song: add to a playlist, find a cover, edit the tags and cover, delete. Deleting takes the song out of the player only; a file sent over Wi-Fi is deleted too.
 Перемешивание и повтор — кнопки по краям. Очередь можно переставлять пальцем.‖Перемішування й повтор — кнопки з країв. Чергу можна переставляти пальцем.‖Shuffle and repeat are the buttons at the sides. The queue can be reordered with a finger.
 Настройки → Воспроизведение: кроссфейд, песни без пауз, пропуск тишины, скорость, тональность, буфер радио и таймер сна.‖Налаштування → Відтворення: кросфейд, пісні без пауз, пропуск тиші, швидкість, тональність, буфер радіо й таймер сну.‖Settings → Playback: crossfade, gapless songs, skipping silence, speed, pitch, the radio buffer and the sleep timer.
 Таймер сна выключает музыку через 15–60 минут, в конце песни или в нужное время, звук стихает плавно.‖Таймер сну вимикає музику через 15–60 хвилин, наприкінці пісні або в потрібний час, звук стихає плавно.‖The sleep timer stops the music after 15–60 minutes, at the end of the song or at a set time, fading out gently.
@@ -544,7 +573,7 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Звук‖Звук‖Sound
 Эквалайзер: 10 полос и готовые настройки. «Подбирать по жанру песни» ставит настройку по жанру из тегов.‖Еквалайзер: 10 смуг і готові налаштування. «Добирати за жанром пісні» ставить налаштування за жанром із тегів.‖Equaliser: 10 bands and ready settings. “Follow the song's genre” picks a setting by the genre in the tags.
 Наушники: профили AutoEq для 6000 с лишним моделей. Профиль меняется сам вместе с наушниками.‖Навушники: профілі AutoEq для понад 6000 моделей. Профіль змінюється сам разом із навушниками.‖Headphones: AutoEq profiles for over 6,000 models. The profile changes by itself with the headphones.
-Обработка звука: бас, баланс, моно, лимитер. Выравнивание громкости делает песни одинаково громкими.‖Обробка звуку: бас, баланс, моно, лімітер. Вирівнювання гучності робить пісні однаково гучними.‖Sound processing: bass, balance, mono, limiter. Volume levelling makes songs equally loud.
+Обработка звука: бас, баланс, моно, лимитер. Выравнивание громкости делает песни одинаково громкими и берёт теги ReplayGain, если они есть.‖Обробка звуку: бас, баланс, моно, лімітер. Вирівнювання гучності робить пісні однаково гучними й бере теги ReplayGain, якщо вони є.‖Sound processing: bass, balance, mono, limiter. Loudness levelling makes songs equally loud and uses ReplayGain tags when there are any.
 Hi-res и вывод: внешний ЦАП переходит на частоту песни, прямой вывод выключает всю обработку.‖Hi-res і вивід: зовнішній ЦАП переходить на частоту пісні, прямий вивід вимикає всю обробку.‖Hi-res and output: an external DAC follows the song's sample rate, direct output turns all processing off.
 «Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.‖«Шлях звуку» показує по кроках, що відбувається зі звуком від файлу до навушників.‖“Sound path” shows step by step what happens to the sound from the file to the headphones.
 Тексты и обложки‖Тексти й обкладинки‖Lyrics and covers

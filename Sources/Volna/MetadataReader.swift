@@ -21,6 +21,7 @@ struct TrackMeta: Sendable {
     var lyrics: String?
     var trackNo: Int?
     var genre: String?
+    var replayGain = ReplayGainTags()
     var header = AudioHeader()
 }
 
@@ -60,6 +61,8 @@ enum MetadataReader {
         }
         if meta.trackNo == 0 { meta.trackNo = nil }
         meta.genre = await genre(items)
+        meta.replayGain = await replayGain(items)
+        meta.replayGain.fill(ReplayGain.read(url))
         if let text = try? await asset.load(.lyrics), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { meta.lyrics = text }
 
         if let file = try? AVAudioFile(forReading: url) {
@@ -90,6 +93,20 @@ enum MetadataReader {
             }
         }
         return nil
+    }
+
+    /// ReplayGain as AVFoundation gives it: the "----" atoms of M4A, TXXX of MP3.
+    private static func replayGain(_ items: [AVMetadataItem]) async -> ReplayGainTags {
+        var tags: [String: String] = [:]
+        for item in items {
+            var name = item.identifier?.rawValue ?? ""
+            if let extra = try? await item.load(.extraAttributes), let info = extra[.info] as? String { name += "/" + info }
+            let up = name.uppercased()
+            guard let r = up.range(of: "REPLAYGAIN_") ?? up.range(of: "R128_") else { continue }
+            let key = String(up[r.lowerBound...])
+            if tags[key] == nil, let v = try? await item.load(.stringValue) { tags[key] = v }
+        }
+        return ReplayGain.from(tags)
     }
 
     private static func clean(_ s: String?) -> String? {

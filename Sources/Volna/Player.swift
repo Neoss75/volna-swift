@@ -216,22 +216,45 @@ final class Player: ObservableObject {
         play(first, from: list)
     }
 
-    func playNext(_ id: UUID) {
+    func playNext(_ id: UUID) { playNext([id]) }
+
+    func enqueue(_ id: UUID) { enqueue([id]) }
+
+    /// Songs right after the one playing, in their order: a whole album or playlist too.
+    func playNext(_ ids: [UUID]) {
+        guard let first = ids.first else { return }
         dropChain()
-        guard qi >= 0, !queue.isEmpty else { play(id, from: [id]); return }
+        guard radio == nil, qi >= 0, qi < queue.count else { play(first, from: ids); return }
         let after = queue[qi]
-        queue.insert(id, at: qi + 1)
-        orig.insert(id, at: (orig.firstIndex(of: after) ?? orig.count - 1) + 1)
-        toast(tr("Сыграет следующей"))
+        queue.insert(contentsOf: ids, at: qi + 1)
+        orig.insert(contentsOf: ids, at: (orig.firstIndex(of: after) ?? orig.count - 1) + 1)
+        toast(ids.count == 1 ? tr("Сыграет следующей") : tr("Сыграют следующими: ") + plural(ids.count, tr("песня"), tr("песни"), tr("песен")))
         save()
     }
 
-    func enqueue(_ id: UUID) {
+    func enqueue(_ ids: [UUID]) {
+        guard !ids.isEmpty else { return }
         dropChain()
-        queue.append(id)
-        orig.append(id)
-        toast(tr("Добавлено в очередь"))
+        queue.append(contentsOf: ids)
+        orig.append(contentsOf: ids)
+        toast(ids.count == 1 ? tr("Добавлено в очередь") : tr("В конец очереди: ") + plural(ids.count, tr("песня"), tr("песни"), tr("песен")))
         save()
+    }
+
+    /// Everything but the song playing goes away.
+    func clearQueue() {
+        dropChain()
+        if qi >= 0, qi < queue.count {
+            queue = [queue[qi]]
+            qi = 0
+        } else {
+            queue = []
+            qi = -1
+        }
+        orig = queue
+        toast(tr("Очередь очищена"))
+        save()
+        publish()
     }
 
     func move(from: IndexSet, to: Int) {
@@ -478,7 +501,7 @@ final class Player: ObservableObject {
     private func prepare(_ d: Deck, _ t: Track) {
         d.fade = 1
         genreEQ(t)
-        d.gainDb = settings.v.effectiveNormalize ? (t.gainDb ?? 0) : 0
+        d.gainDb = settings.v.effectiveNormalize ? (settings.v.gain(t) ?? 0) : 0
         stats.trackStarted()
         if t.bad == true { library.update(t.id) { $0.bad = false } }
         analyzer.request(t, first: true)
@@ -666,7 +689,7 @@ final class Player: ObservableObject {
         guard ni >= 0, let t = library.track(queue[ni]), t.bad != true, let access = library.open(t), let url = OggFile.ready(access.url, id: t.id),
               let file = try? AVAudioFile(forReading: url), deck.chain(access, file, t) else { return }
         chainIndex = ni
-        guard settings.v.effectiveNormalize, let gain = t.gainDb else { return }
+        guard settings.v.effectiveNormalize, let gain = settings.v.gain(t) else { return }
         // the callback comes when the old song is heard to its end; the loudness has to change when the new one is mixed
         let wait = (duration - deck.position) / settings.v.effectiveRate
         chainGain = Task { [weak self] in
@@ -829,7 +852,7 @@ final class Player: ObservableObject {
     }
 
     private func applyLoudness() {
-        deck.gainDb = settings.v.effectiveNormalize ? (current?.gainDb ?? 0) : 0
+        deck.gainDb = settings.v.effectiveNormalize ? (current.flatMap { settings.v.gain($0) } ?? 0) : 0
     }
 
     private func analyzed(_ id: UUID) {

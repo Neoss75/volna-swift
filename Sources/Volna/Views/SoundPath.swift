@@ -99,7 +99,7 @@ struct SoundPath: Equatable {
                               value: chain.map { OutputInfo.khz($0) }.joined(separator: " → "),
                               detail: resampled ? tr("пересчитывается") : tr("без пересчёта"), mark: resampled ? .changed : .good))
         }
-        let changes = Self.changes(v, gain: t?.gainDb, preset: preset, headphones: headphones)
+        let changes = Self.changes(v, gain: t.flatMap { v.gain($0) }, preset: preset, headphones: headphones)
         steps.append(Step(icon: "slider.vertical.3", title: tr("Обработка"),
                           value: v.direct ? tr("Прямой вывод") : changes.isEmpty ? tr("ничего не меняет") : changes.joined(separator: ", "),
                           detail: v.direct ? tr("обработка обойдена") : "", mark: changes.isEmpty ? .good : .changed))

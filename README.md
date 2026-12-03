@@ -38,11 +38,14 @@
 - Файлы и папки прямо из «Файлов» и iCloud Drive: ничего не копируется. Новые песни в добавленной папке появляются сами.
 - Передача с компьютера по Wi-Fi: перетащите файлы в браузер.
 - Альбомы, исполнители, папки, избранное, плейлисты и подборки, которые собираются сами: «Утро», «Вечер», «Давно не слушали».
+- Плейлисты с компьютера и из других плееров: .m3u, .m3u8, .pls, .wpl, .xspf.
+- Редактор тегов: название, исполнитель, альбом, номер, жанр и обложка из «Фото». Файл не меняется.
 - Значок у песни показывает, где она лежит: на iPhone, в iCloud, пришла по Wi-Fi или на внешнем диске.
 - Нажатие на название включает песню, нажатие на обложку включает её и открывает плеер.
 
 **Воспроизведение**
 - Переход без пауз, кроссфейд до 12 секунд, пропуск тишины в начале и в конце песни.
+- Очередь: песню, альбом, исполнителя или плейлист — следующими или в конец; очередь можно сохранить как плейлист.
 - Повтор отрезка A–B, скорость от 0,5× до 2×, тональность отдельно от скорости.
 - Таймер сна на время или к нужному часу.
 - Будильник: звонит началом выбранной песни, «Слушать» включает музыку, которая становится громче понемногу.
@@ -57,6 +60,7 @@
 - Эквалайзер на 10 полос и точный эквалайзер до 20 фильтров.
 - Эквалайзер по жанру: настройка подбирается по жанру из тегов песни, по желанию.
 - Профили для 6000 с лишним моделей наушников из AutoEq.
+- Выравнивание громкости: своё измерение или теги ReplayGain (по песне или по альбому).
 - Hi-Res на внешнем ЦАП, прямой вывод без обработки.
 - «Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.
 
@@ -77,12 +81,12 @@
 ## English
 
 Volna plays your own music files and internet radio on iPhone.
-- **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG and Opus, plus CUE sheets.
+- **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG and Opus, plus CUE sheets. Playlists from a computer: .m3u, .m3u8, .pls, .wpl, .xspf.
 - **Library:** files stay where they are in the Files app and iCloud Drive.
 - **Radio:** a catalog of 173 countries and 60 genres, your own .m3u and .pls lists, logos found for stations without one.
-- **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, Hi-Res output to external DACs and bit-perfect direct output.
+- **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
 - **CarPlay:** songs, albums, artists, playlists and radio on the car's screen.
-- **More:** gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
+- **More:** a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
 - **Languages:** Russian, Ukrainian and English.
 - **How to get it:** [App Store](https://apps.apple.com/app/id6838443443) (free, no ads, no account), iOS 26 or later. New versions come first to the [public TestFlight beta](https://testflight.apple.com/join/PwKdBktx).
 

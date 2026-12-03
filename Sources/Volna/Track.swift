@@ -52,7 +52,15 @@ struct Track: Identifiable, Codable, Equatable {
     /// lrclib.net was asked about this song by itself already.
     var lyricsTried: Bool?
 
-    static let currentMeta = 5
+    /// ReplayGain written in the file, see `ReplayGain`.
+    var rgTrack: Double?
+    var rgAlbum: Double?
+    var rgPeak: Double?
+    var rgAlbumPeak: Double?
+    /// Grows with every cover chosen by hand, so the small copies are made anew.
+    var artStamp: Int?
+
+    static let currentMeta = 6
 
     /// Better than CD: more than 48 kHz or at least 24 bits.
     var isHiRes: Bool { (sampleRate ?? 0) > 48000 || (bits ?? 0) >= 24 }

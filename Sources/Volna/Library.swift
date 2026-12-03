@@ -155,6 +155,8 @@ final class Library: ObservableObject {
                     $0.title = s.title
                     $0.artist = s.artist
                     $0.album = s.album
+                    if s.trackNo != nil { $0.trackNo = s.trackNo }
+                    if s.genre != nil { $0.genre = s.genre }
                     $0.edited = true
                 }
             }
@@ -352,7 +354,7 @@ final class Library: ObservableObject {
                 t.album = t.cueAlbum ?? ""
             }
         } else {
-            t.trackNo = meta.trackNo
+            if t.edited != true { t.trackNo = meta.trackNo }
             if meta.duration > 0 { t.duration = meta.duration }
         }
         if let art = meta.artwork { t.hasArtwork = ArtworkStore.save(art, id: t.id); t.artOnline = false }
@@ -363,7 +365,11 @@ final class Library: ObservableObject {
         t.kbps = meta.header.kbps
         t.vbr = meta.header.vbr
         t.tagBytes = t.cueStart != nil ? 0 : meta.header.tagBytes
-        t.genre = meta.genre
+        if t.edited != true { t.genre = meta.genre }
+        t.rgTrack = meta.replayGain.track
+        t.rgAlbum = meta.replayGain.album
+        t.rgPeak = meta.replayGain.trackPeak
+        t.rgAlbumPeak = meta.replayGain.albumPeak
         t.metaVersion = Track.currentMeta
     }
 
@@ -449,11 +455,13 @@ final class Library: ObservableObject {
 
     // MARK: - Corrections by hand (only in the player, the file is not changed)
 
-    func edit(_ id: UUID, title: String, artist: String, album: String) {
+    func edit(_ id: UUID, title: String, artist: String, album: String, trackNo: Int? = nil, genre: String? = nil) {
         update(id) {
             $0.title = title
             $0.artist = artist
             $0.album = album
+            $0.trackNo = trackNo
+            $0.genre = genre
             $0.edited = true
         }
         toast(tr("Сохранено"))
@@ -608,6 +616,45 @@ final class Library: ObservableObject {
         scheduleSave()
     }
 
+    /// Playlist files from a computer or another player. The songs they name that are in the player become a playlist
+    /// with the file's name; a list brought in again replaces the songs of its playlist. Returns the last playlist made.
+    @discardableResult
+    func importPlaylists(_ urls: [URL]) -> Playlist? {
+        var last: Playlist?
+        for url in urls {
+            let access = url.startAccessingSecurityScopedResource()
+            defer { if access { url.stopAccessingSecurityScopedResource() } }
+            guard let d = try? Data(contentsOf: url), d.count < 20_000_000 else {
+                toast(tr("Файл не открывается"))
+                continue
+            }
+            last = importPlaylist(url.deletingPathExtension().lastPathComponent, MusicList.parse(StationList.text(d))) ?? last
+        }
+        return last
+    }
+
+    @discardableResult
+    func importPlaylist(_ name: String, _ entries: [MusicList.Entry]) -> Playlist? {
+        let found = MusicList.match(entries, in: tracks)
+        guard !found.ids.isEmpty else {
+            toast(entries.isEmpty ? tr("В этом файле нет песен") : tr("Песен из «{}» нет в плеере. Сначала добавьте их файлы или папку", "\(name)"))
+            return nil
+        }
+        let p: Playlist
+        if let i = playlists.firstIndex(where: { $0.name == name }) {
+            playlists[i].keys = found.ids
+            p = playlists[i]
+        } else {
+            p = Playlist(id: UUID(), name: name, keys: found.ids)
+            playlists.append(p)
+        }
+        scheduleSave()
+        var text = tr("Плейлист «{}»: {}", "\(name)", plural(found.ids.count, tr("песня"), tr("песни"), tr("песен")))
+        if found.missing > 0 { text += tr(", не найдено: {}", "\(found.missing)") }
+        toast(text)
+        return p
+    }
+
     func deletePlaylist(_ id: UUID) {
         playlists.removeAll { $0.id == id }
         scheduleSave()
@@ -623,6 +670,7 @@ final class Library: ObservableObject {
                 $0.hasArtwork = ok
                 $0.artOnline = true
                 $0.artTried = CoverFinder.version
+                $0.artStamp = ($0.artStamp ?? 0) + 1
             }
         }
     }

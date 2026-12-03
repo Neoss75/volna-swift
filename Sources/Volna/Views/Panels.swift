@@ -204,7 +204,7 @@ struct TrackActions: View {
         if track.hasArtwork, track.artOnline == true {
             Button(tr("Убрать найденную обложку"), systemImage: "photo.badge.minus") { library.dropCover(track.id) }
         }
-        Button(tr("Изменить название…"), systemImage: "pencil") { ui.editing = track.id }
+        Button(tr("Изменить теги и обложку…"), systemImage: "pencil") { ui.editing = track.id }
         Divider()
         Button(tr("Удалить из плеера"), systemImage: "trash", role: .destructive) { library.remove([track.id]) }
     }
@@ -311,6 +311,18 @@ struct QueuePanel: View {
                     Hint(tr("Нажатие на песню в списке запускает весь список с этого места. Перетащите строку, чтобы поменять порядок; смахните, чтобы убрать."))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
+                    HStack(spacing: 10) {
+                        Button(tr("Сохранить как плейлист"), systemImage: "music.note.list") {
+                            let name = tr("Очередь {}", Date().formatted(.dateTime.day().month(.twoDigits).hour().minute()))
+                            library.createPlaylist(name, with: player.queue)
+                        }
+                        Button(tr("Очистить"), systemImage: "xmark.bin") { player.clearQueue() }
+                            .disabled(player.queue.count < 2)
+                    }
+                    .font(.system(size: 14, weight: .semibold))
+                    .buttonStyle(.glass)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                     ForEach(Array(player.queue.enumerated()), id: \.offset) { i, id in
                         if let t = library.track(id) { row(i, t).id(i) }
                     }

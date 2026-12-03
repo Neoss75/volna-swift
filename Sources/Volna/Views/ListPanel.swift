@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 /// What the song list shows.
@@ -380,6 +381,7 @@ struct ListPanel: View {
                         Button { player.playShuffled(ids) } label: { Image(systemName: "shuffle") }
                             .buttonStyle(.glass)
                             .accessibilityLabel(tr("Перемешать"))
+                        queueMenu(ids).buttonStyle(.glass)
                     }
                     .padding(.top, 2)
                 }
@@ -399,6 +401,7 @@ struct ListPanel: View {
                 .foregroundStyle(Theme.muted)
             Spacer()
             if let p = playlist, ui.listTab == .songs {
+                queueMenu(list.map(\.id)).buttonStyle(.glass).disabled(list.isEmpty)
                 Button(tr("Переименовать")) { ui.prompt = .rename(p.id, p.name) }.buttonStyle(.glass)
                 Button(tr("Удалить")) { confirmPlaylist = true }.buttonStyle(.glass).tint(Theme.danger)
             } else {
@@ -425,6 +428,17 @@ struct ListPanel: View {
         }
     }
 
+    /// A whole album, artist, folder or playlist after the song playing or at the end of the queue.
+    private func queueMenu(_ ids: [UUID]) -> some View {
+        Menu {
+            Button(tr("Играть следующими"), systemImage: "text.line.first.and.arrowtriangle.forward") { player.playNext(ids) }
+            Button(tr("В конец очереди"), systemImage: "text.append") { player.enqueue(ids) }
+        } label: {
+            Image(systemName: "text.badge.plus")
+        }
+        .accessibilityLabel(tr("В очередь"))
+    }
+
     private var emptyText: String {
         if !search.isEmpty { return tr("Ничего не найдено") }
         switch ui.collection {
@@ -439,7 +453,7 @@ struct ListPanel: View {
     }
 }
 
-/// Corrects the title, artist and album in the player; the file itself stays as it is.
+/// Corrects the tags and the cover in the player; the file itself stays as it is.
 struct TrackEditor: View {
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: Player
@@ -448,13 +462,21 @@ struct TrackEditor: View {
     @State private var title: String
     @State private var artist: String
     @State private var album: String
+    @State private var number: String
+    @State private var genre: String
+    @State private var photo: PhotosPickerItem?
 
     init(track: Track) {
         self.track = track
         _title = State(initialValue: track.title)
         _artist = State(initialValue: track.artist)
         _album = State(initialValue: track.album)
+        _number = State(initialValue: track.trackNo.map(String.init) ?? "")
+        _genre = State(initialValue: track.genre ?? "")
     }
+
+    /// The song as it is now: the cover changes while the sheet is open.
+    private var live: Track { library.track(track.id) ?? track }
 
     var body: some View {
         NavigationStack {
@@ -463,8 +485,26 @@ struct TrackEditor: View {
                     LabeledContent(tr("Название")) { TextField(tr("Название"), text: $title).multilineTextAlignment(.trailing) }
                     LabeledContent(tr("Исполнитель")) { TextField(tr("Исполнитель"), text: $artist).multilineTextAlignment(.trailing) }
                     LabeledContent(tr("Альбом")) { TextField(tr("Альбом"), text: $album).multilineTextAlignment(.trailing) }
+                    LabeledContent(tr("Номер в альбоме")) {
+                        TextField("—", text: $number).keyboardType(.numberPad).multilineTextAlignment(.trailing)
+                    }
+                    LabeledContent(tr("Жанр")) { TextField(tr("Жанр"), text: $genre).multilineTextAlignment(.trailing) }
                 } footer: {
                     Text(tr("Меняется только в плеере, сам файл «{}» остаётся как есть.", "\(track.fileName)"))
+                }
+                Section(tr("Обложка")) {
+                    HStack(spacing: 14) {
+                        CoverView(track: live, corner: 10, letter: 22).frame(width: 64, height: 64)
+                        VStack(alignment: .leading, spacing: 10) {
+                            PhotosPicker(selection: $photo, matching: .images) { Label(tr("Выбрать из «Фото»"), systemImage: "photo.on.rectangle") }
+                            if live.hasArtwork, live.artOnline == true {
+                                Button(tr("Убрать обложку"), systemImage: "photo.badge.minus", role: .destructive) {
+                                    library.dropCover(track.id)
+                                    player.publish()
+                                }
+                            }
+                        }
+                    }
                 }
                 Section {
                     Button(tr("Поменять местами название и исполнителя")) { (title, artist) = (artist, title) }
@@ -488,7 +528,8 @@ struct TrackEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(tr("Сохранить")) {
                         func tidy(_ s: String) -> String { s.trimmingCharacters(in: .whitespaces) }
-                        library.edit(track.id, title: tidy(title), artist: tidy(artist), album: tidy(album))
+                        let n = Int(tidy(number)).flatMap { $0 > 0 ? $0 : nil }, g = tidy(genre)
+                        library.edit(track.id, title: tidy(title), artist: tidy(artist), album: tidy(album), trackNo: n, genre: g.isEmpty ? nil : g)
                         player.publish()
                         dismiss()
                     }
@@ -497,5 +538,16 @@ struct TrackEditor: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .onChange(of: photo) { _, item in
+            guard let item else { return }
+            Task {
+                let data = try? await item.loadTransferable(type: Data.self)
+                photo = nil
+                guard let data, let small = MetadataReader.downscale(data) else { return toast(tr("Не удалось открыть картинку")) }
+                library.setCover(small, for: [track.id])
+                player.publish()
+                toast(tr("Обложка сохранена"))
+            }
+        }
     }
 }

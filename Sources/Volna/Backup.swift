@@ -12,6 +12,9 @@ struct BackupSong: Codable, Identifiable, Equatable {
     var album: String
     var edited: Bool?
     var lyrics: Lyrics?
+    /// Corrected by hand, with `edited`.
+    var trackNo: Int?
+    var genre: String?
 }
 
 /// Everything of Volna in one small file, without the music itself.
@@ -75,7 +78,8 @@ enum BackupFile {
         stats.flush(keepTicking: true)
         let here = library.tracks.map {
             BackupSong(id: $0.id, file: $0.fileName, size: $0.size, cueStart: $0.cueStart, duration: $0.duration,
-                       title: $0.title, artist: $0.artist, album: $0.album, edited: $0.edited, lyrics: LyricsStore.load($0.id))
+                       title: $0.title, artist: $0.artist, album: $0.album, edited: $0.edited, lyrics: LyricsStore.load($0.id),
+                       trackNo: $0.edited == true ? $0.trackNo : nil, genre: $0.edited == true ? $0.genre : nil)
         }
         // songs still waiting for their files stay in the next backup too
         let songs = here + library.waiting.filter { w in !here.contains { $0.id == w.id } }

@@ -316,10 +316,24 @@ private struct LoudnessPage: View {
             SwitchRow(label: tr("Выравнивать громкость между песнями"), on: $settings.v.normalize)
             Hint(tr("Плеер один раз измеряет громкость каждой песни и подстраивает её, чтобы тихие и громкие треки звучали одинаково. Сами файлы не меняются."))
         }
+        Block(tr("Теги ReplayGain")) {
+            Picker(tr("Теги ReplayGain"), selection: $settings.v.replayGain) {
+                Text(tr("Не использовать")).tag("off")
+                Text(tr("По песне")).tag("track")
+                Text(tr("По альбому")).tag("album")
+            }
+            .pickerStyle(.segmented)
+            Hint(tr("Если громкость уже записана в файле (foobar2000, MusicBrainz Picard и другие программы), Волна возьмёт её оттуда. «По альбому» сохраняет разницу между тихими и громкими песнями одного альбома. Где тегов нет, работает своё измерение."))
+            let tagged = library.tracks.filter { $0.rgTrack != nil || $0.rgAlbum != nil }.count
+            Hint(tr("Теги есть у {} из {}", "\(tagged)", "\(library.tracks.count)"))
+        }
         Block(tr("Измерения")) {
             let done = library.tracks.filter { $0.gainDb != nil }.count
             Hint(tr("Измерено {} из {}", "\(done)", "\(library.tracks.count)") + (analyzer.left > 0 ? tr(" · идёт измерение…") : ""))
-            if let g = player.current?.gainDb { Hint(tr("Текущая песня: ") + formatDb(g)) }
+            if let t = player.current, let g = settings.v.gain(t) {
+                let fromTags = settings.v.replayGain != "off" && ReplayGain.gain(t, album: settings.v.replayGain == "album") != nil
+                Hint(tr("Текущая песня: ") + formatDb(g) + (fromTags ? tr(" (из тегов ReplayGain)") : ""))
+            }
             Button(tr("Измерить всю библиотеку")) { measureAll() }.buttonStyle(.glass)
         }
     }

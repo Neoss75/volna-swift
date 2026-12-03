@@ -143,6 +143,7 @@ enum Demo {
         if let p = value("-panel").flatMap(Panel.init(rawValue:)) { ui.panel = p }
         if args.contains("-saver") { ui.saver = true }
         if let page = value("-page").flatMap(SettingsPage.init(rawValue:)) { ui.settingsPath = [page] }
+        if args.contains("-edittags") { ui.editing = library.tracks.first?.id }
     }
 
     private static var server: TestServer?
@@ -341,6 +342,7 @@ enum Demo {
         await fourTest(library, player, settings, check, wait)
         await alarmTest(library, player, settings, check, wait)
         await carPlayTest(library, player, stations, check, wait)
+        await listsTest(library, player, settings, check, wait)
         catalogTest(stations, check)
         genreTest(settings, check)
         let formats = await addFormats(library)

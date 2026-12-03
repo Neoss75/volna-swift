@@ -71,6 +71,8 @@ final class Settings: ObservableObject {
         var balance: Double = 0
         var limiter = true
         var normalize = false
+        /// ReplayGain from the tags: off, track or album; the player's own measurement where a file has none.
+        var replayGain = "track"
         var crossfade: Double = 0
         var rate: Double = 1
         var keepPitch = true
@@ -131,6 +133,12 @@ final class Settings: ObservableObject {
         /// With direct output the song goes out untouched, whatever the other options say.
         var effectiveRate: Double { direct ? 1 : rate }
         var effectiveNormalize: Bool { normalize && !direct }
+
+        /// The loudness correction of a song: from its ReplayGain tags when they are used and present, otherwise measured.
+        func gain(_ t: Track) -> Double? {
+            if replayGain != "off", let g = ReplayGain.gain(t, album: replayGain == "album") { return g }
+            return t.gainDb
+        }
     }
 
     @Published var v: Values {
