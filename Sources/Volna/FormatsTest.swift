@@ -46,6 +46,19 @@ extension Demo {
             }
         }
 
+        // a file cut in half is not taken for a short song
+        for ext in ["wv", "ape", "tta"] {
+            let url = docs.appendingPathComponent("Формат." + ext)
+            guard let d = try? Data(contentsOf: url) else { continue }
+            let cut = FileManager.default.temporaryDirectory.appendingPathComponent("Половина." + ext)
+            try? d.prefix(d.count / 2).write(to: cut)
+            let decoded = try? OggFile.playable(cut, id: UUID())
+            check("formats: half a \(ext.uppercased()) file is refused", decoded == nil, decoded?.lastPathComponent ?? "")
+        }
+        var bad = [UInt8](Data("TTA1".utf8)) + [1, 0, 2, 0, 16, 0]
+        bad += [0x00, 0x00, 0x00, 0x7F] + [0x10, 0x00, 0x00, 0x00] + [0, 0, 0, 0] // a rate of two billion
+        check("formats: an absurd TTA header", TTADecoder.headerForTest(bad) == nil, "")
+
         // added to the library and played like any song
         let tta = docs.appendingPathComponent("Формат.tta")
         if FileManager.default.fileExists(atPath: tta.path) {

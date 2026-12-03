@@ -75,7 +75,7 @@ enum MoreFormats {
     static func decode(_ url: URL, to dest: URL) throws {
         let tmp = dest.deletingLastPathComponent().appendingPathComponent(UUID().uuidString + ".caf")
         var out: AVAudioFile?
-        var written = 0
+        var written = 0, expected = 0
         func write(_ samples: UnsafePointer<Float>, frames: Int, rate: Double, channels: Int, bits: Int) throws {
             guard frames > 0 else { return }
             if out == nil {
@@ -101,12 +101,14 @@ enum MoreFormats {
         do {
             if url.pathExtension.lowercased() == "tta" {
                 let d = try TTADecoder(url)
+                expected = d.length
                 try d.run { p, n in try write(p, frames: n, rate: Double(d.rate), channels: d.channels, bits: d.bits) }
             } else {
                 guard let k = kind(url) else { throw Failure.unreadable }
                 var info = VolnaSoundInfo()
                 guard let s = volna_sound_open(k, url.path, &info) else { throw Failure.unreadable }
                 defer { volna_sound_close(s) }
+                expected = Int(info.frames)
                 let ch = Int(info.channels), step = 8192
                 var buf = [Float](repeating: 0, count: step * ch)
                 while true {
@@ -121,7 +123,8 @@ enum MoreFormats {
             throw error
         }
         out = nil // closes the file
-        guard written > 0 else {
+        // a decoder may stop early on a damaged file as if it had ended: such a cut copy must not stay in the cache
+        guard written > 0, expected <= 0 || written >= expected * 9 / 10 else {
             try? FileManager.default.removeItem(at: tmp)
             throw Failure.unreadable
         }
@@ -146,6 +149,8 @@ final class TTADecoder {
     let bits: Int
     let rate: Int
     private let total: Int
+    /// Samples of one channel, as the header says.
+    var length: Int { total }
     private let data: Data
     private let tableAt: Int
 
@@ -163,12 +168,18 @@ final class TTADecoder {
         return parse([UInt8](d), start: start)
     }
 
+    #if DEBUG
+    static func headerForTest(_ b: [UInt8]) -> Header? { parse(b, start: 0) }
+    #endif
+
     private static func parse(_ b: [UInt8], start: Int) -> Header? {
         guard b.count >= 22, b[0] == 0x54, b[1] == 0x54, b[2] == 0x41, b[3] == 0x31 else { return nil } // "TTA1"
         func u16(_ o: Int) -> Int { Int(b[o]) | Int(b[o + 1]) << 8 }
         func u32(_ o: Int) -> Int { u16(o) | u16(o + 2) << 16 }
         let format = u16(4), channels = u16(6), bits = u16(8), rate = u32(10), frames = u32(14)
-        guard format == 1, (1...8).contains(channels), (8...24).contains(bits), rate > 0 else { return nil }
+        // a damaged header must not make the decoder ask for gigabytes
+        guard format == 1, (1...8).contains(channels), (8...24).contains(bits), (1000...768_000).contains(rate), frames > 0,
+              frames < rate * 60 * 60 * 24 else { return nil }
         return Header(channels: channels, bits: bits, rate: rate, frames: frames, start: start)
     }
 
@@ -200,7 +211,8 @@ final class TTADecoder {
         for f in 0..<count {
             let size = u32(tableAt + f * 4)
             let length = f == count - 1 && total % frameLength != 0 ? total % frameLength : frameLength
-            guard size > 4, at + size <= bytes.count else { throw MoreFormats.Failure.unreadable }
+            // a frame is never bigger than its samples written plainly, with some room
+            guard size > 4, size <= length * channels * 4 + 1024, at + size <= bytes.count else { throw MoreFormats.Failure.unreadable }
             for c in 0..<channels { states[c] = TTAChannel(shift: Int32(shift)) }
             try bytes.withUnsafeBufferPointer { all in
                 var r = BitReader(all, from: at, to: at + size - 4) // the frame's CRC is left out
@@ -272,10 +284,10 @@ struct TTAChannel {
     // Rice codes
     var k0: Int = 10, k1: Int = 10
     var sum0: UInt32 = 1 << 14, sum1: UInt32 = 1 << 14
-    // the adaptive filter
-    var qm = [Int32](repeating: 0, count: 8)
-    var dx = [Int32](repeating: 0, count: 8)
-    var dl = [Int32](repeating: 0, count: 8)
+    // the adaptive filter: eight numbers each, kept in vector registers
+    var qm = SIMD8<Int32>()
+    var dx = SIMD8<Int32>()
+    var dl = SIMD8<Int32>()
     var error: Int32 = 0
     let shift: Int32
     let round: Int32
@@ -324,19 +336,16 @@ struct TTAChannel {
     }
 
     private mutating func filter(_ v: inout Int32) {
-        var sum = round
         if error < 0 {
-            for i in 0..<8 { qm[i] &-= dx[i] }
+            qm &-= dx
         } else if error > 0 {
-            for i in 0..<8 { qm[i] &+= dx[i] }
+            qm &+= dx
         }
-        for i in 0..<8 { sum &+= dl[i] &* qm[i] }
-        dx[0] = dx[1]; dx[1] = dx[2]; dx[2] = dx[3]; dx[3] = dx[4]
-        dl[0] = dl[1]; dl[1] = dl[2]; dl[2] = dl[3]; dl[3] = dl[4]
-        dx[4] = (dl[4] >> 30) | 1
-        dx[5] = ((dl[5] >> 30) | 2) & ~1
-        dx[6] = ((dl[6] >> 30) | 2) & ~1
-        dx[7] = ((dl[7] >> 30) | 4) & ~3
+        let sum = round &+ (dl &* qm).wrappedSum()
+        let high = dl &>> 30
+        dx = SIMD8(dx[1], dx[2], dx[3], dx[4],
+                   high[4] | 1, (high[5] | 2) & ~1, (high[6] | 2) & ~1, (high[7] | 4) & ~3)
+        dl = SIMD8(dl[1], dl[2], dl[3], dl[4], dl[4], dl[5], dl[6], dl[7])
         error = v
         v &+= sum >> shift
         dl[4] = 0 &- dl[5]
