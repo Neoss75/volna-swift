@@ -39,6 +39,7 @@ jobs:
                -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd build-for-testing \
                CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual AD_HOC_CODE_SIGNING_ALLOWED=YES > build.log 2>&1; then
             echo "===== errors ====="; grep -E "error:" build.log | sort -u | head -80
+            echo "===== linker ====="; grep -E -A4 "Undefined symbols|duplicate symbol|ld: " build.log | head -80
             exit 1
           fi
           grep -E "(Sources|Shared|Widget)/.*warning:" build.log | sort -u | head -30 || true

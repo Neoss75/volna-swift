@@ -202,7 +202,7 @@ struct TrackActions: View {
             Button(track.artOnline == true && track.hasArtwork ? tr("Найти другую обложку") : tr("Найти обложку в интернете"), systemImage: "photo") { ui.coverFor = track.id }
         }
         if track.hasArtwork, track.artOnline == true {
-            Button(tr("Убрать найденную обложку"), systemImage: "photo.badge.minus") { library.dropCover(track.id) }
+            Button(tr("Убрать найденную обложку"), systemImage: "xmark.circle") { library.dropCover(track.id) }
         }
         Button(tr("Изменить теги и обложку…"), systemImage: "pencil") { ui.editing = track.id }
         Divider()
@@ -306,23 +306,26 @@ struct QueuePanel: View {
             Text(tr("Очередь пуста. Откройте «Песни» и выберите трек.")).foregroundStyle(Theme.muted).padding(24)
             Spacer()
         } else {
+            // the buttons stay on top while the list scrolls
+            HStack(spacing: 10) {
+                Button(tr("Сохранить как плейлист"), systemImage: "music.note.list") {
+                    let name = tr("Очередь {}", Date().formatted(.dateTime.day().month(.twoDigits).hour().minute()))
+                    library.createPlaylist(name, with: player.queue)
+                }
+                Button(tr("Очистить"), systemImage: "xmark.bin") { player.clearQueue() }
+                    .disabled(player.queue.count < 2)
+                Spacer(minLength: 0)
+            }
+            .font(.system(size: 14, weight: .semibold))
+            .buttonStyle(.glass)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .overlay(alignment: .bottom) { Divider().overlay(Theme.line) }
             ScrollViewReader { proxy in
                 List {
                     Hint(tr("Нажатие на песню в списке запускает весь список с этого места. Перетащите строку, чтобы поменять порядок; смахните, чтобы убрать."))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
-                    HStack(spacing: 10) {
-                        Button(tr("Сохранить как плейлист"), systemImage: "music.note.list") {
-                            let name = tr("Очередь {}", Date().formatted(.dateTime.day().month(.twoDigits).hour().minute()))
-                            library.createPlaylist(name, with: player.queue)
-                        }
-                        Button(tr("Очистить"), systemImage: "xmark.bin") { player.clearQueue() }
-                            .disabled(player.queue.count < 2)
-                    }
-                    .font(.system(size: 14, weight: .semibold))
-                    .buttonStyle(.glass)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
                     ForEach(Array(player.queue.enumerated()), id: \.offset) { i, id in
                         if let t = library.track(id) { row(i, t).id(i) }
                     }

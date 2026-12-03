@@ -504,7 +504,7 @@ struct TrackEditor: View {
                         VStack(alignment: .leading, spacing: 10) {
                             PhotosPicker(selection: $photo, matching: .images) { Label(tr("Выбрать из «Фото»"), systemImage: "photo.on.rectangle") }
                             if live.hasArtwork, live.artOnline == true {
-                                Button(tr("Убрать обложку"), systemImage: "photo.badge.minus", role: .destructive) {
+                                Button(tr("Убрать обложку"), systemImage: "xmark.circle", role: .destructive) {
                                     library.dropCover(track.id)
                                     player.publish()
                                 }
