@@ -16,17 +16,26 @@ enum LogoFinder {
         return r
     }
 
-    /// A link to a picture that opens and is big enough, or nil.
+    /// The sharpest picture found: the directory's and the site's icons are all measured, the biggest wins.
+    /// Nothing under `minSide` pixels is taken: a blurry logo on a big screen is worse than the station's letter.
     static func find(stream: String, site: String?) async -> String? {
         var home = site.flatMap(web)
+        var candidates: [URL] = []
         if let e = await directory(stream) {
-            if let f = e.favicon.flatMap(web), await usable(f) { return f.absoluteString }
+            if let f = e.favicon.flatMap(web) { candidates.append(f) }
             home = e.homepage.flatMap(web) ?? home
         }
-        guard let home else { return nil }
-        for u in await icons(of: home) where await usable(u) { return u.absoluteString }
-        return nil
+        if let home { candidates += await icons(of: home).filter { !candidates.contains($0) } }
+        var best: (url: URL, side: Int)?
+        for u in candidates.prefix(6) {
+            guard let side = await sharpness(u), side >= minSide else { continue }
+            if best == nil || side > best!.side { best = (u, side) }
+            if side >= goodSide { break } // sharp enough for any screen
+        }
+        return best?.url.absoluteString
     }
+
+    static let minSide = 120, goodSide = 256
 
     /// Only links to the internet; "kissfm.ua" without "https://" is a site too.
     static func web(_ s: String) -> URL? {
@@ -87,10 +96,10 @@ enum LogoFinder {
         return nil
     }
 
-    /// The picture opens and is not a tiny site mark.
-    private static func usable(_ u: URL) async -> Bool {
+    /// The shorter side of the picture in pixels, or nil when it does not open.
+    private static func sharpness(_ u: URL) async -> Int? {
         guard let (data, r) = try? await URLSession.shared.data(for: request(u, timeout: 10)),
-              (r as? HTTPURLResponse)?.statusCode == 200, data.count < 3_000_000, let i = UIImage(data: data) else { return false }
-        return min(i.size.width * i.scale, i.size.height * i.scale) >= 48
+              (r as? HTTPURLResponse)?.statusCode == 200, data.count < 3_000_000, let i = UIImage(data: data) else { return nil }
+        return Int(min(i.size.width * i.scale, i.size.height * i.scale))
     }
 }

@@ -54,7 +54,11 @@ final class CarPlayMenu {
         playlistsTab = lists
         radioTab = radio
         refresh()
-        car?.setRootTemplate(CPTabBarTemplate(templates: [songs, lists, radio]), animated: false, completion: nil)
+        // the car came back while the sound keeps going (a song or the radio): open the playing screen, not the lists
+        let playing = player?.isPlaying == true
+        car?.setRootTemplate(CPTabBarTemplate(templates: [songs, lists, radio]), animated: false) { [weak self] _, _ in
+            if playing { Task { @MainActor in self?.showPlaying() } }
+        }
         // the lists follow what is added or removed on the phone
         let soon: () -> Void = { [weak self] in Task { @MainActor in self?.refreshSoon() } }
         library?.$tracks.dropFirst().sink { _ in soon() }.store(in: &watch)

@@ -485,7 +485,7 @@ final class Stations: ObservableObject {
 
     /// A station without a logo gets one, when the directory or its own site has it. Once per station while the app runs.
     func findLogo(_ id: UUID, site: String?, manual: Bool = false) {
-        guard let s = station(id), s.logo == nil, manual || logoTried.insert(id).inserted else { return }
+        guard let s = station(id), s.logo == nil || manual, manual || logoTried.insert(id).inserted else { return }
         Task {
             let found = await LogoFinder.find(stream: s.url, site: site)
             if let found { change(id) { $0.logo = found } }
