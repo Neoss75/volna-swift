@@ -189,7 +189,6 @@ struct RadioPanel: View {
 private struct StationRow: View {
     @EnvironmentObject private var stations: Stations
     @EnvironmentObject private var player: Player
-    @EnvironmentObject private var live: Radio
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var ui: UIState
     let station: Station
@@ -208,7 +207,8 @@ private struct StationRow: View {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(station.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(on ? settings.accent : Theme.fg)
-                        Text(subtitle(on)).font(.system(size: 13)).foregroundStyle(stations.problems[station.id] != nil && !on ? Theme.danger : Theme.muted)
+                        StationSubtitle(station: station, on: on)
+                            .font(.system(size: 13)).foregroundStyle(stations.problems[station.id] != nil && !on ? Theme.danger : Theme.muted)
                         if let f = station.facts { Text(f.text).font(.mono(11)).foregroundStyle(Theme.muted).minimumScaleFactor(0.8) }
                     }
                     .lineLimit(1)
@@ -235,10 +235,28 @@ private struct StationRow: View {
         }
         .padding(.vertical, 8)
     }
+}
 
-    private func subtitle(_ on: Bool) -> String {
-        if on, player.isPlaying { return live.title.isEmpty ? RadioText.state(live, playing: true) : live.title }
-        return stations.problems[station.id] ?? station.host
+/// Only the playing row follows the radio's state. The radio publishes the buffer many times a second; a row that
+/// listened to it would be redrawn that often, and its open "…" menu would flicker in time with the music.
+private struct StationSubtitle: View {
+    @EnvironmentObject private var stations: Stations
+    let station: Station
+    let on: Bool
+
+    var body: some View {
+        if on { Playing() } else { Text(stations.problems[station.id] ?? station.host) }
+    }
+
+    private struct Playing: View {
+        @EnvironmentObject private var player: Player
+        @EnvironmentObject private var live: Radio
+        @EnvironmentObject private var stations: Stations
+
+        var body: some View {
+            if player.isPlaying { Text(live.title.isEmpty ? RadioText.state(live, playing: true) : live.title) }
+            else { Text(stations.problems[player.radio?.id ?? UUID()] ?? player.radio?.host ?? "") }
+        }
     }
 }
 
