@@ -20,7 +20,7 @@ struct PlayerScreen: View {
             }
         }
         .id(settings.v.language)
-        .background(Theme.bg.ignoresSafeArea())
+        .background { MainBackdrop() }
         .overlay(alignment: .top) {
             if library.importing {
                 ProgressView(tr("Читаю песни…"))

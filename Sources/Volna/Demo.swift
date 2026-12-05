@@ -40,6 +40,7 @@ enum Demo {
         settings.v.buttons = value("-buttons") ?? "classic"
         settings.v.menuHidden = value("-menuhidden")?.split(separator: ",").map(String.init) ?? []
         settings.v.glass = value("-glass").flatMap(Double.init) ?? 0.4
+        settings.v.glassUI = value("-glassui").flatMap(Double.init) ?? 0
         settings.v.accent = value("-accent") ?? "amber"
         WakeAlarm.dryRun = true
         settings.v.alarmOn = args.contains("-alarm")

@@ -493,6 +493,34 @@ final class Stations: ObservableObject {
         }
     }
 
+    /// Progress of the mass logo search: done of total, nil when it is not running.
+    @Published var logoRun: (done: Int, total: Int)?
+    private var logoRunning: Task<Void, Never>?
+
+    /// Looks for a sharper logo for each station, one after another. The old picture is replaced only when a sharp one is found.
+    func refreshLogos(_ ids: [UUID]) {
+        guard logoRun == nil, !ids.isEmpty else { return }
+        logoRun = (0, ids.count)
+        UIApplication.shared.isIdleTimerDisabled = true
+        logoRunning = Task {
+            var changed = 0
+            for (n, id) in ids.enumerated() {
+                if Task.isCancelled { break }
+                if let s = station(id), let found = await LogoFinder.find(stream: s.url, site: nil), found != s.logo {
+                    change(id) { $0.logo = found }
+                    changed += 1
+                }
+                logoRun = (n + 1, ids.count)
+            }
+            UIApplication.shared.isIdleTimerDisabled = false
+            logoRun = nil
+            logoRunning = nil
+            toast(tr("Логотипов обновлено: {}", "\(changed)"))
+        }
+    }
+
+    func cancelLogoRefresh() { logoRunning?.cancel() }
+
     func toggleFavourite(_ id: UUID) { change(id) { $0.favourite = $0.favourite == true ? nil : true } }
 
     func edit(_ id: UUID, name: String, url: String) {

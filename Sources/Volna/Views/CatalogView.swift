@@ -41,7 +41,7 @@ struct CatalogView: View {
                     .autocorrectionDisabled()
                     .padding(.horizontal, 12)
                     .frame(height: 40)
-                    .background(Theme.raise, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .glassCard(12)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
                 if entries == nil {
@@ -71,7 +71,7 @@ struct CatalogView: View {
                     .scrollDismissesKeyboard(.immediately)
                 }
             }
-            .background(Theme.surface.ignoresSafeArea())
+            .glassPanel()
             .navigationTitle(tr("Каталог станций"))
             .navigationBarTitleDisplayMode(.inline)
             .overlay(alignment: .bottom) { ToastView().padding(.bottom, 12) }

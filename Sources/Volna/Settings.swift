@@ -119,6 +119,8 @@ final class Settings: ObservableObject {
         var buttons = "classic"
         /// How much one sees through the glass buttons, 0…1.
         var glass: Double = 0.4
+        /// How much one sees through the panels and cards, 0…1; 0 = the old solid look.
+        var glassUI: Double = 0
         /// Buttons taken away from the menu at the bottom: queue, lyrics, eq, volume.
         var menuHidden: [String] = []
         /// The equaliser follows the genre in the song's tags.

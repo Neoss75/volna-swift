@@ -55,7 +55,7 @@ struct PanelView: View {
             }
         }
         .id(settings.v.language)
-        .background(Theme.surface.ignoresSafeArea())
+        .glassPanel()
         .overlay(alignment: .bottom) { ToastView().padding(.bottom, 12) }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
@@ -386,7 +386,7 @@ struct EQPanel: View {
                 }
                 EQCurve(accent: settings.accent) { AudioGraph.response(settings.v, at: $0) }
                     .frame(height: 150)
-                    .background(Theme.raise, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .glassCard(14)
                 HStack(spacing: 2) {
                     ForEach(0..<10, id: \.self) { i in
                         VStack(spacing: 6) {
@@ -540,7 +540,7 @@ struct StatsPanel: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(Theme.raise, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .glassCard(14)
     }
 
     private var week: some View {
@@ -632,7 +632,7 @@ struct CoverPicker: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Theme.surface.ignoresSafeArea())
+            .glassPanel()
             .navigationTitle(tr("Выберите обложку"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("Отмена")) { dismiss() } } }

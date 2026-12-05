@@ -113,13 +113,13 @@ private struct SettingsRoot: View {
                                 if page != group.pages.last { Divider().overlay(Theme.line).padding(.leading, 58) }
                             }
                         }
-                        .background(Theme.raise, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .glassCard(18)
                     }
                 }
             }
             .padding(16)
         }
-        .background(Theme.surface.ignoresSafeArea())
+        .glassPanel()
     }
 
     private func row(_ page: SettingsPage) -> some View {
@@ -238,7 +238,7 @@ struct Block<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Theme.raise, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassCard(18)
     }
 }
 
@@ -278,7 +278,7 @@ private struct SettingsPageView: View {
                 }
             }
         }
-        .background(Theme.surface.ignoresSafeArea())
+        .glassPanel()
     }
 }
 
@@ -600,6 +600,10 @@ private struct ThemePage: View {
                     Chip(text: tr(a.name), dot: a.color, on: settings.v.accent == a.id) { settings.v.accent = a.id }
                 }
             }
+        }
+        Block(tr("Стекло интерфейса")) {
+            SliderRow(label: tr("Прозрачность панелей"), value: $settings.v.glassUI, range: 0...1, step: 0.05) { $0 == 0 ? tr("Выключено") : "\(Int(($0 * 100).rounded())) %" }
+            Hint(tr("Панели и карточки становятся полупрозрачными, а на главном экране за ними виден размытый фон из обложки. На «0» всё как раньше."))
         }
         Block(tr("Кнопки плеера")) {
             Flow {

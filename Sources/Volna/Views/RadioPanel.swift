@@ -16,6 +16,7 @@ struct RadioPanel: View {
     @State private var query = ""
     @State private var confirm = false
     @State private var confirmCheck = false
+    @State private var confirmLogos = false
     @State private var confirmDead = false
 
     private var search: String { query.trimmingCharacters(in: .whitespaces) }
@@ -78,7 +79,7 @@ struct RadioPanel: View {
         }
         .padding(.horizontal, 12)
         .frame(height: 40)
-        .background(Theme.raise, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .glassCard(12)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
     }
@@ -163,6 +164,14 @@ struct RadioPanel: View {
             Button(tr("Проверить")) { confirmCheck = true }
                 .buttonStyle(.glass)
                 .disabled(ids.isEmpty || stations.check?.running == true)
+            if let r = stations.logoRun {
+                Button(tr("Логотипы {}/{} · стоп", "\(r.done)", "\(r.total)")) { stations.cancelLogoRefresh() }
+                    .buttonStyle(.glass)
+            } else {
+                Button(tr("Логотипы")) { confirmLogos = true }
+                    .buttonStyle(.glass)
+                    .disabled(ids.isEmpty)
+            }
             Button(ids.count == stations.all.count ? tr("Удалить все") : tr("Удалить ({})", "\(ids.count)")) { confirm = true }
                 .buttonStyle(.glass)
                 .tint(Theme.danger)
@@ -178,6 +187,10 @@ struct RadioPanel: View {
         .confirmationDialog(tr("Проверить, какие станции отвечают, и узнать их формат: {}? Займёт до {} мин и скачает до {} МБ, лучше по Wi-Fi. Не закрывайте плеер.", "\(ids.count)", "\(minutes(ids.count))", "\(max(1, ids.count / 20))"),
                             isPresented: $confirmCheck, titleVisibility: .visible) {
             Button(tr("Проверить станции")) { stations.startCheck(ids.compactMap { stations.station($0) }) }
+        }
+        .confirmationDialog(tr("Найти логотипы получше для станций: {}? Займёт несколько минут и скачает немного данных, лучше по Wi-Fi. Не закрывайте плеер.", "\(ids.count)"),
+                            isPresented: $confirmLogos, titleVisibility: .visible) {
+            Button(tr("Найти логотипы")) { stations.refreshLogos(ids) }
         }
         .confirmationDialog(tr("Убрать из плеера неответившие станции: {}? Они могли не ответить и из-за вашей сети. Избранные останутся.", "\(stations.removable.count)"),
                             isPresented: $confirmDead, titleVisibility: .visible) {
@@ -304,7 +317,7 @@ struct StationEditor: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Theme.surface.ignoresSafeArea())
+            .glassPanel()
             .navigationTitle(station == nil ? tr("Новая станция") : tr("Изменить станцию"))
             .navigationBarTitleDisplayMode(.inline)
             .overlay(alignment: .bottom) { ToastView().padding(.bottom, 12) }

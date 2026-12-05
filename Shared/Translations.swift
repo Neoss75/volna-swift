@@ -523,6 +523,14 @@ CarPlay: песни, плейлисты и радио на экране маши
 Радио · {}‖Радіо · {}‖Radio · {}
 Здесь появятся станции, которые вы слушаете чаще всего.‖Тут з’являться станції, які ви слухаєте найчастіше.‖The stations you listen to most will show up here.
 Найти логотип получше‖Знайти кращий логотип‖Find a better logo
+Логотипы‖Логотипи‖Logos
+Стекло интерфейса‖Скло інтерфейсу‖Glass interface
+Прозрачность панелей‖Прозорість панелей‖Panel transparency
+Панели и карточки становятся полупрозрачными, а на главном экране за ними виден размытый фон из обложки. На «0» всё как раньше.‖Панелі й картки стають напівпрозорими, а на головному екрані за ними видно розмите тло з обкладинки. На «0» усе як раніше.‖Panels and cards become see-through, and on the main screen a blurred backdrop from the cover shows behind them. At “0” everything is as before.
+Логотипы {}/{} · стоп‖Логотипи {}/{} · стоп‖Logos {}/{} · stop
+Логотипов обновлено: {}‖Логотипів оновлено: {}‖Logos updated: {}
+Найти логотипы‖Знайти логотипи‖Find logos
+Найти логотипы получше для станций: {}? Займёт несколько минут и скачает немного данных, лучше по Wi-Fi. Не закрывайте плеер.‖Знайти кращі логотипи для станцій: {}? Займе кілька хвилин і завантажить трохи даних, краще по Wi-Fi. Не закривайте плеєр.‖Find better logos for {} stations? It takes a few minutes and downloads a little data, better on Wi-Fi. Keep the player open.
 Декодеры: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; лицензия BSD, тексты лицензий внутри приложения.‖Декодери: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; ліцензія BSD, тексти ліцензій усередині застосунку.‖Decoders: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; BSD licence, the licence texts are inside the app.
 не удалось разобрать файл‖не вдалося розібрати файл‖could not read the file
 Во вкладке «Исполнители» видны их фото из Deezer. Это выключается там же, в Настройки → Обложки.‖У вкладці «Виконавці» видно їхні фото з Deezer. Це вимикається там само, у Налаштування → Обкладинки.‖The Artists tab shows their photos from Deezer. This is turned off in Settings → Covers too.

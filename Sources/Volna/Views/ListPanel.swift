@@ -185,7 +185,7 @@ struct ListPanel: View {
                 }
                 .padding(.horizontal, 12)
                 .frame(height: 40)
-                .background(Theme.raise, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .glassCard(12)
                 if ui.listTab == .songs { sortMenu }
             }
             if ui.listTab == .songs {
@@ -233,7 +233,7 @@ struct ListPanel: View {
             .foregroundStyle(Theme.fg)
             .padding(.horizontal, 12)
             .frame(height: 40)
-            .background(Theme.raise, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .glassCard(12)
         }
     }
 
@@ -526,7 +526,7 @@ struct TrackEditor: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Theme.surface.ignoresSafeArea())
+            .glassPanel()
             .navigationTitle(tr("Изменить"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

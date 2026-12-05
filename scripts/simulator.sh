@@ -83,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='05k-help'
+ONLY='13[a-z]-ui'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 shot() { # shot <name> <arguments…>
@@ -164,6 +164,12 @@ shot 11a-alarm -panel fx -page alarm -alarm -theme dark
 shot 11b-alarm-en -panel fx -page alarm -alarm -theme dark -lang en
 shot 11c-alarm-off -panel fx -page alarm -theme light
 shot 11d-settings -panel fx -theme dark
+shot 13a-ui-player -glassui 0.6 -theme dark
+shot 13b-ui-list -glassui 0.6 -theme dark -panel list
+shot 13c-ui-settings -glassui 0.6 -theme dark -panel fx -page theme
+shot 13d-ui-light -glassui 0.6 -theme light -panel fx
+shot 13e-ui-off -glassui 0 -theme dark -panel list
+shot 13f-ui-full -glassui 1 -theme dark -panel list
 shot 10-light -theme light
 shot 11-widgets -widgets -theme dark
 shot 12-land-bars -landscape -theme dark -viz bars

@@ -247,7 +247,7 @@ struct ProfileEditor: View {
                 }
                 .padding(16)
             }
-            .background(Theme.surface.ignoresSafeArea())
+            .glassPanel()
             .navigationTitle(tr("Точный эквалайзер"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(tr("Готово")) { dismiss() } } }

@@ -56,7 +56,7 @@ struct RadioLyricsView: View {
             content
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.raise, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassCard(18)
     }
 
     @ViewBuilder private var content: some View {
