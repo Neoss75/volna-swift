@@ -497,25 +497,48 @@ final class Stations: ObservableObject {
     @Published var logoRun: (done: Int, total: Int)?
     private var logoRunning: Task<Void, Never>?
 
-    /// Looks for a sharper logo for each station, one after another. The old picture is replaced only when a sharp one is found.
+    /// Looks for a sharper logo for each station, four at a time, at most 20 seconds for each.
+    /// The old picture is replaced only when a sharp one is found.
     func refreshLogos(_ ids: [UUID]) {
-        guard logoRun == nil, !ids.isEmpty else { return }
-        logoRun = (0, ids.count)
+        let work = ids.compactMap { id in station(id).map { (id: id, stream: $0.url) } }
+        guard logoRun == nil, !work.isEmpty else { return }
+        logoRun = (0, work.count)
         UIApplication.shared.isIdleTimerDisabled = true
         logoRunning = Task {
-            var changed = 0
-            for (n, id) in ids.enumerated() {
-                if Task.isCancelled { break }
-                if let s = station(id), let found = await LogoFinder.find(stream: s.url, site: nil), found != s.logo {
-                    change(id) { $0.logo = found }
-                    changed += 1
+            var changed = 0, done = 0, next = 0
+            await withTaskGroup(of: (UUID, String?).self) { group in
+                func start() {
+                    guard next < work.count else { return }
+                    let w = work[next]
+                    next += 1
+                    group.addTask { (w.id, await Self.findLogo(stream: w.stream)) }
                 }
-                logoRun = (n + 1, ids.count)
+                for _ in 0..<4 { start() }
+                while let (id, found) = await group.next() {
+                    done += 1
+                    if let found, station(id)?.logo != found {
+                        change(id) { $0.logo = found }
+                        changed += 1
+                    }
+                    logoRun = (done, work.count)
+                    if Task.isCancelled { group.cancelAll() } else { start() }
+                }
             }
             UIApplication.shared.isIdleTimerDisabled = false
             logoRun = nil
             logoRunning = nil
             toast(tr("Логотипов обновлено: {}", "\(changed)"))
+        }
+    }
+
+    /// The search for one station, given up after 20 seconds.
+    private nonisolated static func findLogo(stream: String) async -> String? {
+        await withTaskGroup(of: String?.self) { group in
+            group.addTask { await LogoFinder.find(stream: stream, site: nil) }
+            group.addTask { try? await Task.sleep(for: .seconds(20)); return nil }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
         }
     }
 
