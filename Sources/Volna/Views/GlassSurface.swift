@@ -13,8 +13,8 @@ private struct GlassPanel: ViewModifier {
             content
                 .background {
                     ZStack {
-                        Rectangle().fill(.ultraThinMaterial)
-                        Theme.surface.opacity(1 - 0.85 * g)
+                        Rectangle().fill(.ultraThinMaterial).opacity(1 - 0.7 * g)
+                        Theme.surface.opacity(1 - 0.92 * g)
                     }
                     .ignoresSafeArea()
                 }
