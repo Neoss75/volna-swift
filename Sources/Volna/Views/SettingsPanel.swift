@@ -5,20 +5,19 @@ import UniformTypeIdentifiers
 
 /// Pages of the settings, grouped on the first screen by what they are about.
 enum SettingsPage: String, Hashable, CaseIterable {
-    case path, headphones, sound, eq, loudness, playback, hires
+    case path, headphones, sound, eq, loudness, playback
     case theme, viz
     case library, wifi, covers, lyrics
     case alarm, siri, language, stats, backup, whatsNew, help, about
 
     var title: String {
         switch self {
-        case .path: tr("Путь звука")
+        case .path: tr("Путь звука и Hi-res")
         case .headphones: tr("Вывод звука")
         case .sound: tr("Обработка звука")
         case .eq: tr("Эквалайзер")
         case .loudness: tr("Выравнивание громкости")
         case .playback: tr("Воспроизведение")
-        case .hires: tr("Hi-res и вывод")
         case .theme: tr("Оформление")
         case .viz: tr("Визуализация")
         case .library: tr("Библиотека и файлы")
@@ -44,7 +43,6 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .eq: "slider.vertical.3"
         case .loudness: "speaker.wave.2"
         case .playback: "play.circle"
-        case .hires: "hifispeaker"
         case .theme: "paintpalette"
         case .viz: "chart.bar.fill"
         case .library: "folder"
@@ -63,7 +61,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     }
 
     static let groups: [(title: String, pages: [SettingsPage])] = [
-        ("Аудио", [.path, .headphones, .eq, .sound, .loudness, .playback, .hires]),
+        ("Аудио", [.path, .headphones, .eq, .sound, .loudness, .playback]),
         ("Графика", [.theme, .viz]),
         ("Музыка", [.library, .wifi, .covers, .lyrics]),
         ("Прочее", [.alarm, .siri, .language, .stats, .backup, .whatsNew, .help, .about]),
@@ -174,9 +172,7 @@ private struct SettingsRoot: View {
             return p.joined(separator: " · ")
         case .path:
             let o = SoundPath.Output.now()
-            return o.name + " · " + OutputInfo.khz(o.rate)
-        case .hires:
-            return v.direct ? tr("Прямой вывод") : OutputInfo.now().rateText
+            return o.name + " · " + OutputInfo.khz(o.rate) + (v.direct ? " · " + tr("Прямой вывод").lowercased() : "")
         case .alarm:
             return AlarmPage.summary(v)
         case .theme:
@@ -263,7 +259,6 @@ private struct SettingsPageView: View {
                         case .sound: SoundPage()
                         case .loudness: LoudnessPage()
                         case .playback: PlaybackPage()
-                        case .hires: HiResPage()
                         case .theme: ThemePage()
                         case .viz: VizPage()
                         case .library: LibraryPage()
@@ -584,27 +579,6 @@ struct OutputInfo: Equatable {
     }
 
     static func khz(_ r: Double) -> String { String(format: tr("%g кГц"), (r / 100).rounded() / 10) }
-}
-
-private struct HiResPage: View {
-    @EnvironmentObject private var settings: Settings
-
-    var body: some View {
-        Block {
-            NavigationLink(value: SettingsPage.path) { Text(tr("Путь звука")) }.buttonStyle(.glass)
-            Hint(tr("Показывает по шагам, что происходит со звуком от файла до наушников."))
-        }
-        Block(tr("Частота")) {
-            SwitchRow(label: tr("Подстраивать вывод под файл"), on: $settings.v.matchRate)
-            Hint(tr("Значок LOSSLESS на главном экране: файл без потерь (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). Он говорит о файле, а не о наушниках."))
-            Hint(tr("Значок HI-RES на главном экране: контур означает, что режим включён, закрашенный — что песня выше качества CD и идёт на ЦАП без пересчёта."))
-            Hint(tr("Работает с внешним ЦАП по USB-C или HDMI: он переключается на частоту песни, и она идёт без пересчёта. Динамик и Bluetooth работают на своей частоте, её поменять нельзя, а Bluetooth к тому же сжимает звук."))
-        }
-        Block(tr("Обработка")) {
-            SwitchRow(label: tr("Прямой вывод"), on: $settings.v.direct)
-            Hint(tr("Выключает всё, что меняет звук: эквалайзер, бас, баланс, лимитер, выравнивание и скорость. Ваши настройки сохраняются и вернутся, когда вы выключите этот режим."))
-        }
-    }
 }
 
 // MARK: - Графика

@@ -133,7 +133,7 @@ shot 04b-eq-genre -panel eq -eqgenre
 shot 05-settings -panel fx
 shot 05a-sound -panel fx -page sound
 shot 05b-playback -panel fx -page playback
-shot 05c-hires -panel fx -page hires
+shot 05c-hires -panel fx -page path
 shot 05f-theme -panel fx -page theme
 shot 05d-viz -panel fx -page viz
 shot 05e-library -panel fx -page library
@@ -251,7 +251,7 @@ for l in uk en; do
   shot 65-$l-language -lang $l -panel fx -page language
   shot 66-$l-stats -lang $l -panel stats
   shot 67-$l-eq -lang $l -panel eq
-  shot 68-$l-hires -lang $l -panel fx -page hires
+  shot 68-$l-hires -lang $l -panel fx -page path
 done
 if [ "$TOUCH" = 1 ]; then
   say "real touches"

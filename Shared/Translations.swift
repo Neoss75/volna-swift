@@ -251,7 +251,6 @@ Hi-Res: песня идёт без пересчёта частоты‖Hi-Res: �
 Обработка звука‖Обробка звуку‖Sound processing
 Выравнивание громкости‖Вирівнювання гучності‖Loudness levelling
 Воспроизведение‖Відтворення‖Playback
-Hi-res и вывод‖Hi-res і вивід‖Hi-res and output
 Оформление‖Оформлення‖Appearance
 Визуализация‖Візуалізація‖Visualisation
 Библиотека и файлы‖Бібліотека та файли‖Library and files
@@ -500,6 +499,7 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 буфер‖буфер‖buffer
 Открыть в плеере‖Відкрити в плеєрі‖Open in the player
 Что нового‖Що нового‖What's new
+Путь звука и Hi-res‖Шлях звуку й Hi-res‖Sound path and Hi-res
 Вывод звука‖Вивід звуку‖Sound output
 Версия {}‖Версія {}‖Version {}
 Версия ‖Версія ‖Version 
@@ -507,6 +507,7 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 В настройках появился раздел «Что нового».‖У налаштуваннях з’явився розділ «Що нового».‖Settings have a new "What's new" section.
 Справка стоит рядом с разделом «О приложении».‖Довідка стоїть поруч із розділом «Про застосунок».‖Help now sits next to "About".
 Раздел «Наушники» переименован в «Вывод звука»: под названием видно, что подключено сейчас.‖Розділ «Навушники» перейменовано на «Вивід звуку»: під назвою видно, що підключено зараз.‖"Headphones" is now "Sound output": under the name you can see what is connected now.
+«Путь звука» и «Hi-res и вывод» объединены в один раздел.‖«Шлях звуку» і «Hi-res і вивід» об’єднано в один розділ.‖"Sound path" and "Hi-res and output" are now one section.
 Открытое меню «…» в списке радио больше не мерцает, пока играет станция.‖Відкрите меню «…» у списку радіо більше не мерехтить, поки грає станція.‖The open "…" menu in the radio list no longer flickers while a station plays.
 CarPlay: если при подключении что-то играет, сразу открывается экран «Сейчас играет».‖CarPlay: якщо під час підключення щось грає, одразу відкривається екран «Зараз грає».‖CarPlay: if something is playing when you connect, the Now Playing screen opens at once.
 Логотипы станций: поиск берёт самую чёткую картинку, а в меню станции есть пункт «Найти логотип получше».‖Логотипи станцій: пошук бере найчіткіше зображення, а в меню станції є пункт «Знайти кращий логотип».‖Station logos: the search takes the sharpest picture, and the station menu has "Find a better logo".
@@ -622,7 +623,7 @@ CarPlay: песни, плейлисты и радио на экране маши
 Эквалайзер: 10 полос и готовые настройки. «Подбирать по жанру песни» ставит настройку по жанру из тегов.‖Еквалайзер: 10 смуг і готові налаштування. «Добирати за жанром пісні» ставить налаштування за жанром із тегів.‖Equaliser: 10 bands and ready settings. “Follow the song's genre” picks a setting by the genre in the tags.
 Наушники: профили AutoEq для 6000 с лишним моделей. Профиль меняется сам вместе с наушниками.‖Навушники: профілі AutoEq для понад 6000 моделей. Профіль змінюється сам разом із навушниками.‖Headphones: AutoEq profiles for over 6,000 models. The profile changes by itself with the headphones.
 Обработка звука: бас, высокие, ширина стерео, реверберация, баланс, моно, лимитер. Выравнивание громкости делает песни одинаково громкими и берёт теги ReplayGain, если они есть.‖Обробка звуку: бас, високі, ширина стерео, реверберація, баланс, моно, лімітер. Вирівнювання гучності робить пісні однаково гучними й бере теги ReplayGain, якщо вони є.‖Sound processing: bass, treble, stereo width, reverb, balance, mono, limiter. Loudness levelling makes songs equally loud and uses ReplayGain tags when there are any.
-Hi-res и вывод: внешний ЦАП переходит на частоту песни, прямой вывод выключает всю обработку.‖Hi-res і вивід: зовнішній ЦАП переходить на частоту пісні, прямий вивід вимикає всю обробку.‖Hi-res and output: an external DAC follows the song's sample rate, direct output turns all processing off.
+Путь звука и Hi-res: внешний ЦАП переходит на частоту песни, прямой вывод выключает всю обработку.‖Шлях звуку й Hi-res: зовнішній ЦАП переходить на частоту пісні, прямий вивід вимикає всю обробку.‖Sound path and Hi-res: an external DAC follows the song's sample rate, direct output turns all processing off.
 «Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.‖«Шлях звуку» показує по кроках, що відбувається зі звуком від файлу до навушників.‖“Sound path” shows step by step what happens to the sound from the file to the headphones.
 Тексты и обложки‖Тексти й обкладинки‖Lyrics and covers
 Кнопка с облачком показывает текст вместо обложки. Нажатие на строку перематывает песню к ней.‖Кнопка з хмаринкою показує текст замість обкладинки. Натискання на рядок перемотує пісню до нього.‖The speech-bubble button shows the lyrics instead of the cover. Tapping a line seeks the song to it.
