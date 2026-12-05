@@ -539,6 +539,17 @@ enum Demo {
         check("old library opens", (try? JSONDecoder().decode([Track].self, from: Data(old.utf8)))?.count == 1, "")
         let oldStats = #"{"songs":{"x":{"plays":1,"seconds":5,"title":"T","artist":"A"}},"days":{},"total":5}"#
         check("old statistics open", (try? JSONDecoder().decode(Stats.Data.self, from: Data(oldStats.utf8)))?.songs.count == 1, "")
+        // radio listening: counted per station, into the total and the days, not into the songs
+        let radioStats = Stats(), radioSaved = radioStats.data
+        let station = Station(name: "Тест FM", url: "https://a.b/1")
+        radioStats.replace(Stats.Data())
+        radioStats.tickRadio(station)
+        Thread.sleep(forTimeInterval: 0.3)
+        radioStats.tickRadio(station)
+        radioStats.flush(keepTicking: true)
+        check("radio statistics", radioStats.radioSeconds > 0.2 && radioStats.data.total > 0.2 && radioStats.data.songs.isEmpty
+              && radioStats.data.radio?[station.id.uuidString]?.title == "Тест FM" && radioStats.topStations.isEmpty, "\(radioStats.radioSeconds)")
+        radioStats.replace(radioSaved)
     }
 
     private static func pathTest(_ check: (String, Bool, String) -> Void) {

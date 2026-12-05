@@ -592,6 +592,7 @@ final class Player: ObservableObject {
         }
         isPlaying = true
         clock.time = 0
+        stats.trackStarted()
         live.start(url, on: deck)
         nowPlaying.registerCommands(for: self)
         startTimer()
@@ -1016,7 +1017,12 @@ final class Player: ObservableObject {
         guard isPlaying else { return }
         if radio != nil {
             live.tick()
-            if live.state == .playing { clock.time += 0.2 }
+            if live.state == .playing {
+                clock.time += 0.2
+                if let s = radio { stats.tickRadio(s) }
+            } else {
+                stats.trackStarted() // the wait for the stream is not listening
+            }
             checkSleep()
             return
         }

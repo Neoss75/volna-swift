@@ -499,6 +499,8 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
 буфер‖буфер‖buffer
 Открыть в плеере‖Відкрити в плеєрі‖Open in the player
+Радио · {}‖Радіо · {}‖Radio · {}
+Здесь появятся станции, которые вы слушаете чаще всего.‖Тут з’являться станції, які ви слухаєте найчастіше.‖The stations you listen to most will show up here.
 Найти логотип получше‖Знайти кращий логотип‖Find a better logo
 Декодеры: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; лицензия BSD, тексты лицензий внутри приложения.‖Декодери: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; ліцензія BSD, тексти ліцензій усередині застосунку.‖Decoders: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; BSD licence, the licence texts are inside the app.
 не удалось разобрать файл‖не вдалося розібрати файл‖could not read the file

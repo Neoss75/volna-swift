@@ -520,6 +520,9 @@ struct StatsPanel: View {
                 Text(tr("Исполнители")).font(.display(14, .semibold)).foregroundStyle(Theme.fg)
                 if stats.topArtists.isEmpty { Hint(tr("Пока пусто.")) }
                 ForEach(Array(stats.topArtists.enumerated()), id: \.offset) { i, a in line(i, a.name, nil, formatSpan(a.seconds)) }
+                Text(stats.radioSeconds > 0 ? tr("Радио · {}", formatSpan(stats.radioSeconds)) : tr("Радио")).font(.display(14, .semibold)).foregroundStyle(Theme.fg)
+                if stats.topStations.isEmpty { Hint(tr("Здесь появятся станции, которые вы слушаете чаще всего.")) }
+                ForEach(Array(stats.topStations.enumerated()), id: \.offset) { i, a in line(i, a.name, nil, formatSpan(a.seconds)) }
                 Button(tr("Сбросить статистику")) { confirm = true }.buttonStyle(.glass).tint(Theme.danger)
             }
             .padding(16)

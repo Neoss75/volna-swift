@@ -61,6 +61,9 @@ final class Stats: ObservableObject {
         var songs: [String: Entry] = [:]
         var days: [String: Double] = [:]
         var total: Double = 0
+        /// Radio stations by their mark: the time of listening, the name kept in case the station is removed.
+        /// Optional: statistics saved by older builds and old backups do not have it.
+        var radio: [String: Entry]?
     }
 
     @Published private(set) var data = Data()
@@ -116,6 +119,24 @@ final class Stats: ObservableObject {
         if now.timeIntervalSince(lastFlush) > 10 { flush(keepTicking: true) }
     }
 
+    /// A second or so of a station that plays. Counts into the total and the days too, but not into the songs.
+    func tickRadio(_ s: Station) {
+        let now = Date()
+        defer { lastTick = now }
+        guard let last = lastTick else { return }
+        let dt = min(2, now.timeIntervalSince(last))
+        var all = pending.radio ?? [:]
+        var e = all[s.id.uuidString] ?? Entry()
+        e.title = s.name
+        e.seconds += dt
+        e.last = now
+        all[s.id.uuidString] = e
+        pending.radio = all
+        pending.total += dt
+        pending.days[Self.dayKey(), default: 0] += dt
+        if now.timeIntervalSince(lastFlush) > 10 { flush(keepTicking: true) }
+    }
+
     func flush(keepTicking: Bool = false) {
         lastFlush = Date()
         if !keepTicking { lastTick = nil }
@@ -164,6 +185,14 @@ final class Stats: ObservableObject {
         Array(data.songs.values.filter { $0.plays > 0 || $0.seconds >= 10 }
             .sorted { $0.plays != $1.plays ? $0.plays > $1.plays : $0.seconds > $1.seconds }.prefix(10))
     }
+
+    /// The stations listened to the longest.
+    var topStations: [(name: String, seconds: Double)] {
+        Array((data.radio ?? [:]).values.filter { $0.seconds >= 10 }.sorted { $0.seconds > $1.seconds }.prefix(10)
+            .map { (name: $0.title, seconds: $0.seconds) })
+    }
+
+    var radioSeconds: Double { (data.radio ?? [:]).values.reduce(0) { $0 + $1.seconds } }
 
     var topArtists: [(name: String, seconds: Double)] {
         var sums: [String: Double] = [:]
