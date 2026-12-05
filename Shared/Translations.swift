@@ -500,11 +500,13 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 буфер‖буфер‖buffer
 Открыть в плеере‖Відкрити в плеєрі‖Open in the player
 Что нового‖Що нового‖What's new
+Вывод звука‖Вивід звуку‖Sound output
 Версия {}‖Версія {}‖Version {}
 Версия ‖Версія ‖Version 
 Статистика радио: сколько времени вы слушали каждую станцию. Время радио входит и в общее время, и в график недели.‖Статистика радіо: скільки часу ви слухали кожну станцію. Час радіо входить і до загального часу, і до графіка тижня.‖Radio statistics: how long you listened to each station. Radio time also counts in the total and in the week chart.
 В настройках появился раздел «Что нового».‖У налаштуваннях з’явився розділ «Що нового».‖Settings have a new "What's new" section.
 Справка стоит рядом с разделом «О приложении».‖Довідка стоїть поруч із розділом «Про застосунок».‖Help now sits next to "About".
+Раздел «Наушники» переименован в «Вывод звука»: под названием видно, что подключено сейчас.‖Розділ «Навушники» перейменовано на «Вивід звуку»: під назвою видно, що підключено зараз.‖"Headphones" is now "Sound output": under the name you can see what is connected now.
 Открытое меню «…» в списке радио больше не мерцает, пока играет станция.‖Відкрите меню «…» у списку радіо більше не мерехтить, поки грає станція.‖The open "…" menu in the radio list no longer flickers while a station plays.
 CarPlay: если при подключении что-то играет, сразу открывается экран «Сейчас играет».‖CarPlay: якщо під час підключення щось грає, одразу відкривається екран «Зараз грає».‖CarPlay: if something is playing when you connect, the Now Playing screen opens at once.
 Логотипы станций: поиск берёт самую чёткую картинку, а в меню станции есть пункт «Найти логотип получше».‖Логотипи станцій: пошук бере найчіткіше зображення, а в меню станції є пункт «Знайти кращий логотип».‖Station logos: the search takes the sharpest picture, and the station menu has "Find a better logo".

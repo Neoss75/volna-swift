@@ -13,7 +13,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     var title: String {
         switch self {
         case .path: tr("Путь звука")
-        case .headphones: tr("Наушники")
+        case .headphones: tr("Вывод звука")
         case .sound: tr("Обработка звука")
         case .eq: tr("Эквалайзер")
         case .loudness: tr("Выравнивание громкости")
@@ -151,7 +151,9 @@ private struct SettingsRoot: View {
         case .eq:
             return v.eqOn ? (settings.preset.map { tr($0.name) } ?? tr("Свой")) : tr("Выключен")
         case .headphones:
-            return headphones.active?.name ?? (headphones.chosen == nil ? tr("Профиль не выбран") : tr("Выключен"))
+            // what is connected now, and the profile when one is working
+            let out = SoundPath.Output.now().name
+            return headphones.active.map { out + " · " + $0.name } ?? out
         case .sound:
             var p: [String] = []
             if v.bass > 0 { p.append(tr("бас +") + String(format: "%g", v.bass) + tr(" дБ")) }
