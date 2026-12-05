@@ -524,6 +524,8 @@ CarPlay: песни, плейлисты и радио на экране маши
 Здесь появятся станции, которые вы слушаете чаще всего.‖Тут з’являться станції, які ви слухаєте найчастіше.‖The stations you listen to most will show up here.
 Найти логотип получше‖Знайти кращий логотип‖Find a better logo
 Логотипы‖Логотипи‖Logos
+Стекло интерфейса: в настройках оформления ползунок делает панели и карточки полупрозрачными, а за ними виден размытый фон из обложки. На «Выключено» всё как раньше.‖Скло інтерфейсу: у налаштуваннях оформлення повзунок робить панелі й картки напівпрозорими, а за ними видно розмите тло з обкладинки. На «Вимкнено» усе як раніше.‖Glass interface: a slider in the appearance settings makes panels and cards see-through, with a blurred cover backdrop behind them. At “Off” everything is as before.
+Радио: кнопка «Логотипы» внизу списка станций ищет логотипы получше сразу для всех станций.‖Радіо: кнопка «Логотипи» внизу списку станцій шукає кращі логотипи одразу для всіх станцій.‖Radio: the “Logos” button at the bottom of the station list looks for better logos for all stations at once.
 Стекло интерфейса‖Скло інтерфейсу‖Glass interface
 Прозрачность панелей‖Прозорість панелей‖Panel transparency
 Панели и карточки становятся полупрозрачными, а на главном экране за ними виден размытый фон из обложки. На «0» всё как раньше.‖Панелі й картки стають напівпрозорими, а на головному екрані за ними видно розмите тло з обкладинки. На «0» усе як раніше.‖Panels and cards become see-through, and on the main screen a blurred backdrop from the cover shows behind them. At “0” everything is as before.
