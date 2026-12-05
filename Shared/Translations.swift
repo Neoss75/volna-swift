@@ -499,6 +499,24 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
 буфер‖буфер‖buffer
 Открыть в плеере‖Відкрити в плеєрі‖Open in the player
+Что нового‖Що нового‖What's new
+Версия {}‖Версія {}‖Version {}
+Версия ‖Версія ‖Version 
+Статистика радио: сколько времени вы слушали каждую станцию. Время радио входит и в общее время, и в график недели.‖Статистика радіо: скільки часу ви слухали кожну станцію. Час радіо входить і до загального часу, і до графіка тижня.‖Radio statistics: how long you listened to each station. Radio time also counts in the total and in the week chart.
+В настройках появился раздел «Что нового».‖У налаштуваннях з’явився розділ «Що нового».‖Settings have a new "What's new" section.
+Справка стоит рядом с разделом «О приложении».‖Довідка стоїть поруч із розділом «Про застосунок».‖Help now sits next to "About".
+Открытое меню «…» в списке радио больше не мерцает, пока играет станция.‖Відкрите меню «…» у списку радіо більше не мерехтить, поки грає станція.‖The open "…" menu in the radio list no longer flickers while a station plays.
+CarPlay: если при подключении что-то играет, сразу открывается экран «Сейчас играет».‖CarPlay: якщо під час підключення щось грає, одразу відкривається екран «Зараз грає».‖CarPlay: if something is playing when you connect, the Now Playing screen opens at once.
+Логотипы станций: поиск берёт самую чёткую картинку, а в меню станции есть пункт «Найти логотип получше».‖Логотипи станцій: пошук бере найчіткіше зображення, а в меню станції є пункт «Знайти кращий логотип».‖Station logos: the search takes the sharpest picture, and the station menu has "Find a better logo".
+Высокие частоты, ширина стерео и реверберация с готовыми помещениями.‖Високі частоти, ширина стерео та реверберація з готовими приміщеннями.‖Treble, stereo width and reverb with ready-made rooms.
+Новые форматы без конвертации: APE, WavPack, Musepack и TTA.‖Нові формати без конвертації: APE, WavPack, Musepack і TTA.‖New formats without conversion: APE, WavPack, Musepack and TTA.
+Фото исполнителей на вкладке «Исполнители» (можно выключить в настройках).‖Фото виконавців на вкладці «Виконавці» (можна вимкнути в налаштуваннях).‖Artist photos on the Artists tab (can be turned off in settings).
+Кнопки очереди закреплены вверху и не прокручиваются вместе со списком.‖Кнопки черги закріплені вгорі й не прокручуються разом зі списком.‖The queue buttons are pinned at the top and no longer scroll with the list.
+Импорт плейлистов .m3u, .m3u8, .pls, .wpl и .xspf.‖Імпорт плейлистів .m3u, .m3u8, .pls, .wpl і .xspf.‖Import of .m3u, .m3u8, .pls, .wpl and .xspf playlists.
+Теги ReplayGain: громкость из файла по треку или по альбому.‖Теги ReplayGain: гучність із файлу за треком або за альбомом.‖ReplayGain tags: loudness from the file, by track or by album.
+Альбом, исполнителя или плейлист можно поставить в очередь следующим или в конец.‖Альбом, виконавця чи плейлист можна поставити в чергу наступним або в кінець.‖An album, artist or playlist can be queued next or at the end.
+Редактор тегов: номер трека, жанр и своя обложка из фото.‖Редактор тегів: номер треку, жанр і власна обкладинка з фото.‖Tag editor: track number, genre and your own cover from a photo.
+CarPlay: песни, плейлисты и радио на экране машины.‖CarPlay: пісні, плейлисти й радіо на екрані авто.‖CarPlay: songs, playlists and radio on the car screen.
 Радио · {}‖Радіо · {}‖Radio · {}
 Здесь появятся станции, которые вы слушаете чаще всего.‖Тут з’являться станції, які ви слухаєте найчастіше.‖The stations you listen to most will show up here.
 Найти логотип получше‖Знайти кращий логотип‖Find a better logo

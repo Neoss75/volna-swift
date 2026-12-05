@@ -8,7 +8,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     case path, headphones, sound, eq, loudness, playback, hires
     case theme, viz
     case library, wifi, covers, lyrics
-    case alarm, siri, language, stats, backup, help, about
+    case alarm, siri, language, stats, backup, whatsNew, help, about
 
     var title: String {
         switch self {
@@ -30,6 +30,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .language: tr("Язык")
         case .stats: tr("Статистика")
         case .backup: tr("Резервная копия")
+        case .whatsNew: tr("Что нового")
         case .help: tr("Справка")
         case .about: tr("О приложении")
         }
@@ -55,6 +56,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .language: "globe"
         case .stats: "chart.xyaxis.line"
         case .backup: "externaldrive"
+        case .whatsNew: "sparkles"
         case .help: "questionmark.circle"
         case .about: "info.circle"
         }
@@ -64,7 +66,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         ("Аудио", [.path, .headphones, .eq, .sound, .loudness, .playback, .hires]),
         ("Графика", [.theme, .viz]),
         ("Музыка", [.library, .wifi, .covers, .lyrics]),
-        ("Прочее", [.help, .alarm, .siri, .language, .stats, .backup, .about]),
+        ("Прочее", [.alarm, .siri, .language, .stats, .backup, .whatsNew, .help, .about]),
     ]
 }
 
@@ -197,6 +199,8 @@ private struct SettingsRoot: View {
             return stats.data.total < 1 ? tr("Пока ничего не прослушано") : tr("Всего ") + formatSpan(stats.data.total)
         case .backup:
             return library.waiting.isEmpty ? tr("Всё, кроме музыки, в одном файле") : tr("Ждут своих файлов: ") + plural(library.waiting.count, tr("песня"), tr("песни"), tr("песен"))
+        case .whatsNew:
+            return tr("Версия ") + (WhatsNew.releases.first?.version ?? "")
         case .help:
             return tr("Что умеет Волна и где это найти.")
         case .about:
@@ -268,6 +272,7 @@ private struct SettingsPageView: View {
                         case .siri: SiriPage()
                         case .language: LanguagePage()
                         case .backup: BackupPage()
+                        case .whatsNew: WhatsNewPage()
                         case .help: HelpPage()
                         default: AboutPage()
                         }
