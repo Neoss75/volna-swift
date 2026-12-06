@@ -157,6 +157,7 @@ private struct SettingsRoot: View {
             if v.bass > 0 { p.append(tr("бас +") + String(format: "%g", v.bass) + tr(" дБ")) }
             if v.treble != 0 { p.append(tr("высокие ") + formatDb(v.treble)) }
             if v.width != 100 { p.append(tr("ширина ") + FXFormat.width(v.width)) }
+            if let c = Crossfeed(rawValue: v.crossfeed), c != .off, !v.mono { p.append(tr("кроссфид") + " " + c.name.lowercased()) }
             if let r = ReverbRoom(rawValue: v.reverb) { p.append(r.name.lowercased()) }
             if v.balance != 0 { p.append(FXFormat.balance(v.balance)) }
             if v.mono { p.append(tr("моно")) }
@@ -301,6 +302,15 @@ private struct SoundPage: View {
             SwitchRow(label: tr("Моно"), on: $settings.v.mono)
             Hint(tr("Оба наушника играют одно и то же: удобно с одним наушником или когда одно ухо слышит хуже."))
         }
+        Block(tr("Кроссфид для наушников")) {
+            Flow {
+                ForEach(Crossfeed.allCases) { c in
+                    Chip(text: c.name, on: settings.v.crossfeed == c.rawValue) { settings.v.crossfeed = c.rawValue }
+                }
+            }
+            .disabled(settings.v.mono)
+            Hint(tr("Каждое ухо слышит и другой канал, тише и мягче, как от колонок в комнате. Голова меньше устаёт от старых записей, где инструменты разведены строго влево и вправо."))
+        }
         Block(tr("Реверберация")) {
             Picker(tr("Помещение"), selection: $settings.v.reverb) {
                 Text(tr("Выключена")).tag("off")
@@ -320,6 +330,7 @@ private struct SoundPage: View {
             settings.v.bass = 0
             settings.v.treble = 0
             settings.v.width = 100
+            settings.v.crossfeed = 0
             settings.v.reverb = "off"
             settings.v.reverbMix = 20
             settings.v.balance = 0

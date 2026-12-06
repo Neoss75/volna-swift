@@ -122,6 +122,7 @@ struct SoundPath: Equatable {
         if v.bass != 0 { c.append(tr("бас +") + String(format: "%g", v.bass) + tr(" дБ")) }
         if v.treble != 0 { c.append(tr("высокие ") + formatDb(v.treble)) }
         if v.width != 100, !v.mono { c.append(tr("ширина ") + FXFormat.width(v.width)) }
+        if let f = Crossfeed(rawValue: v.crossfeed), f != .off, !v.mono { c.append(tr("кроссфид") + " " + f.name.lowercased()) }
         if let r = ReverbRoom(rawValue: v.reverb) { c.append(tr("реверберация «{}»", r.name)) }
         if v.normalize, let gain, gain != 0 { c.append(tr("выравн. ") + formatDb(gain)) }
         if v.balance != 0 { c.append(tr("баланс") + " " + FXFormat.balance(v.balance)) }
