@@ -367,7 +367,6 @@ final class AudioGraph {
 
     /// For the test: the effects as they are set now.
     var widthNow: Float? { width.bypass ? nil : (width.auAudioUnit as? StereoWidthUnit)?.width }
-    var crossfeedNow: Crossfeed { width.bypass ? .off : (width.auAudioUnit as? StereoWidthUnit)?.crossfeed ?? .off }
     var reverbNow: ReverbRoom? { reverb.bypass ? nil : room }
     var trebleNow: Float { eq.bands[11].gain }
 
@@ -379,10 +378,8 @@ final class AudioGraph {
         for i in 0..<10 { eq.bands[i].gain = v.eqOn ? Float(v.bands[i]) : 0 }
         eq.bands[10].gain = Float(v.bass)
         eq.bands[11].gain = Float(v.treble)
-        let feed: Crossfeed = v.mono ? .off : (Crossfeed(rawValue: v.crossfeed) ?? .off)
         (width.auAudioUnit as? StereoWidthUnit)?.width = Float(v.width / 100)
-        (width.auAudioUnit as? StereoWidthUnit)?.crossfeed = feed
-        width.bypass = v.direct || (v.width == 100 && feed == .off)
+        width.bypass = v.direct || v.width == 100
         let r = v.direct ? nil : ReverbRoom(rawValue: v.reverb)
         if let r, r != room { reverb.loadFactoryPreset(r.preset) }
         room = r

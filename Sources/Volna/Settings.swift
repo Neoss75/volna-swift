@@ -72,8 +72,6 @@ final class Settings: ObservableObject {
         var treble: Double = 0
         /// Stereo width in percent: 0 = mono, 100 = as recorded, 200 = twice as wide.
         var width: Double = 100
-        /// Crossfeed for headphones, see `Crossfeed`: 0 = off.
-        var crossfeed = 0
         /// A preset of `ReverbRoom`, or off.
         var reverb = "off"
         /// How much of the echo is heard, percent.
