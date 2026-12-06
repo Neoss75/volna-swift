@@ -525,6 +525,7 @@ CarPlay: песни, плейлисты и радио на экране маши
 Найти логотип получше‖Знайти кращий логотип‖Find a better logo
 Логотипы‖Логотипи‖Logos
 Распознать песню‖Розпізнати пісню‖Recognise the song
+Радио: значок Shazam рядом с названием станции распознаёт песню, если станция её не называет. Плеер слушает около 12 секунд, а потом находит обложку и текст.‖Радіо: значок Shazam біля назви станції розпізнає пісню, якщо станція її не називає. Плеєр слухає близько 12 секунд, а потім знаходить обкладинку й текст.‖Radio: the Shazam icon next to the station's name recognises the song when the station does not name it. The player listens for about 12 seconds, then finds the cover and lyrics.
 Значок Shazam рядом с названием станции распознаёт песню, если станция её не называет: плеер слушает около 12 секунд. Обложка и текст находятся, если включены обложки и тексты для радио.‖Значок Shazam біля назви станції розпізнає пісню, якщо станція її не називає: плеєр слухає близько 12 секунд. Обкладинка й текст знаходяться, якщо увімкнено обкладинки й тексти для радіо.‖The Shazam icon next to the station's name recognises the song when the station does not name it: the player listens for about 12 seconds. The cover and lyrics are found when covers and lyrics for the radio are on.
 Песня не распознана‖Пісню не розпізнано‖Song not recognised
 Не удалось распознать: нет связи‖Не вдалося розпізнати: немає зв’язку‖Could not recognise: no connection
