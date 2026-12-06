@@ -147,6 +147,12 @@ extension Demo {
         settings.v.direct = true
         check("effects: direct output skips them", g.widthNow == nil && g.reverbNow == nil, "")
         settings.v.direct = false
+        settings.v.width = 100
+        settings.v.crossfeed = 2
+        check("crossfeed: on by itself", g.crossfeedNow == .medium && g.widthNow == 1, "\(g.crossfeedNow) \(String(describing: g.widthNow))")
+        settings.v.mono = true
+        check("crossfeed: not with mono", g.crossfeedNow == .off, "")
+        settings.v.mono = false
         settings.v.width = 200
         if let t = library.tracks.first {
             player.play(t.id, from: [t.id])
@@ -157,9 +163,10 @@ extension Demo {
             player.pause()
         }
         settings.v.width = 100
+        settings.v.crossfeed = 0
         settings.v.reverb = "off"
         settings.v.treble = 0
-        check("effects: off", g.widthNow == nil && g.reverbNow == nil && g.trebleNow == 0, "")
+        check("effects: off", g.widthNow == nil && g.reverbNow == nil && g.trebleNow == 0 && g.crossfeedNow == .off, "")
 
         check("artist photos: names in two alphabets", SongReading.sameName("Okean Elzy", "Океан Ельзи") && SongReading.sameName("Кино", "Kino")
               && !SongReading.sameName("Okean Elzy", "Ocean") && !SongReading.sameName("ABBA", "Abbey"), "")
