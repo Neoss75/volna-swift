@@ -382,6 +382,7 @@ struct RadioTitle: View {
                     .foregroundStyle(Theme.fg)
                     .lineLimit(compact ? 1 : 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                RecognizeButton(recognizer: live.recognizer)
                 Button { stations.toggleFavourite(station.id) } label: {
                     Image(systemName: fav ? "heart.fill" : "heart")
                         .font(.system(size: 22))
@@ -412,6 +413,30 @@ struct RadioTitle: View {
             .lineLimit(1)
             .padding(.top, 2)
         }
+    }
+}
+
+/// "What is this song?": Shazam listens to the station for a few seconds.
+private struct RecognizeButton: View {
+    @EnvironmentObject private var live: Radio
+    @EnvironmentObject private var settings: Settings
+    @ObservedObject var recognizer: SongRecognizer
+
+    var body: some View {
+        Button { recognizer.recognize(live) } label: {
+            Group {
+                if recognizer.state == .listening {
+                    ProgressView().tint(settings.accent)
+                } else {
+                    Image(systemName: "shazam.logo").font(.system(size: 22))
+                        .foregroundStyle(recognizer.state == .idle ? Theme.muted : Theme.danger)
+                }
+            }
+            .frame(width: 34, height: 28)
+        }
+        .buttonStyle(.plain)
+        .disabled(recognizer.state == .listening || live.playingNode == nil)
+        .accessibilityLabel(tr("Распознать песню"))
     }
 }
 

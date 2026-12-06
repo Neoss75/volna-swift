@@ -13,6 +13,12 @@ final class Radio: ObservableObject {
     @Published private(set) var title = ""
     /// Seconds of sound in store.
     @Published private(set) var stored: Double = 0
+    /// The song recognised by Shazam when the station itself does not say; forgotten with the next title from
+    /// the station, another station, or after `heardFor` seconds (the song is surely over by then).
+    @Published private(set) var heardSong: (artist: String, title: String, at: Date)?
+    static let heardFor = 360.0
+    /// "What is this song?", see `SongRecognizer`.
+    let recognizer = SongRecognizer()
 
     var onInfo: ((Double) -> Void)?
     var onFacts: ((StationFacts) -> Void)?
@@ -60,9 +66,19 @@ final class Radio: ObservableObject {
     }
 
     var artistAndSong: (artist: String, title: String)? {
+        if title.isEmpty, let h = heardSong, Date().timeIntervalSince(h.at) < Self.heardFor { return (h.artist, h.title) }
         guard !title.isEmpty else { return nil }
         guard let (a, t) = SongReading.splitDash(title) else { return ("", title) }
         return (a.trimmingCharacters(in: .whitespaces), t.trimmingCharacters(in: .whitespaces))
+    }
+
+    /// The deck's player while the station plays: what the recogniser listens to.
+    var playingNode: AVAudioNode? { state == .playing ? deck?.node : nil }
+
+    /// What Shazam recognised.
+    func heard(artist: String, title song: String) {
+        heardSong = (artist, song, Date())
+        onTitle?()
     }
 
     /// The engine must be running.
@@ -82,6 +98,8 @@ final class Radio: ObservableObject {
     }
 
     func stop() {
+        recognizer.cancel()
+        heardSong = nil
         retry?.cancel()
         retry = nil
         reader?.stop()
@@ -139,6 +157,7 @@ final class Radio: ObservableObject {
             let t = Self.entities(raw)
             guard t != title else { return }
             title = t
+            if !t.isEmpty { heardSong = nil }
             onTitle?()
         case .list(let text):
             hops += 1

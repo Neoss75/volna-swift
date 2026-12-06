@@ -103,8 +103,17 @@ enum Demo {
                 TestServer.stationName = "Волна FM"
                 TestServer.songTitle = "Северный Ветер - Над морем"
             }
+            // a station that does not say what is playing: Shazam (pretend) recognises the song
+            if args.contains("-shazam") {
+                TestServer.songTitle = ""
+                SongRecognizer.fake = ("Океан Ельзи", "Обійми")
+            }
             server = await makeServer()
             if let server, store { StoreDemo.radio(player, stations, settings, server) } else if let server { showRadio(player, stations, server) }
+            if args.contains("-shazam") {
+                try? await Task.sleep(for: .seconds(3))
+                player.live.recognizer.recognize(player.live)
+            }
         }
         if args.contains("-stationcheck") {
             stations.startCheck(stations.ordered)
