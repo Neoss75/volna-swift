@@ -5,13 +5,17 @@ import ShazamKit
 /// a Shazam signature (a fingerprint, not the sound itself) and sent to Apple. Only with a tap on the button.
 @MainActor
 final class SongRecognizer: ObservableObject {
-    enum State: Equatable { case idle, listening, notFound, failed }
+    enum State: Equatable { case idle, listening, notFound, failed, offline }
 
     @Published private(set) var state = State.idle
     private var job: Task<Void, Never>?
     private var listening: Listener?
+    /// The number of Shazam's error, shown to the user to tell what went wrong.
+    private var detail = ""
 
-    static let seconds = 12.0
+    /// How long the station is listened to, and how much of it goes into the signature: Shazam takes 3 to about 12 seconds.
+    static let seconds = 11.0
+    static let signatureSeconds = 9.0
 
     #if DEBUG
     /// Screenshots and the self-test: this answer instead of Apple's.
@@ -45,7 +49,10 @@ final class SongRecognizer: ObservableObject {
                 self.finish(.idle)
             case .noMatch:
                 self.finish(.notFound)
-            case .error:
+            case .error(let error, _):
+                let e = error as NSError
+                if e.domain == NSURLErrorDomain { return self.finish(.offline) }
+                self.detail = "\(e.code)"
                 self.finish(.failed)
             }
         }
@@ -65,7 +72,8 @@ final class SongRecognizer: ObservableObject {
         state = s
         switch s {
         case .notFound: toast(tr("Песня не распознана"))
-        case .failed: toast(tr("Не удалось распознать: нет связи"))
+        case .offline: toast(tr("Не удалось распознать: нет связи"))
+        case .failed: toast(tr("Shazam не ответил (ошибка {})", detail))
         default: break
         }
         // the message under the button goes away by itself
@@ -100,7 +108,7 @@ private final class Listener: @unchecked Sendable {
     private func add(_ b: AVAudioPCMBuffer) {
         lock.lock()
         defer { lock.unlock() }
-        guard collected < SongRecognizer.seconds + 3, b.frameLength > 0 else { return }
+        guard collected < SongRecognizer.signatureSeconds, b.frameLength > 0 else { return }
         if converter?.inputFormat != b.format { converter = AVAudioConverter(from: b.format, to: target) }
         guard let c = converter else { return }
         let capacity = AVAudioFrameCount(Double(b.frameLength) * target.sampleRate / b.format.sampleRate) + 256
