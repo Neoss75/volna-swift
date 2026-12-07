@@ -6,6 +6,7 @@ struct LyricsView: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var clock: PlaybackClock
+    @EnvironmentObject private var ui: UIState
     @State private var lyrics: Lyrics?
     @State private var lines: [LyricLine]?
     @State private var searching = false
@@ -38,6 +39,11 @@ struct LyricsView: View {
                                 Button(tr("Перевести"), systemImage: "translate") { translate() }
                             } else {
                                 Button(tr("Скрыть перевод"), systemImage: "translate") { translated = nil }
+                            }
+                            if let t = player.current {
+                                Button(tr("Поделиться карточкой"), systemImage: "square.and.arrow.up") {
+                                    ui.sharing = ShareRequest(track: t.id, quote: currentLine)
+                                }
                             }
                             Button(tr("Удалить текст"), systemImage: "trash", role: .destructive) { remove() }
                         }
@@ -154,6 +160,13 @@ struct LyricsView: View {
                             .padding(.vertical, 7)
                         }
                         .buttonStyle(.plain)
+                        .contextMenu {
+                            if !l.text.isEmpty, let t = player.current {
+                                Button(tr("Поделиться этой строкой"), systemImage: "square.and.arrow.up") {
+                                    ui.sharing = ShareRequest(track: t.id, quote: l.text)
+                                }
+                            }
+                        }
                         .id(l.id)
                     }
                 }
@@ -178,6 +191,12 @@ struct LyricsView: View {
         #if DEBUG
         if Self.fakeTranslation != nil, lyrics != nil { translate() }
         #endif
+    }
+
+    /// The line being sung now, for the card; the first line of plain lyrics.
+    private var currentLine: String? {
+        if let lines { return lines.last { $0.time <= clock.time + 0.2 && !$0.text.isEmpty }?.text ?? lines.first { !$0.text.isEmpty }?.text }
+        return lyrics.map(plainLines)?.first { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }?.text
     }
 
     private func plainLines(_ l: Lyrics) -> [LyricLine] {

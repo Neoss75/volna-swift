@@ -166,6 +166,9 @@ extension Demo {
         settings.v.crossfeed = 0
         settings.v.reverb = "off"
         settings.v.treble = 0
+        check("DR: the meter's formula", abs((Analysis.dynamicRange(rms: Array(repeating: 0.1, count: 10), peaks: Array(repeating: 1, count: 10)) ?? 0) - 20) < 0.01
+              && Analysis.dynamicRange(rms: [], peaks: []) == nil, "")
+        if let t = library.tracks.first(where: { $0.dr != nil }) { check("DR: measured with the loudness", (t.dr ?? 0) > 0, "\(t.title) DR\(t.dr ?? -1)") }
         check("effects: off", g.widthNow == nil && g.reverbNow == nil && g.trebleNow == 0 && g.crossfeedNow == .off, "")
 
         check("artist photos: names in two alphabets", SongReading.sameName("Okean Elzy", "Океан Ельзи") && SongReading.sameName("Кино", "Kino")

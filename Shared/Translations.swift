@@ -527,6 +527,15 @@ CarPlay: песни, плейлисты и радио на экране маши
 Распознать песню‖Розпізнати пісню‖Recognise the song
 Распознанные песни‖Розпізнані пісні‖Recognised songs
 Перевести‖Перекласти‖Translate
+Кроссфид для наушников (Обработка звука) подмешивает в каждое ухо немного другого канала, как от колонок в комнате: меньше устаёшь от старых записей.‖Кросфід для навушників (Обробка звуку) підмішує в кожне вухо трохи іншого каналу, як від колонок у кімнаті: менше втомлюєшся від старих записів.‖Headphone crossfeed (Sound processing) mixes a little of the other channel into each ear, as from speakers in a room: old recordings are less tiring.
+Поделиться карточкой‖Поділитися карткою‖Share as a card
+Поделиться этой строкой‖Поділитися цим рядком‖Share this line
+Поделиться‖Поділитися‖Share
+Карточка песни‖Картка пісні‖Song card
+Строка из текста песни‖Рядок із тексту пісні‖A line of the lyrics
+плеер для iPhone‖плеєр для iPhone‖player for iPhone
+Карточка песни для сторис и мессенджеров: «⋯» у песни → «Поделиться карточкой», или долгое нажатие на строку текста. Картинка рисуется на телефоне.‖Картка пісні для сторіс і месенджерів: «⋯» біля пісні → «Поділитися карткою», або довге натискання на рядок тексту. Картинка малюється на телефоні.‖A song card for stories and messengers: “⋯” by the song → “Share as a card”, or a long press on a line of the lyrics. The picture is drawn on the phone.
+DR — разброс громкости в песне, как у TT DR Meter: чем больше число, тем живее звук. Показывается под названием песни и у альбома, считается вместе с громкостью.‖DR — розкид гучності в пісні, як у TT DR Meter: що більше число, то живіший звук. Показується під назвою пісні та в альбомі, рахується разом із гучністю.‖DR is the dynamic range of a song, as the TT DR Meter gives it: the bigger, the livelier the sound. Shown under the song's title and for albums, measured with the loudness.
 Скрыть перевод‖Сховати переклад‖Hide the translation
 Перевожу…‖Перекладаю…‖Translating…
 Текст уже на языке приложения‖Текст уже мовою застосунку‖The lyrics are already in the app's language

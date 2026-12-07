@@ -47,6 +47,8 @@
 	<false/>
 	<key>NSAlarmKitUsageDescription</key>
 	<string>Волна ставит будильник, который будит вас музыкой.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Волна сохраняет в «Фото» карточку песни, которой вы делитесь.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Волна принимает музыку с компьютера в той же сети Wi-Fi.</string>
 	<key>UIFileSharingEnabled</key>

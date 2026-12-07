@@ -412,6 +412,7 @@ struct TitleBlock: View {
     private func placeLine(_ t: Track) -> String {
         var p: [String] = []
         if player.qi >= 0 { p.append(tr("{} из {}", "\(player.qi + 1)", "\(player.queue.count)")) }
+        if let dr = t.dr, dr > 0 { p.append("DR\(dr)") }
         if settings.v.effectiveNormalize, let g = settings.v.gain(t), g != 0 { p.append(tr("выравн. ") + formatDb(g)) }
         return p.joined(separator: " · ")
     }
@@ -937,6 +938,9 @@ struct Dialogs: ViewModifier {
             }
             .sheet(isPresented: Binding(get: { active && ui.catalog }, set: { if !$0 { ui.catalog = false } })) {
                 CatalogView().presentationDetents([.large])
+            }
+            .sheet(item: Binding(get: { active ? ui.sharing : nil }, set: { if $0 == nil { ui.sharing = nil } })) { r in
+                ShareCardSheet(request: r)
             }
     }
 

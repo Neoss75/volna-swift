@@ -49,6 +49,8 @@ struct Track: Identifiable, Codable, Equatable {
     /// Where the sound begins and ends, in seconds from the start of the song; the rest is silence.
     var soundStart: Double?
     var soundEnd: Double?
+    /// The dynamic range (DR) from the same measuring; 0 = could not be told.
+    var dr: Int?
     /// lrclib.net was asked about this song by itself already.
     var lyricsTried: Bool?
 
@@ -108,6 +110,9 @@ struct Track: Identifiable, Codable, Equatable {
         let k = bitrateText.replacingOccurrences(of: tr(" кбит/с"), with: "").replacingOccurrences(of: "≈ ", with: "≈")
         return k.isEmpty ? kind : kind + " " + k
     }
+
+    /// Songs measured before the dynamic range was counted are measured once more.
+    var needsMeasuring: Bool { wave == nil || gainDb == nil || soundEnd == nil || dr == nil }
 
     var formatLine: String {
         var p = [kind]

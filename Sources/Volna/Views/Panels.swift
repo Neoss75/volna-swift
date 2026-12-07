@@ -207,6 +207,7 @@ struct TrackActions: View {
             Button(tr("Убрать найденную обложку"), systemImage: "xmark.circle") { library.dropCover(track.id) }
         }
         Button(tr("Изменить теги и обложку…"), systemImage: "pencil") { ui.editing = track.id }
+        Button(tr("Поделиться карточкой"), systemImage: "square.and.arrow.up") { ui.sharing = ShareRequest(track: track.id) }
         Divider()
         Button(tr("Удалить из плеера"), systemImage: "trash", role: .destructive) { library.remove([track.id]) }
     }

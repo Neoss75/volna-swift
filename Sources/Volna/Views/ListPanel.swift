@@ -348,6 +348,13 @@ struct ListPanel: View {
         .buttonStyle(.glass)
     }
 
+    /// The album's DR: the average of its songs, as the TT meter gives it; only when every song is measured.
+    static func albumDR(_ list: [Track]) -> String {
+        let d = list.compactMap(\.dr).filter { $0 > 0 }
+        guard !d.isEmpty, d.count == list.count else { return "" }
+        return " · DR\(Int((Double(d.reduce(0, +)) / Double(d.count)).rounded()))"
+    }
+
     private func header(_ list: [Track]) -> some View {
         let title: String, subtitle: String
         switch ui.collection {
@@ -379,7 +386,7 @@ struct ListPanel: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title).font(.display(17, .semibold)).foregroundStyle(Theme.fg).lineLimit(2)
                     if !subtitle.isEmpty { Text(subtitle).font(.system(size: 14)).foregroundStyle(Theme.muted).lineLimit(1) }
-                    Text(plural(list.count, tr("песня"), tr("песни"), tr("песен")) + " · " + formatSpan(total)).font(.mono(11)).foregroundStyle(Theme.muted)
+                    Text(plural(list.count, tr("песня"), tr("песни"), tr("песен")) + " · " + formatSpan(total) + Self.albumDR(list)).font(.mono(11)).foregroundStyle(Theme.muted)
                     HStack(spacing: 8) {
                         Button { if let f = ids.first { player.play(f, from: ids) } } label: { Image(systemName: "play.fill").foregroundStyle(Theme.accentInk) }
                             .buttonStyle(.glassProminent)

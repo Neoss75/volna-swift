@@ -9,6 +9,18 @@ enum Analysis {
         /// Seconds from the start of the song to the first sound and to the end of the last one.
         var soundStart: Double = 0
         var soundEnd: Double = 0
+        /// The dynamic range, DR1…DR20 like the TT DR Meter; 0 when the song is too short to tell.
+        var dr: Int = 0
+    }
+
+    /// The DR of the blocks of one channel: the second-highest peak against the loudness of the loudest fifth.
+    static func dynamicRange(rms: [Double], peaks: [Double]) -> Double? {
+        guard !rms.isEmpty, rms.count == peaks.count else { return nil }
+        let loud = rms.sorted(by: >).prefix(max(1, rms.count / 5))
+        let r = (loud.reduce(0) { $0 + $1 * $1 } / Double(loud.count)).squareRoot()
+        let p = peaks.sorted(by: >), peak = p.count > 1 ? p[1] : p[0]
+        guard r > 1e-6, peak > 0 else { return nil }
+        return 20 * log10(peak / r)
     }
 
     /// Quieter than −50 dB counts as silence.
@@ -33,6 +45,10 @@ enum Analysis {
         var blockSum = 0.0, blockCount = 0, inBlock = 0
         var pos = 0
         var firstLoud: Int?, lastLoud = 0
+        // the dynamic range: blocks of 3 seconds, per channel
+        let drBlock = max(2, Int(format.sampleRate * 3))
+        var drSum = [Double](repeating: 0, count: channels), drPeak = [Float](repeating: 0, count: channels), drIn = 0
+        var drRms = [[Double]](repeating: [], count: channels), drPeaks = [[Double]](repeating: [], count: channels)
 
         while pos < total {
             if Task.isCancelled { return nil }
@@ -43,6 +59,28 @@ enum Analysis {
                 var m: Float = 0
                 vDSP_maxmgv(data[c], 1, &m, vDSP_Length(n))
                 peak = max(peak, m)
+            }
+            var d = 0
+            while d < n {
+                let len = min(n - d, drBlock - drIn)
+                for c in 0..<channels {
+                    var e: Float = 0, m: Float = 0
+                    vDSP_svesq(data[c] + d, 1, &e, vDSP_Length(len))
+                    vDSP_maxmgv(data[c] + d, 1, &m, vDSP_Length(len))
+                    drSum[c] += Double(e)
+                    drPeak[c] = max(drPeak[c], m)
+                }
+                drIn += len
+                d += len
+                if drIn >= drBlock {
+                    for c in 0..<channels {
+                        drRms[c].append((2 * drSum[c] / Double(drIn)).squareRoot())
+                        drPeaks[c].append(Double(drPeak[c]))
+                        drSum[c] = 0
+                        drPeak[c] = 0
+                    }
+                    drIn = 0
+                }
             }
             // where the sound is: windows of 1024 samples
             var w = 0
@@ -96,7 +134,10 @@ enum Analysis {
             gain = (min(8, max(-12, gain)) * 10).rounded() / 10
         }
         let rate = format.sampleRate
-        return Result(gainDb: gain, wave: wave, soundStart: Double(firstLoud ?? 0) / rate, soundEnd: Double(firstLoud == nil ? pos : lastLoud) / rate)
+        // a song shorter than 3 seconds gives no block; the last, shorter block is left out, as the TT meter does
+        let ranges = (0..<channels).compactMap { dynamicRange(rms: drRms[$0], peaks: drPeaks[$0]) }
+        let dr = ranges.isEmpty ? 0 : max(1, min(30, Int((ranges.reduce(0, +) / Double(ranges.count)).rounded())))
+        return Result(gainDb: gain, wave: wave, soundStart: Double(firstLoud ?? 0) / rate, soundEnd: Double(firstLoud == nil ? pos : lastLoud) / rate, dr: dr)
     }
 }
 
@@ -113,7 +154,7 @@ final class Analyzer: ObservableObject {
     init(library: Library) { self.library = library }
 
     func request(_ t: Track, first: Bool) {
-        guard t.wave == nil || t.gainDb == nil || t.soundEnd == nil, t.bad != true else { return }
+        guard t.needsMeasuring, t.bad != true else { return }
         if let i = queue.firstIndex(of: t.id) {
             guard first else { return }
             queue.remove(at: i)
@@ -128,7 +169,7 @@ final class Analyzer: ObservableObject {
         running = true
         while !queue.isEmpty {
             let id = queue.removeFirst()
-            if let t = library.track(id), t.wave == nil || t.gainDb == nil || t.soundEnd == nil {
+            if let t = library.track(id), t.needsMeasuring {
                 var result: Analysis.Result?
                 if let access = library.open(t) {
                     result = await Task.detached(priority: .userInitiated) { Analysis.run((try? OggFile.playable(access.url, id: t.id)) ?? access.url, from: t.cueStart, to: t.cueEnd) }.value
@@ -138,6 +179,7 @@ final class Analyzer: ObservableObject {
                     $0.gainDb = result?.gainDb ?? 0
                     $0.soundStart = result?.soundStart ?? 0
                     $0.soundEnd = result.map(\.soundEnd) ?? $0.duration
+                    $0.dr = result?.dr ?? 0
                 }
                 onDone?(id)
             }

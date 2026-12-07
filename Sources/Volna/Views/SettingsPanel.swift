@@ -375,7 +375,7 @@ private struct LoudnessPage: View {
     }
 
     private func measureAll() {
-        let l = library.tracks.filter { ($0.gainDb == nil || $0.wave == nil) && $0.bad != true }
+        let l = library.tracks.filter { $0.needsMeasuring && $0.bad != true }
         if l.isEmpty {
             toast(tr("Вся библиотека уже измерена"))
             return

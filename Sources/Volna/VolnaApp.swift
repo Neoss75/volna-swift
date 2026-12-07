@@ -27,6 +27,8 @@ final class UIState: ObservableObject {
     @Published var catalog = false
     /// The songs recognised on the radio, see `HeardView`.
     @Published var heard = false
+    /// The card of a song to share, see `ShareCardSheet`.
+    @Published var sharing: ShareRequest?
     @Published var listTab = ListTab.songs
     @Published var collection = SongCollection.all
     /// The full-screen visualisation is shown.
