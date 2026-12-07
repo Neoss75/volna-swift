@@ -15,8 +15,10 @@ struct PanelView: View {
             } else {
                 VStack(spacing: 0) {
                     HStack(alignment: .center, spacing: 10) {
+                        // one word must not break in two when the count is long: it gets a little smaller instead
                         Text(title).font(.display(18, .semibold)).foregroundStyle(Theme.fg)
-                        if panel == .radio { Text("\(stations.all.count)").font(.mono(12)).foregroundStyle(Theme.muted) }
+                            .lineLimit(panel == .radio ? 1 : 2).minimumScaleFactor(0.7)
+                        if panel == .radio { Text("\(stations.all.count)").font(.mono(12)).foregroundStyle(Theme.muted).fixedSize() }
                         if panel == .list { Text("\(library.tracks.count)").font(.mono(12)).foregroundStyle(Theme.muted) }
                         Spacer()
                         if panel == .radio {
