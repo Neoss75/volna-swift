@@ -47,6 +47,9 @@ enum Demo {
         settings.v.alarmOn = args.contains("-alarm")
         if args.contains("-alarm") { settings.v.alarmSong = library.tracks.first?.id.uuidString ?? "" }
         settings.v.lyricsOn = args.contains("-lyrics")
+        if args.contains("-translate") {
+            LyricsView.fakeTranslation = ["The first line", "The second line of the lyrics", "The third line", "The fourth"]
+        }
         if args.contains("-waiting") {
             _ = library.restore(favourites: [], playlists: [], songs: [
                 BackupSong(id: UUID(), file: "Тартак - Понад хмарами.flac", duration: 215, title: "Понад хмарами", artist: "Тартак", album: ""),

@@ -526,6 +526,12 @@ CarPlay: песни, плейлисты и радио на экране маши
 Логотипы‖Логотипи‖Logos
 Распознать песню‖Розпізнати пісню‖Recognise the song
 Распознанные песни‖Розпізнані пісні‖Recognised songs
+Перевести‖Перекласти‖Translate
+Скрыть перевод‖Сховати переклад‖Hide the translation
+Перевожу…‖Перекладаю…‖Translating…
+Текст уже на языке приложения‖Текст уже мовою застосунку‖The lyrics are already in the app's language
+Не удалось перевести текст‖Не вдалося перекласти текст‖Could not translate the lyrics
+Текст песни можно перевести на язык приложения: «…» → «Перевести». Переводит сам iPhone, без интернета, после скачивания языка.‖Текст пісні можна перекласти мовою застосунку: «…» → «Перекласти». Перекладає сам iPhone, без інтернету, після завантаження мови.‖The lyrics can be translated into the app's language: “…” → “Translate”. The iPhone translates by itself, offline, once the language is downloaded.
 Радио: список распознанных песен — значок Shazam вверху панели радио. Видно станцию и время, нажатие открывает песню в Apple Music или Shazam.‖Радіо: список розпізнаних пісень — значок Shazam угорі панелі радіо. Видно станцію й час, натискання відкриває пісню в Apple Music або Shazam.‖Radio: a list of recognised songs — the Shazam icon at the top of the radio panel. It shows the station and the time; a tap opens the song in Apple Music or Shazam.
 Очистить список‖Очистити список‖Clear the list
 Очистить список распознанных песен?‖Очистити список розпізнаних пісень?‖Clear the list of recognised songs?

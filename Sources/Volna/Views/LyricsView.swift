@@ -1,4 +1,5 @@
 import SwiftUI
+import Translation
 
 /// Lyrics in place of the cover. Synchronised lines follow the song; a tap on a line jumps there.
 struct LyricsView: View {
@@ -10,6 +11,15 @@ struct LyricsView: View {
     @State private var searching = false
     @State private var editing = false
     @State private var touched = Date.distantPast
+    /// The translation of each line by its number, made on the phone by iOS; nil = not shown.
+    @State private var translated: [Int: String]?
+    @State private var translating: TranslationSession.Configuration?
+    @State private var busy = false
+
+    #if DEBUG
+    /// Screenshots: these lines instead of iOS's translation, shown at once.
+    static var fakeTranslation: [String]?
+    #endif
 
     var body: some View {
         VStack(spacing: 0) {
@@ -24,6 +34,11 @@ struct LyricsView: View {
                         Button(tr("Найти в интернете"), systemImage: "magnifyingglass") { find() }
                         Button(lyrics == nil ? tr("Вставить текст") : tr("Изменить текст"), systemImage: "pencil") { editing = true }
                         if lyrics != nil {
+                            if translated == nil {
+                                Button(tr("Перевести"), systemImage: "translate") { translate() }
+                            } else {
+                                Button(tr("Скрыть перевод"), systemImage: "translate") { translated = nil }
+                            }
                             Button(tr("Удалить текст"), systemImage: "trash", role: .destructive) { remove() }
                         }
                     } label: {
@@ -47,6 +62,10 @@ struct LyricsView: View {
         .onReceive(NotificationCenter.default.publisher(for: .lyricsChanged)) { n in
             if (n.object as? UUID) == player.current?.id { reload() }
         }
+        .translationTask(translating) { session in await run(session) }
+        .overlay(alignment: .top) {
+            if busy { ProgressView(tr("Перевожу…")).padding(10).glassEffect(.regular, in: .capsule).padding(.top, 44) }
+        }
         .sheet(isPresented: $editing, onDismiss: reload) {
             if let t = player.current { LyricsEditor(id: t.id, text: lyrics?.text ?? "") }
         }
@@ -59,12 +78,26 @@ struct LyricsView: View {
             synced(lines)
         } else if let lyrics {
             ScrollView {
-                Text(LyricsParser.plain(lyrics.text))
-                    .font(.system(size: 16))
-                    .lineSpacing(6)
-                    .foregroundStyle(Theme.fg)
+                if let translated {
+                    // line by line, the translation under each
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(plainLines(lyrics)) { l in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(l.text).font(.system(size: 16)).foregroundStyle(Theme.fg)
+                                if let t = translated[l.id] { Text(t).font(.system(size: 14)).foregroundStyle(settings.accent) }
+                            }
+                        }
+                    }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(16)
+                } else {
+                    Text(LyricsParser.plain(lyrics.text))
+                        .font(.system(size: 16))
+                        .lineSpacing(6)
+                        .foregroundStyle(Theme.fg)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(16)
+                }
             }
         } else if searching {
             Spacer()
@@ -106,14 +139,19 @@ struct LyricsView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(lines) { l in
                         Button { player.seek(to: max(0, l.time)) } label: {
-                            Text(l.text.isEmpty ? "♪" : l.text)
-                                .font(.display(l.text.isEmpty ? 14 : 19, .semibold))
-                                .foregroundStyle(l.id == now ? Theme.fg : Theme.muted)
-                                .opacity(l.id == now ? 1 : 0.5)
-                                .scaleEffect(l.id == now ? 1.03 : 1, anchor: .leading)
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.vertical, 7)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(l.text.isEmpty ? "♪" : l.text)
+                                    .font(.display(l.text.isEmpty ? 14 : 19, .semibold))
+                                    .foregroundStyle(l.id == now ? Theme.fg : Theme.muted)
+                                if let t = translated?[l.id] {
+                                    Text(t).font(.system(size: 15)).foregroundStyle(l.id == now ? settings.accent : Theme.muted)
+                                }
+                            }
+                            .opacity(l.id == now ? 1 : 0.5)
+                            .scaleEffect(l.id == now ? 1.03 : 1, anchor: .leading)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 7)
                         }
                         .buttonStyle(.plain)
                         .id(l.id)
@@ -135,6 +173,54 @@ struct LyricsView: View {
     private func reload() {
         lyrics = player.current.flatMap { LyricsStore.load($0.id) }
         lines = lyrics.flatMap { LyricsParser.lines($0.text) }
+        translated = nil
+        translating = nil
+        #if DEBUG
+        if Self.fakeTranslation != nil, lyrics != nil { translate() }
+        #endif
+    }
+
+    private func plainLines(_ l: Lyrics) -> [LyricLine] {
+        LyricsParser.plain(l.text).components(separatedBy: "\n").enumerated().map { LyricLine(id: $0.offset, time: 0, text: $0.element) }
+    }
+
+    /// The lines as they are shown: synchronised or plain.
+    private var shownLines: [LyricLine] { lines ?? lyrics.map(plainLines) ?? [] }
+
+    /// Into the language of the app, on the phone: iOS may first offer to download the language.
+    private func translate() {
+        #if DEBUG
+        if let fake = Self.fakeTranslation {
+            let text = shownLines.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
+            translated = Dictionary(uniqueKeysWithValues: zip(text.map(\.id), fake))
+            return
+        }
+        #endif
+        let target = Locale.Language(identifier: Lang.current.rawValue)
+        if translating == nil {
+            translating = TranslationSession.Configuration(source: nil, target: target)
+        } else {
+            translating?.invalidate()
+        }
+    }
+
+    private func run(_ session: TranslationSession) async {
+        let text = shownLines.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
+        guard !text.isEmpty else { return }
+        busy = true
+        defer { busy = false }
+        do {
+            let requests = text.map { TranslationSession.Request(sourceText: $0.text, clientIdentifier: String($0.id)) }
+            let answers = try await session.translations(from: requests)
+            var out: [Int: String] = [:]
+            for a in answers {
+                guard let id = a.clientIdentifier.flatMap(Int.init), a.targetText != a.sourceText else { continue }
+                out[id] = a.targetText
+            }
+            if out.isEmpty { toast(tr("Текст уже на языке приложения")) } else { translated = out }
+        } catch {
+            toast(tr("Не удалось перевести текст"))
+        }
     }
 
     private func find() {

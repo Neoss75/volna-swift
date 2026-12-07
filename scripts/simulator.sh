@@ -83,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='05n-crossfeed'
+ONLY='05n-crossfeed|07b-lyrics'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 shot() { # shot <name> <arguments…>
@@ -147,6 +147,7 @@ shot 05m-loudness -panel fx -page loudness
 shot 05l-help-en -lang en -panel fx -page help
 shot 06-stats -panel stats
 shot 07-lyrics -lyrics
+shot 07b-lyrics-translated -lyrics -translate -lang en
 shot 08-ring -viz ring
 shot 09-vu -viz vu
 shot 10a-glass -buttons glass -theme light
