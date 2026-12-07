@@ -22,11 +22,13 @@ final class SongRecognizer: ObservableObject {
     static var fake: (artist: String, title: String)?
     #endif
 
-    func recognize(_ radio: Radio) {
+    /// `station`: its name, for the list of recognised songs.
+    func recognize(_ radio: Radio, station: String? = nil) {
         guard state != .listening else { return }
         #if DEBUG
         if let f = Self.fake {
             radio.heard(artist: f.artist, title: f.title)
+            HeardSongs.shared.add(HeardSong(artist: f.artist, title: f.title, station: station))
             state = .idle
             return
         }
@@ -46,6 +48,8 @@ final class SongRecognizer: ObservableObject {
             case .match(let m):
                 guard let item = m.mediaItems.first, let title = item.title, !title.isEmpty else { return self.finish(.notFound) }
                 radio.heard(artist: item.artist ?? "", title: title)
+                HeardSongs.shared.add(HeardSong(artist: item.artist ?? "", title: title, station: station,
+                                                appleMusic: item.appleMusicURL?.absoluteString, shazam: item.webURL?.absoluteString))
                 self.finish(.idle)
             case .noMatch:
                 self.finish(.notFound)
@@ -133,5 +137,85 @@ private final class Listener: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         return collected >= 3 ? generator.signature() : nil
+    }
+}
+
+/// One song Shazam recognised on the radio.
+struct HeardSong: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var artist: String
+    var title: String
+    /// The station it played on.
+    var station: String?
+    var date = Date()
+    /// The song in Apple Music, or its page on shazam.com.
+    var appleMusic: String?
+    var shazam: String?
+
+    /// Where a tap takes: Apple Music, Shazam, or a search in Apple Music.
+    var link: URL? {
+        if let s = appleMusic ?? shazam, let u = URL(string: s) { return u }
+        var c = URLComponents(string: "https://music.apple.com/search")
+        c?.queryItems = [URLQueryItem(name: "term", value: [artist, title].filter { !$0.isEmpty }.joined(separator: " "))]
+        return c?.url
+    }
+}
+
+/// The songs recognised on the radio, newest first, kept on the phone.
+@MainActor
+final class HeardSongs: ObservableObject {
+    static let shared = HeardSongs()
+    static let limit = 500
+
+    @Published private(set) var all: [HeardSong] = []
+    private let file: URL
+
+    init() {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        file = dir.appendingPathComponent("heard.json")
+        if let data = try? Data(contentsOf: file), let list = try? Self.decoder.decode([HeardSong].self, from: data) { all = list }
+    }
+
+    private static let decoder: JSONDecoder = {
+        let d = JSONDecoder()
+        d.dateDecodingStrategy = .iso8601
+        return d
+    }()
+
+    /// The same song again within an hour is not added twice: tapped twice, or the station repeats it.
+    func add(_ s: HeardSong) {
+        if let last = all.first(where: { SongReading.normal($0.artist) == SongReading.normal(s.artist) && SongReading.normal($0.title) == SongReading.normal(s.title) }),
+           s.date.timeIntervalSince(last.date) < 3600 { return }
+        all.insert(s, at: 0)
+        if all.count > Self.limit { all.removeLast(all.count - Self.limit) }
+        save()
+    }
+
+    func remove(_ ids: Set<UUID>) {
+        all.removeAll { ids.contains($0.id) }
+        save()
+    }
+
+    func clear() {
+        all = []
+        save()
+    }
+
+    /// From a backup: the songs not here yet are added, the newest first.
+    func merge(_ list: [HeardSong]) {
+        let have = Set(all.map(\.id))
+        all = (all + list.filter { !have.contains($0.id) }).sorted { $0.date > $1.date }
+        if all.count > Self.limit { all.removeLast(all.count - Self.limit) }
+        save()
+    }
+
+    private func save() {
+        let list = all, file = file
+        DispatchQueue.global(qos: .utility).async {
+            let e = JSONEncoder()
+            e.dateEncodingStrategy = .iso8601
+            if let data = try? e.encode(list) { try? data.write(to: file, options: .atomic) }
+        }
     }
 }

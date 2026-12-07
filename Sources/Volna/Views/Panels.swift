@@ -20,6 +20,7 @@ struct PanelView: View {
                         if panel == .list { Text("\(library.tracks.count)").font(.mono(12)).foregroundStyle(Theme.muted) }
                         Spacer()
                         if panel == .radio {
+                            addButton(tr("Распознанные песни"), "shazam.logo") { ui.heard = true }
                             addButton(tr("Каталог станций"), "globe") { ui.catalog = true }
                             addButton(tr("Добавить по ссылке"), "link") { ui.stationSheet = StationSheet() }
                             addButton(tr("Добавить список станций"), "plus") { ui.add(.stations) }
@@ -62,6 +63,7 @@ struct PanelView: View {
         .preferredColorScheme(settings.colorScheme)
         .tint(settings.accent)
         .modifier(Dialogs(active: true))
+        .sheet(isPresented: Binding(get: { panel == .radio && ui.heard }, set: { if !$0 { ui.heard = false } })) { HeardView() }
     }
 
     private func addButton(_ label: String, _ icon: String, _ action: @escaping () -> Void) -> some View {

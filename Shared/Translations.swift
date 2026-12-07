@@ -525,6 +525,13 @@ CarPlay: песни, плейлисты и радио на экране маши
 Найти логотип получше‖Знайти кращий логотип‖Find a better logo
 Логотипы‖Логотипи‖Logos
 Распознать песню‖Розпізнати пісню‖Recognise the song
+Распознанные песни‖Розпізнані пісні‖Recognised songs
+Очистить список‖Очистити список‖Clear the list
+Очистить список распознанных песен?‖Очистити список розпізнаних пісень?‖Clear the list of recognised songs?
+Скопировать название‖Скопіювати назву‖Copy the title
+Здесь появятся песни, которые вы распознали на радио значком Shazam рядом с названием станции.‖Тут з’являться пісні, які ви розпізнали на радіо значком Shazam біля назви станції.‖Songs you recognise on the radio with the Shazam icon next to the station's name will show up here.
+Нажатие открывает песню в Apple Music или Shazam. Смахните влево, чтобы удалить.‖Натискання відкриває пісню в Apple Music або Shazam. Змахніть ліворуч, щоб видалити.‖A tap opens the song in Apple Music or Shazam. Swipe left to delete.
+Распознанные песни собираются в список: значок Shazam вверху панели радио. Нажатие открывает песню в Apple Music или Shazam.‖Розпізнані пісні збираються в список: значок Shazam угорі панелі радіо. Натискання відкриває пісню в Apple Music або Shazam.‖Recognised songs are collected in a list: the Shazam icon at the top of the radio panel. A tap opens the song in Apple Music or Shazam.
 Радио: значок Shazam рядом с названием станции распознаёт песню, если станция её не называет. Плеер слушает около 12 секунд, а потом находит обложку и текст.‖Радіо: значок Shazam біля назви станції розпізнає пісню, якщо станція її не називає. Плеєр слухає близько 12 секунд, а потім знаходить обкладинку й текст.‖Radio: the Shazam icon next to the station's name recognises the song when the station does not name it. The player listens for about 12 seconds, then finds the cover and lyrics.
 Значок Shazam рядом с названием станции распознаёт песню, если станция её не называет: плеер слушает около 12 секунд. Обложка и текст находятся, если включены обложки и тексты для радио.‖Значок Shazam біля назви станції розпізнає пісню, якщо станція її не називає: плеєр слухає близько 12 секунд. Обкладинка й текст знаходяться, якщо увімкнено обкладинки й тексти для радіо.‖The Shazam icon next to the station's name recognises the song when the station does not name it: the player listens for about 12 seconds. The cover and lyrics are found when covers and lyrics for the radio are on.
 Песня не распознана‖Пісню не розпізнано‖Song not recognised

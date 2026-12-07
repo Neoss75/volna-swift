@@ -25,6 +25,8 @@ final class UIState: ObservableObject {
     @Published var stationSheet: StationSheet?
     /// The catalog of stations by country and genre.
     @Published var catalog = false
+    /// The songs recognised on the radio, see `HeardView`.
+    @Published var heard = false
     @Published var listTab = ListTab.songs
     @Published var collection = SongCollection.all
     /// The full-screen visualisation is shown.

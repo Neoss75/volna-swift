@@ -382,7 +382,7 @@ struct RadioTitle: View {
                     .foregroundStyle(Theme.fg)
                     .lineLimit(compact ? 1 : 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                RecognizeButton(recognizer: live.recognizer)
+                RecognizeButton(recognizer: live.recognizer, station: station.name)
                 Button { stations.toggleFavourite(station.id) } label: {
                     Image(systemName: fav ? "heart.fill" : "heart")
                         .font(.system(size: 22))
@@ -421,9 +421,10 @@ private struct RecognizeButton: View {
     @EnvironmentObject private var live: Radio
     @EnvironmentObject private var settings: Settings
     @ObservedObject var recognizer: SongRecognizer
+    let station: String
 
     var body: some View {
-        Button { recognizer.recognize(live) } label: {
+        Button { recognizer.recognize(live, station: station) } label: {
             Group {
                 if recognizer.state == .listening {
                     ProgressView().tint(settings.accent)

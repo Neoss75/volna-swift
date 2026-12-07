@@ -34,6 +34,8 @@ struct Backup: Codable {
     var favourites: [UUID]?
     var playlists: [Playlist]?
     var songs: [BackupSong]?
+    /// Songs Shazam recognised on the radio.
+    var heard: [HeardSong]?
 
     init(app: String? = nil, settings: Data? = nil, stations: [Station]? = nil, headphones: Headphones.Saved? = nil, stats: Stats.Data? = nil,
          favourites: [UUID]? = nil, playlists: [Playlist]? = nil, songs: [BackupSong]? = nil) {
@@ -61,6 +63,7 @@ struct Backup: Codable {
         favourites = try? c.decodeIfPresent([UUID].self, forKey: .favourites)
         playlists = try? c.decodeIfPresent([Playlist].self, forKey: .playlists)
         songs = try? c.decodeIfPresent([BackupSong].self, forKey: .songs)
+        heard = try? c.decodeIfPresent([HeardSong].self, forKey: .heard)
     }
 }
 
@@ -83,8 +86,10 @@ enum BackupFile {
         }
         // songs still waiting for their files stay in the next backup too
         let songs = here + library.waiting.filter { w in !here.contains { $0.id == w.id } }
-        return Backup(app: AppInfo.version, settings: settings.exported, stations: stations.all, headphones: headphones.data, stats: stats.data,
-                      favourites: Array(library.favourites), playlists: library.playlists, songs: songs)
+        var b = Backup(app: AppInfo.version, settings: settings.exported, stations: stations.all, headphones: headphones.data, stats: stats.data,
+                       favourites: Array(library.favourites), playlists: library.playlists, songs: songs)
+        b.heard = HeardSongs.shared.all
+        return b
     }
 
     /// The file goes to a temporary folder; the system window then moves it where the user wants.
@@ -116,13 +121,14 @@ enum BackupFile {
         return b
     }
 
-    /// Settings, stations, headphone profiles and statistics are replaced; favourites and playlists are added.
+    /// Settings, stations, headphone profiles and statistics are replaced; favourites, playlists and recognised songs are added.
     @discardableResult
     static func restore(_ b: Backup, library: Library, settings: Settings, stations: Stations, headphones: Headphones, stats: Stats) -> Restored {
         if let s = b.settings { settings.restore(s) }
         if let s = b.stations { stations.replace(s) }
         if let h = b.headphones { headphones.replace(h) }
         if let s = b.stats { stats.replace(s) }
+        if let h = b.heard { HeardSongs.shared.merge(h) }
         let songs = b.songs ?? []
         let found = library.restore(favourites: b.favourites ?? [], playlists: b.playlists ?? [], songs: songs)
         return Restored(found: found, total: songs.count)

@@ -152,6 +152,15 @@ enum Demo {
         try? await Task.sleep(for: .seconds(1))
         if let p = value("-panel").flatMap(Panel.init(rawValue:)) { ui.panel = p }
         if args.contains("-saver") { ui.saver = true }
+        if args.contains("-heard") {
+            // a few recognised songs for the screenshot; without the radio the list is empty
+            HeardSongs.shared.clear()
+            if args.contains("-radio") { for (a, t, s, h) in [("Океан Ельзи", "Обійми", "Хіт FM", 2.0), ("The Kolors", "ITALODISCO", "Радіо Relax", 26.0), ("Скрябін", "Старі фотографії", "Наше Радіо", 50.0)].reversed() {
+                HeardSongs.shared.add(HeardSong(artist: a, title: t, station: s, date: Date().addingTimeInterval(-h * 3600)))
+            } }
+            try? await Task.sleep(for: .seconds(1))
+            ui.heard = true
+        }
         if let page = value("-page").flatMap(SettingsPage.init(rawValue:)) { ui.settingsPath = [page] }
         if args.contains("-edittags") { ui.editing = library.tracks.first?.id }
     }
@@ -645,6 +654,11 @@ extension Demo {
         let oldTitle = t[3].title, oldArtist = t[3].artist, oldAlbum = t[3].album
         library.edit(t[3].id, title: "Исправлено", artist: oldArtist, album: oldAlbum)
         settings.v.semitones = 2
+        let heardBefore = HeardSongs.shared.all
+        HeardSongs.shared.clear()
+        HeardSongs.shared.add(HeardSong(artist: "Океан Ельзи", title: "Обійми", station: "Тест FM"))
+        HeardSongs.shared.add(HeardSong(artist: "ОКЕАН ЕЛЬЗИ", title: "обійми", station: "Тест FM"))
+        check("heard: the same song once an hour", HeardSongs.shared.all.count == 1, "\(HeardSongs.shared.all.count)")
         let made = BackupFile.make(library: library, settings: settings, stations: stations, headphones: headphones, stats: stats)
         var b: Backup
         do {
@@ -661,6 +675,7 @@ extension Demo {
         b.favourites = b.favourites?.map { map[$0] ?? $0 }
         b.playlists = b.playlists?.map { var p = $0; p.keys = p.keys.map { map[$0] ?? $0 }; return p }
         LyricsStore.delete(t[0].id)
+        HeardSongs.shared.clear()
         library.toggleFavourite(t[1].id)
         library.deletePlaylist(list.id)
         library.edit(t[3].id, title: oldTitle, artist: oldArtist, album: oldAlbum)
@@ -672,6 +687,9 @@ extension Demo {
         check("backup: favourite", library.isFavourite(t[1].id) && !library.favourites.contains { map.values.contains($0) }, "")
         check("backup: playlist", library.playlists.first { $0.id == list.id }?.keys == [t[2].id, t[0].id], "")
         check("backup: lyrics", LyricsStore.load(t[0].id)?.text == lyrics.text, "")
+        check("backup: recognised songs", HeardSongs.shared.all.map(\.title) == ["Обійми"], "\(HeardSongs.shared.all.count)")
+        HeardSongs.shared.clear()
+        HeardSongs.shared.merge(heardBefore)
         check("backup: corrected name", library.track(t[3].id)?.title == "Исправлено", library.track(t[3].id)?.title ?? "-")
 
         // a song whose file is not here yet waits, and is recognised once it comes
