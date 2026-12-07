@@ -83,7 +83,7 @@ struct HeardView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(s.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.fg)
                 if !s.artist.isEmpty { Text(s.artist).font(.system(size: 13)).foregroundStyle(Theme.muted) }
-                Text(([s.station].compactMap { $0 } + [s.date.formatted(date: .abbreviated, time: .shortened)]).joined(separator: " · "))
+                Text(([s.station].compactMap { $0 } + [s.date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(Lang.current.locale))]).joined(separator: " · "))
                     .font(.mono(11))
                     .foregroundStyle(Theme.muted)
             }
