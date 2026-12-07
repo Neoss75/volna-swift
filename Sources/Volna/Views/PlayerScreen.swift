@@ -372,14 +372,16 @@ struct TitleBlock: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if let t {
                     // the card of the song, with the line being sung if it has lyrics
-                    Button { ui.sharing = ShareRequest(track: t.id, quote: LyricsView.line(of: t.id, at: player.position)) } label: {
-                        Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 20))
-                            .foregroundStyle(Theme.muted)
-                            .frame(width: 34, height: 28)
+                    if settings.v.shareButton {
+                        Button { ui.sharing = ShareRequest(track: t.id, quote: LyricsView.line(of: t.id, at: player.position)) } label: {
+                            Image(systemName: "square.and.arrow.up")
+                                .font(.system(size: 20))
+                                .foregroundStyle(Theme.muted)
+                                .frame(width: 34, height: 28)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(tr("Поделиться карточкой"))
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(tr("Поделиться карточкой"))
                     let on = library.isFavourite(t.id)
                     Button { library.toggleFavourite(t.id) } label: {
                         Image(systemName: on ? "heart.fill" : "heart")

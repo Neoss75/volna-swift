@@ -632,6 +632,7 @@ private struct ThemePage: View {
                 .padding(.vertical, 6)
             MenuBar()
                 .allowsHitTesting(false)
+            SwitchRow(label: tr("Кнопка «Поделиться» рядом с сердечком"), on: $settings.v.shareButton)
         }
         Block(tr("Нижнее меню")) {
             menuSwitch(tr("Очередь"), "queue")

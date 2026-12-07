@@ -125,6 +125,8 @@ final class Settings: ObservableObject {
         var glassUI: Double = 0
         /// Buttons taken away from the menu at the bottom: queue, lyrics, eq, volume.
         var menuHidden: [String] = []
+        /// The "share card" button next to the heart on the player screen.
+        var shareButton = true
         /// The equaliser follows the genre in the song's tags.
         var eqGenre = false
         /// Your own equaliser setting, kept aside while the genre chooses.
