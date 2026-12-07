@@ -230,8 +230,7 @@ extension LyricsView {
         if let lines = LyricsParser.lines(l.text) {
             return lines.last { $0.time <= time + 0.2 && !$0.text.isEmpty }?.text ?? lines.first { !$0.text.isEmpty }?.text
         }
-        return LyricsParser.plain(l.text).components(separatedBy: "
-").first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        return LyricsParser.plain(l.text).components(separatedBy: "\n").first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
     }
 }
 
