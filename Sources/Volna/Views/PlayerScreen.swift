@@ -354,6 +354,7 @@ struct TitleBlock: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var settings: Settings
+    @EnvironmentObject private var ui: UIState
     var compact = false
 
     var body: some View {
@@ -370,6 +371,15 @@ struct TitleBlock: View {
                     .lineLimit(compact ? 1 : 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if let t {
+                    // the card of the song, with the line being sung if it has lyrics
+                    Button { ui.sharing = ShareRequest(track: t.id, quote: LyricsView.line(of: t.id, at: player.position)) } label: {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 20))
+                            .foregroundStyle(Theme.muted)
+                            .frame(width: 34, height: 28)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(tr("Поделиться карточкой"))
                     let on = library.isFavourite(t.id)
                     Button { library.toggleFavourite(t.id) } label: {
                         Image(systemName: on ? "heart.fill" : "heart")
@@ -750,7 +760,6 @@ struct MenuBar: View {
                 if !hidden.contains("queue") { item(tr("Очередь"), "list.bullet", count: player.queue.count) { ui.panel = .queue } }
                 item(tr("Радио"), "dot.radiowaves.left.and.right", on: player.radio != nil) { ui.panel = .radio }
                 if !hidden.contains("lyrics") { item(tr("Текст песни"), "text.bubble", on: settings.v.lyricsOn) { settings.v.lyricsOn.toggle() } }
-                if !hidden.contains("share") { item(tr("Поделиться"), "square.and.arrow.up") { share() } }
                 if !hidden.contains("eq") { item(tr("Эквалайзер"), "slider.vertical.3", dot: settings.eqActive) { ui.panel = .eq } }
                 item(tr("Настройки"), "gearshape", dot: settings.fxActive) { ui.panel = .fx }
                 if !hidden.contains("volume") { item(tr("Громкость"), "speaker.wave.2") { showVolume() } }
@@ -774,15 +783,6 @@ struct MenuBar: View {
         }
         .frame(height: 52)
         .modifier(PlayerGlass(shape: Capsule()))
-    }
-
-    /// The card of the song playing, with the line being sung if it has lyrics.
-    private func share() {
-        guard player.radio == nil, let t = player.current else {
-            toast(tr("Карточкой можно поделиться, когда играет песня, а не радио."))
-            return
-        }
-        ui.sharing = ShareRequest(track: t.id, quote: LyricsView.line(of: t.id, at: player.position))
     }
 
     private func showVolume() {

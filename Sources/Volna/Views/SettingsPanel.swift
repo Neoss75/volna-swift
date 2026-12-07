@@ -636,7 +636,6 @@ private struct ThemePage: View {
         Block(tr("Нижнее меню")) {
             menuSwitch(tr("Очередь"), "queue")
             menuSwitch(tr("Текст песни"), "lyrics")
-            menuSwitch(tr("Поделиться"), "share")
             menuSwitch(tr("Эквалайзер"), "eq")
             menuSwitch(tr("Громкость"), "volume")
             Hint(tr("Песни, радио и настройки остаются всегда. Эквалайзер и текст песни есть и в настройках, громкость меняется кнопками iPhone."))
