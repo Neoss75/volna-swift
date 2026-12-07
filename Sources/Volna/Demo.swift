@@ -103,6 +103,9 @@ enum Demo {
             player.seek(to: 5)
         }
         if args.contains("-radio") {
+            // kept between launches: each screenshot starts from its own
+            stations.sort = value("-radiosort").flatMap(RadioSort.init(rawValue:)) ?? .added
+            stations.folded = Set(value("-fold").map { [$0] } ?? [])
             if store {
                 TestServer.stationName = "Волна FM"
                 TestServer.songTitle = "Северный Ветер - Над морем"

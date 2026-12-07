@@ -312,23 +312,102 @@ final class Stations: ObservableObject {
         return index?[id]
     }
 
-    /// The way they are shown: favourites first, then the groups.
-    var sections: [(title: String?, stations: [Station])] {
-        var out: [(title: String?, stations: [Station])] = []
-        let fav = all.filter { $0.favourite == true }, rest = all.filter { $0.favourite != true }
-        if !fav.isEmpty { out.append((title: tr("Избранное"), stations: fav)) }
-        var order: [String] = [], byGroup: [String: [Station]] = [:]
-        for s in rest {
-            let g = s.group ?? ""
-            if byGroup[g] == nil { order.append(g) }
-            byGroup[g, default: []].append(s)
-        }
+    struct Section {
+        /// What the group is called; nil when there is only one and it has no name.
+        let title: String?
+        /// The group the stations have: "" for none; nil for the favourites, which is not a group of its own.
+        let group: String?
+        let stations: [Station]
+        /// For the folded groups.
+        var key: String { group ?? "♥" }
+    }
+
+    /// The way they are shown: favourites first, then the groups, each one in the chosen order.
+    var sections: [Section] {
+        var out: [Section] = []
+        let sorted = sorted(all)
+        let fav = sorted.filter { $0.favourite == true }, rest = sorted.filter { $0.favourite != true }
+        if !fav.isEmpty { out.append(Section(title: tr("Избранное"), group: nil, stations: fav)) }
+        // the groups stay in the order they came in, whatever the order of the stations
+        var byGroup: [String: [Station]] = [:]
+        for s in rest { byGroup[s.group ?? "", default: []].append(s) }
+        let order = groupOrder.filter { byGroup[$0] != nil }
         let onlyOne = out.isEmpty && order.count == 1
         for g in order {
             let title: String? = !g.isEmpty ? g : onlyOne ? nil : tr("Станции")
-            out.append((title: title, stations: byGroup[g] ?? []))
+            out.append(Section(title: title, group: g, stations: byGroup[g] ?? []))
         }
         return out
+    }
+
+    /// Every group, "" for the stations without one, in the order they first came in.
+    private var groupOrder: [String] {
+        var seen = Set<String>(), out: [String] = []
+        for s in all where seen.insert(s.group ?? "").inserted { out.append(s.group ?? "") }
+        return out
+    }
+
+    /// The named groups, for "Move to group".
+    var groupNames: [String] { groupOrder.filter { !$0.isEmpty } }
+
+    /// How the stations are sorted inside each group.
+    var sort: RadioSort {
+        get { RadioSort(rawValue: UserDefaults.standard.string(forKey: "radioSort") ?? "") ?? .added }
+        set {
+            objectWillChange.send()
+            UserDefaults.standard.set(newValue.rawValue, forKey: "radioSort")
+        }
+    }
+
+    /// Seconds listened to each station, by its id: from the statistics, for "Most listened".
+    var listened: @MainActor () -> [String: Double] = { [:] }
+
+    private func sorted(_ list: [Station]) -> [Station] {
+        switch sort {
+        case .added:
+            return list
+        case .name:
+            return list.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        case .listened:
+            let time = listened()
+            // the ones never listened to keep the order they came in
+            return list.enumerated().sorted {
+                let a = time[$0.element.id.uuidString] ?? 0, b = time[$1.element.id.uuidString] ?? 0
+                return a != b ? a > b : $0.offset < $1.offset
+            }.map(\.element)
+        }
+    }
+
+    /// Folded groups: only their title is shown.
+    @Published var folded: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "radioFolded") ?? []) {
+        didSet { UserDefaults.standard.set(Array(folded), forKey: "radioFolded") }
+    }
+
+    func fold(_ key: String) {
+        if folded.contains(key) { folded.remove(key) } else { folded.insert(key) }
+    }
+
+    /// Into a group of your own or another one; nil or "" = without a group.
+    func move(_ ids: Set<UUID>, to group: String?) {
+        let g = group.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.flatMap { $0.isEmpty ? nil : $0 }
+        var list = all
+        for i in list.indices where ids.contains(list[i].id) { list[i].group = g }
+        all = list
+        if let g { folded.remove(g) }
+        save()
+    }
+
+    func renameGroup(_ old: String, to new: String) {
+        let name = new.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, name != old else { return }
+        var list = all
+        for i in list.indices where list[i].group == old { list[i].group = name }
+        all = list
+        // a catalog group keeps updating under its new name
+        var c = catalogGroups
+        if let id = c.removeValue(forKey: old) { c[name] = id; catalogGroups = c }
+        if folded.remove(old) != nil { folded.insert(name) }
+        save()
     }
 
     var ordered: [Station] { sections.flatMap(\.stations) }
@@ -586,6 +665,20 @@ final class Stations: ObservableObject {
 
     /// Waits until everything is on disk, when the app goes to the background.
     func saveNow() { Self.io.sync {} }
+}
+
+/// How the stations are sorted inside each group.
+enum RadioSort: String, CaseIterable, Identifiable {
+    case added, name, listened
+    var id: String { rawValue }
+
+    var name: String {
+        switch self {
+        case .added: tr("Как добавлены")
+        case .name: tr("По алфавиту")
+        case .listened: tr("Чаще слушаю")
+        }
+    }
 }
 
 /// Pictures of the stations: downloaded once, kept in the cache folder. In memory there are small ones for the lists

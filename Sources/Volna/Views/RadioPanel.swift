@@ -18,13 +18,16 @@ struct RadioPanel: View {
     @State private var confirmCheck = false
     @State private var confirmLogos = false
     @State private var confirmDead = false
+    /// The group being renamed, and its new name.
+    @State private var renaming: String?
+    @State private var newName = ""
 
     private var search: String { query.trimmingCharacters(in: .whitespaces) }
 
-    private var sections: [(title: String?, stations: [Station])] {
+    private var sections: [Stations.Section] {
         let all = stations.sections
         guard !search.isEmpty else { return all }
-        return all.map { (title: $0.title, stations: $0.stations.filter { ($0.name + " " + ($0.group ?? "")).localizedCaseInsensitiveContains(search) }) }
+        return all.map { Stations.Section(title: $0.title, group: $0.group, stations: $0.stations.filter { ($0.name + " " + ($0.group ?? "")).localizedCaseInsensitiveContains(search) }) }
             .filter { !$0.stations.isEmpty }
     }
 
@@ -63,46 +66,71 @@ struct RadioPanel: View {
                 footer(ids)
             }
         }
+        .alert(tr("Переименовать группу"), isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+            TextField(tr("Название группы"), text: $newName)
+            Button(tr("Отмена"), role: .cancel) { renaming = nil }
+            Button(tr("Сохранить")) {
+                if let old = renaming { stations.renameGroup(old, to: newName) }
+                renaming = nil
+            }
+        }
     }
 
     private var field: some View {
-        HStack(spacing: 6) {
-            TextField(tr("Поиск станции…"), text: $query)
-                .font(.system(size: 15))
-                .autocorrectionDisabled()
-                .submitLabel(.search)
-            if !query.isEmpty {
-                Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.muted) }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(tr("Очистить поиск"))
+        HStack(spacing: 8) {
+            HStack(spacing: 6) {
+                TextField(tr("Поиск станции…"), text: $query)
+                    .font(.system(size: 15))
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
+                if !query.isEmpty {
+                    Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.muted) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(tr("Очистить поиск"))
+                }
             }
+            .padding(.horizontal, 12)
+            .frame(height: 40)
+            .glassCard(12)
+            Menu {
+                Picker(tr("Сортировка"), selection: Binding(get: { stations.sort }, set: { stations.sort = $0 })) {
+                    ForEach(RadioSort.allCases) { Text($0.name).tag($0) }
+                }
+            } label: {
+                Image(systemName: "arrow.up.arrow.down")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(stations.sort == .added ? Theme.muted : settings.accent)
+                    .frame(width: 40, height: 40)
+                    .glassCard(12)
+            }
+            .accessibilityLabel(tr("Сортировка: {}", stations.sort.name))
         }
-        .padding(.horizontal, 12)
-        .frame(height: 40)
-        .glassCard(12)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
     }
 
-    private func list(_ sections: [(title: String?, stations: [Station])], _ ids: [UUID]) -> some View {
-        ScrollViewReader { proxy in
+    private func list(_ sections: [Stations.Section], _ ids: [UUID]) -> some View {
+        let groups = stations.groupNames
+        return ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(sections.enumerated()), id: \.offset) { _, s in
-                        if let title = s.title {
-                            Text(title).font(.display(14, .semibold)).foregroundStyle(Theme.fg).padding(.top, 14).padding(.bottom, 4)
-                        }
-                        ForEach(s.stations) { st in
-                            StationRow(station: st) {
-                                // found by the search or not, the next one is next in the whole list
-                                player.play(st, from: stations.ordered.map(\.id))
-                            } open: {
-                                // the logo goes to the player: the station plays there
-                                if player.radio?.id != st.id || !player.isPlaying { player.play(st, from: stations.ordered.map(\.id)) }
-                                ui.panel = nil
+                    ForEach(sections, id: \.key) { s in
+                        // while searching every group is open: what is found must be seen
+                        let folded = search.isEmpty && stations.folded.contains(s.key)
+                        if let title = s.title { header(s, title, folded: folded) }
+                        if !folded {
+                            ForEach(s.stations) { st in
+                                StationRow(station: st, groups: groups) {
+                                    // found by the search or not, the next one is next in the whole list
+                                    player.play(st, from: stations.ordered.map(\.id))
+                                } open: {
+                                    // the logo goes to the player: the station plays there
+                                    if player.radio?.id != st.id || !player.isPlaying { player.play(st, from: stations.ordered.map(\.id)) }
+                                    ui.panel = nil
+                                }
+                                .id(st.id)
+                                Divider().overlay(Theme.line)
                             }
-                            .id(st.id)
-                            Divider().overlay(Theme.line)
                         }
                     }
                 }
@@ -111,6 +139,42 @@ struct RadioPanel: View {
             .scrollDismissesKeyboard(.immediately)
             .onAppear { if let id = player.radio?.id { proxy.scrollTo(id, anchor: .center) } }
         }
+    }
+
+    /// The title of a group: a tap folds it, "…" renames it.
+    private func header(_ s: Stations.Section, _ title: String, folded: Bool) -> some View {
+        HStack(spacing: 6) {
+            Button { withAnimation(.easeOut(duration: 0.2)) { stations.fold(s.key) } } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 11, weight: .bold))
+                        .rotationEffect(.degrees(folded ? 0 : 90))
+                        .foregroundStyle(Theme.muted)
+                    Text(title).font(.display(14, .semibold)).foregroundStyle(Theme.fg)
+                    Text("\(s.stations.count)").font(.mono(11)).foregroundStyle(Theme.muted)
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(folded ? tr("Развернуть группу {}", title) : tr("Свернуть группу {}", title))
+            if let g = s.group, !g.isEmpty {
+                Menu {
+                    Button(tr("Переименовать группу"), systemImage: "pencil") {
+                        newName = g
+                        renaming = g
+                    }
+                    Button(tr("Убрать группу"), systemImage: "folder.badge.minus") {
+                        stations.move(Set(s.stations.map(\.id)), to: nil)
+                    }
+                } label: {
+                    Image(systemName: "ellipsis").font(.system(size: 14)).foregroundStyle(Theme.muted).frame(width: 34, height: 30).contentShape(Rectangle())
+                }
+                .accessibilityLabel(tr("Действия с группой"))
+            }
+        }
+        .padding(.top, 14)
+        .padding(.bottom, 4)
     }
 
     private func minutes(_ n: Int) -> Int {
@@ -205,8 +269,12 @@ private struct StationRow: View {
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var ui: UIState
     let station: Station
+    /// The named groups, to move the station into one.
+    let groups: [String]
     let play: () -> Void
     let open: () -> Void
+    @State private var newGroup = false
+    @State private var groupName = ""
 
     var body: some View {
         let on = player.radio?.id == station.id, fav = station.favourite == true
@@ -240,6 +308,20 @@ private struct StationRow: View {
                 Button(station.logo == nil ? tr("Найти логотип") : tr("Найти логотип получше"), systemImage: "photo") {
                     stations.findLogo(station.id, site: nil, manual: true)
                 }
+                Menu {
+                    ForEach(groups.filter { $0 != station.group }, id: \.self) { g in
+                        Button(g) { stations.move([station.id], to: g) }
+                    }
+                    Button(tr("Новая группа…"), systemImage: "plus") {
+                        groupName = ""
+                        newGroup = true
+                    }
+                    if station.group != nil {
+                        Button(tr("Без группы"), systemImage: "minus.circle") { stations.move([station.id], to: nil) }
+                    }
+                } label: {
+                    Label(tr("Перенести в группу"), systemImage: "folder")
+                }
                 Button(tr("Удалить из плеера"), systemImage: "trash", role: .destructive) { stations.remove([station.id]) }
             } label: {
                 Image(systemName: "ellipsis").font(.system(size: 16)).foregroundStyle(Theme.muted).frame(width: 34, height: 40).contentShape(Rectangle())
@@ -247,6 +329,13 @@ private struct StationRow: View {
             .accessibilityLabel(tr("Изменить станцию"))
         }
         .padding(.vertical, 8)
+        .alert(tr("Новая группа"), isPresented: $newGroup) {
+            TextField(tr("Название группы"), text: $groupName)
+            Button(tr("Отмена"), role: .cancel) {}
+            Button(tr("Перенести")) { stations.move([station.id], to: groupName) }
+        } message: {
+            Text(tr("Станция «{}» перейдёт в новую группу.", station.name))
+        }
     }
 }
 

@@ -79,6 +79,7 @@ struct VolnaApp: App {
         SiriBridge.settings = settings
         SiriBridge.stats = stats
         library.onAdopt = { [weak stats] in stats?.rename($0) }
+        stations.listened = { [weak stats] in (stats?.data.radio ?? [:]).mapValues(\.seconds) }
     }
 
     var body: some Scene {

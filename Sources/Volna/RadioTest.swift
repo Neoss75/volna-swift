@@ -235,6 +235,30 @@ extension Demo {
         let took = Date().timeIntervalSince(t0)
         stations.remove(Set(big.map(\.id)))
         check("3000 stations", found == 6000 && took < 1, String(format: "%.2f s", took))
+        // sorting and groups of your own
+        let mine = [Station(name: "Б", url: "http://g.h/1", group: "Тест-группа"), Station(name: "А", url: "http://g.h/2", group: "Тест-группа"),
+                    Station(name: "В", url: "http://g.h/3", group: "Тест-группа")]
+        let keptSort = stations.sort, keptListened = stations.listened
+        stations.add(mine)
+        func names(_ g: String) -> [String] { stations.sections.first { $0.group == g }?.stations.map(\.name) ?? [] }
+        let added = names("Тест-группа")
+        stations.sort = .name
+        let byName = names("Тест-группа")
+        stations.listened = { [mine[2].id.uuidString: 50, mine[0].id.uuidString: 10] }
+        stations.sort = .listened
+        let byTime = names("Тест-группа")
+        stations.move([mine[1].id], to: "  Своя  ")
+        let moved = names("Своя") == ["А"] && stations.groupNames.contains("Своя")
+        stations.renameGroup("Своя", to: "Для машины")
+        let renamed = names("Для машины") == ["А"] && !stations.groupNames.contains("Своя")
+        stations.fold("Тест-группа")
+        let folded = stations.folded.contains("Тест-группа")
+        stations.fold("Тест-группа")
+        stations.sort = keptSort
+        stations.listened = keptListened
+        stations.remove(Set(mine.map(\.id)))
+        check("sorting and own groups", added == ["Б", "А", "В"] && byName == ["А", "Б", "В"] && byTime == ["В", "Б", "А"] && moved && renamed && folded
+              && !stations.folded.contains("Тест-группа"), "\(added) \(byName) \(byTime) \(moved) \(renamed)")
         check("pls", StationList.parse("[playlist]\r\nFile1=http://a.b/1\r\nTitle1=Одна\r\n").stations.first?.name == "Одна", "")
         check("header names", StreamReader.repair(String(data: Data("Тест FM".utf8), encoding: .isoLatin1) ?? "") == "Тест FM", "")
         var icy = IcySplitter(interval: 3)
