@@ -526,6 +526,7 @@ CarPlay: песни, плейлисты и радио на экране маши
 Логотипы‖Логотипи‖Logos
 Распознать песню‖Розпізнати пісню‖Recognise the song
 Распознанные песни‖Розпізнані пісні‖Recognised songs
+Радио: список распознанных песен — значок Shazam вверху панели радио. Видно станцию и время, нажатие открывает песню в Apple Music или Shazam.‖Радіо: список розпізнаних пісень — значок Shazam угорі панелі радіо. Видно станцію й час, натискання відкриває пісню в Apple Music або Shazam.‖Radio: a list of recognised songs — the Shazam icon at the top of the radio panel. It shows the station and the time; a tap opens the song in Apple Music or Shazam.
 Очистить список‖Очистити список‖Clear the list
 Очистить список распознанных песен?‖Очистити список розпізнаних пісень?‖Clear the list of recognised songs?
 Скопировать название‖Скопіювати назву‖Copy the title
