@@ -5,13 +5,11 @@ import Translation
 struct LyricsView: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var settings: Settings
-    @EnvironmentObject private var clock: PlaybackClock
     @EnvironmentObject private var ui: UIState
     @State private var lyrics: Lyrics?
     @State private var lines: [LyricLine]?
     @State private var searching = false
     @State private var editing = false
-    @State private var touched = Date.distantPast
     /// The translation of each line by its number, made on the phone by iOS; nil = not shown.
     @State private var translated: [Int: String]?
     @State private var translating: TranslationSession.Configuration?
@@ -81,7 +79,7 @@ struct LyricsView: View {
         if player.current == nil {
             empty(tr("Сначала выберите песню."))
         } else if let lines {
-            synced(lines)
+            SyncedLyrics(lines: lines, translated: translated)
         } else if let lyrics {
             ScrollView {
                 if let translated {
@@ -138,51 +136,6 @@ struct LyricsView: View {
         }
     }
 
-    private func synced(_ lines: [LyricLine]) -> some View {
-        let now = lines.last { $0.time <= clock.time + 0.2 }?.id ?? -1
-        return ScrollViewReader { proxy in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(lines) { l in
-                        Button { player.seek(to: max(0, l.time)) } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(l.text.isEmpty ? "♪" : l.text)
-                                    .font(.display(l.text.isEmpty ? 14 : 19, .semibold))
-                                    .foregroundStyle(l.id == now ? Theme.fg : Theme.muted)
-                                if let t = translated?[l.id] {
-                                    Text(t).font(.system(size: 15)).foregroundStyle(l.id == now ? settings.accent : Theme.muted)
-                                }
-                            }
-                            .opacity(l.id == now ? 1 : 0.5)
-                            .scaleEffect(l.id == now ? 1.03 : 1, anchor: .leading)
-                            .multilineTextAlignment(.leading)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 7)
-                        }
-                        .buttonStyle(.plain)
-                        .contextMenu {
-                            if !l.text.isEmpty, let t = player.current {
-                                Button(tr("Поделиться этой строкой"), systemImage: "square.and.arrow.up") {
-                                    ui.sharing = ShareRequest(track: t.id, quote: l.text)
-                                }
-                            }
-                        }
-                        .id(l.id)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .animation(.easeOut(duration: 0.25), value: now)
-            }
-            .simultaneousGesture(DragGesture().onChanged { _ in touched = Date() })
-            .onChange(of: now) { _, id in
-                guard id >= 0, Date().timeIntervalSince(touched) > 4 else { return }
-                withAnimation(.easeInOut(duration: 0.35)) { proxy.scrollTo(id, anchor: .center) }
-            }
-            .onAppear { if now >= 0 { proxy.scrollTo(now, anchor: .center) } }
-        }
-    }
-
     private func reload() {
         lyrics = player.current.flatMap { LyricsStore.load($0.id) }
         lines = lyrics.flatMap { LyricsParser.lines($0.text) }
@@ -193,9 +146,10 @@ struct LyricsView: View {
         #endif
     }
 
-    /// The line being sung now, for the card; the first line of plain lyrics.
+    /// The line being sung now, for the card (read when tapped, so the menu does not redraw with the clock);
+    /// the first line of plain lyrics.
     private var currentLine: String? {
-        if let lines { return lines.last { $0.time <= clock.time + 0.2 && !$0.text.isEmpty }?.text ?? lines.first { !$0.text.isEmpty }?.text }
+        if let lines { return lines.last { $0.time <= player.position + 0.2 && !$0.text.isEmpty }?.text ?? lines.first { !$0.text.isEmpty }?.text }
         return lyrics.map(plainLines)?.first { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }?.text
     }
 
@@ -266,6 +220,62 @@ struct LyricsView: View {
         LyricsStore.delete(t.id)
         reload()
         toast(tr("Текст удалён"))
+    }
+}
+
+/// Synchronised lyrics: the only part that follows the clock, so the menu above does not redraw (and flicker) many times a second.
+private struct SyncedLyrics: View {
+    @EnvironmentObject private var player: Player
+    @EnvironmentObject private var settings: Settings
+    @EnvironmentObject private var clock: PlaybackClock
+    @EnvironmentObject private var ui: UIState
+    let lines: [LyricLine]
+    let translated: [Int: String]?
+    @State private var touched = Date.distantPast
+
+    var body: some View {
+        let now = lines.last { $0.time <= clock.time + 0.2 }?.id ?? -1
+        return ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(lines) { l in
+                        Button { player.seek(to: max(0, l.time)) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(l.text.isEmpty ? "♪" : l.text)
+                                    .font(.display(l.text.isEmpty ? 14 : 19, .semibold))
+                                    .foregroundStyle(l.id == now ? Theme.fg : Theme.muted)
+                                if let t = translated?[l.id] {
+                                    Text(t).font(.system(size: 15)).foregroundStyle(l.id == now ? settings.accent : Theme.muted)
+                                }
+                            }
+                            .opacity(l.id == now ? 1 : 0.5)
+                            .scaleEffect(l.id == now ? 1.03 : 1, anchor: .leading)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 7)
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            if !l.text.isEmpty, let t = player.current {
+                                Button(tr("Поделиться этой строкой"), systemImage: "square.and.arrow.up") {
+                                    ui.sharing = ShareRequest(track: t.id, quote: l.text)
+                                }
+                            }
+                        }
+                        .id(l.id)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .animation(.easeOut(duration: 0.25), value: now)
+            }
+            .simultaneousGesture(DragGesture().onChanged { _ in touched = Date() })
+            .onChange(of: now) { _, id in
+                guard id >= 0, Date().timeIntervalSince(touched) > 4 else { return }
+                withAnimation(.easeInOut(duration: 0.35)) { proxy.scrollTo(id, anchor: .center) }
+            }
+            .onAppear { if now >= 0 { proxy.scrollTo(now, anchor: .center) } }
+        }
     }
 }
 
