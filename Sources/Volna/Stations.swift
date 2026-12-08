@@ -318,8 +318,9 @@ final class Stations: ObservableObject {
         /// The group the stations have: "" for none; nil for the favourites, which is not a group of its own.
         let group: String?
         let stations: [Station]
-        /// For the folded groups.
-        var key: String { group ?? "♥" }
+        /// For the folded groups and the list. A group may be called anything, "♥" too,
+        /// but no name keeps a control character, so it is never the favourites' key.
+        var key: String { group ?? Stations.favouritesKey }
     }
 
     /// The way they are shown: favourites first, then the groups, each one in the chosen order.
@@ -338,6 +339,16 @@ final class Stations: ObservableObject {
             out.append(Section(title: title, group: g, stations: byGroup[g] ?? []))
         }
         return out
+    }
+
+    static let favouritesKey = "\u{1}favourites"
+
+    /// Trimmed, without control characters; nil when nothing is left.
+    static func groupName(_ name: String?) -> String? {
+        guard let name else { return nil }
+        let s = String(String.UnicodeScalarView(name.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) }))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return s.isEmpty ? nil : s
     }
 
     /// Every group, "" for the stations without one, in the order they first came in.
@@ -379,7 +390,7 @@ final class Stations: ObservableObject {
     }
 
     /// Folded groups: only their title is shown.
-    @Published var folded: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "radioFolded") ?? []) {
+    @Published var folded: Set<String> = Set((UserDefaults.standard.stringArray(forKey: "radioFolded") ?? []).map { $0 == "♥" ? Stations.favouritesKey : $0 }) {
         didSet { UserDefaults.standard.set(Array(folded), forKey: "radioFolded") }
     }
 
@@ -389,7 +400,7 @@ final class Stations: ObservableObject {
 
     /// Into a group of your own or another one; nil or "" = without a group.
     func move(_ ids: Set<UUID>, to group: String?) {
-        let g = group.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.flatMap { $0.isEmpty ? nil : $0 }
+        let g = Stations.groupName(group)
         var list = all
         for i in list.indices where ids.contains(list[i].id) { list[i].group = g }
         all = list
@@ -397,9 +408,16 @@ final class Stations: ObservableObject {
         save()
     }
 
-    func renameGroup(_ old: String, to new: String) {
-        let name = new.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty, name != old else { return }
+    /// Not to nothing and not to another group's name: that would mix the two,
+    /// and a catalog group would then take the other's stations away when it updates.
+    func canRename(_ old: String, to new: String) -> Bool {
+        guard let name = Stations.groupName(new) else { return false }
+        return name == old || !groupNames.contains(name)
+    }
+
+    @discardableResult
+    func renameGroup(_ old: String, to new: String) -> Bool {
+        guard let name = Stations.groupName(new), name != old, canRename(old, to: name) else { return false }
         var list = all
         for i in list.indices where list[i].group == old { list[i].group = name }
         all = list
@@ -408,6 +426,7 @@ final class Stations: ObservableObject {
         if let id = c.removeValue(forKey: old) { c[name] = id; catalogGroups = c }
         if folded.remove(old) != nil { folded.insert(name) }
         save()
+        return true
     }
 
     var ordered: [Station] { sections.flatMap(\.stations) }

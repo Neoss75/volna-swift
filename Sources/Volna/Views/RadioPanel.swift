@@ -73,6 +73,9 @@ struct RadioPanel: View {
                 if let old = renaming { stations.renameGroup(old, to: newName) }
                 renaming = nil
             }
+            .disabled(!stations.canRename(renaming ?? "", to: newName))
+        } message: {
+            Text(tr("Название не должно совпадать с другой группой"))
         }
     }
 

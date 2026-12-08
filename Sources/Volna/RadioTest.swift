@@ -251,14 +251,20 @@ extension Demo {
         let moved = names("Своя") == ["А"] && stations.groupNames.contains("Своя")
         stations.renameGroup("Своя", to: "Для машины")
         let renamed = names("Для машины") == ["А"] && !stations.groupNames.contains("Своя")
+        // not into another group's name, and a group called "♥" is not the favourites
+        let merged = stations.renameGroup("Для машины", to: " Тест-группа ")
+        let rejected = !merged && names("Тест-группа").count == 2 && names("Для машины") == ["А"]
+            && stations.canRename("Для машины", to: " Для машины") && !stations.canRename("Для машины", to: "  ")
+            && Stations.Section(title: nil, group: "♥", stations: []).key != Stations.Section(title: nil, group: nil, stations: []).key
+            && Stations.groupName("\u{1}favourites") == "favourites"
         stations.fold("Тест-группа")
         let folded = stations.folded.contains("Тест-группа")
         stations.fold("Тест-группа")
         stations.sort = keptSort
         stations.listened = keptListened
         stations.remove(Set(mine.map(\.id)))
-        check("sorting and own groups", added == ["Б", "А", "В"] && byName == ["А", "Б", "В"] && byTime == ["В", "Б", "А"] && moved && renamed && folded
-              && !stations.folded.contains("Тест-группа"), "\(added) \(byName) \(byTime) \(moved) \(renamed)")
+        check("sorting and own groups", added == ["Б", "А", "В"] && byName == ["А", "Б", "В"] && byTime == ["В", "Б", "А"] && moved && renamed && folded && rejected
+              && !stations.folded.contains("Тест-группа"), "\(added) \(byName) \(byTime) \(moved) \(renamed) \(rejected)")
         check("pls", StationList.parse("[playlist]\r\nFile1=http://a.b/1\r\nTitle1=Одна\r\n").stations.first?.name == "Одна", "")
         check("header names", StreamReader.repair(String(data: Data("Тест FM".utf8), encoding: .isoLatin1) ?? "") == "Тест FM", "")
         var icy = IcySplitter(interval: 3)

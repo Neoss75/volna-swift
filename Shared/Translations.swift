@@ -480,6 +480,8 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Сортировка: {}‖Сортування: {}‖Sort: {}
 Переименовать группу‖Перейменувати групу‖Rename the group
 Название группы‖Назва групи‖Group name
+Радио: группу нельзя переименовать в название другой группы — станции двух групп больше не смешиваются случайно.‖Радіо: групу не можна перейменувати на назву іншої групи — станції двох груп більше не змішуються випадково.‖Radio: a group can no longer be renamed to another group’s name, so the stations of two groups don’t get mixed by accident.
+Название не должно совпадать с другой группой‖Назва не має збігатися з іншою групою‖The name must differ from the other groups
 Развернуть группу {}‖Розгорнути групу {}‖Open the group {}
 Свернуть группу {}‖Згорнути групу {}‖Fold the group {}
 Убрать группу‖Прибрати групу‖Remove the group
