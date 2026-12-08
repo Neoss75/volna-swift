@@ -39,6 +39,18 @@ struct LikeControl: ControlWidget {
     }
 }
 
+struct RadioControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "com.neoss75.volna.swift.radio") {
+            ControlWidgetButton(action: RadioIntent()) {
+                Label("Радио", systemImage: "dot.radiowaves.left.and.right")
+            }
+        }
+        .displayName("Радио")
+        .description("Волна: последняя станция или пауза радио.")
+    }
+}
+
 struct PresetControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.neoss75.volna.swift.preset") {

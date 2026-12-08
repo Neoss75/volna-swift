@@ -429,6 +429,13 @@ extension Demo {
         say.station = StationEntity(id: mp3.id, name: mp3.name)
         _ = try? await say.perform()
         check("Siri: radio", await until(10) { live.state == .playing } && player.radio?.id == mp3.id, player.radio?.name ?? "")
+        // the Control Centre button: back to the last station, then a pause
+        player.leaveRadio()
+        player.radioButton()
+        let back = await until(10) { live.state == .playing } && player.radio?.id == mp3.id
+        player.radioButton()
+        await wait(0.5)
+        check("radio button", back && player.radio?.id == mp3.id && !player.isPlaying, "\(back) \(player.isPlaying)")
         stations.remove(Set(stations.all.map(\.id)))
         check("removed station", player.radio == nil && !player.isPlaying && stations.all.isEmpty, "")
         player.play(songs[0], from: songs)

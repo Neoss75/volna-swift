@@ -59,6 +59,16 @@ enum PlayerBridge {
     static var previous: (() -> Void)?
     static var nextPreset: (() -> Void)?
     static var like: (() -> Void)?
+    static var radio: (() -> Void)?
+}
+
+struct RadioIntent: AudioPlaybackIntent {
+    static let title: LocalizedStringResource = "Радио"
+
+    func perform() async throws -> some IntentResult {
+        await MainActor.run { PlayerBridge.radio?() }
+        return .result()
+    }
 }
 
 struct ToggleIntent: AudioPlaybackIntent {

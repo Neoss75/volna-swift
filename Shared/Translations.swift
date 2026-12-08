@@ -480,6 +480,7 @@ Siri и команды‖Siri та команди‖Siri and Shortcuts
 Сортировка: {}‖Сортування: {}‖Sort: {}
 Переименовать группу‖Перейменувати групу‖Rename the group
 Название группы‖Назва групи‖Group name
+Кнопка «Радио» для Пункта управления и экрана блокировки: включает последнюю станцию, а если радио играет — ставит на паузу.‖Кнопка «Радіо» для Пункту керування та екрана блокування: вмикає останню станцію, а якщо радіо грає — ставить на паузу.‖A Radio button for Control Centre and the Lock Screen: plays the last station, or pauses the radio if it is on.
 Радио: группу нельзя переименовать в название другой группы — станции двух групп больше не смешиваются случайно.‖Радіо: групу не можна перейменувати на назву іншої групи — станції двох груп більше не змішуються випадково.‖Radio: a group can no longer be renamed to another group’s name, so the stations of two groups don’t get mixed by accident.
 Название не должно совпадать с другой группой‖Назва не має збігатися з іншою групою‖The name must differ from the other groups
 Развернуть группу {}‖Розгорнути групу {}‖Open the group {}
@@ -903,7 +904,7 @@ AirPods, Sony, Sennheiser…‖AirPods, Sony, Sennheiser…‖AirPods, Sony, Sen
 Таймер сна 30 минут в Волне‖Таймер сну 30 хвилин у Волні‖Sleep timer 30 minutes in Volna
 Эквалайзер Рок в Волне‖Еквалайзер Рок у Волні‖Equaliser Rock in Volna
 Пункт управления‖Пункт керування‖Control Centre
-Кнопки «Волны» можно добавить в Пункт управления и на экран блокировки: играть или пауза, следующая песня, эквалайзер. Откройте Пункт управления, нажмите «+», затем «Добавить элемент» и найдите «Волна».‖Кнопки «Волни» можна додати в Пункт керування та на екран блокування: грати або пауза, наступна пісня, еквалайзер. Відкрийте Пункт керування, натисніть «+», потім «Додати елемент» і знайдіть «Волна».‖Volna buttons can be added to Control Centre and the Lock Screen: play or pause, next song, equaliser. Open Control Centre, tap «+», then Add a Control, and look for Volna.
+Кнопки «Волны» можно добавить в Пункт управления и на экран блокировки: играть или пауза, следующая песня, эквалайзер, избранное, радио. Откройте Пункт управления, нажмите «+», затем «Добавить элемент» и найдите «Волна».‖Кнопки «Волни» можна додати в Пункт керування та на екран блокування: грати або пауза, наступна пісня, еквалайзер, улюблене, радіо. Відкрийте Пункт керування, натисніть «+», потім «Додати елемент» і знайдіть «Волна».‖Volna buttons can be added to Control Centre and the Lock Screen: play or pause, next song, equaliser, favourites, radio. Open Control Centre, tap «+», then Add a Control, and look for Volna.
 Включить‖Увімкнути‖Turn on
 Волна может найти текст и обложку песни, которая сейчас играет на радио.‖Волна може знайти текст і обкладинку пісні, що зараз грає на радіо.‖Volna can find the lyrics and the cover of the song playing on the radio now.
 Обложки и тексты для радио‖Обкладинки й тексти для радіо‖Covers and lyrics for the radio

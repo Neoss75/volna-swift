@@ -114,6 +114,7 @@ final class Player: ObservableObject {
         }
         PlayerBridge.previous = { [weak self] in self?.previous() }
         PlayerBridge.nextPreset = { [weak self] in self?.settings.nextPreset() }
+        PlayerBridge.radio = { [weak self] in self?.radioButton() }
         publishWidget()
     }
 
@@ -561,7 +562,17 @@ final class Player: ObservableObject {
 
     // MARK: - Radio
 
+    /// The radio button of the Control Centre: the radio on or paused, else the last station,
+    /// else the first one in the list (favourites come first).
+    func radioButton() {
+        if radio != nil { toggle(); return }
+        let last = stations.station(UserDefaults.standard.string(forKey: "radio.last").flatMap(UUID.init(uuidString:)))
+        guard let s = last ?? stations.ordered.first else { return }
+        play(s, from: stations.ordered.map(\.id))
+    }
+
     func play(_ s: Station, from list: [UUID]) {
+        UserDefaults.standard.set(s.id.uuidString, forKey: "radio.last")
         clearLoop()
         if radio == nil {
             // the song goes on from here later

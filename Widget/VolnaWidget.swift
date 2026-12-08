@@ -50,6 +50,7 @@ struct VolnaWidgets: WidgetBundle {
         NextSongControl()
         PresetControl()
         LikeControl()
+        RadioControl()
     }
 }
 
