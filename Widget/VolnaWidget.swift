@@ -51,6 +51,7 @@ struct VolnaWidgets: WidgetBundle {
         PresetControl()
         LikeControl()
         RadioControl()
+        TimerActivityWidget()
     }
 }
 

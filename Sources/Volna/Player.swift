@@ -60,6 +60,9 @@ final class Player: ObservableObject {
     /// An Ogg song being decoded before it can play.
     private var decoding: Task<Void, Never>?
 
+    /// The sleep timer and the recording on the lock screen and in the Dynamic Island.
+    private let activity = TimerActivityController()
+
     private var deck: Deck { graph.decks[active] }
     private var spare: Deck { graph.decks[1 - active] }
 
@@ -82,6 +85,7 @@ final class Player: ObservableObject {
         }
         library.onRemove = { [weak self] in self?.removed($0) }
         live.recorder.onSaved = { [weak library] in Task { await library?.addRecorded() } }
+        activity.watch(self, title: { [weak self] in self?.widgetState.title ?? "" }, accent: { [weak settings] in settings?.v.accent ?? "" })
         analyzer.onDone = { [weak self] in self?.analyzed($0) }
         covers.onChange = { [weak self] in self?.publish() }
         for d in graph.decks {
@@ -909,6 +913,7 @@ final class Player: ObservableObject {
         guard s != widgetState else { return }
         if s.coverVersion != widgetState.coverVersion { WidgetState.saveCover(image) }
         widgetState = s
+        activity.retitle(title)
         s.save()
         WidgetCenter.shared.reloadAllTimelines()
     }
