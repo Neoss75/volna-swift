@@ -461,6 +461,7 @@ enum RadioText {
 struct RadioTitle: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var live: Radio
+    @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var stations: Stations
     let station: Station
     let compact: Bool
@@ -474,7 +475,9 @@ struct RadioTitle: View {
                     .foregroundStyle(Theme.fg)
                     .lineLimit(compact ? 1 : 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                RecordButton(recorder: live.recorder)
+                if settings.v.recordButton || live.recorder.on {
+                    RecordButton(recorder: live.recorder)
+                }
                 RecognizeButton(recognizer: live.recognizer, station: station.name)
                 Button { stations.toggleFavourite(station.id) } label: {
                     Image(systemName: fav ? "heart.fill" : "heart")

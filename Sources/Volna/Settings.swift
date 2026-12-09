@@ -127,6 +127,8 @@ final class Settings: ObservableObject {
         var menuHidden: [String] = []
         /// The "share card" button next to the heart on the player screen.
         var shareButton = true
+        /// The radio record button next to Shazam and the heart.
+        var recordButton = true
         /// The equaliser follows the genre in the song's tags.
         var eqGenre = false
         /// Your own equaliser setting, kept aside while the genre chooses.

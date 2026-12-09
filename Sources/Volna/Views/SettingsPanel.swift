@@ -658,6 +658,7 @@ private struct ThemePage: View {
             MenuBar()
                 .allowsHitTesting(false)
             SwitchRow(label: tr("Кнопка «Поделиться» рядом с сердечком"), on: $settings.v.shareButton)
+            SwitchRow(label: tr("Кнопка записи радио рядом с Shazam"), on: $settings.v.recordButton)
         }
         Block(tr("Нижнее меню")) {
             menuSwitch(tr("Очередь"), "queue")

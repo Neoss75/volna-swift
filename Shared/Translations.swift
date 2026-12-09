@@ -1019,6 +1019,8 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 записана с радио‖записана з радіо‖recorded from the radio
 Кнопка записи радио теперь рядом с Shazam и сердечком, в том же виде. Пока идёт запись, она мигает красным, а время записи видно под надписью «Прямой эфир».‖Кнопка запису радіо тепер поруч із Shazam і сердечком, у тому ж вигляді. Поки йде запис, вона блимає червоним, а час запису видно під написом «Прямий ефір».‖The radio record button now sits next to Shazam and the heart, in the same look. While recording it pulses red, and the recording time shows under «Live».
 Остановить запись‖Зупинити запис‖Stop recording
+Кнопка записи радио рядом с Shazam‖Кнопка запису радіо поруч із Shazam‖Radio record button next to Shazam
+Кнопку записи можно убрать: Настройки → Оформление.‖Кнопку запису можна прибрати: Налаштування → Оформлення.‖The record button can be hidden: Settings → Appearance.
 Записать эфир‖Записати ефір‖Record the broadcast
 Запись остановлена. Песни — в «Папках» → «Записи радио»‖Запис зупинено. Пісні — у «Папках» → «Записи радіо»‖Recording stopped. The songs are in Folders → Radio recordings
 Пишу эфир: каждая песня — отдельным файлом‖Пишу ефір: кожна пісня — окремим файлом‖Recording the broadcast: every song into a file of its own
