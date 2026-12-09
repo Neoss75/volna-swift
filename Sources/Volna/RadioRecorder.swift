@@ -24,8 +24,8 @@ final class RadioRecorder: ObservableObject {
     private var name = ""
     /// A new file is opened with the next sound.
     private var needNew = true
-    /// The file being written and the name it should end up with (Shazam may tell it later).
-    private var current: (url: URL, name: String)?
+    /// The file being written, the name it was opened with and the one it should end up with (Shazam may tell it later).
+    private var current: (url: URL, opened: String, name: String)?
     /// The format the file being written was opened with.
     private var format: AVAudioFormat?
 
@@ -61,7 +61,7 @@ final class RadioRecorder: ObservableObject {
     /// Shazam's answer names the file being written, when the station did not.
     func recognized(_ song: String) {
         guard on, let c = current, c.name.isEmpty else { return }
-        current = (c.url, song)
+        current = (c.url, c.opened, song)
         name = song
     }
 
@@ -72,7 +72,7 @@ final class RadioRecorder: ObservableObject {
             needNew = false
             let finished = finish()
             let url = Self.freeURL(for: Self.fileName(name, station: station)), f = b.format
-            current = (url, name)
+            current = (url, name, name)
             format = f
             queue.async { [writer] in
                 finished?()
@@ -102,22 +102,20 @@ final class RadioRecorder: ObservableObject {
         return { [weak self] in
             let (url, seconds) = writer.close()
             DispatchQueue.main.async {
-                MainActor.assumeIsolated { self?.closed(url ?? c.url, seconds: seconds, name: c.name) }
+                MainActor.assumeIsolated { self?.closed(url ?? c.url, seconds: seconds, renamed: c.name == c.opened ? nil : c.name) }
             }
         }
     }
 
-    private func closed(_ url: URL, seconds: Double, name: String) {
+    private func closed(_ url: URL, seconds: Double, renamed: String?) {
         let fm = FileManager.default
         guard seconds >= Self.shortest else {
             try? fm.removeItem(at: url)
             return
         }
         // Shazam named it while it was being written
-        let wanted = Self.fileName(name, station: station)
-        if !name.isEmpty, url.deletingPathExtension().lastPathComponent != wanted {
-            let to = Self.freeURL(for: wanted)
-            try? fm.moveItem(at: url, to: to)
+        if let renamed, !renamed.isEmpty {
+            try? fm.moveItem(at: url, to: Self.freeURL(for: Self.fileName(renamed, station: station)))
         }
         saved += 1
         onSaved?()
