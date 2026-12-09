@@ -77,6 +77,7 @@
 - 22 визуализации и заставка на весь экран. Тексты песен с подсветкой строки и переводом на телефоне. Карточка песни с обложкой и строкой из текста — для сторис и мессенджеров (кнопка рядом с сердечком).
 - Нижнее меню настраивается: лишние кнопки можно убрать.
 - Виджет, Пункт управления (в том числе кнопка «Радио» — последняя станция), экран блокировки, Siri и «Команды».
+- «Итоги года» в статистике: часы музыки, песни, исполнитель, месяц и станция года — картинкой для сторис.
 - Справка в настройках: что умеет Волна и где это найти.
 - Русский, украинский и английский.
 
@@ -90,7 +91,7 @@ Volna plays your own music files and internet radio on iPhone.
 - **Radio:** a catalog of 173 countries and 60 genres, your own .m3u and .pls lists, logos found for stations without one.
 - **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, treble, stereo width and reverb, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
 - **CarPlay:** songs, albums, artists, playlists and radio on the car's screen.
-- **More:** a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
+- **More:** a year in review picture for stories, a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
 - **Languages:** Russian, Ukrainian and English.
 - **How to get it:** [App Store](https://apps.apple.com/app/id6838443443) (free, no ads, no account), iOS 26 or later. New versions come first to the [public TestFlight beta](https://testflight.apple.com/join/PwKdBktx).
 

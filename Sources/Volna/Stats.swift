@@ -130,6 +130,10 @@ final class Stats: ObservableObject {
         e.title = s.name
         e.seconds += dt
         e.last = now
+        var months = e.months ?? [:]
+        months[Self.monthKey(now), default: 0] += dt
+        if months.count > 13, let oldest = months.keys.min() { months[oldest] = nil }
+        e.months = months
         all[s.id.uuidString] = e
         pending.radio = all
         pending.total += dt
@@ -160,6 +164,12 @@ final class Stats: ObservableObject {
             n.plays += e.plays
             n.seconds += e.seconds
             n.last = [n.last, e.last].compactMap { $0 }.max()
+            // the months and the times of day go along, or the lists and the year would lose them
+            if let m = e.months { n.months = (n.months ?? [:]).merging(m, uniquingKeysWith: +) }
+            if let p = e.parts, p.count == DayPart.allCases.count {
+                let q = n.parts.flatMap { $0.count == p.count ? $0 : nil } ?? Array(repeating: 0, count: p.count)
+                n.parts = zip(p, q).map { $0 + $1 }
+            }
             pending.songs[new.uuidString] = n
         }
         flush(keepTicking: true)
@@ -206,5 +216,93 @@ final class Stats: ObservableObject {
             guard let d = Calendar.current.date(byAdding: .day, value: -back, to: Date()) else { return nil }
             return (date: d, minutes: (data.days[Self.dayKey(d)] ?? 0) / 60)
         }
+    }
+
+    // MARK: - The year
+
+    /// What a year of listening comes to, from the seconds by month.
+    struct Year {
+        struct Song {
+            let id: UUID?
+            let title: String
+            let artist: String
+            let seconds: Double
+        }
+
+        let year: Int
+        /// Songs and radio together.
+        var seconds: Double = 0
+        var radioSeconds: Double = 0
+        /// Songs heard for a minute or more.
+        var songCount = 0
+        var songs: [Song] = []
+        var artists: [(name: String, seconds: Double)] = []
+        var stations: [(name: String, seconds: Double)] = []
+        /// "2026-11" and its seconds.
+        var bestMonth: (key: String, seconds: Double)?
+        /// Over all the time, as the times of day are not kept by month.
+        var dayPart: DayPart?
+        /// Minutes in each month, January first.
+        var months: [Double] = Array(repeating: 0, count: 12)
+
+        var isEmpty: Bool { seconds < 60 }
+    }
+
+    func year(_ y: Int) -> Year {
+        var out = Year(year: y)
+        let prefix = String(format: "%04d-", y)
+        func inYear(_ e: Entry) -> Double {
+            (e.months ?? [:]).reduce(0) { $1.key.hasPrefix(prefix) ? $0 + $1.value : $0 }
+        }
+        var monthSums: [String: Double] = [:]
+        var artistSums: [String: Double] = [:]
+        var parts = Array(repeating: 0.0, count: DayPart.allCases.count)
+        var songs: [Year.Song] = []
+        for (key, e) in data.songs {
+            for (m, v) in e.months ?? [:] where m.hasPrefix(prefix) { monthSums[m, default: 0] += v }
+            let s = inYear(e)
+            guard s > 0 else { continue }
+            out.seconds += s
+            if s >= 60 { out.songCount += 1 }
+            songs.append(Year.Song(id: UUID(uuidString: key), title: e.title, artist: e.artist, seconds: s))
+            artistSums[e.artist.isEmpty ? tr("Неизвестный исполнитель") : e.artist, default: 0] += s
+            if let p = e.parts, p.count == parts.count { parts = zip(parts, p).map { $0 + $1 } }
+        }
+        var stations: [(name: String, seconds: Double)] = []
+        for e in (data.radio ?? [:]).values {
+            // stations heard before the radio was counted by month: their whole time, if they were last heard this year
+            let s: Double
+            if let m = e.months {
+                s = m.reduce(0) { $1.key.hasPrefix(prefix) ? $0 + $1.value : $0 }
+                for (k, v) in m where k.hasPrefix(prefix) { monthSums[k, default: 0] += v }
+            } else {
+                s = e.last.map { Calendar.current.component(.year, from: $0) == y } == true ? e.seconds : 0
+            }
+            guard s > 0 else { continue }
+            out.radioSeconds += s
+            stations.append((name: e.title, seconds: s))
+        }
+        out.seconds += out.radioSeconds
+        out.songs = Array(songs.sorted { $0.seconds > $1.seconds }.prefix(5))
+        out.artists = Array(artistSums.map { (name: $0.key, seconds: $0.value) }.sorted { $0.seconds > $1.seconds }.prefix(3))
+        out.stations = Array(stations.filter { $0.seconds >= 60 }.sorted { $0.seconds > $1.seconds }.prefix(3))
+        out.bestMonth = monthSums.max { $0.value < $1.value }.map { (key: $0.key, seconds: $0.value) }
+        for (k, v) in monthSums { if let m = Int(k.suffix(2)), (1...12).contains(m) { out.months[m - 1] += v / 60 } }
+        if let top = parts.max(), top > 0, let i = parts.firstIndex(of: top) { out.dayPart = DayPart(rawValue: i) }
+        return out
+    }
+
+    /// The year to sum up: the last one in January while it has something, otherwise this one.
+    var summedYear: Int {
+        let now = Calendar.current.dateComponents([.year, .month], from: Date())
+        let y = now.year ?? 2026
+        return now.month == 1 && !year(y - 1).isEmpty ? y - 1 : y
+    }
+
+    /// «Ноябрь» for "2026-11".
+    static func monthName(key: String) -> String {
+        let p = key.split(separator: "-").compactMap { Int($0) }
+        guard p.count == 2, let d = Calendar.current.date(from: DateComponents(year: p[0], month: p[1], day: 1)) else { return key }
+        return monthName(d)
     }
 }

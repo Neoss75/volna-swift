@@ -504,10 +504,12 @@ struct StatsPanel: View {
     @EnvironmentObject private var settings: Settings
     @State private var selected: Int?
     @State private var confirm = false
+    @State private var yearShown: Int?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                yearButton
                 let songs = stats.data.songs.values.filter { $0.plays > 0 }.count
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible())], spacing: 8) {
                     tile(formatSpan(stats.data.total), tr("всего прослушано"))
@@ -535,6 +537,34 @@ struct StatsPanel: View {
         .onAppear { stats.flush(keepTicking: true) }
         .confirmationDialog(tr("Сбросить всю статистику прослушиваний? Это нельзя отменить."), isPresented: $confirm, titleVisibility: .visible) {
             Button(tr("Сбросить статистику"), role: .destructive) { stats.reset() }
+        }
+        .sheet(item: Binding(get: { yearShown.map { ShownYear(id: $0) } }, set: { yearShown = $0?.id })) { YearSheet(year: $0.id) }
+    }
+
+    private struct ShownYear: Identifiable { let id: Int }
+
+    /// The year in one card, once there is an hour or so to sum up.
+    @ViewBuilder private var yearButton: some View {
+        let y = stats.summedYear, s = stats.year(y)
+        if s.seconds >= 3600 {
+            Button { yearShown = y } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "sparkles").font(.system(size: 22, weight: .semibold)).foregroundStyle(settings.accent)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(tr("Итоги {}", String(y))).font(.display(17, .semibold)).foregroundStyle(Theme.fg)
+                        Text(tr("{} · песни, исполнитель и месяц года — картинкой для сторис", formatSpan(s.seconds)))
+                            .font(.system(size: 12)).foregroundStyle(Theme.muted).multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .glassCard(14)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("yearButton")
         }
     }
 

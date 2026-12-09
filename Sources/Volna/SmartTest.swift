@@ -30,6 +30,18 @@ extension Demo {
         check("list of the month", month == [ids[1], ids[0]], "\(month.count)")
         // the second song is heard mostly at another time, the third too little
         check("list of the time of day", part == [ids[0]], "\(part.count)")
+        // the year: only this year's months, the radio too, the top song first
+        var radio = Stats.Entry(seconds: 7200, title: "Станция", months: [Stats.monthKey(): 3600, "2001-01": 3600])
+        radio.last = Date()
+        d.radio = [UUID().uuidString: radio]
+        stats.replace(d)
+        let thisYear = Calendar.current.component(.year, from: Date()), y = stats.year(thisYear)
+        check("year in review", abs(y.seconds - (930 + 3600)) < 1 && y.radioSeconds == 3600 && y.songs.first?.id == ids[1]
+              && y.songCount == 2 && y.stations.first?.name == "Станция" && y.bestMonth?.key == Stats.monthKey()
+              && stats.year(2001).seconds == 300 + 3600 && abs(y.months.reduce(0, +) - (930 + 3600) / 60) < 0.1,
+              "\(Int(y.seconds)) \(y.songCount) \(y.bestMonth?.key ?? "-")")
+        let card = YearCard.image(y, cover: library.track(ids[1]), accent: .orange)
+        check("year card", card?.size == YearCard.size, "\(card?.size ?? .zero)")
         stats.replace(saved)
 
         // silence: two seconds, a three second tone, two seconds

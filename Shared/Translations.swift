@@ -1002,5 +1002,18 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 Нажмите «Слушать» на будильнике: Волна откроется и включит музыку, громкость будет нарастать плавно.‖Натисніть «Слухати» на будильнику: Волна відкриється й увімкне музику, гучність наростатиме плавно.‖Tap Listen on the alarm: Volna opens and plays music that grows louder bit by bit.
 Музыка без звонка‖Музика без дзвінка‖Music without an alarm
 Чтобы музыка включалась сама: приложение «Команды» → «Автоматизация» → «Время суток» → «Запускать сразу» → действие Волны «Разбудить музыкой».‖Щоб музика вмикалася сама: програма «Команди» → «Автоматизація» → «Час доби» → «Запускати одразу» → дія Волни «Розбудити музикою».‖For music to start by itself: the Shortcuts app → Automation → Time of Day → Run Immediately → the Volna action Wake me with music.
+Итоги года‖Підсумки року‖Year in review
+Итоги {}‖Підсумки {}‖{} in review
+Песни года‖Пісні року‖Songs of the year
+Исполнитель года‖Виконавець року‖Artist of the year
+Лучший месяц‖Найкращий місяць‖Top month
+Любимое время‖Улюблений час‖Favourite time
+Станция года‖Станція року‖Station of the year
+Разных песен‖Різних пісень‖Different songs
+час музыки‖година музики‖hour of music
+часа музыки‖години музики‖hours of music
+часов музыки‖годин музики‖hours of music
+{} · песни, исполнитель и месяц года — картинкой для сторис‖{} · пісні, виконавець і місяць року — картинкою для сторіс‖{} · the songs, the artist and the month of the year, as a picture for stories
+Итоги года в Статистике: сколько часов музыки, пять песен года, исполнитель, лучший месяц и любимая станция — одной картинкой для сторис и мессенджеров.‖Підсумки року в Статистиці: скільки годин музики, п’ять пісень року, виконавець, найкращий місяць і улюблена станція — однією картинкою для сторіс і месенджерів.‖Year in review in Statistics: the hours of music, the five songs of the year, the artist, the top month and the favourite station, in one picture for stories and messengers.
 """#
 }
