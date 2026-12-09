@@ -580,7 +580,7 @@ private struct RecordingTime: View {
                 .foregroundStyle(Theme.danger)
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(tr("Запись эфира"))
+            .accessibilityLabel(tr("запись эфира"))
         }
     }
 }
