@@ -26,7 +26,12 @@ extension Demo {
         for _ in 0..<5 { if let b = tone(1) { r.feed(b) } }
         r.titled("")
         r.stop()
-        await wait(2)
+        // the files are encoded and closed on the queue: a slow cloud Mac needs more than a fixed pause
+        func settle(_ done: () -> Bool) async {
+            for _ in 0..<30 where !done() { await wait(0.5) }
+            await wait(0.5)
+        }
+        await settle { savedCalls >= 1 }
         let files = ((try? fm.contentsOfDirectory(atPath: RadioRecorder.folder.path)) ?? []).sorted()
         let first = RadioRecorder.folder.appendingPathComponent("Исполнитель - Первая.m4a")
         let length = (try? AVAudioFile(forReading: first)).map { Double($0.length) / $0.fileFormat.sampleRate } ?? 0
@@ -38,7 +43,7 @@ extension Demo {
         for _ in 0..<21 { if let b = tone(1) { r.feed(b) } }
         r.recognized("Кто-то - Узнанная")
         r.stop()
-        await wait(2)
+        await settle { savedCalls >= 2 }
         check("record: named by Shazam", fm.fileExists(atPath: RadioRecorder.folder.appendingPathComponent("Кто-то - Узнанная.m4a").path),
               "\(((try? fm.contentsOfDirectory(atPath: RadioRecorder.folder.path)) ?? []))")
 
