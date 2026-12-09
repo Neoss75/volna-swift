@@ -229,6 +229,7 @@ struct SongRow: View {
     private var source: (icon: String, label: String) {
         let p = track.path
         if track.folderID == Library.wifiID { return ("wifi", tr("передана по Wi-Fi")) }
+        if track.folderID == Library.recordedID { return ("dot.radiowaves.left.and.right", tr("записана с радио")) }
         if p.contains("/Mobile Documents/") { return ("icloud", tr("в iCloud Drive")) }
         if p.contains("/LiveFiles/") || p.hasPrefix("/Volumes/") { return ("externaldrive", tr("на внешнем диске")) }
         return ("iphone", tr("на iPhone"))

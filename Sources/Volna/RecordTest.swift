@@ -1,0 +1,53 @@
+#if DEBUG
+import AVFoundation
+import Foundation
+
+extension Demo {
+    /// Recording the radio: a file for every song, the short pieces dropped, the files come into the library.
+    static func recordTest(_ library: Library, _ check: (String, Bool, String) -> Void, _ wait: (Double) async -> Void) async {
+        check("record: file names", RadioRecorder.fileName("AC/DC - T.N.T.", station: "Рок") == "AC_DC - T.N.T"
+              && RadioRecorder.fileName(" ", station: "Рок FM").hasPrefix("Рок FM 20"), RadioRecorder.fileName("AC/DC - T.N.T.", station: "Рок"))
+        let fm = FileManager.default
+        try? fm.removeItem(at: RadioRecorder.folder)
+        guard let f = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2) else { return check("record: format", false, "") }
+        func tone(_ seconds: Double) -> AVAudioPCMBuffer? {
+            let n = AVAudioFrameCount(seconds * f.sampleRate)
+            guard let b = AVAudioPCMBuffer(pcmFormat: f, frameCapacity: n), let ch = b.floatChannelData else { return nil }
+            b.frameLength = n
+            for c in 0..<2 { for i in 0..<Int(n) { ch[c][i] = 0.2 * sin(Float(i) * 0.06) } }
+            return b
+        }
+        let r = RadioRecorder()
+        var savedCalls = 0
+        r.onSaved = { savedCalls += 1 }
+        r.start(station: "Тест FM", title: "Исполнитель - Первая")
+        for _ in 0..<25 { if let b = tone(1) { r.feed(b) } }
+        r.titled("Исполнитель - Вторая")
+        for _ in 0..<5 { if let b = tone(1) { r.feed(b) } }
+        r.titled("")
+        r.stop()
+        await wait(2)
+        let files = ((try? fm.contentsOfDirectory(atPath: RadioRecorder.folder.path)) ?? []).sorted()
+        let first = RadioRecorder.folder.appendingPathComponent("Исполнитель - Первая.m4a")
+        let length = (try? AVAudioFile(forReading: first)).map { Double($0.length) / $0.fileFormat.sampleRate } ?? 0
+        check("record: a file per song, short ones dropped", files == ["Исполнитель - Первая.m4a"] && abs(length - 25) < 0.5 && savedCalls == 1
+              && r.saved == 1 && !r.on, "\(files) \(length) \(savedCalls)")
+
+        // a piece without a name takes Shazam's
+        r.start(station: "Тест FM", title: "")
+        for _ in 0..<21 { if let b = tone(1) { r.feed(b) } }
+        r.recognized("Кто-то - Узнанная")
+        r.stop()
+        await wait(2)
+        check("record: named by Shazam", fm.fileExists(atPath: RadioRecorder.folder.appendingPathComponent("Кто-то - Узнанная.m4a").path),
+              "\(((try? fm.contentsOfDirectory(atPath: RadioRecorder.folder.path)) ?? []))")
+
+        let n = await library.addRecorded()
+        let songs = library.tracks.filter { $0.folderID == Library.recordedID }
+        check("record: into the library", n == 2 && songs.contains { $0.artist == "Исполнитель" && $0.title == "Первая" }, "\(n) \(songs.map(\.title))")
+        library.remove(Set(songs.map(\.id)))
+        check("record: the file goes with the song", !fm.fileExists(atPath: first.path), "")
+        try? fm.removeItem(at: RadioRecorder.folder)
+    }
+}
+#endif

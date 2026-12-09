@@ -363,6 +363,7 @@ enum Demo {
         check("loop forgotten with the next song", player.loopA == nil, "")
         await folderTest(library, player, settings, check, wait)
         await radioTest(library, player, settings, stations, check, wait)
+        await recordTest(library, check, wait)
         await cueTest(library, player, settings, check, wait)
         await headphoneTest(player, settings, headphones, check, wait)
         await wifiTest(library, settings, check, wait)

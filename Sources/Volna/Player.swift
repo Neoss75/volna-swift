@@ -81,6 +81,7 @@ final class Player: ObservableObject {
             self.graph.correct(self.headphones.active, direct: self.settings.v.direct)
         }
         library.onRemove = { [weak self] in self?.removed($0) }
+        live.recorder.onSaved = { [weak library] in Task { await library?.addRecorded() } }
         analyzer.onDone = { [weak self] in self?.analyzed($0) }
         covers.onChange = { [weak self] in self?.publish() }
         for d in graph.decks {

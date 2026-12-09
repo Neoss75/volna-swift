@@ -533,6 +533,45 @@ private struct RecognizeButton: View {
     }
 }
 
+/// Records the station into «Files» → «Volna» → «Radio», a file for every song.
+private struct RecordButton: View {
+    @EnvironmentObject private var player: Player
+    @EnvironmentObject private var live: Radio
+    @ObservedObject var recorder: RadioRecorder
+
+    var body: some View {
+        Button(action: toggle) {
+            HStack(spacing: 5) {
+                Circle().fill(Theme.danger.opacity(recorder.on ? 1 : 0.55)).frame(width: 9, height: 9)
+                if let since = recorder.since {
+                    TimelineView(.periodic(from: since, by: 1)) { c in
+                        Text(formatTime(c.date.timeIntervalSince(since))).foregroundStyle(Theme.danger)
+                    }
+                } else {
+                    Text(tr("запись")).foregroundStyle(Theme.muted)
+                }
+            }
+            .padding(.horizontal, 8)
+            .frame(minHeight: 28)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!recorder.on && live.state != .playing)
+        .accessibilityLabel(recorder.on ? tr("Остановить запись") : tr("Записать эфир"))
+        .accessibilityIdentifier("recordRadio")
+    }
+
+    private func toggle() {
+        if recorder.on {
+            recorder.stop()
+            toast(tr("Запись остановлена. Песни — в «Папках» → «Записи радио»"))
+        } else {
+            recorder.start(station: player.radio?.name ?? "", title: live.title)
+            toast(tr("Пишу эфир: каждая песня — отдельным файлом"))
+        }
+    }
+}
+
 /// In place of the wave: a live broadcast cannot be wound.
 struct LiveBlock: View {
     @EnvironmentObject private var player: Player
@@ -558,6 +597,8 @@ struct LiveBlock: View {
             .accessibilityElement(children: .combine)
             HStack {
                 Text(player.isPlaying ? formatTime(clock.time) : " ").foregroundStyle(Theme.muted)
+                Spacer()
+                RecordButton(recorder: live.recorder)
                 Spacer()
                 Menu {
                     Picker(tr("Радио: буфер"), selection: $settings.v.radioBuffer) {

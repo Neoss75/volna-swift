@@ -55,6 +55,7 @@
 - Каталог: 173 страны и 60 жанров, станции добавляются группой с флагом и логотипами.
 - Сортировка станций (как добавлены, по алфавиту, чаще слушаю) и свои группы: станцию можно перенести в другую группу, группу — переименовать или свернуть.
 - Логотип для станции без картинки находится сам: в каталоге Radio Browser или на сайте станции.
+- Запись эфира: каждая песня — отдельным файлом с названием, записи сами попадают в библиотеку.
 - Свои списки .m3u и .pls или ссылка на поток. MP3, AAC и HLS.
 - Название и обложка песни, которая играет на станции, текст — по кнопке «Найти в интернете». Проверка, какие станции отвечают.
 
@@ -88,7 +89,7 @@
 Volna plays your own music files and internet radio on iPhone.
 - **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack and TTA, plus CUE sheets. Playlists from a computer: .m3u, .m3u8, .pls, .wpl, .xspf.
 - **Library:** files stay where they are in the Files app and iCloud Drive.
-- **Radio:** a catalog of 173 countries and 60 genres, your own .m3u and .pls lists, logos found for stations without one.
+- **Radio:** a catalog of 173 countries and 60 genres, recording into a file per song, your own .m3u and .pls lists, logos found for stations without one.
 - **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, treble, stereo width and reverb, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
 - **CarPlay:** songs, albums, artists, playlists and radio on the car's screen.
 - **More:** a year in review picture for stories, a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.

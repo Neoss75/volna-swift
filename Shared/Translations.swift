@@ -1015,5 +1015,14 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 часов музыки‖годин музики‖hours of music
 {} · песни, исполнитель и месяц года — картинкой для сторис‖{} · пісні, виконавець і місяць року — картинкою для сторіс‖{} · the songs, the artist and the month of the year, as a picture for stories
 Итоги года в Статистике: сколько часов музыки, пять песен года, исполнитель, лучший месяц и любимая станция — одной картинкой для сторис и мессенджеров.‖Підсумки року в Статистиці: скільки годин музики, п’ять пісень року, виконавець, найкращий місяць і улюблена станція — однією картинкою для сторіс і месенджерів.‖Year in review in Statistics: the hours of music, the five songs of the year, the artist, the top month and the favourite station, in one picture for stories and messengers.
+Записи радио‖Записи радіо‖Radio recordings
+записана с радио‖записана з радіо‖recorded from the radio
+запись‖запис‖record
+Остановить запись‖Зупинити запис‖Stop recording
+Записать эфир‖Записати ефір‖Record the broadcast
+Запись остановлена. Песни — в «Папках» → «Записи радио»‖Запис зупинено. Пісні — у «Папках» → «Записи радіо»‖Recording stopped. The songs are in Folders → Radio recordings
+Пишу эфир: каждая песня — отдельным файлом‖Пишу ефір: кожна пісня — окремим файлом‖Recording the broadcast: every song into a file of its own
+Запись остановлена: не удалось записать файл‖Запис зупинено: не вдалося записати файл‖Recording stopped: the file could not be written
+Запись радио: кнопка «запись» под надписью «Прямой эфир». Каждая песня ложится отдельным файлом с названием от станции или от Shazam, записи появляются в Папках → «Записи радио» и в «Файлах» → «Волна» → Radio.‖Запис радіо: кнопка «запис» під написом «Прямий ефір». Кожна пісня лягає окремим файлом із назвою від станції або від Shazam, записи з’являються в Папках → «Записи радіо» і у «Файлах» → «Волна» → Radio.‖Radio recording: the “record” button under “Live”. Every song goes into a file of its own, named by the station or by Shazam; the recordings appear in Folders → Radio recordings and in Files → Volna → Radio.
 """#
 }

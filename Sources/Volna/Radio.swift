@@ -19,6 +19,8 @@ final class Radio: ObservableObject {
     static let heardFor = 360.0
     /// "What is this song?", see `SongRecognizer`.
     let recognizer = SongRecognizer()
+    /// Writes the station into files while it is on.
+    let recorder = RadioRecorder()
 
     var onInfo: ((Double) -> Void)?
     var onFacts: ((StationFacts) -> Void)?
@@ -78,6 +80,7 @@ final class Radio: ObservableObject {
     /// What Shazam recognised.
     func heard(artist: String, title song: String) {
         heardSong = (artist, song, Date())
+        recorder.recognized(artist.isEmpty ? song : artist + " - " + song)
         onTitle?()
     }
 
@@ -98,6 +101,7 @@ final class Radio: ObservableObject {
     }
 
     func stop() {
+        recorder.stop()
         recognizer.cancel()
         heardSong = nil
         retry?.cancel()
@@ -152,12 +156,16 @@ final class Radio: ObservableObject {
             tries = 0
             lastSound = Date()
             deck.feed(b)
+            recorder.feed(b)
             tick()
         case .title(let raw):
             let t = Self.entities(raw)
             guard t != title else { return }
             title = t
-            if !t.isEmpty { heardSong = nil }
+            if !t.isEmpty {
+                heardSong = nil
+                recorder.titled(t)
+            }
             onTitle?()
         case .list(let text):
             hops += 1

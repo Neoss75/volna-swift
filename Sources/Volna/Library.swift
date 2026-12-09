@@ -47,6 +47,22 @@ final class Library: ObservableObject {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Wi-Fi", isDirectory: true)
     }
 
+    /// Songs recorded from the radio, «Files» → «Volna» → «Radio»; watched like the Wi-Fi folder.
+    static let recordedID = UUID(uuidString: "5A1F0000-0000-4000-8000-00000000AD10")!
+
+    /// Folders inside the player: their files go with their songs.
+    static func ownFolder(_ id: UUID?) -> URL? {
+        if id == wifiID { return wifiFolder }
+        if id == recordedID { return RadioRecorder.folder }
+        return nil
+    }
+
+    /// The file of a song in one of those folders.
+    static func ownFile(_ t: Track) -> URL? {
+        guard let root = ownFolder(t.folderID), let rel = t.relPath else { return nil }
+        return root.appendingPathComponent(rel)
+    }
+
     init() {
         dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -442,13 +458,26 @@ final class Library: ObservableObject {
         return await refreshFolders(quiet: true, only: Self.wifiID)
     }
 
+    /// Takes the songs recorded from the radio into the list.
+    @discardableResult
+    func addRecorded() async -> Int {
+        if !folders.contains(where: { $0.id == Self.recordedID }) {
+            folders.append(FolderRef(id: Self.recordedID, bookmark: Data(), path: RadioRecorder.folder.path, name: tr("Записи радио")))
+            saveNow()
+        }
+        // a removed recording takes its file along, so a file there now is a new one, even under an old name
+        hidden = hidden.filter { !$0.hasPrefix(Self.recordedID.uuidString + "/") }
+        while refreshing || importing { try? await Task.sleep(for: .milliseconds(300)) }
+        return await refreshFolders(quiet: true, only: Self.recordedID)
+    }
+
     /// A song removed earlier is sent again: it comes back.
     func unhideReceived(_ rel: String) {
         hidden.remove(Self.hiddenKey(Self.wifiID, rel))
     }
 
     private func folderURL(_ folder: FolderRef, stale: inout Bool) -> URL? {
-        if folder.id == Self.wifiID { return Self.wifiFolder }
+        if let own = Self.ownFolder(folder.id) { return own }
         return try? URL(resolvingBookmarkData: folder.bookmark, options: [], relativeTo: nil, bookmarkDataIsStale: &stale)
     }
 
@@ -547,12 +576,12 @@ final class Library: ObservableObject {
         reindex()
         onRemove?(ids)
         scheduleSave()
-        // a song sent over Wi-Fi takes room inside the player: its file goes too (and comes back with Undo)
+        // a song sent over Wi-Fi or recorded from the radio takes room inside the player: its file goes too (and comes back with Undo)
         var moved: [(from: URL, to: URL)] = []
         let bin = FileManager.default.temporaryDirectory.appendingPathComponent("removed", isDirectory: true)
-        let wifiRels = Set(removed.filter { $0.element.folderID == Self.wifiID }.compactMap(\.element.relPath))
-        for rel in wifiRels where !tracks.contains(where: { $0.folderID == Self.wifiID && $0.relPath == rel }) {
-            let from = Self.wifiFolder.appendingPathComponent(rel), to = bin.appendingPathComponent(UUID().uuidString)
+        let own = Set(removed.compactMap { Self.ownFile($0.element) })
+        for from in own where !tracks.contains(where: { Self.ownFile($0) == from }) {
+            let to = bin.appendingPathComponent(UUID().uuidString)
             try? FileManager.default.createDirectory(at: bin, withIntermediateDirectories: true)
             if (try? FileManager.default.moveItem(at: from, to: to)) != nil { moved.append((from, to)) }
         }
