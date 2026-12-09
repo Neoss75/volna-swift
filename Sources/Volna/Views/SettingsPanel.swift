@@ -472,6 +472,7 @@ private struct AlarmPage: View {
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: Player
+    @EnvironmentObject private var stations: Stations
     @State private var problem: String?
     @State private var applying: Task<Void, Never>?
 
@@ -553,6 +554,14 @@ private struct AlarmPage: View {
                     Chip(text: m.1, on: settings.v.alarmMusic == m.0) { settings.v.alarmMusic = m.0 }
                 }
             }
+            if !alarmStations.isEmpty {
+                Text(tr("Радио")).font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
+                Flow {
+                    ForEach(alarmStations) { s in
+                        Chip(text: s.name, on: settings.v.alarmMusic == "station:" + s.id.uuidString) { settings.v.alarmMusic = "station:" + s.id.uuidString }
+                    }
+                }
+            }
             Flow {
                 ForEach([(0.0, tr("Сразу громко")), (30, tr("30 секунд")), (60, tr("1 минута")), (180, tr("3 минуты"))], id: \.0) { r in
                     Chip(text: r.1, on: settings.v.alarmRise == r.0) { settings.v.alarmRise = r.0 }
@@ -563,6 +572,16 @@ private struct AlarmPage: View {
         Block(tr("Музыка без звонка")) {
             Hint(tr("Чтобы музыка включалась сама: приложение «Команды» → «Автоматизация» → «Время суток» → «Запускать сразу» → действие Волны «Разбудить музыкой»."))
         }
+    }
+
+    /// The station playing now and the favourite ones, and the one already chosen.
+    private var alarmStations: [Station] {
+        var out: [Station] = []
+        let chosen = settings.v.alarmMusic.hasPrefix("station:") ? stations.station(UUID(uuidString: String(settings.v.alarmMusic.dropFirst(8)))) : nil
+        for s in [chosen, player.radio].compactMap({ $0 }) + stations.all.filter({ $0.favourite == true }) where !out.contains(where: { $0.id == s.id }) {
+            out.append(s)
+        }
+        return Array(out.prefix(12))
     }
 
     private func schedule() {

@@ -1045,5 +1045,6 @@ ListenBrainz подключён‖ListenBrainz підключено‖ListenBrai
 Нет связи с ListenBrainz. Проверьте интернет‖Немає зв’язку з ListenBrainz. Перевірте інтернет‖No connection to ListenBrainz. Check the internet
 ListenBrainz не принял токен. Скопируйте его ещё раз‖ListenBrainz не прийняв токен. Скопіюйте його ще раз‖ListenBrainz did not take the token. Copy it once more
 ListenBrainz: Волна может отправлять историю прослушиваний на listenbrainz.org — Настройки → Музыка → ListenBrainz. По умолчанию выключено, радио не отправляется.‖ListenBrainz: Волна може надсилати історію прослуховувань на listenbrainz.org — Налаштування → Музика → ListenBrainz. Типово вимкнено, радіо не надсилається.‖ListenBrainz: Volna can send your listening history to listenbrainz.org — Settings → Music → ListenBrainz. Off by default, the radio is not sent.
+Будильник может разбудить радио: Будильник → «После „Слушать“» → станция, которая играет сейчас, или одна из избранных. Громкость растёт плавно, как с музыкой.‖Будильник може розбудити радіо: Будильник → «Після „Слухати“» → станція, що грає зараз, або одна з обраних. Гучність зростає плавно, як із музикою.‖The alarm can wake you with the radio: Alarm → After “Listen” → the station playing now or one of the favourites. The volume grows slowly, as with music.
 """#
 }

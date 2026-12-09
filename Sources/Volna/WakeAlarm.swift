@@ -139,6 +139,13 @@ enum WakeAlarm {
         let v = settings.v
         var ids: [UUID] = []
         let choice = playlist.map { "playlist:" + $0.uuidString } ?? v.alarmMusic
+        // a station: wakes with the radio, louder bit by bit; gone from the list, the music plays instead
+        if choice.hasPrefix("station:"), let stations = SiriBridge.stations,
+           let s = stations.station(UUID(uuidString: String(choice.dropFirst(8)))) {
+            player.play(s, from: [s.id] + stations.all.filter { $0.favourite == true && $0.id != s.id }.map(\.id))
+            player.rise(over: v.alarmRise)
+            return
+        }
         switch choice {
         case "favourites":
             ids = lib.tracks.filter { lib.isFavourite($0.id) }.map(\.id).shuffled()
