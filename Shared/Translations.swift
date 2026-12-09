@@ -1028,5 +1028,22 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 запись эфира‖запис ефіру‖recording
 Запись эфира‖Запис ефіру‖Recording the broadcast
 Таймер сна и запись радио — на экране блокировки и в Dynamic Island: видно, сколько осталось до остановки музыки и сколько уже записано.‖Таймер сну і запис радіо — на екрані блокування та в Dynamic Island: видно, скільки лишилося до зупинки музики і скільки вже записано.‖The sleep timer and the radio recording on the lock screen and in the Dynamic Island: how long until the music stops and how much is recorded.
+Подключено: {}‖Підключено: {}‖Connected: {}
+История прослушиваний, выключено‖Історія прослуховувань, вимкнено‖Listening history, off
+ListenBrainz — открытый сервис MusicBrainz: собирает историю прослушиваний, показывает статистику и советует новую музыку. Когда песня прослушана наполовину или четыре минуты, Волна отправляет туда исполнителя, название, альбом и длительность. Радио не отправляется. По умолчанию выключено.‖ListenBrainz — відкритий сервіс MusicBrainz: збирає історію прослуховувань, показує статистику й радить нову музику. Коли пісню прослухано наполовину або чотири хвилини, Волна надсилає туди виконавця, назву, альбом і тривалість. Радіо не надсилається. Типово вимкнено.‖ListenBrainz is the open service of MusicBrainz: it keeps your listening history, shows statistics and suggests new music. When a song has played for half its length or four minutes, Volna sends its artist, title, album and length. The radio is not sent. Off by default.
+Подключено‖Підключено‖Connected
+Отправлено: {}‖Надіслано: {}‖Sent: {}
+Отправлено: {} · ждут интернета: {}‖Надіслано: {} · чекають на інтернет: {}‖Sent: {} · waiting for the internet: {}
+Открыть профиль‖Відкрити профіль‖Open the profile
+Отключить‖Відключити‖Disconnect
+Подключение‖Підключення‖Connecting
+Войдите на listenbrainz.org (подойдёт аккаунт MusicBrainz), откройте «Settings», скопируйте User token и вставьте его сюда. Токен хранится в связке ключей iPhone и не попадает в резервную копию.‖Увійдіть на listenbrainz.org (підійде акаунт MusicBrainz), відкрийте «Settings», скопіюйте User token і вставте його сюди. Токен зберігається у зв’язці ключів iPhone і не потрапляє в резервну копію.‖Sign in at listenbrainz.org (a MusicBrainz account will do), open Settings, copy the User token and paste it here. The token is kept in the iPhone keychain and does not go into the backup.
+Открыть listenbrainz.org‖Відкрити listenbrainz.org‖Open listenbrainz.org
+Токен‖Токен‖Token
+Подключить‖Підключити‖Connect
+ListenBrainz подключён‖ListenBrainz підключено‖ListenBrainz connected
+Нет связи с ListenBrainz. Проверьте интернет‖Немає зв’язку з ListenBrainz. Перевірте інтернет‖No connection to ListenBrainz. Check the internet
+ListenBrainz не принял токен. Скопируйте его ещё раз‖ListenBrainz не прийняв токен. Скопіюйте його ще раз‖ListenBrainz did not take the token. Copy it once more
+ListenBrainz: Волна может отправлять историю прослушиваний на listenbrainz.org — Настройки → Музыка → ListenBrainz. По умолчанию выключено, радио не отправляется.‖ListenBrainz: Волна може надсилати історію прослуховувань на listenbrainz.org — Налаштування → Музика → ListenBrainz. Типово вимкнено, радіо не надсилається.‖ListenBrainz: Volna can send your listening history to listenbrainz.org — Settings → Music → ListenBrainz. Off by default, the radio is not sent.
 """#
 }

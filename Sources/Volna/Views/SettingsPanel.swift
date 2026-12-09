@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 enum SettingsPage: String, Hashable, CaseIterable {
     case path, headphones, sound, eq, loudness, playback
     case theme, viz
-    case library, wifi, covers, lyrics
+    case library, wifi, covers, lyrics, listenBrainz
     case alarm, siri, language, stats, backup, whatsNew, help, about
 
     var title: String {
@@ -24,6 +24,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .wifi: tr("Передача по Wi-Fi")
         case .covers: tr("Обложки")
         case .lyrics: tr("Тексты песен")
+        case .listenBrainz: "ListenBrainz"
         case .alarm: tr("Будильник")
         case .siri: tr("Siri и команды")
         case .language: tr("Язык")
@@ -49,6 +50,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .wifi: "wifi"
         case .covers: "photo"
         case .lyrics: "text.bubble"
+        case .listenBrainz: "paperplane"
         case .alarm: "alarm"
         case .siri: "mic"
         case .language: "globe"
@@ -63,7 +65,7 @@ enum SettingsPage: String, Hashable, CaseIterable {
     static let groups: [(title: String, pages: [SettingsPage])] = [
         ("Аудио", [.path, .headphones, .eq, .sound, .loudness, .playback]),
         ("Графика", [.theme, .viz]),
-        ("Музыка", [.library, .wifi, .covers, .lyrics]),
+        ("Музыка", [.library, .wifi, .covers, .lyrics, .listenBrainz]),
         ("Прочее", [.alarm, .siri, .language, .stats, .backup, .whatsNew, .help, .about]),
     ]
 }
@@ -100,6 +102,7 @@ private struct SettingsRoot: View {
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var stats: Stats
+    @EnvironmentObject private var scrobbler: ListenBrainz
 
     var body: some View {
         ScrollView {
@@ -190,6 +193,8 @@ private struct SettingsRoot: View {
             return v.onlineArt ? tr("Поиск в iTunes включён") : tr("Поиск выключен")
         case .lyrics:
             return v.lyricsOn ? tr("Показан вместо обложки") : tr("Открывается кнопкой на главном экране")
+        case .listenBrainz:
+            return scrobbler.user.map { tr("Подключено: {}", $0) } ?? tr("История прослушиваний, выключено")
         case .siri:
             return tr("Включи избранное в Волне")
         case .language:
@@ -266,6 +271,7 @@ private struct SettingsPageView: View {
                         case .wifi: WifiPage()
                         case .covers: CoversPage()
                         case .lyrics: LyricsPage()
+                        case .listenBrainz: ListenBrainzPage()
                         case .alarm: AlarmPage()
                         case .siri: SiriPage()
                         case .language: LanguagePage()
@@ -851,6 +857,70 @@ private struct RadioExtrasBlock: View {
         Block(tr("Радио")) {
             SwitchRow(label: tr("Обложки и тексты для радио"), on: $settings.v.radioExtras)
             Hint(tr("Когда станция сообщает, какая песня играет, Волна ищет её обложку в iTunes. Текст ищется на lrclib.net, только когда вы нажимаете «Найти в интернете» на экране текста (кнопка с облачком). Отправляются только исполнитель и название. По умолчанию выключено."))
+        }
+    }
+}
+
+private struct ListenBrainzPage: View {
+    @EnvironmentObject private var scrobbler: ListenBrainz
+    @EnvironmentObject private var settings: Settings
+    @State private var token = ""
+    @State private var busy = false
+    @State private var problem: String?
+
+    var body: some View {
+        Block {
+            Hint(tr("ListenBrainz — открытый сервис MusicBrainz: собирает историю прослушиваний, показывает статистику и советует новую музыку. Когда песня прослушана наполовину или четыре минуты, Волна отправляет туда исполнителя, название, альбом и длительность. Радио не отправляется. По умолчанию выключено."))
+        }
+        if let user = scrobbler.user {
+            Block(tr("Подключено")) {
+                Text(tr("Профиль: {}", user)).font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.fg)
+                Hint(scrobbler.waiting.isEmpty ? tr("Отправлено: {}", "\(scrobbler.sent)")
+                     : tr("Отправлено: {} · ждут интернета: {}", "\(scrobbler.sent)", "\(scrobbler.waiting.count)"))
+                if let url = URL(string: "https://listenbrainz.org/user/" + (user.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? user) + "/") {
+                    Link(destination: url) { Text(tr("Открыть профиль")) }.buttonStyle(.glass)
+                }
+                Button(tr("Отключить")) { scrobbler.disconnect() }.buttonStyle(.glass).tint(Theme.danger)
+            }
+        } else {
+            Block(tr("Подключение")) {
+                Hint(tr("Войдите на listenbrainz.org (подойдёт аккаунт MusicBrainz), откройте «Settings», скопируйте User token и вставьте его сюда. Токен хранится в связке ключей iPhone и не попадает в резервную копию."))
+                if let url = URL(string: "https://listenbrainz.org/settings/") {
+                    Link(destination: url) { Text(tr("Открыть listenbrainz.org")) }.buttonStyle(.glass)
+                }
+                SecureField(tr("Токен"), text: $token)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .padding(10)
+                    .background(Theme.raise, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .accessibilityIdentifier("listenBrainzToken")
+                Button {
+                    connect()
+                } label: {
+                    if busy { ProgressView() } else { Text(tr("Подключить")) }
+                }
+                .buttonStyle(.glassProminent)
+                .tint(settings.accent)
+                .disabled(busy || token.trimmingCharacters(in: .whitespaces).isEmpty)
+                if let problem { Text(problem).font(.system(size: 13)).foregroundStyle(Theme.danger) }
+            }
+        }
+    }
+
+    private func connect() {
+        busy = true
+        problem = nil
+        Task {
+            do {
+                try await scrobbler.connect(token: token)
+                token = ""
+                toast(tr("ListenBrainz подключён"))
+            } catch ListenBrainz.Failure.network {
+                problem = tr("Нет связи с ListenBrainz. Проверьте интернет")
+            } catch {
+                problem = tr("ListenBrainz не принял токен. Скопируйте его ещё раз")
+            }
+            busy = false
         }
     }
 }

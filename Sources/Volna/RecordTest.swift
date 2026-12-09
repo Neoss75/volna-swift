@@ -49,5 +49,24 @@ extension Demo {
         check("record: the file goes with the song", !fm.fileExists(atPath: first.path), "")
         try? fm.removeItem(at: RadioRecorder.folder)
     }
+
+    /// What goes to ListenBrainz and when.
+    static func scrobbleTest(_ check: (String, Bool, String) -> Void) {
+        check("listenbrainz: when it counts", ListenBrainz.enough(20) == .infinity && ListenBrainz.enough(200) == 100 && ListenBrainz.enough(900) == 240, "")
+        let t = Track(id: UUID(), bookmark: Data(), path: "", title: " Песня ", artist: "Исполнитель", album: "Альбом", duration: 180, hasArtwork: false)
+        var none = t
+        none.artist = ""
+        let at = Date(timeIntervalSince1970: 1_800_000_000)
+        guard let l = ListenBrainz.listen(t, at: at), let body = ListenBrainz.body([l], version: "1.0"),
+              let json = try? JSONSerialization.jsonObject(with: body) as? [String: Any],
+              let first = (json["payload"] as? [[String: Any]])?.first, let meta = first["track_metadata"] as? [String: Any] else {
+            return check("listenbrainz: the listen", false, "")
+        }
+        let info = meta["additional_info"] as? [String: Any]
+        check("listenbrainz: the listen", ListenBrainz.listen(none, at: at) == nil && json["listen_type"] as? String == "single"
+              && first["listened_at"] as? Int == 1_800_000_000 && meta["track_name"] as? String == "Песня" && meta["release_name"] as? String == "Альбом"
+              && info?["duration_ms"] as? Int == 180_000 && info?["media_player"] as? String == "Volna", String(data: body, encoding: .utf8) ?? "")
+        check("listenbrainz: many at once", (try? JSONSerialization.jsonObject(with: ListenBrainz.body([l, l], version: "") ?? Data()) as? [String: Any])?["listen_type"] as? String == "import", "")
+    }
 }
 #endif

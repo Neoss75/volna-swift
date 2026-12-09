@@ -25,6 +25,8 @@ final class Player: ObservableObject {
     /// Set while the radio is on (or paused); the queue of songs waits meanwhile.
     @Published private(set) var radio: Station?
     let live: Radio
+    /// Listens sent to ListenBrainz, when connected.
+    let scrobbler = ListenBrainz()
     let extras: RadioExtras
     private var radioList: [UUID] = []
     private let stations: Stations
@@ -84,6 +86,7 @@ final class Player: ObservableObject {
             self.graph.correct(self.headphones.active, direct: self.settings.v.direct)
         }
         library.onRemove = { [weak self] in self?.removed($0) }
+        scrobbler.flush()
         live.recorder.onSaved = { [weak library] in Task { await library?.addRecorded() } }
         activity.watch(self, title: { [weak self] in self?.widgetState.title ?? "" }, accent: { [weak settings] in settings?.v.accent ?? "" })
         analyzer.onDone = { [weak self] in self?.analyzed($0) }
@@ -509,6 +512,7 @@ final class Player: ObservableObject {
         genreEQ(t)
         d.gainDb = settings.v.effectiveNormalize ? (settings.v.gain(t) ?? 0) : 0
         stats.trackStarted()
+        scrobbler.started(t.id)
         if t.bad == true { library.update(t.id) { $0.bad = false } }
         analyzer.request(t, first: true)
         covers.auto(t)
@@ -1044,7 +1048,10 @@ final class Player: ObservableObject {
             return
         }
         clock.time = position
-        if let t = current { stats.tick(t) }
+        if let t = current {
+            stats.tick(t)
+            scrobbler.tick(t)
+        }
         checkLoop()
         maybeCrossfade()
         maybeChain()

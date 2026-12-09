@@ -93,6 +93,7 @@ struct VolnaApp: App {
                 .environmentObject(player.clock)
                 .environmentObject(player.analyzer)
                 .environmentObject(player.live)
+                .environmentObject(player.scrobbler)
                 .environmentObject(player.extras)
                 .environmentObject(stations)
                 .environmentObject(headphones)
