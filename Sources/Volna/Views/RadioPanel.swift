@@ -474,6 +474,7 @@ struct RadioTitle: View {
                     .foregroundStyle(Theme.fg)
                     .lineLimit(compact ? 1 : 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                RecordButton(recorder: live.recorder)
                 RecognizeButton(recognizer: live.recognizer, station: station.name)
                 Button { stations.toggleFavourite(station.id) } label: {
                     Image(systemName: fav ? "heart.fill" : "heart")
@@ -533,7 +534,7 @@ private struct RecognizeButton: View {
     }
 }
 
-/// Records the station into «Files» → «Volna» → «Radio», a file for every song.
+/// Records the station into «Files» → «Volna» → «Radio», a file for every song. Sits next to Shazam and the heart, in their look.
 private struct RecordButton: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var live: Radio
@@ -541,19 +542,12 @@ private struct RecordButton: View {
 
     var body: some View {
         Button(action: toggle) {
-            HStack(spacing: 5) {
-                Circle().fill(Theme.danger.opacity(recorder.on ? 1 : 0.55)).frame(width: 9, height: 9)
-                if let since = recorder.since {
-                    TimelineView(.periodic(from: since, by: 1)) { c in
-                        Text(formatTime(c.date.timeIntervalSince(since))).foregroundStyle(Theme.danger)
-                    }
-                } else {
-                    Text(tr("запись")).foregroundStyle(Theme.muted)
-                }
-            }
-            .padding(.horizontal, 8)
-            .frame(minHeight: 28)
-            .contentShape(Rectangle())
+            Image(systemName: recorder.on ? "record.circle.fill" : "record.circle")
+                .font(.system(size: 22))
+                .foregroundStyle(recorder.on ? Theme.danger : Theme.muted)
+                .symbolEffect(.pulse, isActive: recorder.on)
+                .frame(width: 34, height: 28)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!recorder.on && live.state != .playing)
@@ -568,6 +562,25 @@ private struct RecordButton: View {
         } else {
             recorder.start(station: player.radio?.name ?? "", title: live.title)
             toast(tr("Пишу эфир: каждая песня — отдельным файлом"))
+        }
+    }
+}
+
+/// How long the broadcast has been recorded; nothing while it is not.
+private struct RecordingTime: View {
+    @ObservedObject var recorder: RadioRecorder
+
+    var body: some View {
+        if let since = recorder.since {
+            TimelineView(.periodic(from: since, by: 1)) { c in
+                HStack(spacing: 5) {
+                    Circle().fill(Theme.danger).frame(width: 7, height: 7)
+                    Text(formatTime(c.date.timeIntervalSince(since)))
+                }
+                .foregroundStyle(Theme.danger)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(tr("Запись эфира"))
         }
     }
 }
@@ -598,7 +611,7 @@ struct LiveBlock: View {
             HStack {
                 Text(player.isPlaying ? formatTime(clock.time) : " ").foregroundStyle(Theme.muted)
                 Spacer()
-                RecordButton(recorder: live.recorder)
+                RecordingTime(recorder: live.recorder)
                 Spacer()
                 Menu {
                     Picker(tr("Радио: буфер"), selection: $settings.v.radioBuffer) {

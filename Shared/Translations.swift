@@ -1017,7 +1017,8 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 Итоги года в Статистике: сколько часов музыки, пять песен года, исполнитель, лучший месяц и любимая станция — одной картинкой для сторис и мессенджеров.‖Підсумки року в Статистиці: скільки годин музики, п’ять пісень року, виконавець, найкращий місяць і улюблена станція — однією картинкою для сторіс і месенджерів.‖Year in review in Statistics: the hours of music, the five songs of the year, the artist, the top month and the favourite station, in one picture for stories and messengers.
 Записи радио‖Записи радіо‖Radio recordings
 записана с радио‖записана з радіо‖recorded from the radio
-запись‖запис‖record
+Запись эфира‖Запис ефіру‖Recording the broadcast
+Кнопка записи радио теперь рядом с Shazam и сердечком, в том же виде. Пока идёт запись, она мигает красным, а время записи видно под надписью «Прямой эфир».‖Кнопка запису радіо тепер поруч із Shazam і сердечком, у тому ж вигляді. Поки йде запис, вона блимає червоним, а час запису видно під написом «Прямий ефір».‖The radio record button now sits next to Shazam and the heart, in the same look. While recording it pulses red, and the recording time shows under «Live».
 Остановить запись‖Зупинити запис‖Stop recording
 Записать эфир‖Записати ефір‖Record the broadcast
 Запись остановлена. Песни — в «Папках» → «Записи радио»‖Запис зупинено. Пісні — у «Папках» → «Записи радіо»‖Recording stopped. The songs are in Folders → Radio recordings
