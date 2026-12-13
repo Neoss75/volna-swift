@@ -24,14 +24,22 @@ extension Demo {
         for _ in 0..<25 { if let b = tone(1) { r.feed(b) } }
         r.titled("Исполнитель - Вторая")
         for _ in 0..<5 { if let b = tone(1) { r.feed(b) } }
-        r.titled("")
-        r.stop()
-        // the files are encoded and closed on the queue: a slow cloud Mac needs more than a fixed pause
+        // The next file should not be imported while the writer is still using it.
         func settle(_ done: () -> Bool) async {
             for _ in 0..<30 where !done() { await wait(0.5) }
             await wait(0.5)
         }
-        await settle { savedCalls >= 1 }
+        func partialExists() -> Bool {
+            ((try? fm.contentsOfDirectory(atPath: RadioRecorder.folder.path)) ?? []).contains { $0.hasPrefix(".recording-") }
+        }
+        await settle { savedCalls >= 1 && partialExists() }
+        let importedWhileRecording = await library.addRecorded()
+        check("record: import ignores the open file", partialExists() && importedWhileRecording == 1
+              && library.tracks.filter { $0.folderID == Library.recordedID }.map(\.title) == ["Первая"], "")
+        r.titled("")
+        r.stop()
+        // The writer queue must close and discard the short second file.
+        await settle { !partialExists() }
         let files = ((try? fm.contentsOfDirectory(atPath: RadioRecorder.folder.path)) ?? []).sorted()
         let first = RadioRecorder.folder.appendingPathComponent("Исполнитель - Первая.m4a")
         let length = (try? AVAudioFile(forReading: first)).map { Double($0.length) / $0.fileFormat.sampleRate } ?? 0
@@ -49,7 +57,7 @@ extension Demo {
 
         let n = await library.addRecorded()
         let songs = library.tracks.filter { $0.folderID == Library.recordedID }
-        check("record: into the library", n == 2 && songs.contains { $0.artist == "Исполнитель" && $0.title == "Первая" }, "\(n) \(songs.map(\.title))")
+        check("record: into the library", n == 1 && songs.count == 2 && songs.contains { $0.artist == "Исполнитель" && $0.title == "Первая" }, "\(n) \(songs.map(\.title))")
         library.remove(Set(songs.map(\.id)))
         check("record: the file goes with the song", !fm.fileExists(atPath: first.path), "")
         try? fm.removeItem(at: RadioRecorder.folder)

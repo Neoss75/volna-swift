@@ -272,6 +272,7 @@ final class Library: ObservableObject {
                 LyricsStore.save(Lyrics(text: text, source: "файл .lrc"), id: t.id)
             }
         }
+        if added > 0 { adopt() }
         var parts = [tr("Добавлено: ") + plural(added, tr("песня"), tr("песни"), tr("песен"))]
         if duplicates > 0 { parts.append(tr("уже в списке: {}", "\(duplicates)")) }
         if failed > 0 { parts.append(tr("не удалось: {}", "\(failed)")) }
@@ -439,6 +440,7 @@ final class Library: ObservableObject {
             withExtendedLifetime(access) {}
         }
         if added > 0 {
+            adopt()
             saveNow()
             if only == nil { toast(tr("Новые песни в папках: {}", "\(added)")) }
         } else if !quiet {

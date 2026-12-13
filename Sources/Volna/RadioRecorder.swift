@@ -24,8 +24,15 @@ final class RadioRecorder: ObservableObject {
     private var name = ""
     /// A new file is opened with the next sound.
     private var needNew = true
-    /// The file being written, the name it was opened with and the one it should end up with (Shazam may tell it later).
-    private var current: (url: URL, opened: String, name: String)?
+    /// An in-progress recording is hidden from the library until it has been closed.
+    private struct Draft: Sendable {
+        let url: URL
+        let filename: String
+        let station: String
+        let openedTitle: String
+        var title: String
+    }
+    private var current: Draft?
     /// The format the file being written was opened with.
     private var format: AVAudioFormat?
 
@@ -60,8 +67,8 @@ final class RadioRecorder: ObservableObject {
 
     /// Shazam's answer names the file being written, when the station did not.
     func recognized(_ song: String) {
-        guard on, let c = current, c.name.isEmpty else { return }
-        current = (c.url, c.opened, song)
+        guard on, current?.title.isEmpty == true else { return }
+        current?.title = song
         name = song
     }
 
@@ -71,8 +78,10 @@ final class RadioRecorder: ObservableObject {
         if needNew || format != b.format {
             needNew = false
             let finished = finish()
-            let url = Self.freeURL(for: Self.fileName(name, station: station)), f = b.format
-            current = (url, name, name)
+            // The encoder needs the .m4a extension, while Library.scan skips dotfiles.
+            let url = Self.folder.appendingPathComponent(".recording-" + UUID().uuidString).appendingPathExtension("m4a")
+            let f = b.format
+            current = Draft(url: url, filename: Self.fileName(name, station: station), station: station, openedTitle: name, title: name)
             format = f
             queue.async { [writer] in
                 finished?()
@@ -93,7 +102,7 @@ final class RadioRecorder: ObservableObject {
         queue.async { done() }
     }
 
-    /// Closes the file on the queue; then, back here, drops it if it is too short or gives it Shazam's name.
+    /// Closes the file on the queue before publishing it to the library.
     private func finish() -> (@Sendable () -> Void)? {
         guard let c = current else { return nil }
         current = nil
@@ -102,20 +111,24 @@ final class RadioRecorder: ObservableObject {
         return { [weak self] in
             let (url, seconds) = writer.close()
             DispatchQueue.main.async {
-                MainActor.assumeIsolated { self?.closed(url ?? c.url, seconds: seconds, renamed: c.name == c.opened ? nil : c.name) }
+                MainActor.assumeIsolated { self?.closed(c, url: url ?? c.url, seconds: seconds) }
             }
         }
     }
 
-    private func closed(_ url: URL, seconds: Double, renamed: String?) {
+    private func closed(_ draft: Draft, url: URL, seconds: Double) {
         let fm = FileManager.default
         guard seconds >= Self.shortest else {
             try? fm.removeItem(at: url)
             return
         }
-        // Shazam named it while it was being written
-        if let renamed, !renamed.isEmpty {
-            try? fm.moveItem(at: url, to: Self.freeURL(for: Self.fileName(renamed, station: station)))
+        let filename = draft.title == draft.openedTitle ? draft.filename : Self.fileName(draft.title, station: draft.station)
+        do {
+            // A move in the same folder makes the completed file visible in one step.
+            try fm.moveItem(at: url, to: Self.freeURL(for: filename))
+        } catch {
+            toast(tr("Не удалось сохранить запись радио"))
+            return
         }
         saved += 1
         onSaved?()
@@ -169,6 +182,7 @@ final class RadioRecorder: ObservableObject {
                 AVEncoderBitRateKey: f.channelCount > 1 ? 192_000 : 96_000,
             ]
             do {
+                try FileManager.default.createDirectory(at: to.deletingLastPathComponent(), withIntermediateDirectories: true)
                 file = try AVAudioFile(forWriting: to, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
                 url = to
             } catch {

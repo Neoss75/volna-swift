@@ -1025,6 +1025,7 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 Запись остановлена. Песни — в «Папках» → «Записи радио»‖Запис зупинено. Пісні — у «Папках» → «Записи радіо»‖Recording stopped. The songs are in Folders → Radio recordings
 Пишу эфир: каждая песня — отдельным файлом‖Пишу ефір: кожна пісня — окремим файлом‖Recording the broadcast: every song into a file of its own
 Запись остановлена: не удалось записать файл‖Запис зупинено: не вдалося записати файл‖Recording stopped: the file could not be written
+Не удалось сохранить запись радио‖Не вдалося зберегти запис радіо‖Could not save the radio recording
 Запись радио: кнопка «запись» под надписью «Прямой эфир». Каждая песня ложится отдельным файлом с названием от станции или от Shazam, записи появляются в Папках → «Записи радио» и в «Файлах» → «Волна» → Radio.‖Запис радіо: кнопка «запис» під написом «Прямий ефір». Кожна пісня лягає окремим файлом із назвою від станції або від Shazam, записи з’являються в Папках → «Записи радіо» і у «Файлах» → «Волна» → Radio.‖Radio recording: the “record” button under “Live”. Every song goes into a file of its own, named by the station or by Shazam; the recordings appear in Folders → Radio recordings and in Files → Volna → Radio.
 Таймер сна: до конца песни‖Таймер сну: до кінця пісні‖Sleep timer: to the end of the song
 запись эфира‖запис ефіру‖recording

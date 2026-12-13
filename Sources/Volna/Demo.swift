@@ -301,6 +301,7 @@ enum Demo {
         _ = try? await sleepIntent.perform()
         check("siri sleep timer off", !player.sleepAfterTrack && player.sleepAt == nil, "")
         await backupTest(library: library, settings: settings, stations: stations, headphones: headphones, check: check)
+        await failureSkipTest(library, player, first: ids[0], next: ids[1], check, wait)
         check("waveforms", library.tracks.allSatisfy { ($0.wave?.count ?? 0) == 180 && ($0.wave?.max() ?? 0) == 100 }, "\(library.tracks.map { $0.gainDb ?? 99 })")
         player.seek(to: 1)
         player.play(ids[0], from: ids)
@@ -460,6 +461,37 @@ enum Demo {
         synth(dir.appendingPathComponent("02 Друга.wav"), rate: 44100, channels: 2, seconds: 7)
         synth(dir.appendingPathComponent("CD 2/01 Третя.wav"), rate: 44100, channels: 2, seconds: 7)
         return dir
+    }
+
+    private static func failureSkipTest(_ library: Library, _ player: Player, first: UUID, next: UUID,
+                                        _ check: (String, Bool, String) -> Void, _ wait: (Double) async -> Void) async {
+        let fm = FileManager.default
+        let url = fm.temporaryDirectory.appendingPathComponent("missing-" + UUID().uuidString + ".wav")
+        synth(url, rate: 44100, channels: 1, seconds: 3)
+        defer { try? fm.removeItem(at: url) }
+        await library.add(urls: [url])
+        guard let missing = library.tracks.first(where: { $0.fileName == url.lastPathComponent })?.id else {
+            return check("failure skip: fixture imported", false, "")
+        }
+        defer {
+            player.pause()
+            library.remove([missing])
+        }
+        do { try fm.removeItem(at: url) }
+        catch { return check("failure skip: fixture made unavailable", false, "\(error)") }
+
+        let list = [first, missing, next]
+        player.play(first, from: list)
+        player.next()
+        check("failure skip: missing track detected while playing", player.current?.id == missing && library.track(missing)?.bad == true && player.isPlaying, "")
+        player.pause()
+        await wait(1.5)
+        check("failure skip: pause remains in effect", !player.isPlaying && player.current?.id == missing, "")
+
+        player.play(first, from: list)
+        player.next()
+        await wait(1.5)
+        check("failure skip: still advances when playing", player.isPlaying && player.current?.id == next, "")
     }
 
     private static func folderTest(_ library: Library, _ player: Player, _ settings: Settings,
@@ -712,6 +744,7 @@ extension Demo {
         let r2 = BackupFile.restore(later, library: library, settings: settings, stations: stations, headphones: headphones, stats: stats)
         check("backup: waiting", r2.found == 1 && library.waiting.count == 1 && library.isFavourite(t[2].id), "\(r2.found) \(library.waiting.count)")
         library.forgetWaiting()
+        await backupBeforeImportTest(library, check)
         check("backup: not a backup", (try? BackupFile.decode(Data("{\"a\":1}".utf8))) == nil && (try? BackupFile.decode(Data("{\"kind\":\"volna-backup\"}".utf8))) != nil, "")
 
         // back as it was
@@ -722,6 +755,33 @@ extension Demo {
         if let ownLyrics { LyricsStore.save(ownLyrics, id: t[0].id) } else { LyricsStore.delete(t[0].id) }
         library.edit(t[3].id, title: oldTitle, artist: oldArtist, album: oldAlbum)
         library.update(t[3].id) { $0.edited = nil }
+    }
+
+    private static func backupBeforeImportTest(_ library: Library, _ check: (String, Bool, String) -> Void) async {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("backup-" + UUID().uuidString + ".wav")
+        synth(url, rate: 44100, channels: 1, seconds: 3)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let song = BackupSong(id: UUID(), file: url.lastPathComponent, duration: 3, title: "Restored title",
+                              artist: "Restored artist", album: "", edited: true)
+        let playlist = Playlist(id: UUID(), name: "Restore before import", keys: [song.id])
+        let found = library.restore(favourites: [song.id], playlists: [playlist], songs: [song])
+        check("backup before import: waits for the file", found == 0 && library.waiting.contains { $0.id == song.id }, "")
+        defer {
+            library.deletePlaylist(playlist.id)
+            if library.isFavourite(song.id) { library.toggleFavourite(song.id) }
+            library.forgetWaiting()
+        }
+
+        await library.add(urls: [url])
+        guard let track = library.tracks.first(where: { $0.fileName == url.lastPathComponent }) else {
+            return check("backup before import: fixture imported", false, "")
+        }
+        defer {
+            if library.isFavourite(track.id) { library.toggleFavourite(track.id) }
+            library.remove([track.id])
+        }
+        check("backup before import: restored on ordinary import", track.title == song.title && library.isFavourite(track.id)
+              && library.playlists.first { $0.id == playlist.id }?.keys == [track.id] && !library.waiting.contains { $0.id == song.id }, "")
     }
 }
 
