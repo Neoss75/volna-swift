@@ -156,6 +156,7 @@ final class Headphones: ObservableObject {
 
     @Published private(set) var data = Saved()
     @Published private(set) var current = Device(id: "Speaker", name: "", port: AVAudioSession.Port.builtInSpeaker.rawValue)
+    @Published private(set) var batteryRoute: HeadphoneBatteryRoute?
     var onChange: (() -> Void)?
 
     private let file: URL
@@ -185,10 +186,14 @@ final class Headphones: ObservableObject {
 
     /// What is the sound going to?
     func look() {
-        var port = AVAudioSession.sharedInstance().currentRoute.outputs.first.map { (port: $0.portType, name: $0.portName, uid: $0.uid) }
+        let outputs = AVAudioSession.sharedInstance().currentRoute.outputs
+        var port = outputs.first.map { (port: $0.portType, name: $0.portName, uid: $0.uid) }
+        var single = outputs.count == 1
         #if DEBUG
-            if let fake = Self.fake { port = fake }
+            if let fake = Self.fake { port = fake; single = true }
         #endif
+        let route = single ? port.flatMap { HeadphoneBatteryRoute(port: $0.port, name: $0.name, uid: $0.uid) } : nil
+        if batteryRoute != route { batteryRoute = route }
         guard let port else { return }
         let own: Set<AVAudioSession.Port> = [.bluetoothA2DP, .bluetoothLE, .bluetoothHFP, .usbAudio]
         // the same headphones have other marks for music and for calls

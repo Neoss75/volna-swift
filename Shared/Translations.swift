@@ -798,6 +798,16 @@ Siri и «Команды»: например, «Включи избранное 
 Наушники‖Навушники‖Headphones
 Профиль не выбран‖Профіль не вибрано‖No profile
 Сейчас подключено‖Зараз підключено‖Connected now
+Заряд наушников: {}‖Заряд навушників: {}‖Headphone battery: {}
+Проверить заряд наушников‖Перевірити заряд навушників‖Check headphone battery
+Проверяем заряд…‖Перевіряємо заряд…‖Checking battery…
+Найдена пара с таким же именем. Убедитесь, что это ваши наушники.‖Знайдено пару з такою самою назвою. Переконайтеся, що це ваші навушники.‖Found a pair with the same name. Make sure it’s your headphones.
+Это мои наушники‖Це мої навушники‖These are my headphones
+Не удалось прочитать заряд этой пары. Не все наушники передают его приложению.‖Не вдалося прочитати заряд цієї пари. Не всі навушники передають його застосунку.‖Couldn’t read the battery level. Not all headphones share it with apps.
+Найдено несколько устройств с таким именем. Выключите лишние и повторите поиск.‖Знайдено кілька пристроїв із такою назвою. Вимкніть зайві й повторіть пошук.‖More than one device has this name. Turn off the others and try again.
+Чтобы проверить заряд, включите Bluetooth.‖Щоб перевірити заряд, увімкніть Bluetooth.‖Turn on Bluetooth to check the battery.
+Для показа заряда разрешите Волне доступ к Bluetooth в настройках iPhone.‖Щоб бачити заряд, дозвольте Волні доступ до Bluetooth у налаштуваннях iPhone.‖Allow Volna to use Bluetooth in iPhone Settings to see the battery level.
+Отключить показ заряда‖Вимкнути показ заряду‖Stop showing battery level
 Профиль включён‖Профіль увімкнено‖Profile is on
 Включён прямой вывод, поэтому профиль обойдён.‖Увімкнено прямий вивід, тому профіль не діє.‖Direct output is on, so the profile is bypassed.
 С профилем звук тише: он опускает громкость, чтобы не было искажений. Сравнивайте на одинаковой громкости.‖З профілем звук тихіший: він знижує гучність, щоб не було спотворень. Порівнюйте на однаковій гучності.‖With a profile the sound is quieter: it lowers the volume to avoid distortion. Compare at the same loudness.
