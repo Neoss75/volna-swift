@@ -88,9 +88,10 @@ extension Demo {
             HeadphoneBatteryReading(route: $0, data: Data([0]))?.percent == 0 &&
                 HeadphoneBatteryReading(route: $0, data: Data([100]))?.percent == 100
         } == true, "")
-        check("invalid battery data stays hidden", a.map {
-            [nil, Data(), Data([101]), Data([255]), Data([32, 88])].allSatisfy { bytes in
-                HeadphoneBatteryReading(route: $0, data: bytes) == nil
+        check("invalid battery data stays hidden", a.map { route in
+            let invalid: [Data?] = [nil, Data(), Data([101]), Data([255]), Data([32, 88])]
+            return invalid.allSatisfy { bytes in
+                HeadphoneBatteryReading(route: route, data: bytes) == nil
             }
         } == true, "")
         check("only a matching name is offered for confirmation", a?.matches("  airpods pro (андрей ) ") == true &&
