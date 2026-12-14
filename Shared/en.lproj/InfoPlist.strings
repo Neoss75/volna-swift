@@ -1,3 +1,4 @@
 "CFBundleDisplayName" = "Volna";
 "NSLocalNetworkUsageDescription" = "Volna receives music from a computer on the same Wi-Fi network.";
 "NSAlarmKitUsageDescription" = "Volna sets an alarm that wakes you up with music.";
+"NSBluetoothAlwaysUsageDescription" = "Volna uses Bluetooth to show the battery level of your selected headphones.";
