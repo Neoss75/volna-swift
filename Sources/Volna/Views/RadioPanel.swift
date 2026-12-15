@@ -579,7 +579,7 @@ private struct RecordingTime: View {
                 HStack(spacing: 6) {
                     Circle().fill(Theme.danger).frame(width: 7, height: 7)
                     Text(tr("Идёт запись")).font(.system(size: 12, weight: .semibold))
-                    Text(formatTime(c.date.timeIntervalSince(since)))
+                    Text(formatTime(c.date.timeIntervalSince(since))).font(.mono(12).monospacedDigit())
                 }
                 .foregroundStyle(Theme.danger)
                 .lineLimit(1)
