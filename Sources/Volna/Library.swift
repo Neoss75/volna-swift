@@ -411,12 +411,21 @@ final class Library: ObservableObject {
         }
         refreshing = true
         defer { refreshing = false }
-        var added = 0
+        var added = 0, gone = 0
         for folder in folders where only == nil || folder.id == only {
             var stale = false
             guard let root = folderURL(folder, stale: &stale) else { continue }
             let access = FileAccess(url: root, scope: root)
             let files = await Task.detached(priority: .utility) { Self.scan(access.url) }.value
+            // a recording or a song sent over Wi-Fi deleted in «Files»: its song goes from the list too
+            if Self.ownFolder(folder.id) != nil {
+                let present = Set(files.map(\.rel))
+                let missing = Set(tracks.filter { $0.folderID == folder.id && !present.contains($0.relPath ?? "") }.map(\.id))
+                if !missing.isEmpty {
+                    dropGone(missing)
+                    gone += missing.count
+                }
+            }
             let known = Set(tracks.filter { $0.folderID == folder.id }.compactMap(\.relPath)), cues = Self.cues(files)
             let cutAlready = Set(tracks.filter { $0.folderID == folder.id && $0.cueStart != nil }.compactMap(\.relPath))
             for f in files where !["lrc", "cue"].contains(f.url.pathExtension.lowercased()) {
@@ -439,14 +448,30 @@ final class Library: ObservableObject {
             }
             withExtendedLifetime(access) {}
         }
-        if added > 0 {
-            adopt()
+        if added > 0 || gone > 0 {
+            if added > 0 { adopt() }
             saveNow()
-            if only == nil { toast(tr("Новые песни в папках: {}", "\(added)")) }
+            if only == nil, added > 0 { toast(tr("Новые песни в папках: {}", "\(added)")) }
         } else if !quiet {
             toast(tr("Новых песен в папках нет"))
         }
         return added
+    }
+
+    /// Songs whose files were deleted outside the player. Nothing to hide or undo: the files are already gone,
+    /// and a file put back under the same name is a new song.
+    private func dropGone(_ ids: Set<UUID>) {
+        tracks.removeAll { ids.contains($0.id) }
+        reindex()
+        onRemove?(ids)
+    }
+
+    /// Only the folders inside the player (radio recordings, Wi-Fi), for when the other folders are not refreshed.
+    func refreshOwn() async {
+        while refreshing || importing { try? await Task.sleep(for: .milliseconds(300)) }
+        for id in [Self.wifiID, Self.recordedID] where folders.contains(where: { $0.id == id }) {
+            await refreshFolders(quiet: true, only: id)
+        }
     }
 
     /// Takes the songs that came over Wi-Fi into the list: their folder is watched like any other.

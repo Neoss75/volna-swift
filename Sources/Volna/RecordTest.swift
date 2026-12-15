@@ -62,7 +62,13 @@ extension Demo {
         let n = await library.addRecorded()
         let songs = library.tracks.filter { $0.folderID == Library.recordedID }
         check("record: into the library", n == 1 && songs.count == 2 && songs.contains { $0.artist == "Исполнитель" && $0.title == "Первая" }, "\(n) \(songs.map(\.title))")
-        library.remove(Set(songs.map(\.id)))
+        // deleted in «Files», not in the player: the song goes from the list on the next look
+        let shazamed = RadioRecorder.folder.appendingPathComponent("Кто-то - Узнанная.m4a")
+        try? fm.removeItem(at: shazamed)
+        await library.refreshOwn()
+        let left = library.tracks.filter { $0.folderID == Library.recordedID }
+        check("record: a file deleted outside goes from the list", left.count == 1 && left.first?.title == "Первая", "\(left.map(\.title))")
+        library.remove(Set(left.map(\.id)))
         check("record: the file goes with the song", !fm.fileExists(atPath: first.path), "")
         try? fm.removeItem(at: RadioRecorder.folder)
     }

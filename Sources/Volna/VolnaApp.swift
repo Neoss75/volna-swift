@@ -111,8 +111,10 @@ struct VolnaApp: App {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { VolnaShortcuts.updateAppShortcutParameters() }
             if phase == .active { player.graph.show(true) } else if phase == .background { player.graph.show(false) }
-            if phase == .active, settings.v.refreshFolders {
-                Task { await library.refreshFolders(quiet: true) }
+            if phase == .active {
+                // files deleted in «Files» while the player was away go from the list
+                if settings.v.refreshFolders { Task { await library.refreshFolders(quiet: true) } }
+                else { Task { await library.refreshOwn() } }
             }
             if phase == .background, !player.isPlaying, stations.check?.running == true { stations.endCheck() }
             if phase != .active {
