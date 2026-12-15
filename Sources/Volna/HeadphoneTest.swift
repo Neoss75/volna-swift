@@ -82,28 +82,9 @@ extension Demo {
         check("profile chosen", headphones.active?.name == "Apple AirPods Pro" && player.graph.correctionOn, headphones.active?.name ?? "")
         let first = SoundPath.now(player, settings).steps.map(\.value).joined(separator: " ")
         check("profile in the sound path", first.contains("Apple AirPods Pro"), "")
-        let a = headphones.batteryRoute
-        let reading = a.flatMap { HeadphoneBatteryReading(route: $0, data: Data([72])) }
-        check("battery uses a real percentage", reading?.percent(for: a) == 72 && a.map {
-            HeadphoneBatteryReading(route: $0, data: Data([0]))?.percent == 0 &&
-                HeadphoneBatteryReading(route: $0, data: Data([100]))?.percent == 100
-        } == true, "")
-        check("invalid battery data stays hidden", a.map {
-            [nil, Data(), Data([101]), Data([255]), Data([32, 88])].allSatisfy { bytes in
-                HeadphoneBatteryReading(route: $0, data: bytes) == nil
-            }
-        } == true, "")
-        check("only a matching name is offered for confirmation", a?.matches("  airpods pro (андрей ) ") == true &&
-              a?.matches("AirPods Pro 2") == false && a?.matches(nil) == false, "")
-        Headphones.fake = (.bluetoothHFP, "AirPods Pro (Андрей )", "AA:BB-tsco")
-        headphones.look()
-        check("battery survives the same device changing audio profile", reading?.percent(for: headphones.batteryRoute) == 72, "")
-
         Headphones.fake = (.bluetoothA2DP, "Redmi Buds 6 Pro", "CC:DD-tacl")
         headphones.look()
         check("other headphones have no profile", headphones.active == nil && !player.graph.correctionOn, headphones.current.name)
-        check("battery is not carried to a different device", headphones.batteryRoute != nil &&
-              reading?.percent(for: headphones.batteryRoute) == nil, "")
         if let m = redmi.first { headphones.assign(headphones.add(m.profile), to: headphones.current.id) }
         Headphones.fake = (.bluetoothA2DP, "AirPods Pro (Андрей )", "AA:BB-tacl")
         headphones.look()
@@ -120,11 +101,6 @@ extension Demo {
         check("profiles are saved", again.data.profiles.count == 2 && again.active?.name == "Apple AirPods Pro" && again.data.devices.count == 2, "\(again.data.devices.map(\.name))")
         for p in headphones.data.profiles { headphones.remove(p.id) }
         check("profile removed", headphones.data.profiles.isEmpty && !player.graph.correctionOn && headphones.active == nil, "")
-        Headphones.fake = (.builtInSpeaker, "Speaker", "Speaker")
-        headphones.look()
-        check("battery is hidden on non-Bluetooth routes", headphones.batteryRoute == nil &&
-              reading?.percent(for: headphones.batteryRoute) == nil &&
-              HeadphoneBatteryRoute(port: .bluetoothA2DP, name: "Unknown", uid: "") == nil, "")
         Headphones.fake = nil
         for d in headphones.data.devices { headphones.forget(d.id) }
         headphones.look()

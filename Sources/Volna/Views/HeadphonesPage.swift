@@ -5,8 +5,6 @@ struct HeadphonesPage: View {
     @EnvironmentObject private var headphones: Headphones
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var ui: UIState
-    @Environment(\.scenePhase) private var scenePhase
-    @StateObject private var battery = HeadphoneBattery()
     @State private var query = ""
     @State private var editing: HeadphoneProfile?
 
@@ -35,17 +33,7 @@ struct HeadphonesPage: View {
                     Text(d.name).font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.fg)
                     Text(out.kind).font(.system(size: 13)).foregroundStyle(Theme.muted)
                 }
-                if let charge = battery.reading?.percent(for: headphones.batteryRoute) {
-                    let text = (Double(charge) / 100).formatted(.percent.precision(.fractionLength(0)))
-                    Spacer(minLength: 4)
-                    Text(text)
-                        .font(.system(size: 15, weight: .semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(Theme.fg)
-                        .accessibilityLabel(tr("Заряд наушников: {}", text))
-                }
             }
-            if headphones.batteryRoute != nil { batteryControls }
             if let p = headphones.chosen {
                 Divider().overlay(Theme.line)
                 HStack(alignment: .firstTextBaseline) {
@@ -74,61 +62,9 @@ struct HeadphonesPage: View {
             }
         }
         .sheet(item: $editing) { ProfileEditor(profile: $0) }
-        .onAppear { updateBatteryRoute() }
-        .onDisappear { battery.show(nil) }
-        .onChange(of: headphones.batteryRoute) { _, _ in updateBatteryRoute() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase != .inactive { updateBatteryRoute() }
-        }
         #if DEBUG
             .onAppear { if ProcessInfo.processInfo.arguments.contains("-editor") { editing = headphones.chosen } }
         #endif
-    }
-
-    private func updateBatteryRoute() {
-        battery.show(scenePhase == .background ? nil : headphones.batteryRoute)
-    }
-
-    @ViewBuilder
-    private var batteryControls: some View {
-        switch battery.phase {
-        case .idle:
-            batterySearchButton
-        case .searching, .reading:
-            HStack {
-                ProgressView()
-                Text(tr("Проверяем заряд…")).font(.system(size: 13)).foregroundStyle(Theme.muted)
-                Spacer()
-                Button(tr("Отмена")) { battery.cancel() }.buttonStyle(.glass)
-            }
-        case .confirm:
-            Hint(tr("Найдена пара с таким же именем. Убедитесь, что это ваши наушники."))
-            Button(tr("Это мои наушники")) { battery.confirm() }.buttonStyle(.glass)
-            Button(tr("Отмена")) { battery.cancel() }.buttonStyle(.glass)
-        case .available:
-            EmptyView()
-        case .unavailable:
-            Hint(tr("Не удалось прочитать заряд этой пары. Не все наушники передают его приложению."))
-            batterySearchButton
-        case .ambiguous:
-            Hint(tr("Найдено несколько устройств с таким именем. Выключите лишние и повторите поиск."))
-            batterySearchButton
-        case .bluetoothOff:
-            Hint(tr("Чтобы проверить заряд, включите Bluetooth."))
-            batterySearchButton
-        case .denied:
-            Hint(tr("Для показа заряда разрешите Волне доступ к Bluetooth в настройках iPhone."))
-            batterySearchButton
-        }
-        if battery.isLinked {
-            Button(tr("Отключить показ заряда")) { battery.forget() }
-                .font(.system(size: 14, weight: .semibold)).buttonStyle(.glass)
-        }
-    }
-
-    private var batterySearchButton: some View {
-        Button(tr("Проверить заряд наушников")) { battery.check() }
-            .font(.system(size: 14, weight: .semibold)).buttonStyle(.glass)
     }
 
     // MARK: Search
