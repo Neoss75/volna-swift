@@ -51,6 +51,7 @@ final class Player: ObservableObject {
     private var timer: Timer?
     private var resumeAfterInterruption = false
     private var failures = 0
+    private var failureSkip: Task<Void, Never>?
     private var fadeTask: Task<Void, Never>?
     private var sleepFade: Task<Void, Never>?
     private var riseTask: Task<Void, Never>?
@@ -378,6 +379,7 @@ final class Player: ObservableObject {
     }
 
     func pause() {
+        cancelFailureSkip()
         endFade()
         forgetChain()
         guard isPlaying else { return }
@@ -459,6 +461,7 @@ final class Player: ObservableObject {
     }
 
     private func load(play: Bool, at time: Double = 0) {
+        cancelFailureSkip()
         closeRadio()
         clearLoop()
         guard let t = current else { return }
@@ -529,17 +532,26 @@ final class Player: ObservableObject {
         }
     }
 
+    private func cancelFailureSkip() {
+        failureSkip?.cancel()
+        failureSkip = nil
+    }
+
     private func markBad(_ t: Track, _ error: Error) {
+        cancelFailureSkip()
         deck.halt()
         library.update(t.id) { $0.bad = true }
         toast("«\(t.title)»: \(error is OpenError ? error.localizedDescription : tr("не удалось открыть файл"))")
         failures += 1
         let wasPlaying = isPlaying
         if wasPlaying, queue.count > 1, failures < queue.count, qi + 1 < queue.count {
-            let here = qi
-            Task { [weak self] in
+            let id = t.id
+            failureSkip = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(1.2))
-                guard let self, self.qi == here else { return }
+                guard let self, !Task.isCancelled else { return }
+                self.failureSkip = nil
+                guard self.isPlaying, self.radio == nil, self.current?.id == id else { return }
+                guard self.queue.indices.contains(self.qi + 1) else { self.pause(); return }
                 self.qi += 1
                 self.load(play: true)
             }
@@ -598,6 +610,7 @@ final class Player: ObservableObject {
     }
 
     private func startRadio() {
+        cancelFailureSkip()
         guard let s = radio else { return }
         guard let url = URL(string: s.url) else { return radioEnded(tr("Это не похоже на ссылку")) }
         sleepFade?.cancel()

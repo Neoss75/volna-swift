@@ -1021,10 +1021,14 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 Остановить запись‖Зупинити запис‖Stop recording
 Кнопка записи радио рядом с Shazam‖Кнопка запису радіо поруч із Shazam‖Radio record button next to Shazam
 Кнопку записи можно убрать: Настройки → Оформление.‖Кнопку запису можна прибрати: Налаштування → Оформлення.‖The record button can be hidden: Settings → Appearance.
+После восстановления из копии добавленные песни сразу получают свои плейлисты, избранное и исправленные названия.‖Після відновлення з копії додані пісні одразу отримують свої плейлисти, обране й виправлені назви.‖After restoring a backup, newly added songs get their playlists, favourites and edited titles right away.
+Если файл не открылся, пауза или выбор другой песни больше не перебиваются переходом к следующей.‖Якщо файл не відкрився, пауза чи вибір іншої пісні більше не перебиваються переходом до наступної.‖When a file fails to open, a pause or another song you pick is no longer overridden by a skip to the next one.
+Запись радио: песня появляется в списке только когда файл дописан, а недописанные куски после закрытия приложения удаляются при запуске.‖Запис радіо: пісня з’являється у списку лише коли файл дописано, а недописані шматки після закриття застосунку видаляються під час запуску.‖Radio recording: a song shows up in the list only once its file is finished, and pieces left unfinished when the app was closed are removed at launch.
 Записать эфир‖Записати ефір‖Record the broadcast
 Запись остановлена. Песни — в «Папках» → «Записи радио»‖Запис зупинено. Пісні — у «Папках» → «Записи радіо»‖Recording stopped. The songs are in Folders → Radio recordings
 Пишу эфир: каждая песня — отдельным файлом‖Пишу ефір: кожна пісня — окремим файлом‖Recording the broadcast: every song into a file of its own
 Запись остановлена: не удалось записать файл‖Запис зупинено: не вдалося записати файл‖Recording stopped: the file could not be written
+Не удалось сохранить запись радио‖Не вдалося зберегти запис радіо‖Could not save the radio recording
 Запись радио: кнопка «запись» под надписью «Прямой эфир». Каждая песня ложится отдельным файлом с названием от станции или от Shazam, записи появляются в Папках → «Записи радио» и в «Файлах» → «Волна» → Radio.‖Запис радіо: кнопка «запис» під написом «Прямий ефір». Кожна пісня лягає окремим файлом із назвою від станції або від Shazam, записи з’являються в Папках → «Записи радіо» і у «Файлах» → «Волна» → Radio.‖Radio recording: the “record” button under “Live”. Every song goes into a file of its own, named by the station or by Shazam; the recordings appear in Folders → Radio recordings and in Files → Volna → Radio.
 Таймер сна: до конца песни‖Таймер сну: до кінця пісні‖Sleep timer: to the end of the song
 запись эфира‖запис ефіру‖recording

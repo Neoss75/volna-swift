@@ -17,6 +17,10 @@ extension Demo {
             for c in 0..<2 { for i in 0..<Int(n) { ch[c][i] = 0.2 * sin(Float(i) * 0.06) } }
             return b
         }
+        try? fm.createDirectory(at: RadioRecorder.folder, withIntermediateDirectories: true)
+        let left = RadioRecorder.folder.appendingPathComponent(".recording-left.m4a")
+        fm.createFile(atPath: left.path, contents: Data([1, 2, 3]))
+        check("record: an unfinished file is cleared at start", RadioRecorder.dropDrafts() == 1 && !fm.fileExists(atPath: left.path), "")
         let r = RadioRecorder()
         var savedCalls = 0
         r.onSaved = { savedCalls += 1 }
@@ -24,14 +28,22 @@ extension Demo {
         for _ in 0..<25 { if let b = tone(1) { r.feed(b) } }
         r.titled("Исполнитель - Вторая")
         for _ in 0..<5 { if let b = tone(1) { r.feed(b) } }
-        r.titled("")
-        r.stop()
-        // the files are encoded and closed on the queue: a slow cloud Mac needs more than a fixed pause
+        // The next file should not be imported while the writer is still using it.
         func settle(_ done: () -> Bool) async {
             for _ in 0..<30 where !done() { await wait(0.5) }
             await wait(0.5)
         }
-        await settle { savedCalls >= 1 }
+        func partialExists() -> Bool {
+            ((try? fm.contentsOfDirectory(atPath: RadioRecorder.folder.path)) ?? []).contains { $0.hasPrefix(".recording-") }
+        }
+        await settle { savedCalls >= 1 && partialExists() }
+        let importedWhileRecording = await library.addRecorded()
+        check("record: import ignores the open file", partialExists() && importedWhileRecording == 1
+              && library.tracks.filter { $0.folderID == Library.recordedID }.map(\.title) == ["Первая"], "")
+        r.titled("")
+        r.stop()
+        // The writer queue must close and discard the short second file.
+        await settle { !partialExists() }
         let files = ((try? fm.contentsOfDirectory(atPath: RadioRecorder.folder.path)) ?? []).sorted()
         let first = RadioRecorder.folder.appendingPathComponent("Исполнитель - Первая.m4a")
         let length = (try? AVAudioFile(forReading: first)).map { Double($0.length) / $0.fileFormat.sampleRate } ?? 0
@@ -49,7 +61,7 @@ extension Demo {
 
         let n = await library.addRecorded()
         let songs = library.tracks.filter { $0.folderID == Library.recordedID }
-        check("record: into the library", n == 2 && songs.contains { $0.artist == "Исполнитель" && $0.title == "Первая" }, "\(n) \(songs.map(\.title))")
+        check("record: into the library", n == 1 && songs.count == 2 && songs.contains { $0.artist == "Исполнитель" && $0.title == "Первая" }, "\(n) \(songs.map(\.title))")
         library.remove(Set(songs.map(\.id)))
         check("record: the file goes with the song", !fm.fileExists(atPath: first.path), "")
         try? fm.removeItem(at: RadioRecorder.folder)
