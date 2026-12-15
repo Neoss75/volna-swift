@@ -576,14 +576,15 @@ private struct RecordingTime: View {
     var body: some View {
         if let since = recorder.since {
             TimelineView(.periodic(from: since, by: 1)) { c in
-                HStack(spacing: 5) {
+                HStack(spacing: 6) {
                     Circle().fill(Theme.danger).frame(width: 7, height: 7)
+                    Text(tr("Идёт запись")).font(.system(size: 12, weight: .semibold))
                     Text(formatTime(c.date.timeIntervalSince(since)))
                 }
                 .foregroundStyle(Theme.danger)
+                .lineLimit(1)
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(tr("запись эфира"))
         }
     }
 }
@@ -614,8 +615,6 @@ struct LiveBlock: View {
             HStack {
                 Text(player.isPlaying ? formatTime(clock.time) : " ").foregroundStyle(Theme.muted)
                 Spacer()
-                RecordingTime(recorder: live.recorder)
-                Spacer()
                 Menu {
                     Picker(tr("Радио: буфер"), selection: $settings.v.radioBuffer) {
                         ForEach(Settings.radioBuffers, id: \.self) { Text(tr("{} с", "\(Int($0))")).tag($0) }
@@ -631,6 +630,8 @@ struct LiveBlock: View {
                 .accessibilityLabel(tr("Радио: буфер"))
             }
             .font(.mono(12).monospacedDigit())
+            // in the very middle of the screen, whatever the widths at the sides
+            .overlay { RecordingTime(recorder: live.recorder) }
         }
     }
 }

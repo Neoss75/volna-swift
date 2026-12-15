@@ -1032,6 +1032,8 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 Запись радио: кнопка «запись» под надписью «Прямой эфир». Каждая песня ложится отдельным файлом с названием от станции или от Shazam, записи появляются в Папках → «Записи радио» и в «Файлах» → «Волна» → Radio.‖Запис радіо: кнопка «запис» під написом «Прямий ефір». Кожна пісня лягає окремим файлом із назвою від станції або від Shazam, записи з’являються в Папках → «Записи радіо» і у «Файлах» → «Волна» → Radio.‖Radio recording: the “record” button under “Live”. Every song goes into a file of its own, named by the station or by Shazam; the recordings appear in Folders → Radio recordings and in Files → Volna → Radio.
 Таймер сна: до конца песни‖Таймер сну: до кінця пісні‖Sleep timer: to the end of the song
 запись эфира‖запис ефіру‖recording
+Идёт запись‖Іде запис‖Recording
+Время записи эфира теперь по центру, с надписью «Идёт запись».‖Час запису ефіру тепер по центру, з написом «Іде запис».‖The recording time now sits in the middle, with the words “Recording”.
 Запись эфира‖Запис ефіру‖Recording the broadcast
 Таймер сна и запись радио — на экране блокировки и в Dynamic Island: видно, сколько осталось до остановки музыки и сколько уже записано.‖Таймер сну і запис радіо — на екрані блокування та в Dynamic Island: видно, скільки лишилося до зупинки музики і скільки вже записано.‖The sleep timer and the radio recording on the lock screen and in the Dynamic Island: how long until the music stops and how much is recorded.
 Подключено: {}‖Підключено: {}‖Connected: {}

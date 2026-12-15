@@ -117,6 +117,10 @@ enum Demo {
             }
             server = await makeServer()
             if let server, store { StoreDemo.radio(player, stations, settings, server) } else if let server { showRadio(player, stations, server) }
+            // the recording line under «Live», 15 s in
+            if args.contains("-record") {
+                player.live.recorder.start(station: "Тест FM", title: "", since: Date().addingTimeInterval(-15))
+            }
             if args.contains("-shazam") {
                 try? await Task.sleep(for: .seconds(3))
                 player.live.recognizer.recognize(player.live)

@@ -58,14 +58,14 @@ final class RadioRecorder: ObservableObject {
         return n
     }
 
-    func start(station: String, title: String) {
+    func start(station: String, title: String, since started: Date = Date()) {
         guard !on else { return }
         self.station = station
         name = title
         needNew = true
         writer.reset()
         saved = 0
-        since = Date()
+        since = started
         on = true
     }
 

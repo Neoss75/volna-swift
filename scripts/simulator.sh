@@ -83,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='80-radio'
+ONLY='80-radio|80b-radio-record|80c-radio-record'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 shot() { # shot <name> <arguments…>
@@ -230,6 +230,8 @@ if [[ "97-wifi" =~ $ONLY ]]; then
   t 30 xcrun simctl terminate "$DEV" $ID > /dev/null 2>&1 || true
 fi
 shot 80-radio -radio
+shot 80b-radio-record -radio -record
+shot 80c-radio-record-uk -lang uk -radio -record
 shot 81-radio-list -radio -panel radio
 shot 87-radio-check -radio -stationcheck -panel radio
 shot 88-radio-uk -lang uk -radio
