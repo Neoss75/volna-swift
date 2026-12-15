@@ -40,6 +40,23 @@ final class RadioRecorder: ObservableObject {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Radio", isDirectory: true)
     }
 
+    init() {
+        // A recording cut off by the app being closed never got its final name: nothing to keep.
+        DispatchQueue.global(qos: .utility).async { Self.dropDrafts() }
+    }
+
+    /// Removes the hidden files left by recordings that were never closed. Returns how many went.
+    @discardableResult
+    nonisolated static func dropDrafts() -> Int {
+        let fm = FileManager.default
+        let names = (try? fm.contentsOfDirectory(atPath: folder.path)) ?? []
+        var n = 0
+        for name in names where name.hasPrefix(".recording-") {
+            if (try? fm.removeItem(at: folder.appendingPathComponent(name))) != nil { n += 1 }
+        }
+        return n
+    }
+
     func start(station: String, title: String) {
         guard !on else { return }
         self.station = station

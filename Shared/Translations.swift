@@ -1021,6 +1021,9 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 Остановить запись‖Зупинити запис‖Stop recording
 Кнопка записи радио рядом с Shazam‖Кнопка запису радіо поруч із Shazam‖Radio record button next to Shazam
 Кнопку записи можно убрать: Настройки → Оформление.‖Кнопку запису можна прибрати: Налаштування → Оформлення.‖The record button can be hidden: Settings → Appearance.
+После восстановления из копии добавленные песни сразу получают свои плейлисты, избранное и исправленные названия.‖Після відновлення з копії додані пісні одразу отримують свої плейлисти, обране й виправлені назви.‖After restoring a backup, newly added songs get their playlists, favourites and edited titles right away.
+Если файл не открылся, пауза или выбор другой песни больше не перебиваются переходом к следующей.‖Якщо файл не відкрився, пауза чи вибір іншої пісні більше не перебиваються переходом до наступної.‖When a file fails to open, a pause or another song you pick is no longer overridden by a skip to the next one.
+Запись радио: песня появляется в списке только когда файл дописан, а недописанные куски после закрытия приложения удаляются при запуске.‖Запис радіо: пісня з’являється у списку лише коли файл дописано, а недописані шматки після закриття застосунку видаляються під час запуску.‖Radio recording: a song shows up in the list only once its file is finished, and pieces left unfinished when the app was closed are removed at launch.
 Записать эфир‖Записати ефір‖Record the broadcast
 Запись остановлена. Песни — в «Папках» → «Записи радио»‖Запис зупинено. Пісні — у «Папках» → «Записи радіо»‖Recording stopped. The songs are in Folders → Radio recordings
 Пишу эфир: каждая песня — отдельным файлом‖Пишу ефір: кожна пісня — окремим файлом‖Recording the broadcast: every song into a file of its own

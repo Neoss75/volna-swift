@@ -17,6 +17,10 @@ extension Demo {
             for c in 0..<2 { for i in 0..<Int(n) { ch[c][i] = 0.2 * sin(Float(i) * 0.06) } }
             return b
         }
+        try? fm.createDirectory(at: RadioRecorder.folder, withIntermediateDirectories: true)
+        let left = RadioRecorder.folder.appendingPathComponent(".recording-left.m4a")
+        fm.createFile(atPath: left.path, contents: Data([1, 2, 3]))
+        check("record: an unfinished file is cleared at start", RadioRecorder.dropDrafts() == 1 && !fm.fileExists(atPath: left.path), "")
         let r = RadioRecorder()
         var savedCalls = 0
         r.onSaved = { savedCalls += 1 }
