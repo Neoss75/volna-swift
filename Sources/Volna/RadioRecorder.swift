@@ -42,7 +42,8 @@ final class RadioRecorder: ObservableObject {
 
     init() {
         // A recording cut off by the app being closed never got its final name: nothing to keep.
-        DispatchQueue.global(qos: .utility).async { Self.dropDrafts() }
+        // Done right here, not later on a queue: a later sweep could remove a file that has just been opened.
+        Self.dropDrafts()
     }
 
     /// Removes the hidden files left by recordings that were never closed. Returns how many went.
