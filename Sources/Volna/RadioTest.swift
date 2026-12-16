@@ -424,7 +424,15 @@ extension Demo {
               String(format: "%.2f, was %.2f", player.position, place))
         player.resume()
         await wait(1)
-        check("the song goes on", player.isPlaying && abs(player.position - place - 1) < 0.6, String(format: "%.2f", player.position))
+        // a slow cloud Mac can take longer than the second waited
+        check("the song goes on", player.isPlaying && player.position - place > 0.4 && player.position - place < 2.5, String(format: "%.2f", player.position))
+        // the bottom menu: «Radio» brings the last station back, «Songs» the song, playing
+        check("radio button: the last station plays", player.switchToRadio() && player.radio?.id == a.id, player.radio?.name ?? "")
+        _ = await until(10) { live.state == .playing }
+        check("radio button: a second tap opens the list", !player.switchToRadio(), "")
+        check("songs button: the song plays on", player.switchToSongs() && player.radio == nil && player.current?.id == songs[0] && player.isPlaying
+              && player.position > place, String(format: "%.2f, was %.2f", player.position, place))
+        check("songs button: a second tap opens the list", !player.switchToSongs(), "")
         let say = PlayStationIntent()
         say.station = StationEntity(id: mp3.id, name: mp3.name)
         _ = try? await say.perform()

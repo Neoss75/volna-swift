@@ -396,6 +396,10 @@ private struct PlaybackPage: View {
     @EnvironmentObject private var player: Player
 
     var body: some View {
+        Block(tr("При запуске")) {
+            SwitchRow(label: tr("Сразу играть то, что играло до закрытия"), on: $settings.v.playAtLaunch)
+            Hint(tr("Волна откроется и продолжит песню с того же места или включит ту же станцию."))
+        }
         Block(tr("Переход между песнями")) {
             SliderRow(label: tr("Кроссфейд"), value: $settings.v.crossfade, range: 0...12, step: 1) { $0 == 0 ? tr("выкл") : tr("{} с", "\(Int($0))") }
             Hint(tr("Конец песни плавно затухает, а следующая нарастает поверх него. Работает при автоматическом переходе. Кнопки «вперёд» и «назад» и свайп по обложке переключают сразу."))

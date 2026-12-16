@@ -50,6 +50,8 @@ final class UIState: ObservableObject {
 
 @main
 struct VolnaApp: App {
+    /// «Play at launch» is done once, at the first coming to the front.
+    private static var launched = false
     @StateObject private var library: Library
     @StateObject private var settings: Settings
     @StateObject private var stats: Stats
@@ -112,6 +114,10 @@ struct VolnaApp: App {
             if phase == .active { VolnaShortcuts.updateAppShortcutParameters() }
             if phase == .active { player.graph.show(true) } else if phase == .background { player.graph.show(false) }
             if phase == .active { RateAsk.maybeAsk(stats) } else { RateAsk.cancel() }
+            if phase == .active, !Self.launched {
+                Self.launched = true
+                if settings.v.playAtLaunch, !ProcessInfo.processInfo.arguments.contains("-demo") { player.playAtLaunch() }
+            }
             if phase == .active {
                 // files deleted in «Files» while the player was away go from the list
                 if settings.v.refreshFolders { Task { await library.refreshFolders(quiet: true) } }

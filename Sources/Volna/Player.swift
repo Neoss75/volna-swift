@@ -592,6 +592,30 @@ final class Player: ObservableObject {
         play(s, from: stations.ordered.map(\.id))
     }
 
+    /// The «Radio» button of the bottom menu while the songs are on: the last station plays, from its list.
+    /// False when there is no last station: the list of stations opens instead.
+    @discardableResult
+    func switchToRadio() -> Bool {
+        guard radio == nil, let s = stations.station(UserDefaults.standard.string(forKey: "radio.last").flatMap(UUID.init(uuidString:))) else { return false }
+        play(s, from: radioList.contains(s.id) ? radioList : stations.ordered.map(\.id))
+        return true
+    }
+
+    /// The «Songs» button while the radio is on: back to the song where it was, and it plays on.
+    @discardableResult
+    func switchToSongs() -> Bool {
+        guard radio != nil, current != nil else { return false }
+        leaveRadio()
+        resume()
+        return true
+    }
+
+    /// «Play at launch»: what was on when the player was closed, the station or the song from its place.
+    func playAtLaunch() {
+        guard !isPlaying, radio != nil || current != nil else { return }
+        resume()
+    }
+
     func play(_ s: Station, from list: [UUID]) {
         UserDefaults.standard.set(s.id.uuidString, forKey: "radio.last")
         clearLoop()

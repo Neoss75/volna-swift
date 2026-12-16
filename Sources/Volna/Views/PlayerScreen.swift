@@ -758,9 +758,15 @@ struct MenuBar: View {
         ZStack {
             HStack(spacing: 0) {
                 let hidden = Set(settings.v.menuHidden)
-                item(tr("Песни"), "music.note", count: library.tracks.count, on: player.radio == nil && player.current != nil) { ui.panel = .list }
+                item(tr("Песни"), "music.note", count: library.tracks.count, on: player.radio == nil && player.current != nil) {
+                    // from the radio: back to the song; a second tap opens the list
+                    if !player.switchToSongs() { ui.panel = .list }
+                }
                 if !hidden.contains("queue") { item(tr("Очередь"), "list.bullet", count: player.queue.count) { ui.panel = .queue } }
-                item(tr("Радио"), "dot.radiowaves.left.and.right", on: player.radio != nil) { ui.panel = .radio }
+                item(tr("Радио"), "dot.radiowaves.left.and.right", on: player.radio != nil) {
+                    // from the songs: the last station plays; a second tap opens the stations
+                    if !player.switchToRadio() { ui.panel = .radio }
+                }
                 if !hidden.contains("lyrics") { item(tr("Текст песни"), "text.bubble", on: settings.v.lyricsOn) { settings.v.lyricsOn.toggle() } }
                 if !hidden.contains("eq") { item(tr("Эквалайзер"), "slider.vertical.3", dot: settings.eqActive) { ui.panel = .eq } }
                 item(tr("Настройки"), "gearshape", dot: settings.fxActive) { ui.panel = .fx }
