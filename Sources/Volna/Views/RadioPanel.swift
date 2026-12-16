@@ -463,6 +463,8 @@ struct RadioTitle: View {
     @EnvironmentObject private var live: Radio
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var stations: Stations
+    @EnvironmentObject private var extras: RadioExtras
+    @EnvironmentObject private var ui: UIState
     let station: Station
     let compact: Bool
 
@@ -479,6 +481,20 @@ struct RadioTitle: View {
                     RecordButton(recorder: live.recorder)
                 }
                 RecognizeButton(recognizer: live.recognizer, recent: live.recent, station: station.name)
+                // the card of the song on the air (or of the station, while the song is not known)
+                if settings.v.shareButton {
+                    Button {
+                        ui.sharing = ShareRequest(radio: RadioShare(title: song?.title ?? station.name, artist: song?.artist ?? "",
+                                                                    station: station, cover: song == nil ? nil : extras.cover))
+                    } label: {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 20))
+                            .foregroundStyle(Theme.muted)
+                            .frame(width: 34, height: 28)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(tr("Поделиться карточкой"))
+                }
                 Button { stations.toggleFavourite(station.id) } label: {
                     Image(systemName: fav ? "heart.fill" : "heart")
                         .font(.system(size: 22))

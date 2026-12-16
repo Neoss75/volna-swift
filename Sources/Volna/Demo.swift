@@ -169,7 +169,9 @@ enum Demo {
         try? await Task.sleep(for: .seconds(1))
         if let p = value("-panel").flatMap(Panel.init(rawValue:)) { ui.panel = p }
         if args.contains("-saver") { ui.saver = true }
-        if args.contains("-share"), let t = library.tracks.first {
+        if args.contains("-share"), args.contains("-radio"), let s = player.radio {
+            ui.sharing = ShareRequest(radio: RadioShare(title: "Обійми", artist: "Океан Ельзи", station: s, cover: nil))
+        } else if args.contains("-share"), let t = library.tracks.first {
             ui.sharing = ShareRequest(track: t.id, quote: args.contains("-lyrics") ? "Третій рядок" : nil)
         }
         if args.contains("-heard") {
