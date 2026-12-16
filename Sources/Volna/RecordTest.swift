@@ -62,6 +62,17 @@ extension Demo {
         let n = await library.addRecorded()
         let songs = library.tracks.filter { $0.folderID == Library.recordedID }
         check("record: into the library", n == 1 && songs.count == 2 && songs.contains { $0.artist == "Исполнитель" && $0.title == "Первая" }, "\(n) \(songs.map(\.title))")
+        // An unavailable folder is not an empty one. Keep the original song IDs for the queue.
+        let parked = RadioRecorder.folder.deletingLastPathComponent().appendingPathComponent(UUID().uuidString)
+        do {
+            try fm.moveItem(at: RadioRecorder.folder, to: parked)
+            await library.refreshOwn()
+            try fm.moveItem(at: parked, to: RadioRecorder.folder)
+            let remaining = library.tracks.filter { $0.folderID == Library.recordedID }
+            check("record: unavailable folder keeps songs", Set(remaining.map(\.id)) == Set(songs.map(\.id)), "")
+        } catch {
+            return check("record: move recording folder", false, error.localizedDescription)
+        }
         // deleted in «Files», not in the player: the song goes from the list on the next look
         let shazamed = RadioRecorder.folder.appendingPathComponent("Кто-то - Узнанная.m4a")
         try? fm.removeItem(at: shazamed)
