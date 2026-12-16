@@ -51,6 +51,18 @@ struct RadioControl: ControlWidget {
     }
 }
 
+struct ShazamControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "com.neoss75.volna.swift.shazam") {
+            ControlWidgetButton(action: ShazamIntent()) {
+                Label("Shazam на радио", systemImage: "shazam.logo")
+            }
+        }
+        .displayName("Shazam на радио")
+        .description("Волна: узнать песню, которая сейчас играет на радио.")
+    }
+}
+
 struct PresetControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.neoss75.volna.swift.preset") {

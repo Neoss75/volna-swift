@@ -124,6 +124,10 @@ final class Player: ObservableObject {
         PlayerBridge.previous = { [weak self] in self?.previous() }
         PlayerBridge.nextPreset = { [weak self] in self?.settings.nextPreset() }
         PlayerBridge.radio = { [weak self] in self?.radioButton() }
+        PlayerBridge.shazam = { [weak self] in
+            guard let self, let s = self.radio, self.isPlaying else { return }
+            self.live.recognizer.recognize(self.live, station: s.name)
+        }
         publishWidget()
     }
 

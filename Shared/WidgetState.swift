@@ -60,6 +60,17 @@ enum PlayerBridge {
     static var nextPreset: (() -> Void)?
     static var like: (() -> Void)?
     static var radio: (() -> Void)?
+    static var shazam: (() -> Void)?
+}
+
+/// Shazam on the station that plays: from the Control Centre or the Lock Screen; the song's name then shows in «Now Playing».
+struct ShazamIntent: AudioPlaybackIntent {
+    static let title: LocalizedStringResource = "Распознать песню"
+
+    func perform() async throws -> some IntentResult {
+        await MainActor.run { PlayerBridge.shazam?() }
+        return .result()
+    }
 }
 
 struct RadioIntent: AudioPlaybackIntent {
