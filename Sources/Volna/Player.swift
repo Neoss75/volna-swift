@@ -608,7 +608,8 @@ final class Player: ObservableObject {
     /// The «Songs» button while the radio is on: back to the song where it was, and it plays on.
     @discardableResult
     func switchToSongs() -> Bool {
-        guard radio != nil, current != nil else { return false }
+        // `current` is nil while the radio plays: the song waiting in the queue counts
+        guard radio != nil, queued != nil else { return false }
         leaveRadio()
         resume()
         return true
@@ -616,7 +617,7 @@ final class Player: ObservableObject {
 
     /// «Play at launch»: what was on when the player was closed, the station or the song from its place.
     func playAtLaunch() {
-        guard !isPlaying, radio != nil || current != nil else { return }
+        guard !isPlaying, radio != nil || queued != nil else { return }
         resume()
     }
 

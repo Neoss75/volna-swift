@@ -434,7 +434,7 @@ extension Demo {
         // the song file is opened again after the radio: a moment
         _ = await until(5) { player.isPlaying }
         check("songs button: the song plays on", switched && player.radio == nil && player.current?.id == songs[0] && player.isPlaying
-              && player.position > place, String(format: "%.2f, was %.2f, playing %@", player.position, place, player.isPlaying ? "yes" : "no"))
+              && player.position > place, "switched \(switched), radio \(player.radio?.name ?? "-"), song \(player.current?.title ?? "-"), " + String(format: "%.2f, was %.2f, playing %@", player.position, place, player.isPlaying ? "yes" : "no"))
         check("songs button: a second tap opens the list", !player.switchToSongs(), "")
         let say = PlayStationIntent()
         say.station = StationEntity(id: mp3.id, name: mp3.name)
