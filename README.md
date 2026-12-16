@@ -49,13 +49,18 @@
 - Повтор отрезка A–B, скорость от 0,5× до 2×, тональность отдельно от скорости.
 - Таймер сна на время или к нужному часу.
 - Будильник: звонит началом выбранной песни, «Слушать» включает музыку или радиостанцию, которая становится громче понемногу.
+- Кнопки «Песни» и «Радио» внизу переключают звук: «Радио» включает последнюю станцию, «Песни» продолжают песню с того же места.
+- По желанию плеер сразу при запуске продолжает то, что играло до закрытия.
 
 **Радио**
 - Кнопка «Распознать песню» (значок Shazam) у радио: если станция не передаёт название, Shazam узнаёт песню за 12 секунд, дальше находятся обложка и текст. Распознанные песни собираются в список (значок Shazam вверху панели радио).
+- «Что только что играло?» — долгое нажатие на значок Shazam: песня уже закончилась, а Волна всё равно её узнает — по названиям от станции или через Shazam по последним полутора минутам эфира, которые держатся в памяти (на диск ничего не пишется).
+- Кнопка «Shazam на радио» для Пункта управления и экрана блокировки: распознаёт песню, не открывая плеер.
 - Каталог: 173 страны и 60 жанров, станции добавляются группой с флагом и логотипами.
 - Сортировка станций (как добавлены, по алфавиту, чаще слушаю) и свои группы: станцию можно перенести в другую группу, группу — переименовать или свернуть.
 - Логотип для станции без картинки находится сам: в каталоге Radio Browser или на сайте станции.
-- Запись эфира: каждая песня — отдельным файлом с названием, записи сами попадают в библиотеку.
+- Запись эфира: каждая песня — отдельным файлом с названием, записи сами попадают в библиотеку. Кнопка записи рядом с Shazam, её можно убрать. Запись, удалённая через «Файлы», уходит и из списка.
+- Карточка песни в эфире с названием станции — кнопкой «Поделиться».
 - Свои списки .m3u и .pls или ссылка на поток. MP3, AAC и HLS.
 - Название и обложка песни, которая играет на станции, текст — по кнопке «Найти в интернете». Проверка, какие станции отвечают.
 
@@ -80,20 +85,20 @@
 - Виджет, Пункт управления (в том числе кнопка «Радио» — последняя станция), экран блокировки и Dynamic Island (таймер сна и запись эфира), Siri и «Команды».
 - «Итоги года» в статистике: часы музыки, песни, исполнитель, месяц и станция года — картинкой для сторис.
 - ListenBrainz: история прослушиваний на listenbrainz.org, по желанию.
-- Справка в настройках: что умеет Волна и где это найти.
+- Справка в настройках: что умеет Волна и где это найти. Оценить плеер в App Store — Настройки → О приложении.
 - Русский, украинский и английский.
 
-**Приватность.** Файлы, статистика и плейлисты остаются на телефоне. В интернет уходят только названия песен, если включён поиск обложек и текстов, имена исполнителей для их фото, запросы к станциям и каталогу радио, поиск логотипов для станций без картинки и, только по кнопке «Распознать песню», цифровой отпечаток звука радио в Shazam (Apple). Если вы подключили ListenBrainz, туда уходят исполнитель, название, альбом и длительность прослушанных песен.
+**Приватность.** Файлы, статистика и плейлисты остаются на телефоне. В интернет уходят только названия песен, если включён поиск обложек и текстов, имена исполнителей для их фото, запросы к станциям и каталогу радио, поиск логотипов для станций без картинки и, только когда вы сами просите распознать песню (значок Shazam, «Что только что играло?» или кнопка в Пункте управления), цифровой отпечаток звука радио в Shazam (Apple). Если вы подключили ListenBrainz, туда уходят исполнитель, название, альбом и длительность прослушанных песен.
 
 ## English
 
 Volna plays your own music files and internet radio on iPhone.
 - **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack and TTA, plus CUE sheets. Playlists from a computer: .m3u, .m3u8, .pls, .wpl, .xspf.
 - **Library:** files stay where they are in the Files app and iCloud Drive.
-- **Radio:** a catalog of 173 countries and 60 genres, recording into a file per song, your own .m3u and .pls lists, logos found for stations without one.
+- **Radio:** a catalog of 173 countries and 60 genres, Shazam with “What was just playing?” (the last minute and a half kept in memory) and a Control Centre / Lock Screen button, recording into a file per song, share cards, your own .m3u and .pls lists, logos found for stations without one.
 - **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, treble, stereo width and reverb, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
 - **CarPlay:** songs, albums, artists, playlists and radio on the car's screen.
-- **More:** a year in review picture for stories, a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
+- **More:** Songs and Radio buttons that switch the sound, optional play at launch, a year in review picture for stories, a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
 - **Languages:** Russian, Ukrainian and English.
 - **How to get it:** [App Store](https://apps.apple.com/app/id6838443443) (free, no ads, no account), iOS 26 or later. New versions come first to the [public TestFlight beta](https://testflight.apple.com/join/PwKdBktx).
 
