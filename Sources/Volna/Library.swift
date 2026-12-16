@@ -548,6 +548,8 @@ final class Library: ObservableObject {
 
     /// A partial listing can add songs, but cannot tell us which files were deleted.
     private nonisolated static func scan(_ root: URL) -> (files: [(url: URL, rel: String)], complete: Bool) {
+        // a folder that is not there at all was deleted (say, in «Files»): it is empty, not unreadable
+        if !FileManager.default.fileExists(atPath: root.path) { return ([], true) }
         let base = root.resolvingSymlinksInPath().path
         var complete = true
         guard let e = FileManager.default.enumerator(

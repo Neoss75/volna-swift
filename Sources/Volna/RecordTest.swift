@@ -62,16 +62,17 @@ extension Demo {
         let n = await library.addRecorded()
         let songs = library.tracks.filter { $0.folderID == Library.recordedID }
         check("record: into the library", n == 1 && songs.count == 2 && songs.contains { $0.artist == "Исполнитель" && $0.title == "Первая" }, "\(n) \(songs.map(\.title))")
-        // An unavailable folder is not an empty one. Keep the original song IDs for the queue.
-        let parked = RadioRecorder.folder.deletingLastPathComponent().appendingPathComponent(UUID().uuidString)
+        // An unreadable folder is not an empty one. Keep the original song IDs for the queue.
+        let folderPath = RadioRecorder.folder.path
         do {
-            try fm.moveItem(at: RadioRecorder.folder, to: parked)
+            try fm.setAttributes([.posixPermissions: 0o000], ofItemAtPath: folderPath)
             await library.refreshOwn()
-            try fm.moveItem(at: parked, to: RadioRecorder.folder)
+            try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folderPath)
             let remaining = library.tracks.filter { $0.folderID == Library.recordedID }
-            check("record: unavailable folder keeps songs", Set(remaining.map(\.id)) == Set(songs.map(\.id)), "")
+            check("record: unreadable folder keeps songs", Set(remaining.map(\.id)) == Set(songs.map(\.id)), "")
         } catch {
-            return check("record: move recording folder", false, error.localizedDescription)
+            try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folderPath)
+            return check("record: lock recording folder", false, error.localizedDescription)
         }
         // deleted in «Files», not in the player: the song goes from the list on the next look
         let shazamed = RadioRecorder.folder.appendingPathComponent("Кто-то - Узнанная.m4a")
@@ -79,7 +80,16 @@ extension Demo {
         await library.refreshOwn()
         let kept = library.tracks.filter { $0.folderID == Library.recordedID }
         check("record: a file deleted outside goes from the list", kept.count == 1 && kept.first?.title == "Первая", "\(kept.map(\.title))")
-        library.remove(Set(kept.map(\.id)))
+        // the whole «Radio» folder deleted in «Files»: its songs go too
+        let parked = RadioRecorder.folder.deletingLastPathComponent().appendingPathComponent(UUID().uuidString)
+        try? fm.moveItem(at: RadioRecorder.folder, to: parked)
+        await library.refreshOwn()
+        check("record: a deleted folder empties the list", !library.tracks.contains { $0.folderID == Library.recordedID }, "")
+        try? fm.moveItem(at: parked, to: RadioRecorder.folder)
+        await library.addRecorded()
+        let back = library.tracks.filter { $0.folderID == Library.recordedID }
+        check("record: the file put back comes back", back.map(\.title) == ["Первая"], "\(back.map(\.title))")
+        library.remove(Set(back.map(\.id)))
         check("record: the file goes with the song", !fm.fileExists(atPath: first.path), "")
         try? fm.removeItem(at: RadioRecorder.folder)
     }
