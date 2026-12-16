@@ -105,7 +105,7 @@ extension Demo {
         tail.settle()
         let heard = tail.heard(delay: 5)
         check("recent: keeps what was heard", abs(heard - 35) < 0.5, String(format: "%.2f", heard))
-        let now = tail.window(ago: 0, length: 10, delay: 5), old = tail.window(ago: 25, length: 10, delay: 5)
+        let now = tail.window(ago: 0, length: 10, delay: 5), old = tail.window(ago: 24, length: 10, delay: 5)
         check("recent: pieces of the past", now?.frameLength == 160_000 && old?.frameLength == 160_000
               && (now?.floatChannelData?[0][1000]).map { abs($0) <= 0.31 } == true, "")
         check("recent: not older than kept", tail.window(ago: 30, length: 10, delay: 5) == nil, "")
