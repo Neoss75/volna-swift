@@ -1069,9 +1069,18 @@ private struct BackupPage: View {
 }
 
 private struct AboutPage: View {
+    @Environment(\.openURL) private var openURL
+
     var body: some View {
         Block(tr("Волна ") + AppInfo.version) {
             Hint(tr("Музыкальный плеер для файлов на вашем iPhone."))
+            Button {
+                openURL(RateAsk.reviewURL)
+            } label: {
+                Label(tr("Оценить Волну в App Store"), systemImage: "star")
+                    .font(.system(size: 14, weight: .semibold))
+            }
+            .buttonStyle(.glass)
             Hint(tr("Профили наушников: AutoEq, © Jaakko Pasanen, лицензия MIT."))
             Hint(tr("Декодеры: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; лицензия BSD, тексты лицензий внутри приложения."))
         }

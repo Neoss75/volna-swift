@@ -1034,6 +1034,8 @@ AirPlay и другие колонки‖AirPlay та інші колонки‖
 запись эфира‖запис ефіру‖recording
 Идёт запись‖Іде запис‖Recording
 Если удалить запись радио или песню, присланную по Wi-Fi, через «Файлы», она пропадает и из списка песен.‖Якщо видалити запис радіо або пісню, надіслану через Wi-Fi, у «Файлах», вона зникає і зі списку пісень.‖A radio recording or a song sent over Wi-Fi deleted in the Files app now disappears from the song list too.
+Оценить Волну в App Store‖Оцінити Волну в App Store‖Rate Volna in the App Store
+Изредка Волна просит оценить её в App Store: только после нескольких дней с музыкой и не чаще раза за версию. Оценить можно и самому: Настройки → О приложении.‖Зрідка Волна просить оцінити її в App Store: лише після кількох днів із музикою і не частіше разу за версію. Оцінити можна й самому: Налаштування → Про застосунок.‖Now and then Volna asks you to rate it in the App Store: only after several days of music and no more than once per version. You can also rate it yourself: Settings → About.
 Время записи эфира теперь по центру, с надписью «Идёт запись».‖Час запису ефіру тепер по центру, з написом «Іде запис».‖The recording time now sits in the middle, with the words “Recording”.
 Запись эфира‖Запис ефіру‖Recording the broadcast
 Таймер сна и запись радио — на экране блокировки и в Dynamic Island: видно, сколько осталось до остановки музыки и сколько уже записано.‖Таймер сну і запис радіо — на екрані блокування та в Dynamic Island: видно, скільки лишилося до зупинки музики і скільки вже записано.‖The sleep timer and the radio recording on the lock screen and in the Dynamic Island: how long until the music stops and how much is recorded.

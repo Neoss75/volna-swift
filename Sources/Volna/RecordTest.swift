@@ -73,6 +73,18 @@ extension Demo {
         try? fm.removeItem(at: RadioRecorder.folder)
     }
 
+    /// When the player asks for a rating.
+    static func rateTest(_ check: (String, Bool, String) -> Void) {
+        let now = Date()
+        check("rate: not before real use", !RateAsk.ready(days: 1, seconds: 9000, askedVersion: nil, askedAt: nil, version: "1.0")
+              && !RateAsk.ready(days: 5, seconds: 3000, askedVersion: nil, askedAt: nil, version: "1.0"), "")
+        check("rate: after three days and two hours", RateAsk.ready(days: 3, seconds: 7200, askedVersion: nil, askedAt: nil, version: "1.0"), "")
+        check("rate: once per version, 120 days apart",
+              !RateAsk.ready(days: 9, seconds: 9e5, askedVersion: "1.0", askedAt: now.addingTimeInterval(-200 * 86400), version: "1.0")
+              && !RateAsk.ready(days: 9, seconds: 9e5, askedVersion: "0.9", askedAt: now.addingTimeInterval(-30 * 86400), version: "1.0", now: now)
+              && RateAsk.ready(days: 9, seconds: 9e5, askedVersion: "0.9", askedAt: now.addingTimeInterval(-121 * 86400), version: "1.0", now: now), "")
+    }
+
     /// What goes to ListenBrainz and when.
     static func scrobbleTest(_ check: (String, Bool, String) -> Void) {
         check("listenbrainz: when it counts", ListenBrainz.enough(20) == .infinity && ListenBrainz.enough(200) == 100 && ListenBrainz.enough(900) == 240, "")
