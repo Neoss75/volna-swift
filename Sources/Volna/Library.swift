@@ -242,7 +242,7 @@ final class Library: ObservableObject {
             if isDir {
                 guard let folder = remember(folder: url) else { failed += 1; continue }
                 hidden = hidden.filter { !$0.hasPrefix(folder.id.uuidString) } // added again on purpose
-                let files = await Task.detached { Self.scan(url) }.value, cues = Self.cues(files)
+                let files = await Task.detached { Self.scan(url) }.value.files, cues = Self.cues(files)
                 for f in files where f.url.pathExtension.lowercased() != "cue" {
                     if f.url.pathExtension.lowercased() == "lrc" {
                         if let text = Self.readText(f.url) { lyrics.append((f.url.deletingPathExtension().lastPathComponent, text)) }
@@ -416,9 +416,9 @@ final class Library: ObservableObject {
             var stale = false
             guard let root = folderURL(folder, stale: &stale) else { continue }
             let access = FileAccess(url: root, scope: root)
-            let files = await Task.detached(priority: .utility) { Self.scan(access.url) }.value
+            let (files, complete) = await Task.detached(priority: .utility) { Self.scan(access.url) }.value
             // a recording or a song sent over Wi-Fi deleted in «Files»: its song goes from the list too
-            if Self.ownFolder(folder.id) != nil {
+            if complete, Self.ownFolder(folder.id) != nil {
                 let present = Set(files.map(\.rel))
                 let missing = Set(tracks.filter { $0.folderID == folder.id && !present.contains($0.relPath ?? "") }.map(\.id))
                 if !missing.isEmpty {
@@ -546,9 +546,20 @@ final class Library: ObservableObject {
         return ref
     }
 
-    private nonisolated static func scan(_ root: URL) -> [(url: URL, rel: String)] {
+    /// A partial listing can add songs, but cannot tell us which files were deleted.
+    private nonisolated static func scan(_ root: URL) -> (files: [(url: URL, rel: String)], complete: Bool) {
+        // a folder that is not there at all was deleted (say, in «Files»): it is empty, not unreadable
+        if !FileManager.default.fileExists(atPath: root.path) { return ([], true) }
         let base = root.resolvingSymlinksInPath().path
-        guard let e = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { return [] }
+        var complete = true
+        guard let e = FileManager.default.enumerator(
+            at: root, includingPropertiesForKeys: [.isRegularFileKey],
+            options: [.skipsHiddenFiles, .skipsPackageDescendants],
+            errorHandler: { _, _ in
+                complete = false
+                return true
+            }
+        ) else { return ([], false) }
         var out: [(url: URL, rel: String)] = []
         while let u = e.nextObject() as? URL {
             let ext = u.pathExtension.lowercased()
@@ -557,7 +568,7 @@ final class Library: ObservableObject {
             guard p.hasPrefix(base + "/") else { continue }
             out.append((u, String(p.dropFirst(base.count + 1))))
         }
-        return out.sorted { $0.rel.localizedStandardCompare($1.rel) == .orderedAscending }
+        return (out.sorted { $0.rel.localizedStandardCompare($1.rel) == .orderedAscending }, complete)
     }
 
     private nonisolated static func readText(_ url: URL) -> String? {
