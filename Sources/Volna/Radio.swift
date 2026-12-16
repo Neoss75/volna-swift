@@ -21,6 +21,11 @@ final class Radio: ObservableObject {
     let recognizer = SongRecognizer()
     /// Writes the station into files while it is on.
     let recorder = RadioRecorder()
+    /// The last minutes heard, for «What was just playing?», see `RecentSongs`.
+    let tail = RadioTail()
+    let recent = RecentSongs()
+    /// What the station said was playing, and when, newest last; a few minutes' worth.
+    private(set) var titleLog: [(title: String, at: Date)] = []
 
     var onInfo: ((Double) -> Void)?
     var onFacts: ((StationFacts) -> Void)?
@@ -103,6 +108,8 @@ final class Radio: ObservableObject {
     func stop() {
         recorder.stop()
         recognizer.cancel()
+        tail.reset()
+        titleLog = []
         heardSong = nil
         retry?.cancel()
         retry = nil
@@ -157,6 +164,7 @@ final class Radio: ObservableObject {
             lastSound = Date()
             deck.feed(b)
             recorder.feed(b)
+            tail.feed(b)
             tick()
         case .title(let raw):
             let t = Self.entities(raw)
@@ -165,6 +173,8 @@ final class Radio: ObservableObject {
             if !t.isEmpty {
                 heardSong = nil
                 recorder.titled(t)
+                titleLog.append((t, Date()))
+                titleLog.removeAll { Date().timeIntervalSince($0.at) > RecentSongs.titlesFor }
             }
             onTitle?()
         case .list(let text):

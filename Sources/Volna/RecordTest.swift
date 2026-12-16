@@ -94,6 +94,39 @@ extension Demo {
         try? fm.removeItem(at: RadioRecorder.folder)
     }
 
+    /// «What was just playing?»: the minutes kept in memory and the station's titles.
+    static func recentTest(_ check: (String, Bool, String) -> Void) {
+        let tail = RadioTail()
+        guard let f = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2),
+              let b = AVAudioPCMBuffer(pcmFormat: f, frameCapacity: 44100) else { return check("recent: format", false, "") }
+        b.frameLength = 44100
+        for c in 0..<2 { for i in 0..<44100 { b.floatChannelData![c][i] = 0.3 * sin(Float(i) * 0.05) } }
+        for _ in 0..<40 { tail.feed(b) }
+        tail.settle()
+        let heard = tail.heard(delay: 5)
+        check("recent: keeps what was heard", abs(heard - 35) < 0.5, String(format: "%.2f", heard))
+        let now = tail.window(ago: 0, length: 10, delay: 5), old = tail.window(ago: 25, length: 10, delay: 5)
+        check("recent: pieces of the past", now?.frameLength == 160_000 && old?.frameLength == 160_000
+              && (now?.floatChannelData?[0][1000]).map { abs($0) <= 0.31 } == true, "")
+        check("recent: not older than kept", tail.window(ago: 30, length: 10, delay: 5) == nil, "")
+        for _ in 0..<200 { tail.feed(b) }
+        tail.settle()
+        check("recent: three minutes at most", abs(tail.heard(delay: 0) - RadioTail.capacity) < 0.5 && tail.window(ago: 160, length: 10, delay: 5) != nil
+              && tail.window(ago: 170, length: 10, delay: 5) == nil, String(format: "%.2f", tail.heard(delay: 0)))
+        tail.reset()
+        tail.settle()
+        check("recent: forgotten with the station", tail.heard(delay: 0) == 0, "")
+
+        let t = Date()
+        let told = RecentSongs.fromTitles([("Старое - Давно", t.addingTimeInterval(-900)), ("Скрябін - Старі фотографії", t.addingTimeInterval(-200)),
+                                           ("Океан Ельзи - Обійми", t.addingTimeInterval(-10)), ("Скрябін - Старі фотографії", t.addingTimeInterval(-90))],
+                                          station: "Тест FM", now: t)
+        check("recent: the station's titles, newest first", told.map(\.song.title) == ["Обійми", "Старі фотографії"]
+              && told.first?.song.artist == "Океан Ельзи" && told.allSatisfy(\.fromStation) && abs((told.last?.ago ?? 0) - 90) < 1,
+              "\(told.map(\.song.title))")
+        check("recent: when", RecentSongs.when(5) == tr("сейчас") && RecentSongs.when(45) == tr("{} с назад", "45") && RecentSongs.when(80) == tr("≈ {} мин назад", "1"), "")
+    }
+
     /// When the player asks for a rating.
     static func rateTest(_ check: (String, Bool, String) -> Void) {
         let now = Date()

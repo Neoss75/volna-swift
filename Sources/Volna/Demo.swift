@@ -117,6 +117,12 @@ enum Demo {
             }
             server = await makeServer()
             if let server, store { StoreDemo.radio(player, stations, settings, server) } else if let server { showRadio(player, stations, server) }
+            // «What was just playing?», answered by a pretend Shazam
+            if args.contains("-recent") {
+                RecentSongs.fake = [("Океан Ельзи", "Обійми", 0), ("The Kolors", "ITALODISCO", 48), ("Скрябін", "Старі фотографії", 80)]
+                try? await Task.sleep(for: .seconds(2))
+                player.live.recent.find(player.live, station: "Тест FM")
+            }
             // the recording line under «Live», 15 s in
             if args.contains("-record") {
                 player.live.recorder.start(station: "Тест FM", title: "", since: Date().addingTimeInterval(-15))
@@ -371,6 +377,7 @@ enum Demo {
         await recordTest(library, check, wait)
         scrobbleTest(check)
         rateTest(check)
+        recentTest(check)
         await cueTest(library, player, settings, check, wait)
         await headphoneTest(player, settings, headphones, check, wait)
         await wifiTest(library, settings, check, wait)

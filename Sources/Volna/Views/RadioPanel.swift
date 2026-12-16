@@ -478,7 +478,7 @@ struct RadioTitle: View {
                 if settings.v.recordButton || live.recorder.on {
                     RecordButton(recorder: live.recorder)
                 }
-                RecognizeButton(recognizer: live.recognizer, station: station.name)
+                RecognizeButton(recognizer: live.recognizer, recent: live.recent, station: station.name)
                 Button { stations.toggleFavourite(station.id) } label: {
                     Image(systemName: fav ? "heart.fill" : "heart")
                         .font(.system(size: 22))
@@ -517,12 +517,13 @@ private struct RecognizeButton: View {
     @EnvironmentObject private var live: Radio
     @EnvironmentObject private var settings: Settings
     @ObservedObject var recognizer: SongRecognizer
+    @ObservedObject var recent: RecentSongs
     let station: String
 
     var body: some View {
         Button { recognizer.recognize(live, station: station) } label: {
             Group {
-                if recognizer.state == .listening {
+                if recognizer.state == .listening || recent.looking {
                     ProgressView().tint(settings.accent)
                 } else {
                     Image(systemName: "shazam.logo").font(.system(size: 22))
@@ -532,8 +533,15 @@ private struct RecognizeButton: View {
             .frame(width: 34, height: 28)
         }
         .buttonStyle(.plain)
-        .disabled(recognizer.state == .listening || live.playingNode == nil)
+        .disabled(recognizer.state == .listening || recent.looking || live.playingNode == nil)
         .accessibilityLabel(tr("Распознать песню"))
+        // a long press: «What was just playing?», from the minutes kept in memory
+        .contextMenu {
+            Button(tr("Что сейчас играет?"), systemImage: "shazam.logo") { recognizer.recognize(live, station: station) }
+            Button(tr("Что только что играло?"), systemImage: "clock.arrow.circlepath") { recent.find(live, station: station) }
+        }
+        .accessibilityAction(named: tr("Что только что играло?")) { recent.find(live, station: station) }
+        .sheet(item: $recent.answer) { RecentView(answer: $0) }
     }
 }
 
