@@ -430,8 +430,11 @@ extension Demo {
         check("radio button: the last station plays", player.switchToRadio() && player.radio?.id == a.id, player.radio?.name ?? "")
         _ = await until(10) { live.state == .playing }
         check("radio button: a second tap opens the list", !player.switchToRadio(), "")
-        check("songs button: the song plays on", player.switchToSongs() && player.radio == nil && player.current?.id == songs[0] && player.isPlaying
-              && player.position > place, String(format: "%.2f, was %.2f", player.position, place))
+        let switched = player.switchToSongs()
+        // the song file is opened again after the radio: a moment
+        _ = await until(5) { player.isPlaying }
+        check("songs button: the song plays on", switched && player.radio == nil && player.current?.id == songs[0] && player.isPlaying
+              && player.position > place, String(format: "%.2f, was %.2f, playing %@", player.position, place, player.isPlaying ? "yes" : "no"))
         check("songs button: a second tap opens the list", !player.switchToSongs(), "")
         let say = PlayStationIntent()
         say.station = StationEntity(id: mp3.id, name: mp3.name)

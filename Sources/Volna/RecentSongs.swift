@@ -182,7 +182,7 @@ final class RecentSongs: ObservableObject {
     /// «now», «a minute ago», «2 minutes ago».
     static func when(_ ago: Double) -> String {
         if ago < 20 { return tr("сейчас") }
-        let minutes = Int((ago / 60).rounded())
-        return minutes < 1 ? tr("{} с назад", "\(Int(ago))") : tr("≈ {} мин назад", "\(minutes)")
+        if ago < 55 { return tr("{} с назад", "\(Int(ago))") }
+        return tr("≈ {} мин назад", "\(max(1, Int((ago / 60).rounded())))")
     }
 }
