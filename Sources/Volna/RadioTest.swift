@@ -1,5 +1,6 @@
 #if DEBUG
 import AVFoundation
+import Combine
 import Foundation
 import Network
 import UIKit
@@ -319,6 +320,12 @@ extension Demo {
         RadioExtras.fake = nil
         await wait(4)
         check("radio goes on", live.state == .playing && live.stored > 0.5 && live.stored < 6, String(format: "%.1f s in store", live.stored))
+        // the screen is redrawn when the radio changes: the store goes by whole seconds, not by every piece of sound
+        var changes = 0
+        let watch = live.objectWillChange.sink { changes += 1 }
+        await wait(3)
+        watch.cancel()
+        check("radio does not redraw the screen with every piece of sound", changes <= 4, "\(changes) changes in 3 s, store \(live.storedSeconds) s")
         check("radio ignores the speed", player.graph.decks.allSatisfy { $0.pitch.rate == 1 }, "")
         check("no song while the radio is on", player.current == nil && player.queue == songs, "")
         settings.v.rate = 1

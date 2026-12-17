@@ -446,7 +446,7 @@ enum RadioText {
         switch live.state {
         case .idle: return tr("На паузе")
         case .connecting: return tr("Подключаюсь…")
-        case .buffering: return tr("Заполняю буфер: {} из {} с", "\(Int(live.stored))", "\(Int(live.target.rounded()))")
+        case .buffering: return tr("Заполняю буфер: {} из {} с", "\(live.storedSeconds)", "\(Int(live.target.rounded()))")
         case .waiting: return tr("Связь пропала, подключаюсь снова…")
         case .playing: return tr("Прямой эфир")
         }
@@ -664,7 +664,7 @@ struct LiveBlock: View {
                     }
                 } label: {
                     HStack(spacing: 4) {
-                        Text(on ? tr("буфер {} с", "\(Int(live.stored.rounded()))") : tr("буфер"))
+                        Text(on ? tr("буфер {} с", "\(live.storedSeconds)") : tr("буфер"))
                         Image(systemName: "chevron.up.chevron.down").font(.system(size: 9, weight: .semibold))
                     }
                     .foregroundStyle(Theme.muted)

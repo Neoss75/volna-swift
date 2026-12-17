@@ -11,8 +11,10 @@ final class Radio: ObservableObject {
     @Published private(set) var info = StreamInfo()
     /// What the station says is playing now.
     @Published private(set) var title = ""
-    /// Seconds of sound in store.
-    @Published private(set) var stored: Double = 0
+    /// Seconds of sound in store, exact. Not published: it changes with every piece of sound, many times a second.
+    private(set) var stored: Double = 0
+    /// Whole seconds of sound in store, for the screen: it is redrawn only when this changes.
+    @Published private(set) var storedSeconds = 0
     /// The song recognised by Shazam when the station itself does not say; forgotten with the next title from
     /// the station, another station, or after `heardFor` seconds (the song is surely over by then).
     @Published private(set) var heardSong: (artist: String, title: String, at: Date)?
@@ -125,6 +127,7 @@ final class Radio: ObservableObject {
         finished = false
         held = false
         stored = 0
+        storedSeconds = 0
         state = .idle
     }
 
@@ -267,7 +270,9 @@ final class Radio: ObservableObject {
         let have = deck.queued
         // the connection is open, but nothing comes through it
         if reader is StreamReader, !held, have < 4, Date().timeIntervalSince(lastSound) > 5, let link { connect(link) }
-        if abs(have - stored) >= 0.2 { stored = have }
+        stored = have
+        // a little slack, so a store that wavers around half a second does not flip the number back and forth
+        if abs(have - Double(storedSeconds)) >= 0.75 { storedSeconds = Int(have.rounded()) }
         if have > 60 { held = true } else if have < 30 { held = false }
         reader?.hold(held)
         switch state {
