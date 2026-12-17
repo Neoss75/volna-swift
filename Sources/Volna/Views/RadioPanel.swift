@@ -470,7 +470,17 @@ struct RadioTitle: View {
 
     var body: some View {
         let song = live.artistAndSong, fav = station.favourite == true
+        #if DEBUG
+        let _ = RenderCount.title += 1
+        #endif
         VStack(alignment: .leading, spacing: 4) {
+            #if DEBUG
+            if RenderCount.shown {
+                // for the touch test: how often the title and the Shazam button were drawn
+                Text("\(RenderCount.title) \(RenderCount.shazam)").font(.system(size: 6)).opacity(0.02)
+                    .accessibilityIdentifier("renders")
+            }
+            #endif
             HStack(alignment: .top, spacing: 8) {
                 Text(song?.title ?? station.name)
                     .font(.display(compact ? 18 : 21, .semibold))
@@ -480,7 +490,8 @@ struct RadioTitle: View {
                 if settings.v.recordButton || live.recorder.on {
                     RecordButton(recorder: live.recorder)
                 }
-                RecognizeButton(recognizer: live.recognizer, recent: live.recent, station: station.name)
+                // the radio is handed over unobserved: its buffer changes many times a second and the open menu blinked with it
+                RecognizeButton(live: live, recognizer: live.recognizer, recent: live.recent, station: station.name, on: live.playingNode != nil)
                 // the card of the song on the air (or of the station, while the song is not known)
                 if settings.v.shareButton {
                     Button {
@@ -530,13 +541,17 @@ struct RadioTitle: View {
 
 /// "What is this song?": Shazam listens to the station for a few seconds.
 private struct RecognizeButton: View {
-    @EnvironmentObject private var live: Radio
     @EnvironmentObject private var settings: Settings
+    let live: Radio
     @ObservedObject var recognizer: SongRecognizer
     @ObservedObject var recent: RecentSongs
     let station: String
+    let on: Bool
 
     var body: some View {
+        #if DEBUG
+        let _ = RenderCount.shazam += 1
+        #endif
         // a tap: Shazam on what plays now; a long press: the menu with «What was just playing?».
         // A system menu, not a context menu: that one shows the button as a live picture and blinks with every redraw.
         Menu {
@@ -558,7 +573,7 @@ private struct RecognizeButton: View {
         }
         .menuStyle(.button)
         .buttonStyle(.plain)
-        .disabled(recognizer.state == .listening || recent.looking || live.playingNode == nil)
+        .disabled(recognizer.state == .listening || recent.looking || !on)
         .accessibilityLabel(tr("Распознать песню"))
         .accessibilityAction(named: tr("Что только что играло?")) { recent.find(live, station: station) }
         .sheet(item: $recent.answer) { RecentView(answer: $0) }
@@ -663,3 +678,12 @@ struct LiveBlock: View {
         }
     }
 }
+
+#if DEBUG
+/// How many times the radio title and the Shazam button were drawn, for the touch test (launch argument `-renders`).
+enum RenderCount {
+    static var title = 0
+    static var shazam = 0
+    static let shown = ProcessInfo.processInfo.arguments.contains("-renders")
+}
+#endif

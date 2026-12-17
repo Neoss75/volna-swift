@@ -80,6 +80,34 @@ final class GestureTests: XCTestCase {
         XCTAssertTrue(app.buttons["Добавить в избранное"].waitForExistence(timeout: 4), "second double tap did not take the like back")
     }
 
+    /// The radio plays: its title is redrawn with the buffer, but the Shazam button is not, so its open menu stays still.
+    func testShazamMenuStaysStill() {
+        app = XCUIApplication()
+        app.launchArguments = ["-demo", "-radio", "-renders"]
+        app.launch()
+        let renders = app.staticTexts["renders"]
+        XCTAssertTrue(renders.waitForExistence(timeout: 90), "the radio title")
+        sleep(6)
+        func counts() -> [Int] { renders.label.split(separator: " ").compactMap { Int($0) } }
+        let a = counts()
+        let shazam = app.buttons["Распознать песню"].firstMatch
+        XCTAssertTrue(shazam.waitForExistence(timeout: 5), "the Shazam button")
+        shazam.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["Что только что играло?"].waitForExistence(timeout: 5), "the long press opens the menu")
+        sleep(5)
+        XCTAssertTrue(app.buttons["Что только что играло?"].exists, "the menu is still open")
+        // close the menu: the title behind it may be hidden from the test while it is open
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+        sleep(1)
+        let b = counts()
+        XCTAssertEqual(a.count, 2, renders.label)
+        XCTAssertEqual(b.count, 2, renders.label)
+        guard a.count == 2, b.count == 2 else { return }
+        XCTAssertGreaterThan(b[0] - a[0], 3, "the title should go on being redrawn while the radio plays: \(a) → \(b)")
+        // opening and closing the menu may draw it a few times, the radio playing must not
+        XCTAssertLessThanOrEqual(b[1] - a[1], 4, "the Shazam button was redrawn with the radio: \(a) → \(b)")
+    }
+
     func testStationFromSearchKeepsWholeList() {
         start(["-radio"])
         app.buttons["Радио"].firstMatch.tap()

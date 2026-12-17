@@ -9,7 +9,7 @@ enum WhatsNew {
 
     static var releases: [Release] {
         [
-            Release(version: "0.31.1", items: [
+            Release(version: "0.31.2", items: [
                 tr("Меню долгого нажатия на значок Shazam больше не мигает в такт музыке."),
             ]),
             Release(version: "0.31.0", items: [
