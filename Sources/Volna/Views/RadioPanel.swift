@@ -537,7 +537,12 @@ private struct RecognizeButton: View {
     let station: String
 
     var body: some View {
-        Button { recognizer.recognize(live, station: station) } label: {
+        // a tap: Shazam on what plays now; a long press: the menu with «What was just playing?».
+        // A system menu, not a context menu: that one shows the button as a live picture and blinks with every redraw.
+        Menu {
+            Button(tr("Что сейчас играет?"), systemImage: "shazam.logo") { recognizer.recognize(live, station: station) }
+            Button(tr("Что только что играло?"), systemImage: "clock.arrow.circlepath") { recent.find(live, station: station) }
+        } label: {
             Group {
                 if recognizer.state == .listening || recent.looking {
                     ProgressView().tint(settings.accent)
@@ -547,15 +552,14 @@ private struct RecognizeButton: View {
                 }
             }
             .frame(width: 34, height: 28)
+            .contentShape(Rectangle())
+        } primaryAction: {
+            recognizer.recognize(live, station: station)
         }
+        .menuStyle(.button)
         .buttonStyle(.plain)
         .disabled(recognizer.state == .listening || recent.looking || live.playingNode == nil)
         .accessibilityLabel(tr("Распознать песню"))
-        // a long press: «What was just playing?», from the minutes kept in memory
-        .contextMenu {
-            Button(tr("Что сейчас играет?"), systemImage: "shazam.logo") { recognizer.recognize(live, station: station) }
-            Button(tr("Что только что играло?"), systemImage: "clock.arrow.circlepath") { recent.find(live, station: station) }
-        }
         .accessibilityAction(named: tr("Что только что играло?")) { recent.find(live, station: station) }
         .sheet(item: $recent.answer) { RecentView(answer: $0) }
     }
