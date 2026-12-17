@@ -80,7 +80,7 @@ final class GestureTests: XCTestCase {
         XCTAssertTrue(app.buttons["Добавить в избранное"].waitForExistence(timeout: 4), "second double tap did not take the like back")
     }
 
-    /// The radio plays: its title is redrawn with the buffer, but the Shazam button is not, so its open menu stays still.
+    /// The radio plays, but neither its title nor the Shazam button is redrawn with the sound, so the open menu stays still.
     func testShazamMenuStaysStill() {
         app = XCUIApplication()
         app.launchArguments = ["-demo", "-radio", "-renders"]
@@ -103,7 +103,8 @@ final class GestureTests: XCTestCase {
         XCTAssertEqual(a.count, 2, renders.label)
         XCTAssertEqual(b.count, 2, renders.label)
         guard a.count == 2, b.count == 2 else { return }
-        XCTAssertGreaterThan(b[0] - a[0], 3, "the title should go on being redrawn while the radio plays: \(a) → \(b)")
+        // the store reaches the screen in whole seconds: a steady radio hardly redraws its title
+        XCTAssertLessThanOrEqual(b[0] - a[0], 6, "the radio title was redrawn with the sound: \(a) → \(b)")
         // opening and closing the menu may draw it a few times, the radio playing must not
         XCTAssertLessThanOrEqual(b[1] - a[1], 4, "the Shazam button was redrawn with the radio: \(a) → \(b)")
     }
