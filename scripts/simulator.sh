@@ -83,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='89j-radio-shazam-menu'
+ONLY='89j-radio-shazam-menu-light'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=1
 shot() { # shot <name> <arguments…>
@@ -243,6 +243,7 @@ shot 89c-radio-lyrics-off -radio -lyrics
 shot 89f-radio-shazam -radio -shazam
 shot 89g-radio-recent -radio -recent
 shot 89j-radio-shazam-menu -radio -shazam-menu
+shot 89j-radio-shazam-menu-light -radio -shazam-menu -theme light
 shot 89h-radio-recent-en -lang en -radio -recent
 shot 89i-radio-share -radio -share
 shot 89g-radio-shazam-cover -radio -shazam -radioextras
