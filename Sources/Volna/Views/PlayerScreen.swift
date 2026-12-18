@@ -21,6 +21,8 @@ struct PlayerScreen: View {
         }
         .id(settings.v.language)
         .background { MainBackdrop() }
+        // the long-press menu of the radio's Shazam button, over everything on the screen
+        .overlayPreferenceValue(ShazamMenuKey.self) { ShazamMenuLayer(request: $0) }
         .overlay(alignment: .top) {
             if library.importing {
                 ProgressView(tr("Читаю песни…"))

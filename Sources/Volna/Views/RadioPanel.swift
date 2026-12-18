@@ -571,20 +571,14 @@ private struct RecognizeButton: View {
         .onTapGesture { if on, !busy { recognizer.recognize(live, station: station) } }
         .onLongPressGesture(minimumDuration: 0.4) { if on, !busy { asking = true } }
         .sensoryFeedback(.impact(weight: .medium), trigger: asking) { _, new in new }
-        .popover(isPresented: $asking, arrowEdge: .top) {
-            VStack(alignment: .leading, spacing: 0) {
-                ShazamChoice(title: tr("Что сейчас играет?"), symbol: "shazam.logo") {
-                    afterMenu { recognizer.recognize(live, station: station) }
-                }
-                Rectangle().fill(Theme.line).frame(height: 0.5).padding(.leading, 48)
-                ShazamChoice(title: tr("Что только что играло?"), symbol: "clock.arrow.circlepath") {
-                    afterMenu { recent.find(live, station: station) }
-                }
-            }
-            .padding(.vertical, 4)
-            .frame(width: 270)
-            .presentationCompactAdaptation(.popover)
-            .presentationBackground(Theme.raise)
+        // the menu itself is drawn by the player screen over everything (ShazamMenuLayer): a system popover put its own
+        // glass frame and arrow around our solid background, and the corners and the arrow did not match
+        .anchorPreference(key: ShazamMenuKey.self, value: .bounds) { a in
+            guard asking else { return nil }
+            return ShazamMenuRequest(anchor: a,
+                                     now: { afterMenu { recognizer.recognize(live, station: station) } },
+                                     before: { afterMenu { recent.find(live, station: station) } },
+                                     close: { asking = false })
         }
         .accessibilityElement()
         .accessibilityAddTraits(.isButton)
@@ -595,7 +589,7 @@ private struct RecognizeButton: View {
         .onAppear { if Self.demoMenu { asking = true } }
     }
 
-    /// The popover goes away first: the answer comes in a sheet, and one view cannot show both at once.
+    /// The menu goes away first, then the answer comes in a sheet.
     private func afterMenu(_ action: @escaping () -> Void) {
         asking = false
         Task { @MainActor in
@@ -608,7 +602,90 @@ private struct RecognizeButton: View {
     private static let demoMenu = ProcessInfo.processInfo.arguments.contains("-demo") && ProcessInfo.processInfo.arguments.contains("-shazam-menu")
 }
 
-/// A line of the Shazam popover: a symbol and a question, the whole line is tappable.
+/// The open Shazam menu: where its button is and what its two lines do.
+struct ShazamMenuRequest {
+    let anchor: Anchor<CGRect>
+    let now: () -> Void
+    let before: () -> Void
+    let close: () -> Void
+}
+
+struct ShazamMenuKey: PreferenceKey {
+    static var defaultValue: ShazamMenuRequest? { nil }
+    static func reduce(value: inout ShazamMenuRequest?, nextValue: () -> ShazamMenuRequest?) { value = value ?? nextValue() }
+}
+
+/// The Shazam menu over the whole player screen: a solid card with rounded corners and a small arrow
+/// of the same colour pointing at the button; a tap anywhere else closes it.
+struct ShazamMenuLayer: View {
+    let request: ShazamMenuRequest?
+
+    var body: some View {
+        GeometryReader { geo in
+            if let r = request {
+                let b = geo[r.anchor]
+                let width = min(280, geo.size.width - 24)
+                let x = min(max(b.midX - width * 0.75, 12), geo.size.width - width - 12)
+                ZStack(alignment: .topLeading) {
+                    Color.black.opacity(0.001)
+                        .ignoresSafeArea()
+                        .onTapGesture { r.close() }
+                        .accessibilityHidden(true)
+                    ShazamMenuCard(request: r, arrowX: b.midX - x)
+                        .frame(width: width)
+                        .offset(x: x, y: b.maxY + 4)
+                }
+                .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.15), value: request != nil)
+    }
+}
+
+private struct ShazamMenuCard: View {
+    let request: ShazamMenuRequest
+    let arrowX: CGFloat
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ShazamChoice(title: tr("Что сейчас играет?"), symbol: "shazam.logo", action: request.now)
+            Rectangle().fill(Theme.line).frame(height: 0.5).padding(.leading, 52)
+            ShazamChoice(title: tr("Что только что играло?"), symbol: "clock.arrow.circlepath", action: request.before)
+        }
+        .padding(.vertical, 4)
+        .padding(.top, 9)
+        .background {
+            MenuBubble(arrowX: arrowX)
+                .fill(Theme.raise)
+                .overlay { MenuBubble(arrowX: arrowX).stroke(Theme.line, lineWidth: 0.5) }
+                .shadow(color: .black.opacity(0.35), radius: 18, y: 8)
+        }
+    }
+}
+
+/// A rounded card with a little arrow on top, drawn as one shape so the fill and the edge match everywhere.
+private struct MenuBubble: Shape {
+    let arrowX: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        let arrow: CGFloat = 9, half: CGFloat = 10, radius: CGFloat = 18
+        let top = rect.minY + arrow
+        let x = min(max(arrowX, rect.minX + radius + half), rect.maxX - radius - half)
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX + radius, y: top))
+        p.addLine(to: CGPoint(x: x - half, y: top))
+        p.addQuadCurve(to: CGPoint(x: x, y: rect.minY), control: CGPoint(x: x - 3, y: rect.minY))
+        p.addQuadCurve(to: CGPoint(x: x + half, y: top), control: CGPoint(x: x + 3, y: rect.minY))
+        p.addArc(tangent1End: CGPoint(x: rect.maxX, y: top), tangent2End: CGPoint(x: rect.maxX, y: rect.maxY), radius: radius)
+        p.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.maxY), tangent2End: CGPoint(x: rect.minX, y: rect.maxY), radius: radius)
+        p.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.maxY), tangent2End: CGPoint(x: rect.minX, y: top), radius: radius)
+        p.addArc(tangent1End: CGPoint(x: rect.minX, y: top), tangent2End: CGPoint(x: rect.maxX, y: top), radius: radius)
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// A line of the Shazam menu: a symbol and a question, the whole line is tappable.
 private struct ShazamChoice: View {
     @EnvironmentObject private var settings: Settings
     let title: String
