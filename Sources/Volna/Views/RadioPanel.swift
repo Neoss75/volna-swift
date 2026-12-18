@@ -547,36 +547,86 @@ private struct RecognizeButton: View {
     @ObservedObject var recent: RecentSongs
     let station: String
     let on: Bool
+    @State private var asking = false
 
     var body: some View {
         #if DEBUG
         let _ = RenderCount.shazam += 1
         #endif
-        // a tap: Shazam on what plays now; a long press: the menu with «What was just playing?».
-        // A system menu, not a context menu: that one shows the button as a live picture and blinks with every redraw.
-        Menu {
-            Button(tr("Что сейчас играет?"), systemImage: "shazam.logo") { recognizer.recognize(live, station: station) }
-            Button(tr("Что только что играло?"), systemImage: "clock.arrow.circlepath") { recent.find(live, station: station) }
-        } label: {
-            Group {
-                if recognizer.state == .listening || recent.looking {
-                    ProgressView().tint(settings.accent)
-                } else {
-                    Image(systemName: "shazam.logo").font(.system(size: 22))
-                        .foregroundStyle(recognizer.state == .idle ? Theme.muted : Theme.danger)
+        let busy = recognizer.state == .listening || recent.looking
+        // a tap: Shazam on what plays now; a long press: a small menu with «What was just playing?».
+        // Our own popover with a solid background, not a system menu: the glass of a system menu tunes its text
+        // to the moving picture of the music underneath, and the open menu blinked with the beat.
+        Group {
+            if busy {
+                ProgressView().tint(settings.accent)
+            } else {
+                Image(systemName: "shazam.logo").font(.system(size: 22))
+                    .foregroundStyle(recognizer.state == .idle ? Theme.muted : Theme.danger)
+            }
+        }
+        .frame(width: 34, height: 28)
+        .contentShape(Rectangle())
+        .opacity(on || busy ? 1 : 0.4)
+        .onTapGesture { if on, !busy { recognizer.recognize(live, station: station) } }
+        .onLongPressGesture(minimumDuration: 0.4) { if on, !busy { asking = true } }
+        .sensoryFeedback(.impact(weight: .medium), trigger: asking) { _, new in new }
+        .popover(isPresented: $asking, arrowEdge: .top) {
+            VStack(alignment: .leading, spacing: 0) {
+                ShazamChoice(title: tr("Что сейчас играет?"), symbol: "shazam.logo") {
+                    afterMenu { recognizer.recognize(live, station: station) }
+                }
+                Rectangle().fill(Theme.line).frame(height: 0.5).padding(.leading, 48)
+                ShazamChoice(title: tr("Что только что играло?"), symbol: "clock.arrow.circlepath") {
+                    afterMenu { recent.find(live, station: station) }
                 }
             }
-            .frame(width: 34, height: 28)
-            .contentShape(Rectangle())
-        } primaryAction: {
-            recognizer.recognize(live, station: station)
+            .padding(.vertical, 4)
+            .frame(width: 270)
+            .presentationCompactAdaptation(.popover)
+            .presentationBackground(Theme.raise)
         }
-        .menuStyle(.button)
-        .buttonStyle(.plain)
-        .disabled(recognizer.state == .listening || recent.looking || !on)
+        .accessibilityElement()
+        .accessibilityAddTraits(.isButton)
         .accessibilityLabel(tr("Распознать песню"))
-        .accessibilityAction(named: tr("Что только что играло?")) { recent.find(live, station: station) }
+        .accessibilityAction { if on, !busy { recognizer.recognize(live, station: station) } }
+        .accessibilityAction(named: tr("Что только что играло?")) { if on, !busy { recent.find(live, station: station) } }
         .sheet(item: $recent.answer) { RecentView(answer: $0) }
+        .onAppear { if Self.demoMenu { asking = true } }
+    }
+
+    /// The popover goes away first: the answer comes in a sheet, and one view cannot show both at once.
+    private func afterMenu(_ action: @escaping () -> Void) {
+        asking = false
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(450))
+            action()
+        }
+    }
+
+    /// For the screenshot: the menu open from the start.
+    private static let demoMenu = ProcessInfo.processInfo.arguments.contains("-demo") && ProcessInfo.processInfo.arguments.contains("-shazam-menu")
+}
+
+/// A line of the Shazam popover: a symbol and a question, the whole line is tappable.
+private struct ShazamChoice: View {
+    @EnvironmentObject private var settings: Settings
+    let title: String
+    let symbol: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: symbol).font(.system(size: 19)).foregroundStyle(settings.accent).frame(width: 24).accessibilityHidden(true)
+                Text(title).font(.system(size: 17)).foregroundStyle(Theme.fg)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
