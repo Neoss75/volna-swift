@@ -748,7 +748,6 @@ struct SleepNote: View {
 
 struct MenuBar: View {
     @EnvironmentObject private var player: Player
-    @EnvironmentObject private var library: Library
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var ui: UIState
     @State private var volume = false
@@ -758,11 +757,11 @@ struct MenuBar: View {
         ZStack {
             HStack(spacing: 0) {
                 let hidden = Set(settings.v.menuHidden)
-                item(tr("Песни"), "music.note", count: library.tracks.count, on: player.radio == nil && player.current != nil) {
+                item(tr("Песни"), "music.note", on: player.radio == nil && player.current != nil) {
                     // from the radio: back to the song; a second tap opens the list
                     if !player.switchToSongs() { ui.panel = .list }
                 }
-                if !hidden.contains("queue") { item(tr("Очередь"), "list.bullet", count: player.queue.count) { ui.panel = .queue } }
+                if !hidden.contains("queue") { item(tr("Очередь"), "list.bullet") { ui.panel = .queue } }
                 item(tr("Радио"), "dot.radiowaves.left.and.right", on: player.radio != nil) {
                     // from the songs: the last station plays; a second tap opens the stations
                     if !player.switchToRadio() { ui.panel = .radio }
@@ -807,14 +806,14 @@ struct MenuBar: View {
         withAnimation(.easeOut(duration: 0.16)) { volume = false }
     }
 
-    private func item(_ label: String, _ icon: String, count: Int = 0, on: Bool = false, dot: Bool = false, _ action: @escaping () -> Void) -> some View {
+    private func item(_ label: String, _ icon: String, on: Bool = false, dot: Bool = false, _ action: @escaping () -> Void) -> some View {
         Pressable(action: action) { pulse, act in
-            itemButton(icon, count: count, on: on, dot: dot, pulse: pulse, act)
+            itemButton(icon, on: on, dot: dot, pulse: pulse, act)
         }
         .accessibilityLabel(label)
     }
 
-    private func itemButton(_ icon: String, count: Int, on: Bool, dot: Bool, pulse: Bool, _ action: @escaping () -> Void) -> some View {
+    private func itemButton(_ icon: String, on: Bool, dot: Bool, pulse: Bool, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 19, weight: .medium))
@@ -822,17 +821,6 @@ struct MenuBar: View {
                 .shadow(color: .black.opacity(look == .classic ? 0 : 0.2), radius: 0.8, y: 0.8)
                 .frame(maxWidth: .infinity)
                 .frame(height: 52)
-                .overlay(alignment: .top) {
-                    if count > 0 {
-                        Text(count > 99 ? "99+" : "\(count)")
-                            .font(.mono(9.5, .medium))
-                            .foregroundStyle(look == .classic ? Theme.fg : Theme.accentInk)
-                            .padding(.horizontal, 4)
-                            .frame(minWidth: 16, minHeight: 15)
-                            .background(Capsule().fill(look == .classic ? Theme.raise : settings.accent))
-                            .offset(x: 13, y: 6)
-                    }
-                }
                 .overlay(alignment: .bottom) {
                     if dot { Circle().fill(settings.accent).frame(width: 4, height: 4).padding(.bottom, 7) }
                 }
