@@ -127,6 +127,8 @@ struct SoundPath: Equatable {
         if v.normalize, let gain, gain != 0 { c.append(tr("выравн. ") + formatDb(gain)) }
         if v.balance != 0 { c.append(tr("баланс") + " " + FXFormat.balance(v.balance)) }
         if v.rate != 1 { c.append(tr("скорость") + " " + FXFormat.rate(v.rate)) }
+        if v.semitones != 0 { c.append(tr("тональность {}", FXFormat.semitones(v.semitones))) }
+        if v.mono { c.append(tr("моно")) }
         if v.limiter { c.append(tr("лимитер")) }
         return c
     }
@@ -222,7 +224,7 @@ struct SoundPathPage: View {
         }
         Block(tr("Обработка")) {
             SwitchRow(label: tr("Прямой вывод"), on: $settings.v.direct)
-            Hint(tr("Выключает всё, что меняет звук: эквалайзер, бас, баланс, лимитер, выравнивание и скорость. Ваши настройки сохраняются и вернутся, когда вы выключите этот режим."))
+            Hint(tr("Выключает всё, что меняет звук: эквалайзер, профиль наушников, всю обработку, выравнивание громкости, скорость и тональность. Ваши настройки сохраняются и вернутся, когда вы выключите этот режим."))
         }
     }
 

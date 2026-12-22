@@ -57,7 +57,7 @@ struct DuplicatesView: View {
                 .confirmationDialog(question, isPresented: $asking, titleVisibility: .visible) {
                     Button(tr("Убрать лишние"), role: .destructive) { clean() }
                 } message: {
-                    Text(tr("Файлы останутся в «Файлах» (кроме присланных по Wi-Fi). Лайки, плейлисты и статистика лишних копий перейдут к оставленной."))
+                    Text(tr("Файлы останутся в «Файлах» (кроме записей радио и присланных по Wi-Fi). Лайки, плейлисты и статистика лишних копий перейдут к оставленной."))
                 }
         }
         .onAppear { groups = library.duplicates() }

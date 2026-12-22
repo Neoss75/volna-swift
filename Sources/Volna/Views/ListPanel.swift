@@ -428,7 +428,7 @@ struct ListPanel: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .overlay(alignment: .top) { Divider().overlay(Theme.line) }
-        .confirmationDialog(tr("Убрать из плеера: {}? Файлы останутся на месте.", "\(plural(list.count, tr("песня"), tr("песни"), tr("песен")))"), isPresented: $confirmDelete, titleVisibility: .visible) {
+        .confirmationDialog(tr("Убрать из плеера: {}? Файлы останутся на месте, а записи радио и песни, присланные по Wi-Fi, удалятся.", "\(plural(list.count, tr("песня"), tr("песни"), tr("песен")))"), isPresented: $confirmDelete, titleVisibility: .visible) {
             Button(tr("Убрать из плеера"), role: .destructive) { library.remove(Set(list.map(\.id))) }
         }
         .confirmationDialog(tr("Удалить плейлист «{}»? Песни останутся.", "\(playlist?.name ?? "")"), isPresented: $confirmPlaylist, titleVisibility: .visible) {

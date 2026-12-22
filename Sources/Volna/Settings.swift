@@ -224,7 +224,7 @@ final class Settings: ObservableObject {
     var preset: EQPreset? { EQPreset.all.first { $0.bands == v.bands } }
 
     /// Anything on the settings screen that changes the sound, for the mark under the icon.
-    var fxActive: Bool { v.direct || v.bass != 0 || v.treble != 0 || v.width != 100 || v.reverb != "off" || v.balance != 0 || v.mono || v.rate != 1 || v.semitones != 0 || v.normalize || v.crossfade > 0 }
+    var fxActive: Bool { v.direct || v.bass != 0 || v.treble != 0 || v.width != 100 || (v.crossfeed != 0 && !v.mono) || v.reverb != "off" || v.balance != 0 || v.mono || v.rate != 1 || v.semitones != 0 || v.normalize || v.crossfade > 0 }
     var eqActive: Bool { v.eqOn && !v.direct && preset?.id != "flat" }
 
     /// The next preset of the equaliser, from the widget and the Control Centre.

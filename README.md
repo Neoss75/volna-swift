@@ -56,7 +56,7 @@
 - Кнопка «Распознать песню» (значок Shazam) у радио: если станция не передаёт название, Shazam узнаёт песню за 12 секунд, дальше находятся обложка и текст. Распознанные песни собираются в список (значок Shazam вверху панели радио).
 - «Что только что играло?» — в меню по долгому нажатию на значок Shazam: песня уже закончилась, а Волна всё равно её узнает — по названиям от станции или через Shazam по последним полутора минутам эфира, которые держатся в памяти (на диск ничего не пишется).
 - Кнопка «Shazam на радио» для Пункта управления и экрана блокировки: распознаёт песню, не открывая плеер.
-- Каталог: 173 страны и 60 жанров, станции добавляются группой с флагом и логотипами.
+- Каталог по странам и жанрам, станции добавляются группой с флагом и логотипами.
 - Сортировка станций (как добавлены, по алфавиту, чаще слушаю) и свои группы: станцию можно перенести в другую группу, группу — переименовать или свернуть.
 - Логотип для станции без картинки находится сам: в каталоге Radio Browser или на сайте станции.
 - Запись эфира: каждая песня — отдельным файлом с названием, записи сами попадают в библиотеку. Кнопка записи рядом с Shazam, её можно убрать. Запись, удалённая через «Файлы», уходит и из списка.
@@ -95,7 +95,7 @@
 Volna plays your own music files and internet radio on iPhone.
 - **Formats:** FLAC, ALAC, MP3, AAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack and TTA, plus CUE sheets. Playlists from a computer: .m3u, .m3u8, .pls, .wpl, .xspf.
 - **Library:** files stay where they are in the Files app and iCloud Drive.
-- **Radio:** a catalog of 173 countries and 60 genres, Shazam with “What was just playing?” (the last minute and a half kept in memory) and a Control Centre / Lock Screen button, recording into a file per song, share cards, your own .m3u and .pls lists, logos found for stations without one.
+- **Radio:** a catalog by country and genre, Shazam with “What was just playing?” (the last minute and a half kept in memory) and a Control Centre / Lock Screen button, recording into a file per song, share cards, your own .m3u and .pls lists, logos found for stations without one.
 - **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, treble, stereo width and reverb, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
 - **CarPlay:** songs, albums, artists, playlists and radio on the car's screen.
 - **More:** Songs and Radio buttons that switch the sound, optional play at launch, a year in review picture for stories, a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.

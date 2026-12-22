@@ -118,7 +118,7 @@ struct LyricsView: View {
                     Button(tr("Вставить текст")) { editing = true }
                         .buttonStyle(.glass)
                 }
-                Text(tr("Поиск отправит название и исполнителя на сайт lrclib.net. Ещё можно добавить вместе с песней файл .lrc с тем же именем."))
+                Text(tr("Поиск отправит название, исполнителя и длительность песни на сайт lrclib.net. Ещё можно добавить вместе с песней файл .lrc с тем же именем."))
                     .font(.system(size: 13))
                     .foregroundStyle(Theme.muted)
                     .multilineTextAlignment(.center)
