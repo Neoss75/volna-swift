@@ -357,7 +357,7 @@ final class Player: ObservableObject {
         }
         sleepFade?.cancel()
         sleepFade = nil
-        graph.master = 1
+        if riseTask == nil { graph.master = 1 } // else the alarm is still growing: no jump to full volume
         if deck.file == nil {
             load(play: true, at: savedTime)
             return
@@ -404,6 +404,9 @@ final class Player: ObservableObject {
     private func advance(auto: Bool) {
         guard !queue.isEmpty else { return }
         if auto, repeatMode == .one {
+            // heard once more: counts again
+            stats.trackStarted()
+            if let t = current { scrobbler.started(t.id) }
             startDeck(at: 0)
             return
         }
@@ -644,7 +647,7 @@ final class Player: ObservableObject {
         guard let url = URL(string: s.url) else { return radioEnded(tr("Это не похоже на ссылку")) }
         sleepFade?.cancel()
         sleepFade = nil
-        graph.master = 1
+        if riseTask == nil { graph.master = 1 } // else the alarm is still growing: no jump to full volume
         live.stop()
         applyGraph()
         deck.fade = 1
@@ -805,6 +808,8 @@ final class Player: ObservableObject {
         guard left <= xf, left > 0.4 else { return }
         let ni = qi + 1 < queue.count ? qi + 1 : (repeatMode == .all ? 0 : -1)
         guard ni >= 0, let t = library.track(queue[ni]), t.bad != true else { return }
+        // not decoded yet (the queue has just changed): decoding here would freeze the screen, so it starts the usual way
+        if OggFile.handles(t.path), OggFile.cached(t.id) == nil { return }
 
         let old = deck, new = spare
         do { try graph.load(library.open(t), t, into: new) } catch { return } // the song just ends normally
@@ -850,13 +855,23 @@ final class Player: ObservableObject {
 
     // MARK: - Sleep timer
 
+    /// The timer was changed while the sound was already fading: it comes back, the music goes on.
+    private func cancelSleepFade() {
+        guard let task = sleepFade else { return }
+        task.cancel()
+        sleepFade = nil
+        graph.master = 1
+    }
+
     func sleep(minutes: Int?) {
+        cancelSleepFade()
         sleepAfterTrack = false
         sleepAt = minutes.map { Date().addingTimeInterval(Double($0) * 60) }
     }
 
     /// Stops at a clock time.
     func sleep(at date: Date) {
+        cancelSleepFade()
         sleepAfterTrack = false
         sleepAt = date
     }
@@ -883,6 +898,7 @@ final class Player: ObservableObject {
     }
 
     func sleepAfterThisTrack() {
+        cancelSleepFade()
         dropChain()
         sleepAt = nil
         sleepAfterTrack = true
@@ -1063,6 +1079,8 @@ final class Player: ObservableObject {
 
     private func startTimer() {
         guard timer == nil else { return }
+        // the time to sleep came while nothing played: it must not stop the music that starts now
+        if let at = sleepAt, at <= Date() { sleepAt = nil }
         let t = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }

@@ -129,7 +129,7 @@ struct VolnaApp: App {
                 headphones.write()
                 library.saveNow(wait: true)
                 stations.saveNow()
-                stats.flush(keepTicking: true)
+                stats.saveNow()
             }
         }
     }

@@ -44,7 +44,10 @@ final class SongRecognizer: ObservableObject {
             guard let self, !Task.isCancelled else { return }
             self.listening = nil
             guard let signature = l.signature() else { return self.finish(.notFound) }
-            switch await SHSession().result(from: signature) {
+            let answer = await SHSession().result(from: signature)
+            // another station by now: the song is not from there
+            guard !Task.isCancelled else { return }
+            switch answer {
             case .match(let m):
                 guard let item = m.mediaItems.first, let title = item.title, !title.isEmpty else { return self.finish(.notFound) }
                 radio.heard(artist: item.artist ?? "", title: title)

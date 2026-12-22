@@ -83,8 +83,14 @@ final class VizTap: @unchecked Sendable {
 @MainActor
 final class SpectrumAnalyzer {
     private let n = 2048
-    private let setup: FFTSetup?
-    private var window: [Float]
+    /// One for all: SwiftUI makes a new analyzer with every redraw of the strip and throws it away,
+    /// and a setup of its own was never given back to the memory.
+    private static let setup = vDSP_create_fftsetup(11, FFTRadix(kFFTRadix2))
+    private static let window: [Float] = {
+        var w = [Float](repeating: 0, count: 2048)
+        vDSP_blkman_window(&w, 2048, 0)
+        return w
+    }()
     private var smooth: [Float]
     private(set) var bins: [Float]
     private(set) var samples: [Float]
@@ -105,12 +111,9 @@ final class SpectrumAnalyzer {
     private var fineV: [Float] = []
 
     init() {
-        setup = vDSP_create_fftsetup(11, FFTRadix(kFFTRadix2))
-        window = [Float](repeating: 0, count: 2048)
-        vDSP_blkman_window(&window, 2048, 0)
         smooth = [Float](repeating: 0, count: 1024)
         bins = smooth
-        samples = window
+        samples = [Float](repeating: 0, count: 2048)
     }
 
     func update(_ tap: VizTap) {
@@ -119,9 +122,9 @@ final class SpectrumAnalyzer {
         right = w.r
         rate = w.rate
         samples = zip(w.l, w.r).map { ($0 + $1) / 2 }
-        guard let setup else { return }
+        guard let setup = Self.setup else { return }
         var x = [Float](repeating: 0, count: n)
-        vDSP_vmul(samples, 1, window, 1, &x, 1, vDSP_Length(n))
+        vDSP_vmul(samples, 1, Self.window, 1, &x, 1, vDSP_Length(n))
         var re = [Float](repeating: 0, count: n / 2), im = re, mag = re
         re.withUnsafeMutableBufferPointer { rp in
             im.withUnsafeMutableBufferPointer { ip in

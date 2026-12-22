@@ -31,6 +31,21 @@ extension Demo {
         await wait(2.5)
         check("alarm: grows to full volume", player.graph.master > 0.99, String(format: "%.2f", player.graph.master))
 
+        // switched off while the sound is already fading: the music goes on
+        player.sleep(at: Date().addingTimeInterval(0.2))
+        await wait(1.5)
+        let fading = player.graph.master
+        player.sleep(minutes: nil)
+        await wait(4)
+        check("sleep cancelled while fading", fading < 1 && player.isPlaying && player.graph.master == 1, String(format: "%.2f %.2f", fading, player.graph.master))
+        // the time passed while paused: the music that starts later is not stopped
+        player.sleep(at: Date().addingTimeInterval(0.2))
+        player.pause()
+        await wait(0.6)
+        player.resume()
+        await wait(1)
+        check("sleep time passed while paused", player.isPlaying && player.sleepAt == nil && player.graph.master == 1, String(format: "%.2f", player.graph.master))
+
         // the sleep timer at a clock time
         player.sleep(at: Date().addingTimeInterval(1))
         check("sleep at a time set", player.sleepAt != nil, "")

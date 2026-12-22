@@ -35,6 +35,10 @@ final class WifiServer: @unchecked Sendable {
     /// The first free port from 8080 on.
     func start() async -> UInt16? {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        // halves of songs left when the app was closed in the middle of a transfer: nobody sees them, but they take room
+        for name in (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? [] where name.hasPrefix(".part-") {
+            try? FileManager.default.removeItem(at: folder.appendingPathComponent(name))
+        }
         for p in UInt16(8080)...8099 {
             if await listen(p) { return p }
         }

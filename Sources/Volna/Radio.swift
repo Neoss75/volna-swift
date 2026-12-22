@@ -191,6 +191,7 @@ final class Radio: ObservableObject {
             connect(url)
         case .end(nil):
             finished = true // a file on a server: play what is left
+            reader?.stop() // or its session would stay in memory
             reader = nil
         case .end(let error?):
             reader?.stop()

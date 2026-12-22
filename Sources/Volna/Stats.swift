@@ -72,6 +72,10 @@ final class Stats: ObservableObject {
     private var listened: Double = 0
     private var counted = false
     private var lastFlush = Date()
+    /// Written one after another, away from the screen's thread: a year of listening is a lot to encode.
+    private static let io = DispatchQueue(label: "volna.stats.save", qos: .utility)
+    /// How often it is saved while the music plays; every stop and every new song saves it too.
+    private static let every = 30.0
 
     init() {
         if let raw = UserDefaults.standard.data(forKey: "stats"), let d = try? JSONDecoder().decode(Data.self, from: raw) { data = d }
@@ -116,7 +120,7 @@ final class Stats: ObservableObject {
             e.plays += 1
         }
         pending.songs[t.id.uuidString] = e
-        if now.timeIntervalSince(lastFlush) > 10 { flush(keepTicking: true) }
+        if now.timeIntervalSince(lastFlush) > Self.every { flush(keepTicking: true) }
     }
 
     /// A second or so of a station that plays. Counts into the total and the days too, but not into the songs.
@@ -138,7 +142,7 @@ final class Stats: ObservableObject {
         pending.radio = all
         pending.total += dt
         pending.days[Self.dayKey(), default: 0] += dt
-        if now.timeIntervalSince(lastFlush) > 10 { flush(keepTicking: true) }
+        if now.timeIntervalSince(lastFlush) > Self.every { flush(keepTicking: true) }
     }
 
     func flush(keepTicking: Bool = false) {
@@ -146,7 +150,16 @@ final class Stats: ObservableObject {
         if !keepTicking { lastTick = nil }
         for key in pending.days.keys.sorted().dropLast(90) { pending.days[key] = nil }
         data = pending
-        if let raw = try? JSONEncoder().encode(data) { UserDefaults.standard.set(raw, forKey: "stats") }
+        let d = data
+        Self.io.async {
+            if let raw = try? JSONEncoder().encode(d) { UserDefaults.standard.set(raw, forKey: "stats") }
+        }
+    }
+
+    /// Waits until everything is written, when the app goes to the background.
+    func saveNow() {
+        flush(keepTicking: true)
+        Self.io.sync {}
     }
 
     /// From a backup.

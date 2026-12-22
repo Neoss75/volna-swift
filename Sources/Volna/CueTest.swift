@@ -63,6 +63,20 @@ extension Demo {
         await wait(6)
         check("short songs with crossfade on", player.qi == 1 && player.isPlaying, "qi \(player.qi)")
         settings.v.crossfade = 0
+        // the same song again, not joined to itself: every round counts in the statistics
+        if let stats = SiriBridge.stats {
+            stats.flush(keepTicking: true)
+            let before = stats.entry(ids[0])?.plays ?? 0
+            settings.v.gapless = false
+            while player.repeatMode != .one { player.cycleRepeat() }
+            player.play(ids[0], from: ids)
+            await wait(9)
+            stats.flush(keepTicking: true)
+            let rounds = (stats.entry(ids[0])?.plays ?? 0) - before
+            check("repeat one counts every round", rounds == 2 && player.qi == 0 && player.isPlaying, "\(rounds)")
+            while player.repeatMode != .off { player.cycleRepeat() }
+            settings.v.gapless = true
+        }
         player.pause()
         for id in ids { player.analyzer.request(library.track(id) ?? songs[0], first: true) }
         for _ in 0..<60 where ids.contains(where: { library.track($0)?.wave?.count != Analysis.points }) { await wait(0.1) }

@@ -26,7 +26,11 @@ extension Demo {
 
     static func wifiTest(_ library: Library, _ settings: Settings, _ check: (String, Bool, String) -> Void, _ wait: (Double) async -> Void) async {
         let wifi = WifiTransfer.shared, fm = FileManager.default
+        let half0 = Library.wifiFolder.appendingPathComponent(".part-old")
+        try? fm.createDirectory(at: Library.wifiFolder, withIntermediateDirectories: true)
+        try? Data(count: 10).write(to: half0)
         await wifi.start(library, accent: settings.v.accent)
+        check("wifi: a half left from before is gone", !fm.fileExists(atPath: half0.path), "")
         guard let port = wifi.port else { return check("wifi starts", false, "\(wifi.state)") }
         check("wifi starts", true, "\(port) \(wifi.address ?? "no Wi-Fi here")")
         let page = (try? await URLSession.shared.data(from: URL(string: "http://127.0.0.1:\(port)/")!)).map { String(decoding: $0.0, as: UTF8.self) } ?? ""

@@ -12,7 +12,9 @@ final class RadioTail: @unchecked Sendable {
     private let queue = DispatchQueue(label: "volna.radio.tail", qos: .utility)
     private let target = AVAudioFormat(standardFormatWithSampleRate: RadioTail.rate, channels: 1)!
     private var converter: AVAudioConverter?
-    private var ring = [Int16](repeating: 0, count: Int(RadioTail.capacity * RadioTail.rate))
+    /// About 6 MB, so only while the radio plays.
+    private var ring: [Int16] = []
+    private static let size = Int(capacity * rate)
     /// Samples written since the start: the newest one is at `written - 1`.
     private var written = 0
 
@@ -23,7 +25,10 @@ final class RadioTail: @unchecked Sendable {
     func reset() {
         queue.async { [weak self] in
             guard let self else { return }
-            lock.withLock { self.written = 0 }
+            lock.withLock {
+                self.written = 0
+                self.ring = []
+            }
             converter = nil
         }
     }
@@ -69,6 +74,7 @@ final class RadioTail: @unchecked Sendable {
         }
         guard error == nil, out.frameLength > 0, let samples = out.floatChannelData?[0] else { return }
         lock.withLock {
+            if ring.isEmpty { ring = [Int16](repeating: 0, count: Self.size) }
             for i in 0..<Int(out.frameLength) {
                 ring[written % ring.count] = Int16(max(-1, min(1, samples[i])) * 32767)
                 written += 1

@@ -17,22 +17,24 @@ final class FileAccess: @unchecked Sendable {
 /// The song list, favourites and playlists. Files are referenced through security-scoped bookmarks, never copied.
 @MainActor
 final class Library: ObservableObject {
-    @Published private(set) var tracks: [Track] = []
-    @Published private(set) var favourites: Set<UUID> = []
-    @Published private(set) var playlists: [Playlist] = []
+    @Published private(set) var tracks: [Track] = [] { didSet { unsaved.insert("library.json") } }
+    @Published private(set) var favourites: Set<UUID> = [] { didSet { unsaved.insert("favourites.json") } }
+    @Published private(set) var playlists: [Playlist] = [] { didSet { unsaved.insert("playlists.json") } }
     @Published private(set) var importing = false
 
-    private(set) var folders: [FolderRef] = []
+    private(set) var folders: [FolderRef] = [] { didSet { unsaved.insert("folders.json") } }
     /// Songs of a watched folder that the user took out of the player: a refresh must not bring them back.
-    private var hidden: Set<String> = []
+    private var hidden: Set<String> = [] { didSet { unsaved.insert("hidden.json") } }
     @Published private(set) var refreshing = false
     /// Songs from a backup whose files are not in the player yet: recognised when they are added.
-    @Published private(set) var waiting: [BackupSong] = []
+    @Published private(set) var waiting: [BackupSong] = [] { didSet { unsaved.insert("waiting.json") } }
     /// Old marks of songs from a backup and their new ones.
     var onAdopt: (([UUID: UUID]) -> Void)?
     private var index: [UUID: Int] = [:]
     private let dir: URL
     private var saveTask: Task<Void, Never>?
+    /// The files that differ from what is on disk: a like does not write megabytes of songs again.
+    private var unsaved: Set<String> = []
     /// Told once that saving failed, until it works again.
     private var saveWarned = false
 
@@ -72,7 +74,9 @@ final class Library: ObservableObject {
         folders = load("folders.json") ?? []
         hidden = load("hidden.json") ?? []
         waiting = load("waiting.json") ?? []
+        unsaved = []
         reindex()
+        emptyBin()
         Task { await refreshOldEntries() }
     }
 
@@ -604,6 +608,16 @@ final class Library: ObservableObject {
 
     // MARK: - Removing
 
+    /// The files of removed songs wait here while «Undo» is on screen.
+    private static let bin = FileManager.default.temporaryDirectory.appendingPathComponent("removed", isDirectory: true)
+
+    /// What was left there when the app was closed: iOS may keep it for weeks, and it takes room.
+    private func emptyBin() {
+        let old = (try? FileManager.default.contentsOfDirectory(at: Self.bin, includingPropertiesForKeys: nil)) ?? []
+        guard !old.isEmpty else { return }
+        Task.detached(priority: .utility) { for u in old { try? FileManager.default.removeItem(at: u) } }
+    }
+
     /// Only the entries are removed, the files stay in «Файлы». Undo within 6 seconds.
     func remove(_ ids: Set<UUID>) {
         let removed = tracks.enumerated().filter { ids.contains($0.element.id) }
@@ -616,7 +630,7 @@ final class Library: ObservableObject {
         scheduleSave()
         // a song sent over Wi-Fi or recorded from the radio takes room inside the player: its file goes too (and comes back with Undo)
         var moved: [(from: URL, to: URL)] = []
-        let bin = FileManager.default.temporaryDirectory.appendingPathComponent("removed", isDirectory: true)
+        let bin = Self.bin
         let own = Set(removed.compactMap { Self.ownFile($0.element) })
         for from in own where !tracks.contains(where: { Self.ownFile($0) == from }) {
             let to = bin.appendingPathComponent(UUID().uuidString)
@@ -632,6 +646,14 @@ final class Library: ObservableObject {
             self.reindex()
             self.scheduleSave()
             toast(tr("Возвращено"))
+        }
+        // «Undo» is long gone from the screen by then; after it the files are not here anyway
+        if !moved.isEmpty {
+            let gone = moved.map(\.to)
+            Task.detached(priority: .utility) {
+                try? await Task.sleep(for: .seconds(20))
+                for u in gone { try? FileManager.default.removeItem(at: u) }
+            }
         }
     }
 
@@ -772,8 +794,9 @@ final class Library: ObservableObject {
     }
 
     /// A failed save is said once and tried again a little later.
-    private func saved(_ ok: Bool) {
-        if ok { saveWarned = false; return }
+    private func saved(_ failed: Set<String>) {
+        unsaved.formUnion(failed)
+        if failed.isEmpty { saveWarned = false; return }
         if !saveWarned {
             saveWarned = true
             toast(tr("Не получилось сохранить изменения. Возможно, на iPhone мало места. Попробую ещё раз"))
@@ -790,6 +813,7 @@ final class Library: ObservableObject {
         guard saveTask == nil else { return }
         saveTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled else { return } // saved already
             self?.saveNow()
         }
     }
@@ -798,19 +822,32 @@ final class Library: ObservableObject {
     func saveNow(wait: Bool = false) {
         saveTask?.cancel()
         saveTask = nil
+        let names = unsaved
+        unsaved = []
+        guard !names.isEmpty else {
+            if wait { Self.io.sync {} } // what was sent to be written before
+            return
+        }
         let dir = dir, t = tracks, f = favourites, p = playlists, fo = folders, h = hidden, w = waiting
-        let job: @Sendable () -> Bool = {
-            // each file is tried even when one before it failed
-            let results = [Self.write(t, "library.json", dir), Self.write(f, "favourites.json", dir), Self.write(p, "playlists.json", dir),
-                           Self.write(fo, "folders.json", dir), Self.write(h, "hidden.json", dir), Self.write(w, "waiting.json", dir)]
-            return !results.contains(false)
+        /// The names of the files that could not be written; each one is tried even when one before it failed.
+        let job: @Sendable () -> Set<String> = {
+            names.filter { name in
+                switch name {
+                case "library.json": !Self.write(t, name, dir)
+                case "favourites.json": !Self.write(f, name, dir)
+                case "playlists.json": !Self.write(p, name, dir)
+                case "folders.json": !Self.write(fo, name, dir)
+                case "hidden.json": !Self.write(h, name, dir)
+                default: !Self.write(w, name, dir)
+                }
+            }
         }
         if wait {
             saved(Self.io.sync(execute: job))
         } else {
             Self.io.async { [weak self] in
-                let ok = job()
-                Task { @MainActor in self?.saved(ok) }
+                let failed = job()
+                Task { @MainActor in self?.saved(failed) }
             }
         }
     }
