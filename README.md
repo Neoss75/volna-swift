@@ -86,7 +86,7 @@
 - «Итоги года» в статистике: часы музыки, песни, исполнитель, месяц и станция года — картинкой для сторис.
 - ListenBrainz: история прослушиваний на listenbrainz.org, по желанию.
 - Справка в настройках: что умеет Волна и где это найти. «О приложении» перечисляет всё, что уходит в интернет. Оценить плеер в App Store — Настройки → О приложении.
-- Русский, украинский и английский.
+- Шесть языков: русский, украинский, английский, польский, немецкий и французский.
 
 **Приватность.** Файлы, статистика и плейлисты остаются на телефоне. В интернет уходят только исполнитель, альбом и название песни, если включён поиск обложек и текстов (для своих файлов или для песен на радио), имена исполнителей для их фото, запросы к станциям и каталогу радио, поиск логотипов для станций без картинки и, только когда вы сами просите распознать песню (значок Shazam, «Что только что играло?» или кнопка в Пункте управления), цифровой отпечаток звука радио в Shazam (Apple). Если вы подключили ListenBrainz, туда уходят исполнитель, название, альбом и длительность прослушанных песен.
 
@@ -99,7 +99,7 @@ Volna plays your own music files and internet radio on iPhone.
 - **Sound:** a 10-band and a parametric equaliser (optionally following the song's genre), AutoEq profiles for 6,000+ headphones, treble, stereo width and reverb, loudness levelling with ReplayGain tags, Hi-Res output to external DACs and bit-perfect direct output.
 - **CarPlay:** songs, albums, artists, playlists and radio on the car's screen.
 - **More:** Songs and Radio buttons that switch the sound, optional play at launch, a year in review picture for stories, a tag and cover editor, a queue for whole albums and playlists, gapless playback, crossfade, A–B repeat, lyrics, 22 visualisations, a glass button style, an alarm and a sleep timer.
-- **Languages:** Russian, Ukrainian and English.
+- **Languages:** English, Polish, German, French, Ukrainian and Russian.
 - **How to get it:** [App Store](https://apps.apple.com/app/id6838443443) (free, no ads, no account), iOS 26 or later. New versions come first to the [public TestFlight beta](https://testflight.apple.com/join/PwKdBktx).
 
 ## Отзывы и поддержка
@@ -114,7 +114,7 @@ Volna plays your own music files and internet radio on iPhone.
   - `check.yml` собирает плеер для симулятора, запускает самопроверку и тесты касаний и снимает экраны;
   - `testflight.yml` подписывает плеер и отправляет его в TestFlight, а заодно сохраняет неподписанный `.ipa` на 14 дней.
 - Bundle id `com.neoss75.volna.swift`, iOS 26+, только iPhone.
-- Тексты лежат в `Shared/Translations.swift` строками `ru‖uk‖en`, их полноту проверяет `scripts/check-texts.py`.
+- Тексты лежат в `Shared/Translations.swift` строками `ru‖uk‖en‖pl‖de‖fr`, их полноту проверяет `scripts/check-texts.py`.
 - Все текстовые файлы с переносами строк LF, это проверяется при сборке.
 
 | Папка | Что внутри |
@@ -124,7 +124,7 @@ Volna plays your own music files and internet radio on iPhone.
 | `Sources/Vorbis/` | декодер OGG Vorbis (stb_vorbis) |
 | `Sources/Codecs/` | декодеры WavPack, Monkey's Audio и Musepack (BSD) и общий вход к ним |
 | `Widget/` | виджет и кнопки Пункта управления |
-| `Shared/` | тексты на трёх языках |
+| `Shared/` | тексты на шести языках |
 | `UITests/` | тесты касаний и жестов |
 | `scripts/` | снимки экрана в симуляторе, проверка текстов |
 
