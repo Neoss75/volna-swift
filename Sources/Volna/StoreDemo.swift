@@ -69,7 +69,7 @@ enum StoreDemo {
         let ids = order(library)
         guard ids.count == songs.count else { return }
         // at every start: the language may be another one now
-        let shown = shown
+        let shown = StoreDemo.shown
         for (i, id) in ids.enumerated() { library.edit(id, title: shown[i].1, artist: shown[i].0, album: shown[i].2) }
         Toaster.shared.dismiss()
 
