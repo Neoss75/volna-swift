@@ -76,9 +76,13 @@ func formatSpan(_ seconds: Double) -> String {
 }
 
 func pluralWord(_ n: Int, _ one: String, _ few: String, _ many: String) -> String {
-    if Lang.current == .en { return n == 1 ? one : few }
     let m = n % 10, h = n % 100
-    if m == 1, h != 11 { return one }
+    switch Lang.current {
+    case .en, .de: return n == 1 ? one : few
+    case .fr: return n < 2 ? one : few
+    case .pl: if n == 1 { return one } // 21 takes the third form, unlike Russian
+    case .ru, .uk: if m == 1, h != 11 { return one }
+    }
     return (2...4).contains(m) && !(12...14).contains(h) ? few : many
 }
 

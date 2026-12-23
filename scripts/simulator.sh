@@ -83,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='01-player|06-stats|09-vu|12-land-bars|05m-about|05k-help|05c-hires'
+ONLY='01-player|65-uk-language|9[0-9]b?-(pl|de|fr)-'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 shot() { # shot <name> <arguments…>
@@ -277,6 +277,20 @@ for l in uk en; do
   shot 66-$l-stats -lang $l -panel stats
   shot 67-$l-eq -lang $l -panel eq
   shot 68-$l-hires -lang $l -panel fx -page path
+done
+# the longer texts of the new languages: look for cut-off words
+for l in pl de fr; do
+  shot 90-$l-player -lang $l
+  shot 91-$l-list -lang $l -panel list
+  shot 92-$l-settings -lang $l -panel fx
+  shot 93-$l-playback -lang $l -panel fx -page playback
+  shot 94-$l-language -lang $l -panel fx -page language
+  shot 95-$l-stats -lang $l -panel stats
+  shot 96-$l-eq -lang $l -panel eq
+  shot 97-$l-path -lang $l -port bt -panel fx -page path
+  shot 98-$l-help -lang $l -panel fx -page help
+  shot 99-$l-radio -lang $l -radio
+  shot 99b-$l-alarm -lang $l -panel fx -page alarm -alarm
 done
 if [ "$TOUCH" = 1 ]; then
   say "real touches"

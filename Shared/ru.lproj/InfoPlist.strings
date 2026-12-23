@@ -1,3 +1,4 @@
 "CFBundleDisplayName" = "Волна";
 "NSLocalNetworkUsageDescription" = "Волна принимает музыку с компьютера в той же сети Wi-Fi.";
 "NSAlarmKitUsageDescription" = "Волна ставит будильник, который будит вас музыкой.";
+"NSPhotoLibraryAddUsageDescription" = "Волна сохраняет в «Фото» карточку песни, которой вы делитесь.";

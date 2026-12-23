@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Volna";
+"NSLocalNetworkUsageDescription" = "Volna odbiera muzykę z komputera w tej samej sieci Wi-Fi.";
+"NSAlarmKitUsageDescription" = "Volna ustawia budzik, który budzi cię muzyką.";
+"NSPhotoLibraryAddUsageDescription" = "Volna zapisuje w Zdjęciach kartę piosenki, którą udostępniasz.";

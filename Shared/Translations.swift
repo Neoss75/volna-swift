@@ -1,1104 +1,1105 @@
-/// One text per line: Russian ‖ Ukrainian ‖ English. {} is replaced by a value, what follows # only tells equal words apart.
+/// One text per line: Russian ‖ Ukrainian ‖ English ‖ Polish ‖ German ‖ French. {} is replaced by a value, what follows # only tells equal words apart.
 /// scripts/check-texts.py makes sure that nothing is missing.
 enum Translations {
     static let text = #"""
-файл не найден: его переместили или удалили в «Файлах»‖файл не знайдено: його перемістили або видалили у «Файлах»‖file not found: it was moved or deleted in Files
-У всех песен уже есть обложки‖Усі пісні вже мають обкладинки‖All songs already have covers
-Ищу обложки: ‖Шукаю обкладинки: ‖Looking for covers:
-песня‖пісня‖song
-песни‖пісні‖songs
-песен‖пісень‖songs
-Добавлено: ‖Додано: ‖Added:
-уже в списке: {}‖вже у списку: {}‖already in the list: {}
-не удалось: {}‖не вдалося: {}‖failed: {}
-Папок пока нет. Добавьте папку целиком‖Папок ще немає. Додайте папку цілком‖No folders yet. Add a whole folder
-Новые песни в папках: {}‖Нові пісні в папках: {}‖New songs in folders: {}
-Новых песен в папках нет‖Нових пісень у папках немає‖No new songs in folders
-Сохранено‖Збережено‖Saved
-Файл не открывается‖Файл не відкривається‖The file cannot be opened
-Возвращено из файла‖Повернуто з файлу‖Restored from the file
-Удалено: «{}»‖Видалено: «{}»‖Removed: “{}”
-Удалено ‖Видалено ‖Removed
-Отменить‖Скасувати‖Undo
-Возвращено‖Повернуто‖Restored
-Убрано из избранного‖Прибрано з обраного‖Removed from favourites
-Добавлено в избранное‖Додано в обране‖Added to favourites
-Плейлист создан. Добавляйте песни через «⋯»‖Плейлист створено. Додавайте пісні через «⋯»‖Playlist created. Add songs with “⋯”
-Добавлено в «{}»‖Додано в «{}»‖Added to “{}”
-Уже есть в «{}»‖Вже є в «{}»‖Already in “{}”
-Убрано из плейлиста‖Прибрано з плейлиста‖Removed from the playlist
-Плейлист удалён, песни остались‖Плейлист видалено, пісні залишилися‖Playlist deleted, the songs stay
-Обложка убрана‖Обкладинку прибрано‖Cover removed
-Сыграет следующей‖Зіграє наступною‖Will play next
-Добавлено в очередь‖Додано в чергу‖Added to the queue
-Перемешивание включено‖Перемішування увімкнено‖Shuffle on
-Перемешивание выключено‖Перемішування вимкнено‖Shuffle off
-Повтор: ‖Повтор: ‖Repeat:
-выключен‖вимкнено‖off
-вся очередь‖вся черга‖whole queue
-один трек‖один трек‖one song
-Сначала добавьте музыку: «Песни» → «+»‖Спочатку додайте музику: «Пісні» → «+»‖Add some music first: Songs → “+”
-Не удалось включить звук: {}‖Не вдалося увімкнути звук: {}‖Could not start the sound: {}
-Это начало списка‖Це початок списку‖This is the start of the list
-не удалось открыть файл‖не вдалося відкрити файл‖could not open the file
-Таймер сна: воспроизведение остановлено‖Таймер сну: відтворення зупинено‖Sleep timer: playback stopped
-Столбики‖Стовпчики‖Bars
-Пики‖Піки‖Peaks
-Зеркало‖Дзеркало‖Mirror
-Индикатор‖Індикатор‖LED meter
-Точки‖Крапки‖Dots
-Спектр‖Спектр‖Spectrum
-Ленты‖Стрічки‖Ribbons
-Осциллограф‖Осцилограф‖Oscilloscope
-Стереофигура‖Стереофігура‖Stereo figure
-Горы‖Гори‖Mountains
-Потоки‖Потоки‖Streams
-Калейдоскоп‖Калейдоскоп‖Kaleidoscope
-Мозаика‖Мозаїка‖Mosaic
-Капля‖Крапля‖Drop
-Сияние‖Сяйво‖Aurora
-Конфетти‖Конфеті‖Confetti
-Искры‖Іскри‖Sparks
-Пульс‖Пульс‖Pulse
-Звёзды‖Зірки‖Stars
-Лепестки‖Пелюстки‖Petals
-Круг‖Коло‖Ring
-Стрелки L/R‖Стрілки L/R‖VU meters L/R
-Выключено‖Вимкнено‖Off
-Цвета: ‖Кольори: ‖Colours: 
-Визуализация: ‖Візуалізація: ‖Visualisation:
-Статистика сброшена‖Статистику скинуто‖Statistics reset
-Пока ничего не прослушано. Статистика копится сама, пока играет музыка.‖Поки нічого не прослухано. Статистика накопичується сама, поки грає музика.‖Nothing played yet. Statistics collect by themselves while music plays.
-Всего {} · {} · сегодня {}‖Усього {} · {} · сьогодні {}‖Total {} · {} · today {}
-прослушивание‖прослуховування‖play
-прослушивания‖прослуховування‖plays
-прослушиваний‖прослуховувань‖plays
-Неизвестный исполнитель‖Невідомий виконавець‖Unknown artist
- дБ‖ дБ‖ dB
-{} ч {} мин‖{} год {} хв‖{} h {} min
-{} мин‖{} хв‖{} min
-{} с‖{} с‖{} s
-%.1f МБ‖%.1f МБ‖%.1f MB
-{} кбит/с‖{} кбіт/с‖{} kbps
-VBR ≈ {} кбит/с‖VBR ≈ {} кбіт/с‖VBR ≈ {} kbps
-≈ {} кбит/с‖≈ {} кбіт/с‖≈ {} kbps
- кбит/с‖ кбіт/с‖ kbps
-%g кГц‖%g кГц‖%g kHz
-{} бит / {}‖{} біт / {}‖{} bit / {}
-В тон плеера‖У тон плеєра‖Player accent
-По уровню‖За рівнем‖By level
-Радуга‖Веселка‖Rainbow
-Огонь‖Вогонь‖Fire
-Неон‖Неон‖Neon
-Раздел‖Розділ‖Section
-Поиск по названию, артисту…‖Пошук за назвою, артистом…‖Search titles, artists…
-Очистить поиск‖Очистити пошук‖Clear search
-Все‖Усі‖All
-♥ Избранное‖♥ Обране‖♥ Favourites
-Без потерь‖Без втрат‖Lossless
-Недавние‖Недавні‖Recent
-Часто играют‖Часто грають‖Most played
-Давно не слушали‖Давно не слухали‖Not played lately
-+ Плейлист‖+ Плейлист‖+ Playlist
-Сортировка‖Сортування‖Sort
-По добавлению‖За додаванням‖By date added
-По названию‖За назвою‖By title
-По исполнителю‖За виконавцем‖By artist
-Разные исполнители‖Різні виконавці‖Various artists
-Без альбома‖Без альбому‖No album
-Папок пока нет. Добавьте папку целиком, и новые песни из неё будут появляться сами.‖Папок ще немає. Додайте папку цілком, і нові пісні з неї з’являтимуться самі.‖No folders yet. Add a whole folder, and new songs from it will appear by themselves.
-Список пуст. Добавьте файлы или папку.‖Список порожній. Додайте файли або папку.‖The list is empty. Add files or a folder.
-Файлы‖Файли‖Files
-Папку‖Папку‖Folder
-альбом‖альбом‖album
-альбома‖альбоми‖albums
-альбомов‖альбомів‖albums
-Папка‖Папка‖Folder
-Играть‖Грати‖Play
-Перемешать‖Перемішати‖Shuffle
-Показано {} из {}‖Показано {} з {}‖Showing {} of {}
-Переименовать‖Перейменувати‖Rename
-Удалить‖Видалити‖Delete
-Удалить все‖Видалити всі‖Remove all
-Удалить ({})‖Видалити ({})‖Remove ({})
-Убрать из плеера: {}? Файлы останутся на месте, а записи радио и песни, присланные по Wi-Fi, удалятся.‖Прибрати з плеєра: {}? Файли залишаться на місці, а записи радіо й пісні, надіслані по Wi-Fi, видаляться.‖Remove from the player: {}? The files stay where they are, but radio recordings and songs sent over Wi-Fi are deleted.
-Убрать из плеера‖Прибрати з плеєра‖Remove from the player
-Удалить плейлист «{}»? Песни останутся.‖Видалити плейлист «{}»? Пісні залишаться.‖Delete the playlist “{}”? The songs stay.
-Удалить плейлист‖Видалити плейлист‖Delete playlist
-Ничего не найдено‖Нічого не знайдено‖Nothing found
-В избранном пока пусто. Нажмите ♥ у песни, чтобы добавить её сюда.‖В обраному поки порожньо. Натисніть ♥ біля пісні, щоб додати її сюди.‖No favourites yet. Tap ♥ next to a song to add it here.
-Плейлист пуст. Добавьте песни через «⋯» → «Добавить в плейлист».‖Плейлист порожній. Додайте пісні через «⋯» → «Додати в плейлист».‖The playlist is empty. Add songs with “⋯” → “Add to playlist”.
-Песен без потерь пока нет. Это файлы FLAC, ALAC, WAV, AIFF, WavPack, APE и TTA.‖Пісень без втрат поки немає. Це файли FLAC, ALAC, WAV, AIFF, WavPack, APE і TTA.‖No lossless songs yet. These are FLAC, ALAC, WAV, AIFF, WavPack, APE and TTA files.
-Здесь появятся песни, которые вы слушаете чаще всего.‖Тут з’являться пісні, які ви слухаєте найчастіше.‖The songs you play most will appear here.
-Название‖Назва‖Title
-Исполнитель‖Виконавець‖Artist
-Альбом‖Альбом‖Album
-Меняется только в плеере, сам файл «{}» остаётся как есть.‖Змінюється лише в плеєрі, сам файл «{}» залишається як є.‖Changes only in the player, the file “{}” stays as it is.
-Поменять местами название и исполнителя‖Поміняти місцями назву та виконавця‖Swap title and artist
-Вернуть из файла‖Повернути з файлу‖Restore from the file
-Изменить‖Змінити‖Edit
-Отмена‖Скасувати‖Cancel
-Сохранить‖Зберегти‖Save
-текст песни‖текст пісні‖lyrics
-Найти в интернете‖Знайти в інтернеті‖Find online
-Вставить текст‖Вставити текст‖Paste lyrics
-Изменить текст‖Змінити текст‖Edit lyrics
-Удалить текст‖Видалити текст‖Delete lyrics
-Действия с текстом‖Дії з текстом‖Lyrics actions
-Закрыть текст‖Закрити текст‖Close lyrics
-Сначала выберите песню.‖Спочатку виберіть пісню.‖Choose a song first.
-Ищу текст на lrclib.net…‖Шукаю текст на lrclib.net…‖Looking on lrclib.net…
-Текста для этой песни пока нет.‖Тексту для цієї пісні поки немає.‖No lyrics for this song yet.
-Поиск отправит название, исполнителя и длительность песни на сайт lrclib.net. Ещё можно добавить вместе с песней файл .lrc с тем же именем.‖Пошук надішле назву, виконавця й тривалість пісні на сайт lrclib.net. Ще можна додати разом із піснею файл .lrc з тим самим ім’ям.‖The search sends the title, artist and length of the song to lrclib.net. You can also add a .lrc file with the same name together with the song.
-Найден текст с синхронизацией‖Знайдено текст із синхронізацією‖Synced lyrics found
-Найден текст‖Знайдено текст‖Lyrics found
-Текст не найден. Его можно вставить вручную‖Текст не знайдено. Його можна вставити вручну‖No lyrics found. You can paste them by hand
-Не удалось связаться с lrclib.net. Проверьте интернет‖Не вдалося зв’язатися з lrclib.net. Перевірте інтернет‖Could not reach lrclib.net. Check the internet connection
-Текст удалён‖Текст видалено‖Lyrics deleted
-Вставьте текст. Строки вида [01:23.45] будут подсвечиваться в такт песне.‖Вставте текст. Рядки на кшталт [01:23.45] підсвічуватимуться в такт пісні.‖Paste the lyrics. Lines like [01:23.45] light up in time with the song.
-Текст песни‖Текст пісні‖Lyrics
-Добавить папку‖Додати папку‖Add folder
-Добавить файлы‖Додати файли‖Add files
-Закрыть‖Закрити‖Close
-Список песен‖Список пісень‖Song list
-Очередь‖Черга‖Queue
-Эквалайзер‖Еквалайзер‖Equaliser
-Настройки‖Налаштування‖Settings
-Статистика‖Статистика‖Statistics
-Играть следующей‖Грати наступною‖Play next
-В конец очереди‖У кінець черги‖Add to queue
-Убрать из избранного‖Прибрати з обраного‖Remove from favourites
-В избранное‖В обране‖Add to favourites
-Добавить в плейлист‖Додати в плейлист‖Add to playlist
-Новый плейлист‖Новий плейлист‖New playlist
-Убрать из «{}»‖Прибрати з «{}»‖Remove from “{}”
-Найти другую обложку‖Знайти іншу обкладинку‖Find another cover
-Найти обложку в интернете‖Знайти обкладинку в інтернеті‖Find a cover online
-Убрать найденную обложку‖Прибрати знайдену обкладинку‖Remove the found cover
-Изменить название…‖Змінити назву…‖Edit title…
-Удалить из плеера‖Видалити з плеєра‖Remove from the player
-файл не открывается‖файл не відкривається‖the file cannot be opened
-без потерь‖без втрат‖lossless
-передана по Wi-Fi‖передана по Wi-Fi‖sent over Wi-Fi
-в iCloud Drive‖в iCloud Drive‖in iCloud Drive
-на внешнем диске‖на зовнішньому диску‖on an external drive
-на iPhone‖на iPhone‖on iPhone
-Действия с песней‖Дії з піснею‖Song actions
-Очередь пуста. Откройте «Песни» и выберите трек.‖Черга порожня. Відкрийте «Пісні» та виберіть трек.‖The queue is empty. Open Songs and choose one.
-Нажатие на песню в списке запускает весь список с этого места. Перетащите строку, чтобы поменять порядок; смахните, чтобы убрать.‖Натискання на пісню у списку запускає весь список із цього місця. Перетягніть рядок, щоб змінити порядок; змахніть, щоб прибрати.‖Tapping a song in a list plays the whole list from there. Drag a row to change the order, swipe to remove it.
-Эквалайзер включён‖Еквалайзер увімкнено‖Equaliser on
-Сбросить‖Скинути‖Reset
-Свой‖Свій‖Custom
- герц‖ герц‖ hertz
-Предусилитель‖Передпідсилювач‖Preamp
-10 полос, ±12 дБ. Двойное нажатие на полосу сбрасывает её в ноль. Крайние полосы поднимают весь самый низ и весь верх, до 20 кГц.‖10 смуг, ±12 дБ. Подвійне натискання на смугу скидає її в нуль. Крайні смуги піднімають увесь найнижчий діапазон і весь верх, до 20 кГц.‖10 bands, ±12 dB. Double-tap a band to set it to zero. The outer bands lift all of the lowest bass and all of the top, up to 20 kHz.
-всего прослушано‖усього прослухано‖played in total
-разные песни‖різні пісні‖different songs
-разных песен‖різних пісень‖different songs
-сегодня‖сьогодні‖today
-Последние 7 дней, минут в день‖Останні 7 днів, хвилин на день‖Last 7 days, minutes a day
-Чаще всего‖Найчастіше‖Most played
-раз‖раз‖time
-раза‖рази‖times
-раз#мн‖разів‖times
-Исполнители‖Виконавці‖Artists
-Пока пусто.‖Поки порожньо.‖Nothing here yet.
-Сбросить статистику‖Скинути статистику‖Reset statistics
-Сбросить всю статистику прослушиваний? Это нельзя отменить.‖Скинути всю статистику прослуховувань? Це не можна скасувати.‖Reset all listening statistics? This cannot be undone.
-сег.‖сьог.‖today
-Нажмите на столбик, чтобы увидеть точное значение.‖Натисніть на стовпчик, щоб побачити точне значення.‖Tap a bar to see the exact value.
-Вс‖Нд‖Sun
-Пн‖Пн‖Mon
-Вт‖Вт‖Tue
-Ср‖Ср‖Wed
-Чт‖Чт‖Thu
-Пт‖Пт‖Fri
-Сб‖Сб‖Sat
-Ищу обложку…‖Шукаю обкладинку…‖Looking for a cover…
-Выберите обложку‖Виберіть обкладинку‖Choose a cover
-Обложка не найдена‖Обкладинку не знайдено‖No cover found
-iTunes просит подождать минуту, попробуйте позже‖iTunes просить зачекати хвилину, спробуйте пізніше‖iTunes asks to wait a minute, try again later
-Не удалось связаться с iTunes. Проверьте интернет‖Не вдалося зв’язатися з iTunes. Перевірте інтернет‖Could not reach iTunes. Check the internet connection
-Обложка сохранена‖Обкладинку збережено‖Cover saved
-Не удалось скачать обложку‖Не вдалося завантажити обкладинку‖Could not download the cover
-Читаю песни…‖Читаю пісні…‖Reading songs…
-Волна‖Волна‖Volna
-ПРЯМОЙ‖ПРЯМИЙ‖DIRECT
-Файл без потерь‖Файл без втрат‖Lossless file
-Прямой вывод‖Прямий вивід‖Direct output
-Hi-Res: песня идёт без пересчёта частоты‖Hi-Res: пісня йде без перерахунку частоти‖Hi-Res: the song plays at its own sample rate
-Режим Hi-Res включён, сейчас не используется‖Режим Hi-Res увімкнено, зараз не використовується‖Hi-Res mode is on, not in use now
-Обложка. Смахивание переключает песню‖Обкладинка. Змахування перемикає пісню‖Cover. Swipe to change the song
-Ничего не выбрано‖Нічого не вибрано‖Nothing chosen
-Добавить в избранное‖Додати в обране‖Add to favourites
-Откройте «Песни» и добавьте музыку‖Відкрийте «Пісні» та додайте музику‖Open Songs and add some music
-Откройте «Песни» и выберите трек‖Відкрийте «Пісні» та виберіть трек‖Open Songs and choose one
-{} из {}‖{} з {}‖{} of {}
-выравн. ‖вирівн. ‖gain
-Позиция в треке‖Позиція в треку‖Position in the song
-Предыдущий‖Попередній‖Previous
-Пауза‖Пауза‖Pause
-Следующий‖Наступний‖Next
-Повтор‖Повтор‖Repeat
-Таймер сна: остановка после этого трека‖Таймер сну: зупинка після цього треку‖Sleep timer: stops after this song
-Таймер сна: ‖Таймер сну: ‖Sleep timer:
-Песни‖Пісні‖Songs
-Громкость‖Гучність‖Volume
-Скрыть громкость‖Сховати гучність‖Hide volume
-Плейлист {}‖Плейлист {}‖Playlist {}
-Переименовать плейлист‖Перейменувати плейлист‖Rename playlist
-Заставка. Нажмите, чтобы вернуться к плееру‖Заставка. Натисніть, щоб повернутися до плеєра‖Screensaver. Tap to return to the player
-Обработка звука‖Обробка звуку‖Sound processing
-Выравнивание громкости‖Вирівнювання гучності‖Loudness levelling
-Воспроизведение‖Відтворення‖Playback
-Оформление‖Оформлення‖Appearance
-Визуализация‖Візуалізація‖Visualisation
-Библиотека и файлы‖Бібліотека та файли‖Library and files
-Обложки‖Обкладинки‖Covers
-Тексты песен‖Тексти пісень‖Lyrics
-О приложении‖Про застосунок‖About
-Выключен‖Вимкнено‖Off
-бас +‖бас +‖bass +
-лимитер включён‖лімітер увімкнено‖limiter on
-лимитер выключен‖лімітер вимкнено‖limiter off
-Включено‖Увімкнено‖On
-кроссфейд {} с‖кросфейд {} с‖crossfade {} s
-без пауз‖без пауз‖gapless
-без кроссфейда‖без кросфейду‖no crossfade
-таймер сна‖таймер сну‖sleep timer
-Тёмная‖Темна‖Dark
-Светлая‖Світла‖Light
-Как в системе‖Як у системі‖Same as iPhone
-плейлист‖плейлист‖playlist
-плейлиста‖плейлисти‖playlists
-плейлистов‖плейлистів‖playlists
-Поиск в iTunes включён‖Пошук в iTunes увімкнено‖iTunes search on
-Поиск выключен‖Пошук вимкнено‖Search off
-Показан вместо обложки‖Показано замість обкладинки‖Shown instead of the cover
-Открывается кнопкой на главном экране‖Відкривається кнопкою на головному екрані‖Opens with a button on the main screen
-Пока ничего не прослушано‖Поки нічого не прослухано‖Nothing played yet
-Всего ‖Усього ‖Total
-Волна ‖Волна ‖Volna
-центр‖центр‖centre
-Л ‖Л ‖L
-П ‖П ‖R
-Тембр‖Тембр‖Tone
-Усиление баса‖Підсилення басу‖Bass boost
-Открыть эквалайзер‖Відкрити еквалайзер‖Open the equaliser
-Стерео‖Стерео‖Stereo
-Баланс‖Баланс‖Balance
-Защита от искажений‖Захист від спотворень‖Distortion protection
-Лимитер‖Лімітер‖Limiter
-Убирает хрип, когда бас или эквалайзер сильно подняты.‖Прибирає хрип, коли бас або еквалайзер сильно підняті.‖Removes crackling when the bass or the equaliser is turned up a lot.
-Сбросить обработку‖Скинути обробку‖Reset processing
-Выравнивать громкость между песнями‖Вирівнювати гучність між піснями‖Level loudness between songs
-Плеер один раз измеряет громкость каждой песни и подстраивает её, чтобы тихие и громкие треки звучали одинаково. Сами файлы не меняются.‖Плеєр один раз вимірює гучність кожної пісні та підлаштовує її, щоб тихі й гучні треки звучали однаково. Самі файли не змінюються.‖The player measures every song once and adjusts it, so that quiet and loud songs sound the same. The files do not change.
-Измерения‖Вимірювання‖Measurements
-Измерено {} из {}‖Виміряно {} з {}‖Measured {} of {}
- · идёт измерение…‖ · триває вимірювання…‖ · measuring…
-Текущая песня: ‖Поточна пісня: ‖Current song:
-Измерить всю библиотеку‖Виміряти всю бібліотеку‖Measure the whole library
-Вся библиотека уже измерена‖Усю бібліотеку вже виміряно‖The whole library is already measured
-Измеряю громкость: ‖Вимірюю гучність: ‖Measuring loudness:
-Переход между песнями‖Перехід між піснями‖Between songs
-Кроссфейд‖Кросфейд‖Crossfade
-выкл‖вимк‖off
-Конец песни плавно затухает, а следующая нарастает поверх него. Работает при автоматическом переходе. Кнопки «вперёд» и «назад» и свайп по обложке переключают сразу.‖Кінець пісні плавно згасає, а наступна наростає поверх нього. Працює під час автоматичного переходу. Кнопки «вперед» і «назад» та свайп по обкладинці перемикають одразу.‖The end of a song fades out while the next one fades in over it. Works when songs change by themselves. The next and previous buttons and a swipe on the cover switch at once.
-Без пауз‖Без пауз‖Gapless
-Песни без пауз между собой‖Пісні без пауз між собою‖No gaps between songs
-Следующая песня начинается ровно в конце предыдущей: важно для концертов и альбомов, где музыка не прерывается. Работает, когда кроссфейд выключен и у обеих песен одинаковая частота и число каналов.‖Наступна пісня починається рівно в кінці попередньої: важливо для концертів та альбомів, де музика не переривається. Працює, коли кросфейд вимкнено і в обох пісень однакова частота та кількість каналів.‖The next song starts exactly where the last one ends: it matters for concerts and albums without breaks. Works when crossfade is off and both songs have the same sample rate and number of channels.
-Скорость‖Швидкість‖Speed
-Сохранять высоту тона‖Зберігати висоту тону‖Keep the pitch
-Обычная скорость‖Звичайна швидкість‖Normal speed
-Таймер сна‖Таймер сну‖Sleep timer
-1 час‖1 година‖1 hour
-{} минут‖{} хвилин‖{} minutes
-Таймер сна: {} минут‖Таймер сну: {} хвилин‖Sleep timer: {} minutes
-После трека‖Після треку‖After this song
-Файл‖Файл‖File
-{} бит / ‖{} біт / ‖{} bit /
-Частота‖Частота‖Sample rate
-Подстраивать вывод под файл‖Підлаштовувати вивід під файл‖Match the output to the file
-Значок LOSSLESS на главном экране: файл без потерь (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). Он говорит о файле, а не о наушниках.‖Значок LOSSLESS на головному екрані: файл без втрат (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). Він говорить про файл, а не про навушники.‖The LOSSLESS mark on the main screen: a lossless file (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). It is about the file, not the headphones.
-Значок HI-RES на главном экране: контур означает, что режим включён, закрашенный — что песня выше качества CD и идёт на ЦАП без пересчёта.‖Значок HI-RES на головному екрані: контур означає, що режим увімкнено, зафарбований — що пісня вища за якість CD і йде на ЦАП без перерахунку.‖The HI-RES mark on the main screen: an outline means the mode is on, a filled one means the song is better than CD quality and reaches the DAC without resampling.
-Работает с внешним ЦАП по USB-C или HDMI: он переключается на частоту песни, и она идёт без пересчёта. Динамик и Bluetooth работают на своей частоте, её поменять нельзя, а Bluetooth к тому же сжимает звук.‖Працює із зовнішнім ЦАП через USB-C або HDMI: він перемикається на частоту пісні, і вона йде без перерахунку. Динамік і Bluetooth працюють на своїй частоті, її змінити не можна, а Bluetooth до того ж стискає звук.‖Works with an external DAC over USB-C or HDMI: it switches to the sample rate of the song, so nothing is resampled. The speaker and Bluetooth have a fixed rate, and Bluetooth compresses the sound as well.
-Обработка‖Обробка‖Processing
-Выключает всё, что меняет звук: эквалайзер, профиль наушников, всю обработку, выравнивание громкости, скорость и тональность. Ваши настройки сохраняются и вернутся, когда вы выключите этот режим.‖Вимикає все, що змінює звук: еквалайзер, профіль навушників, усю обробку, вирівнювання гучності, швидкість і тональність. Ваші налаштування зберігаються й повернуться, коли ви вимкнете цей режим.‖Turns off everything that changes the sound: the equaliser, the headphone profile, all processing, volume levelling, speed and pitch. Your settings are kept and come back when you turn this mode off.
-Тема‖Тема‖Theme
-Цвет‖Колір‖Colour
-Как выглядит‖Як виглядає‖Preview
-Визуализация выключена.‖Візуалізацію вимкнено.‖Visualisation is off.
-Включите песню, чтобы увидеть движение.‖Увімкніть пісню, щоб побачити рух.‖Play a song to see it move.
-Цвета‖Кольори‖Colours
-низкие‖низькі‖low
-тихо‖тихо‖quiet
-высокие‖високі‖high
-громко‖гучно‖loud
-Режим‖Режим‖Mode
-На главном экране нажатие на визуализацию меняет режим, долгое нажатие — цвета.‖На головному екрані натискання на візуалізацію змінює режим, довге натискання — кольори.‖On the main screen a tap on the visualisation changes the mode, a long press changes the colours.
-Заставка‖Заставка‖Screensaver
-Включать заставку‖Вмикати заставку‖Use the screensaver
-Если играет музыка и вы столько не касаетесь экрана, визуализация открывается на весь экран. Нажатие возвращает плеер. Поверх списков, настроек и текста песни заставка не появляется.‖Якщо грає музика і ви стільки не торкаєтеся екрана, візуалізація відкривається на весь екран. Натискання повертає плеєр. Поверх списків, налаштувань і тексту пісні заставка не з’являється.‖When music plays and you do not touch the screen for this long, the visualisation fills the screen. A tap brings the player back. It does not appear over lists, settings or lyrics.
-10 секунд‖10 секунд‖10 seconds
-20 секунд‖20 секунд‖20 seconds
-30 секунд‖30 секунд‖30 seconds
-1 минута‖1 хвилина‖1 minute
-Как на главном экране‖Як на головному екрані‖Same as the main screen
-Не гасить экран во время заставки‖Не гасити екран під час заставки‖Keep the screen on
-Если выключено, iPhone погаснет сам через время из своих настроек («Экран и яркость → Автоблокировка»), музыка при этом играет дальше. Если включено, экран не гаснет и батарея садится быстрее.‖Якщо вимкнено, iPhone згасне сам через час зі своїх налаштувань («Екран і яскравість → Автоблокування»), музика при цьому грає далі. Якщо увімкнено, екран не гасне і батарея сідає швидше.‖If off, the iPhone dims by its own setting (Display & Brightness → Auto-Lock) and the music goes on. If on, the screen stays lit and the battery drains faster.
-Показать сейчас‖Показати зараз‖Show now
-Сейчас в плеере‖Зараз у плеєрі‖In the player now
-В избранном‖В обраному‖Favourites
-Плейлисты‖Плейлисти‖Playlists
-Общий размер файлов‖Загальний розмір файлів‖Total file size
-%.0f МБ‖%.0f МБ‖%.0f MB
-Папки‖Папки‖Folders
-Искать новые песни при запуске‖Шукати нові пісні під час запуску‖Look for new songs at start
-Папок: {}. Песни, которые вы убрали из плеера, при обновлении не возвращаются.‖Папок: {}. Пісні, які ви прибрали з плеєра, під час оновлення не повертаються.‖Folders: {}. Songs you removed from the player do not come back on refresh.
-Ищу…‖Шукаю…‖Looking…
-Обновить сейчас‖Оновити зараз‖Refresh now
-Добавить‖Додати‖Add
-Папку целиком‖Папку цілком‖Whole folder
-Песни не копируются: плеер играет их там, где они лежат в «Файлах». Удаление из списка эти файлы не трогает; удаляются только записи радио и песни, присланные по Wi-Fi. Если переместить или удалить файл, песня перестанет открываться.‖Пісні не копіюються: плеєр грає їх там, де вони лежать у «Файлах». Видалення зі списку ці файли не чіпає; видаляються лише записи радіо й пісні, надіслані по Wi-Fi. Якщо перемістити або видалити файл, пісня перестане відкриватися.‖Songs are not copied: the player plays them where they are in Files. Removing a song from the list does not touch these files; only radio recordings and songs sent over Wi-Fi are deleted. If a file is moved or deleted, the song stops opening.
-Искать обложки в интернете‖Шукати обкладинки в інтернеті‖Find covers online
-Для песен без своей обложки плеер ищет её в каталоге iTunes. Туда отправляются только исполнитель, альбом и название песни. Найденная обложка сохраняется и дальше видна без интернета.‖Для пісень без власної обкладинки плеєр шукає її в каталозі iTunes. Туди надсилаються лише виконавець, альбом і назва пісні. Знайдена обкладинка зберігається й надалі видно без інтернету.‖For songs without a cover the player looks in the iTunes catalogue. Only the artist, album and song title are sent there. A found cover is saved and then shows without the internet.
-Библиотека‖Бібліотека‖Library
-Найдено обложек: {}. Без обложки: ‖Знайдено обкладинок: {}. Без обкладинки: ‖Covers found: {}. Without a cover:
-Идёт поиск, осталось {}. iTunes отвечает не чаще раза в 3 секунды, так что это займёт несколько минут.‖Триває пошук, залишилося {}. iTunes відповідає не частіше ніж раз на 3 секунди, тож це займе кілька хвилин.‖Searching, {} left. iTunes answers at most once in 3 seconds, so this takes a few minutes.
-Найти для всей библиотеки‖Знайти для всієї бібліотеки‖Find for the whole library
-Показывать текст вместо обложки‖Показувати текст замість обкладинки‖Show lyrics instead of the cover
-Текст открывается и кнопкой с облачком внизу главного экрана. Строки с временем подсвечиваются в такт песне, нажатие на строку перематывает к ней.‖Текст відкривається і кнопкою з хмаринкою внизу головного екрана. Рядки з часом підсвічуються в такт пісні, натискання на рядок перемотує до нього.‖The speech bubble button at the bottom of the main screen opens lyrics too. Timed lines light up with the song, a tap on a line jumps to it.
-Откуда берётся текст‖Звідки береться текст‖Where lyrics come from
-Из самого файла, из файла .lrc с тем же именем, с сайта lrclib.net — по нажатию «Найти в интернете» или сам, если включён поиск выше, — или вставленный вручную. На lrclib.net отправляются название, исполнитель и длительность песни.‖Із самого файлу, з файлу .lrc з тим самим ім’ям, із сайту lrclib.net — за натисканням «Знайти в інтернеті» або сам, якщо увімкнено пошук вище, — або вставлений вручну. На lrclib.net надсилаються назва, виконавець і тривалість пісні.‖From the file itself, from a .lrc file with the same name, from lrclib.net — when you tap “Find online”, or by itself if the search above is on — or pasted by hand. The title, artist and length of the song are sent to lrclib.net.
-Музыкальный плеер для файлов на вашем iPhone.‖Музичний плеєр для файлів на вашому iPhone.‖A music player for the files on your iPhone.
-Что уходит в интернет‖Що йде в інтернет‖What goes online
-Волна обращается к интернету только для того, что вы нажали или включили. Разработчик Волны не получает ничего.‖Волна звертається до інтернету лише для того, що ви натиснули або увімкнули. Розробник Волни не отримує нічого.‖Volna goes online only for what you tapped or turned on. The developer of Volna receives nothing.
-Обложки: исполнитель, альбом и название песни уходят в iTunes, если включён поиск обложек, а для песен на радио — если включены обложки для радио.‖Обкладинки: виконавець, альбом і назва пісні надсилаються в iTunes, якщо увімкнено пошук обкладинок, а для пісень на радіо — якщо увімкнено обкладинки для радіо.‖Covers: the artist, album and song title go to iTunes if cover search is on, and for songs on the radio, if covers for the radio are on.
-Фото исполнителей: имя исполнителя уходит в Deezer, если включён их поиск.‖Фото виконавців: ім’я виконавця надсилається в Deezer, якщо увімкнено їх пошук.‖Artist photos: the artist's name goes to Deezer if their search is on.
-Тексты: название, исполнитель и длительность песни уходят на lrclib.net, когда вы ищете текст или включён его автопоиск.‖Тексти: назва, виконавець і тривалість пісні надсилаються на lrclib.net, коли ви шукаєте текст або увімкнено його автопошук.‖Lyrics: the song title, artist and length go to lrclib.net when you look for lyrics or their automatic search is on.
-Shazam: цифровой отпечаток звука радио, а не сама запись, уходит в Apple, только когда вы просите узнать песню.‖Shazam: цифровий відбиток звуку радіо, а не сам запис, надсилається в Apple, лише коли ви просите впізнати пісню.‖Shazam: a digital fingerprint of the radio's sound, not the recording itself, goes to Apple only when you ask to recognise a song.
-ListenBrainz: исполнитель, название, альбом и длительность прослушанных песен уходят на listenbrainz.org, только если вы его подключили. Радио не отправляется.‖ListenBrainz: виконавець, назва, альбом і тривалість прослуханих пісень надсилаються на listenbrainz.org, лише якщо ви його підключили. Радіо не надсилається.‖ListenBrainz: the artist, title, album and length of the songs you listened to go to listenbrainz.org only if you connected it. The radio is not sent.
-Радио: Волна подключается к серверам станций и загружает их логотипы. Каталог станций скачивается с GitHub, когда вы его открываете. Для станции без логотипа адрес её потока уходит в каталог Radio Browser, а значок ищется и на сайте станции.‖Радіо: Волна підключається до серверів станцій і завантажує їхні логотипи. Каталог станцій завантажується з GitHub, коли ви його відкриваєте. Для станції без логотипа адреса її потоку надсилається в каталог Radio Browser, а значок шукається й на сайті станції.‖Radio: Volna connects to the servers of the stations and downloads their logos. The station catalog is downloaded from GitHub when you open it. For a station without a logo, the address of its stream goes to the Radio Browser directory, and the icon is looked for on the station's site too.
-Музыка, записи радио, плейлисты и статистика остаются на телефоне.‖Музика, записи радіо, плейлисти та статистика залишаються на телефоні.‖Music, radio recordings, playlists and statistics stay on the phone.
-Ничего не играет‖Нічого не грає‖Nothing is playing
-Предыдущая‖Попередня‖Previous
-Следующая‖Наступна‖Next
-Название песни‖Назва пісні‖Song title
-Ровно‖Рівно‖Flat
-Бас‖Бас‖Bass
-Рок‖Рок‖Rock
-Поп‖Поп‖Pop
-Вокал‖Вокал‖Vocal
-Джаз‖Джаз‖Jazz
-Классика‖Класика‖Classical
-Электроника‖Електроніка‖Electronic
-Верха‖Верхи‖Treble
-Янтарь‖Бурштин‖Amber
-Мята‖М’ята‖Mint
-Коралл‖Корал‖Coral
-Лаванда‖Лаванда‖Lavender
-Небо‖Небо‖Sky
-Роза‖Троянда‖Rose
-Альбомы‖Альбоми‖Albums
-Аудио‖Аудіо‖Audio
-Графика‖Графіка‖Graphics
-Музыка‖Музика‖Music
-Прочее‖Інше‖Other
-файл .lrc‖файл .lrc‖.lrc file
-из файла‖з файлу‖from the file
-добавлен вручную‖додано вручну‖added by hand
-lrclib.net · синхронный‖lrclib.net · синхронний‖lrclib.net · synced
-Язык‖Мова‖Language
-«Как в системе» берёт язык из настроек iPhone.‖«Як у системі» бере мову з налаштувань iPhone.‖“Same as iPhone” takes the language from the iPhone settings.
-Названия песен и исполнителей не переводятся.‖Назви пісень і виконавців не перекладаються.‖Names of songs and artists are not translated.
-Путь звука‖Шлях звуку‖Sound path
-Показывает по шагам, что происходит со звуком от файла до наушников.‖Показує крок за кроком, що відбувається зі звуком від файлу до навушників.‖Shows step by step what happens to the sound from the file to the headphones.
-динамики iPhone‖динаміки iPhone‖iPhone speakers
-разговорный динамик‖розмовний динамік‖earpiece
-наушники по проводу‖навушники по дроту‖wired headphones
-Bluetooth, режим звонка‖Bluetooth, режим дзвінка‖Bluetooth, call mode
-машина (CarPlay)‖автомобіль (CarPlay)‖car (CarPlay)
-линейный выход‖лінійний вихід‖line out
-со сжатием‖зі стисненням‖compressed
-Распаковка‖Розпакування‖Decoding
-внутри плеера звук 32-битный‖усередині плеєра звук 32-бітний‖the player works in 32 bit
-пересчитывается‖перераховується‖resampled
-без пересчёта‖без перерахунку‖not resampled
-ничего не меняет‖нічого не змінює‖changes nothing
-обработка обойдена‖обробку обійдено‖processing bypassed
-Громкость iPhone‖Гучність iPhone‖iPhone volume
-Устройство‖Пристрій‖Device
-На выходе‖На виході‖At the output
-задержка {} мс‖затримка {} мс‖latency {} ms
-моно‖моно‖mono
-стерео‖стерео‖stereo
-каналов: {}‖каналів: {}‖channels: {}
-эквалайзер‖еквалайзер‖equaliser
-баланс‖баланс‖balance
-скорость‖швидкість‖speed
-лимитер‖лімітер‖limiter
-Включите песню, чтобы увидеть весь путь.‖Увімкніть пісню, щоб побачити весь шлях.‖Play a song to see the whole path.
-По Bluetooth звук сжимается ещё раз перед отправкой, поэтому без потерь он не дойдёт. Каким способом, iPhone приложениям не сообщает (обычно AAC).‖По Bluetooth звук стискається ще раз перед надсиланням, тому без втрат він не дійде. Яким способом, iPhone застосункам не повідомляє (зазвичай AAC).‖Over Bluetooth the sound is compressed once more before it is sent, so it cannot arrive lossless. The iPhone does not tell apps how (usually AAC).
-Наушники в режиме звонка: звук сильно упрощён. Закройте приложение, которое использует микрофон.‖Навушники в режимі дзвінка: звук сильно спрощено. Закрийте застосунок, який використовує мікрофон.‖The headphones are in call mode: the sound is much simpler. Close the app that uses the microphone.
-Динамики iPhone работают на своей частоте. Чтобы услышать файл без потерь, нужны наушники по проводу или ЦАП.‖Динаміки iPhone працюють на своїй частоті. Щоб почути файл без втрат, потрібні навушники по дроту або ЦАП.‖The iPhone speakers have their own rate. To hear a lossless file you need wired headphones or a DAC.
-По AirPlay звук передаётся по Wi-Fi. В каком виде он доходит, iPhone приложениям не сообщает.‖По AirPlay звук передається через Wi-Fi. У якому вигляді він доходить, iPhone застосункам не повідомляє.‖AirPlay sends the sound over Wi-Fi. The iPhone does not tell apps in what form it arrives.
-Звук идёт по проводу, но частота пересчитана.‖Звук іде по дроту, але частоту перераховано.‖The sound goes over a wire, but it is resampled.
-Звук идёт по проводу на частоте песни.‖Звук іде по дроту на частоті пісні.‖The sound goes over a wire at the sample rate of the song.
-ЦАП работает не на частоте песни, она пересчитывается. Включите «Подстраивать вывод под файл»; если уже включено, ЦАП такую частоту не умеет.‖ЦАП працює не на частоті пісні, вона перераховується. Увімкніть «Підлаштовувати вивід під файл»; якщо вже увімкнено, ЦАП такої частоти не вміє.‖The DAC does not run at the rate of the song, so it is resampled. Turn on “Match the output to the file”; if it is on already, the DAC does not support this rate.
-Частота песни сохранена, но плеер меняет звук обработкой. Чтобы убрать её, включите «Прямой вывод».‖Частоту пісні збережено, але плеєр змінює звук обробкою. Щоб прибрати її, увімкніть «Прямий вивід».‖The rate of the song is kept, but the player changes the sound. To avoid that, turn on “Direct output”.
-Песня уходит на ЦАП на своей частоте, плеер ничего не меняет. Разрядность на выходе iPhone не сообщает, громкость лучше держать на 100%.‖Пісня йде на ЦАП на своїй частоті, плеєр нічого не змінює. Розрядність на виході iPhone не повідомляє, гучність краще тримати на 100%.‖The song reaches the DAC at its own rate and the player changes nothing. The iPhone does not report the output bit depth; keep the volume at 100%.
-Что получаем‖Що отримуємо‖What you get
-Выбрать устройство‖Вибрати пристрій‖Choose a device
-Музыка на паузе: ЦАП переключится на частоту песни, когда она заиграет.‖Музика на паузі: ЦАП перемкнеться на частоту пісні, коли вона заграє.‖The music is paused: the DAC switches to the rate of the song when it plays.
-Плеер ещё не готов‖Плеєр ще не готовий‖The player is not ready yet
-В избранном пока пусто‖В обраному поки порожньо‖There are no favourites yet
-Играю избранное‖Граю обране‖Playing favourites
-В плеере пока нет песен‖У плеєрі поки немає пісень‖There are no songs in the player yet
-Играю вперемешку‖Граю уперемішку‖Shuffling
-Продолжаю‖Продовжую‖Resuming
-Такой песни в плеере нет‖Такої пісні в плеєрі немає‖There is no such song in the player
-Играю «{}»‖Граю «{}»‖Playing “{}”
-Такого исполнителя в плеере нет‖Такого виконавця в плеєрі немає‖There is no such artist in the player
-Такого плейлиста нет‖Такого плейлиста немає‖There is no such playlist
-Плейлист пуст‖Плейлист порожній‖The playlist is empty
-Siri и команды‖Siri та команди‖Siri and Shortcuts
-Что можно сказать‖Що можна сказати‖What you can say
-Включи избранное в Волне‖Включи избранное в Волне‖Play favourites in Volna
-Перемешай музыку в Волне‖Перемешай музыку в Волне‖Shuffle music in Volna
-Включи музыку в Волне‖Включи музыку в Волне‖Play music in Volna
-Включи песню … в Волне‖Включи песню … в Волне‖Play the song … in Volna
-Включи исполнителя … в Волне‖Включи исполнителя … в Волне‖Play the artist … in Volna
-Включи плейлист … в Волне‖Включи плейлист … в Волне‖Play the playlist … in Volna
-Название плеера в фразе обязательно. Пауза, следующая песня и громкость работают и без него, для того, что уже играет.‖Назва плеєра у фразі обов’язкова. Пауза, наступна пісня та гучність працюють і без неї, для того, що вже грає.‖The name of the player has to be in the phrase. Pause, next song and volume work without it for what is already playing.
-Фразы работают на языке Siri: русском или английском. Украинского у Siri пока нет.‖Фрази працюють мовою Siri: російською або англійською. Української в Siri поки немає.‖Phrases work in the language of Siri: Russian or English. Siri has no Ukrainian yet.
-Команды‖Команди‖Shortcuts
-Эти же действия есть в приложении «Команды»: там их можно повесить на кнопку «Действие» или в автоматизацию.‖Ці ж дії є в застосунку «Команди»: там їх можна призначити кнопці «Дія» або додати в автоматизацію.‖The same actions are in the Shortcuts app, where they can go on the Action button or into an automation.
-Исходный звук уже сжат с потерями, а по Bluetooth звук сжимается ещё раз. Каким способом, iPhone приложениям не сообщает (обычно AAC).‖Вихідний звук уже стиснутий із втратами, а по Bluetooth він стискається ще раз. Яким способом, iPhone застосункам не повідомляє (зазвичай AAC).‖The source is already lossy, and over Bluetooth the sound is compressed once more. The iPhone does not tell apps how (usually AAC).
-Исходный звук сжат с потерями, лучше него на выходе не станет. Динамики iPhone работают на своей частоте, в таком случае это почти не слышно.‖Вихідний звук стиснутий із втратами, кращим за нього звук на виході не стане. Динаміки iPhone працюють на своїй частоті, у такому разі це майже не чутно.‖The source is lossy, the output cannot be better than it. The iPhone speakers have their own rate, with such sound it can hardly be heard.
-Исходный звук сжат с потерями, лучше него на выходе не станет.‖Вихідний звук стиснутий із втратами, кращим за нього звук на виході не стане.‖The source is lossy, the output cannot be better than it.
-Радио‖Радіо‖Radio
-Избранное‖Обране‖Favourites
-Станции‖Станції‖Stations
-Как добавлены‖Як додано‖As added
-Стрелки рядом с поиском сортируют станции в каждой группе: как добавлены, по алфавиту или те, что слушаете чаще, — наверх.‖Стрілки поруч із пошуком сортують станції в кожній групі: як додано, за абеткою або ті, що слухаєте найчастіше, — нагору.‖The arrows next to the search sort the stations in each group: as added, A to Z, or the most listened at the top.
-Свои группы: «…» у станции → «Перенести в группу» или «Новая группа…». Нажатие на название группы сворачивает её, «…» рядом переименовывает.‖Свої групи: «…» біля станції → «Перенести в групу» або «Нова група…». Натискання на назву групи згортає її, «…» поруч перейменовує.‖Your own groups: «…» by a station → «Move to group» or «New group…». A tap on a group's name folds it; the «…» next to it renames it.
-По алфавиту‖За абеткою‖A to Z
-Чаще слушаю‖Слухаю найчастіше‖Most listened
-Сортировка: {}‖Сортування: {}‖Sort: {}
-Переименовать группу‖Перейменувати групу‖Rename the group
-Название группы‖Назва групи‖Group name
-Кнопка «Радио» для Пункта управления и экрана блокировки: включает последнюю станцию, а если радио играет — ставит на паузу.‖Кнопка «Радіо» для Пункту керування та екрана блокування: вмикає останню станцію, а якщо радіо грає — ставить на паузу.‖A Radio button for Control Centre and the Lock Screen: plays the last station, or pauses the radio if it is on.
-Радио: группу нельзя переименовать в название другой группы — станции двух групп больше не смешиваются случайно.‖Радіо: групу не можна перейменувати на назву іншої групи — станції двох груп більше не змішуються випадково.‖Radio: a group can no longer be renamed to another group’s name, so the stations of two groups don’t get mixed by accident.
-Название не должно совпадать с другой группой‖Назва не має збігатися з іншою групою‖The name must differ from the other groups
-Развернуть группу {}‖Розгорнути групу {}‖Open the group {}
-Свернуть группу {}‖Згорнути групу {}‖Fold the group {}
-Убрать группу‖Прибрати групу‖Remove the group
-Действия с группой‖Дії з групою‖Group actions
-Новая группа…‖Нова група…‖New group…
-Новая группа‖Нова група‖New group
-Без группы‖Без групи‖No group
-Перенести в группу‖Перенести в групу‖Move to group
-Перенести‖Перенести‖Move
-Станция «{}» перейдёт в новую группу.‖Станція «{}» перейде в нову групу.‖The station «{}» will move to the new group.
-Вернуться к песням‖Повернутися до пісень‖Back to the songs
-Добавить по ссылке‖Додати за посиланням‖Add by link
-Добавить список станций‖Додати список станцій‖Add a list of stations
-Это поток HLS, а не список станций‖Це потік HLS, а не список станцій‖This is an HLS stream, not a list of stations
-В этом списке нет ссылок на станции‖У цьому списку немає посилань на станції‖There are no links to stations in this list
-Добавлено станций: {}‖Додано станцій: {}‖Stations added: {}
-пропущено строк: {}‖пропущено рядків: {}‖lines skipped: {}
-Это не похоже на ссылку‖Це не схоже на посилання‖This does not look like a link
-Станция «{}» добавлена‖Станцію «{}» додано‖Station “{}” added
-Эта станция уже есть‖Така станція вже є‖This station is already there
-Не удалось открыть ссылку: {}‖Не вдалося відкрити посилання: {}‖Could not open the link: {}
-станции по этой ссылке больше нет‖станції за цим посиланням більше немає‖there is no station at this link any more
-станция отвечает ошибкой {}‖станція відповідає помилкою {}‖the station answers with error {}
-этот вид HLS не поддерживается‖цей вид HLS не підтримується‖this kind of HLS is not supported
-потоки OGG и Opus пока не поддерживаются‖потоки OGG і Opus поки не підтримуються‖OGG and Opus streams are not supported yet
-это видео, а не радио‖це відео, а не радіо‖this is video, not radio
-по этой ссылке не радиопоток‖за цим посиланням не радіопотік‖there is no radio stream at this link
-формат этого потока не распознан‖формат цього потоку не розпізнано‖the format of this stream is not recognised
-станция прервала передачу‖станція перервала передачу‖the station stopped sending
-Прямой эфир‖Прямий ефір‖Live
-Подключаюсь…‖Підключаюся…‖Connecting…
-≈ {} МБ/ч‖≈ {} МБ/год‖≈ {} MB/h
-≈ %.1f ГБ/ч‖≈ %.1f ГБ/год‖≈ %.1f GB/h
-Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s
-буфер‖буфер‖buffer
-Открыть в плеере‖Відкрити в плеєрі‖Open in the player
-Что нового‖Що нового‖What's new
-Путь звука и Hi-res‖Шлях звуку й Hi-res‖Sound path and Hi-res
-Вывод звука‖Вивід звуку‖Sound output
-Версия {}‖Версія {}‖Version {}
-Версия ‖Версія ‖Version 
-Статистика радио: сколько времени вы слушали каждую станцию. Время радио входит и в общее время, и в график недели.‖Статистика радіо: скільки часу ви слухали кожну станцію. Час радіо входить і до загального часу, і до графіка тижня.‖Radio statistics: how long you listened to each station. Radio time also counts in the total and in the week chart.
-В настройках появился раздел «Что нового».‖У налаштуваннях з’явився розділ «Що нового».‖Settings have a new "What's new" section.
-Справка стоит рядом с разделом «О приложении».‖Довідка стоїть поруч із розділом «Про застосунок».‖Help now sits next to "About".
-Раздел «Наушники» переименован в «Вывод звука»: под названием видно, что подключено сейчас.‖Розділ «Навушники» перейменовано на «Вивід звуку»: під назвою видно, що підключено зараз.‖"Headphones" is now "Sound output": under the name you can see what is connected now.
-«Путь звука» и «Hi-res и вывод» объединены в один раздел.‖«Шлях звуку» і «Hi-res і вивід» об’єднано в один розділ.‖"Sound path" and "Hi-res and output" are now one section.
-Открытое меню «…» в списке радио больше не мерцает, пока играет станция.‖Відкрите меню «…» у списку радіо більше не мерехтить, поки грає станція.‖The open "…" menu in the radio list no longer flickers while a station plays.
-CarPlay: если при подключении что-то играет, сразу открывается экран «Сейчас играет».‖CarPlay: якщо під час підключення щось грає, одразу відкривається екран «Зараз грає».‖CarPlay: if something is playing when you connect, the Now Playing screen opens at once.
-Логотипы станций: поиск берёт самую чёткую картинку, а в меню станции есть пункт «Найти логотип получше».‖Логотипи станцій: пошук бере найчіткіше зображення, а в меню станції є пункт «Знайти кращий логотип».‖Station logos: the search takes the sharpest picture, and the station menu has "Find a better logo".
-Высокие частоты, ширина стерео и реверберация с готовыми помещениями.‖Високі частоти, ширина стерео та реверберація з готовими приміщеннями.‖Treble, stereo width and reverb with ready-made rooms.
-Новые форматы без конвертации: APE, WavPack, Musepack и TTA.‖Нові формати без конвертації: APE, WavPack, Musepack і TTA.‖New formats without conversion: APE, WavPack, Musepack and TTA.
-Фото исполнителей на вкладке «Исполнители» (можно выключить в настройках).‖Фото виконавців на вкладці «Виконавці» (можна вимкнути в налаштуваннях).‖Artist photos on the Artists tab (can be turned off in settings).
-Кнопки очереди закреплены вверху и не прокручиваются вместе со списком.‖Кнопки черги закріплені вгорі й не прокручуються разом зі списком.‖The queue buttons are pinned at the top and no longer scroll with the list.
-Импорт плейлистов .m3u, .m3u8, .pls, .wpl и .xspf.‖Імпорт плейлистів .m3u, .m3u8, .pls, .wpl і .xspf.‖Import of .m3u, .m3u8, .pls, .wpl and .xspf playlists.
-Теги ReplayGain: громкость из файла по треку или по альбому.‖Теги ReplayGain: гучність із файлу за треком або за альбомом.‖ReplayGain tags: loudness from the file, by track or by album.
-Альбом, исполнителя или плейлист можно поставить в очередь следующим или в конец.‖Альбом, виконавця чи плейлист можна поставити в чергу наступним або в кінець.‖An album, artist or playlist can be queued next or at the end.
-Редактор тегов: номер трека, жанр и своя обложка из фото.‖Редактор тегів: номер треку, жанр і власна обкладинка з фото.‖Tag editor: track number, genre and your own cover from a photo.
-CarPlay: песни, плейлисты и радио на экране машины.‖CarPlay: пісні, плейлисти й радіо на екрані авто.‖CarPlay: songs, playlists and radio on the car screen.
-Радио · {}‖Радіо · {}‖Radio · {}
-Здесь появятся станции, которые вы слушаете чаще всего.‖Тут з’являться станції, які ви слухаєте найчастіше.‖The stations you listen to most will show up here.
-Найти логотип получше‖Знайти кращий логотип‖Find a better logo
-Логотипы‖Логотипи‖Logos
-Распознать песню‖Розпізнати пісню‖Recognise the song
-Распознанные песни‖Розпізнані пісні‖Recognised songs
-Перевести‖Перекласти‖Translate
-Кроссфид для наушников (Обработка звука) подмешивает в каждое ухо немного другого канала, как от колонок в комнате: меньше устаёшь от старых записей.‖Кросфід для навушників (Обробка звуку) підмішує в кожне вухо трохи іншого каналу, як від колонок у кімнаті: менше втомлюєшся від старих записів.‖Headphone crossfeed (Sound processing) mixes a little of the other channel into each ear, as from speakers in a room: old recordings are less tiring.
-Поделиться карточкой‖Поділитися карткою‖Share as a card
-Поделиться этой строкой‖Поділитися цим рядком‖Share this line
-Поделиться‖Поділитися‖Share
-Карточка песни‖Картка пісні‖Song card
-Строка из текста песни‖Рядок із тексту пісні‖A line of the lyrics
-плеер для iPhone‖плеєр для iPhone‖player for iPhone
-Карточка песни для сторис и мессенджеров: кнопка со стрелкой рядом с сердечком на экране плеера, «⋯» у песни → «Поделиться карточкой», или долгое нажатие на строку текста. Картинка рисуется на телефоне.‖Картка пісні для сторіс і месенджерів: кнопка зі стрілкою поруч із сердечком на екрані плеєра, «⋯» біля пісні → «Поділитися карткою», або довге натискання на рядок тексту. Картинка малюється на телефоні.‖A song card for stories and messengers: the arrow button next to the heart on the player screen, “⋯” by the song → “Share as a card”, or a long press on a line of the lyrics. The picture is drawn on the phone.
-DR — разброс громкости в песне, как у TT DR Meter: чем больше число, тем живее звук. Показывается под названием песни и у альбома, считается вместе с громкостью.‖DR — розкид гучності в пісні, як у TT DR Meter: що більше число, то живіший звук. Показується під назвою пісні та в альбомі, рахується разом із гучністю.‖DR is the dynamic range of a song, as the TT DR Meter gives it: the bigger, the livelier the sound. Shown under the song's title and for albums, measured with the loudness.
-Скрыть перевод‖Сховати переклад‖Hide the translation
-Перевожу…‖Перекладаю…‖Translating…
-Текст уже на языке приложения‖Текст уже мовою застосунку‖The lyrics are already in the app's language
-Не удалось перевести текст‖Не вдалося перекласти текст‖Could not translate the lyrics
-Текст песни можно перевести на язык приложения: «…» → «Перевести». Переводит сам iPhone, без интернета, после скачивания языка.‖Текст пісні можна перекласти мовою застосунку: «…» → «Перекласти». Перекладає сам iPhone, без інтернету, після завантаження мови.‖The lyrics can be translated into the app's language: “…” → “Translate”. The iPhone translates by itself, offline, once the language is downloaded.
-Радио: список распознанных песен — значок Shazam вверху панели радио. Видно станцию и время, нажатие открывает песню в Apple Music или Shazam.‖Радіо: список розпізнаних пісень — значок Shazam угорі панелі радіо. Видно станцію й час, натискання відкриває пісню в Apple Music або Shazam.‖Radio: a list of recognised songs — the Shazam icon at the top of the radio panel. It shows the station and the time; a tap opens the song in Apple Music or Shazam.
-Кроссфид для наушников в настройках звука: немного смешивает каналы, как у колонок, и старые стереозаписи меньше утомляют.‖Кросфід для навушників у налаштуваннях звуку: трохи змішує канали, як у колонок, і старі стереозаписи менше втомлюють.‖Crossfeed for headphones in the sound settings: it blends the channels a little, like speakers do, so old stereo recordings tire you less.
-Меню «…» в тексте песни больше не мигает, пока играет музыка.‖Меню «…» у тексті пісні більше не блимає, поки грає музика.‖The «…» menu in the lyrics no longer flickers while music plays.
-Кнопка «Поделиться» рядом с сердечком на экране плеера: карточка песни со строкой, которую сейчас поют. Выключается в Оформление → «Кнопки плеера».‖Кнопка «Поділитися» поруч із сердечком на екрані плеєра: картка пісні з рядком, який зараз співають. Вимикається в Оформлення → «Кнопки плеєра».‖A «Share» button next to the heart on the player screen: the song card with the line being sung. Turn it off in Appearance → «Player buttons».
-Радио: сортировка станций — стрелки рядом с поиском: как добавлены, по алфавиту или чаще слушаю.‖Радіо: сортування станцій — стрілки поруч із пошуком: як додано, за абеткою або найчастіше слухаю.‖Radio: sorting stations — the arrows next to the search: as added, A to Z or most listened.
-Радио: свои группы. «…» у станции → «Перенести в группу», группу можно переименовать, а нажатие на её название сворачивает её.‖Радіо: свої групи. «…» біля станції → «Перенести в групу», групу можна перейменувати, а натискання на її назву згортає її.‖Radio: your own groups. «…» by a station → «Move to group»; a group can be renamed, and a tap on its name folds it.
-Кнопка «Поделиться» рядом с сердечком‖Кнопка «Поділитися» поруч із сердечком‖The «Share» button next to the heart
-Перевод текста песни прямо на телефоне: меню «…» в тексте → «Перевести». Перевод стоит под каждой строкой.‖Переклад тексту пісні просто на телефоні: меню «…» у тексті → «Перекласти». Переклад стоїть під кожним рядком.‖Lyrics translation right on the phone: the «…» menu in the lyrics → «Translate». The translation sits under each line.
-DR — насколько живой звук у песни: число под названием и в шапке альбома. Чем больше, тем меньше песню «пережали».‖DR — наскільки живий звук у пісні: число під назвою і в шапці альбому. Що більше, то менше пісню «перетиснули».‖DR — how lively a song sounds: a number under the title and in the album header. The higher it is, the less the song was squashed.
-Карточка песни для сторис и мессенджеров: обложка, название и строка из текста. Меню песни или текста → «Поделиться карточкой».‖Картка пісні для сторіс і месенджерів: обкладинка, назва й рядок із тексту. Меню пісні або тексту → «Поділитися карткою».‖A song card for stories and messengers: the cover, the title and a line of the lyrics. The song or lyrics menu → «Share card».
-Очистить список‖Очистити список‖Clear the list
-Очистить список распознанных песен?‖Очистити список розпізнаних пісень?‖Clear the list of recognised songs?
-Скопировать название‖Скопіювати назву‖Copy the title
-Здесь появятся песни, которые вы распознали на радио значком Shazam рядом с названием станции.‖Тут з’являться пісні, які ви розпізнали на радіо значком Shazam біля назви станції.‖Songs you recognise on the radio with the Shazam icon next to the station's name will show up here.
-Нажатие открывает песню в Apple Music или Shazam. Смахните влево, чтобы удалить.‖Натискання відкриває пісню в Apple Music або Shazam. Змахніть ліворуч, щоб видалити.‖A tap opens the song in Apple Music or Shazam. Swipe left to delete.
-Распознанные песни собираются в список: значок Shazam вверху панели радио. Нажатие открывает песню в Apple Music или Shazam.‖Розпізнані пісні збираються в список: значок Shazam угорі панелі радіо. Натискання відкриває пісню в Apple Music або Shazam.‖Recognised songs are collected in a list: the Shazam icon at the top of the radio panel. A tap opens the song in Apple Music or Shazam.
-Запись эфира: кнопка рядом с Shazam. Каждая песня ложится отдельным файлом в Папки → «Записи радио» и в «Файлы» → «Волна» → Radio. Убрать кнопку: Настройки → Оформление.‖Запис ефіру: кнопка поруч із Shazam. Кожна пісня лягає окремим файлом у Папки → «Записи радіо» та у «Файли» → «Волна» → Radio. Прибрати кнопку: Налаштування → Оформлення.‖Recording: the button next to Shazam. Every song becomes a separate file in Folders → “Radio recordings” and in Files → Volna → Radio. To remove the button: Settings → Appearance.
-Радио: значок Shazam рядом с названием станции распознаёт песню, если станция её не называет. Плеер слушает около 12 секунд, а потом находит обложку и текст.‖Радіо: значок Shazam біля назви станції розпізнає пісню, якщо станція її не називає. Плеєр слухає близько 12 секунд, а потім знаходить обкладинку й текст.‖Radio: the Shazam icon next to the station's name recognises the song when the station does not name it. The player listens for about 12 seconds, then finds the cover and lyrics.
-Лёгкий‖Легкий‖Light
-Средний‖Середній‖Medium
-Сильный‖Сильний‖Strong
-кроссфид‖кросфід‖crossfeed
-Кроссфид для наушников‖Кросфід для навушників‖Headphone crossfeed
-Каждое ухо слышит и другой канал, тише и мягче, как от колонок в комнате. Голова меньше устаёт от старых записей, где инструменты разведены строго влево и вправо.‖Кожне вухо чує й інший канал, тихіше та м’якше, як від колонок у кімнаті. Голова менше втомлюється від старих записів, де інструменти рознесені строго ліворуч і праворуч.‖Each ear also hears the other channel, quieter and softer, as from speakers in a room. Less tiring with old recordings where instruments are panned hard left and right.
-Значок Shazam рядом с названием станции распознаёт песню, если станция её не называет: плеер слушает около 12 секунд. Обложка и текст находятся, если включены обложки и тексты для радио.‖Значок Shazam біля назви станції розпізнає пісню, якщо станція її не називає: плеєр слухає близько 12 секунд. Обкладинка й текст знаходяться, якщо увімкнено обкладинки й тексти для радіо.‖The Shazam icon next to the station's name recognises the song when the station does not name it: the player listens for about 12 seconds. The cover and lyrics are found when covers and lyrics for the radio are on.
-Песня не распознана‖Пісню не розпізнано‖Song not recognised
-Распознавание песни на радио исправлено: Shazam получает отпечаток нужной длины. Если он всё же не ответит, на экране будет номер ошибки.‖Розпізнавання пісні на радіо виправлено: Shazam отримує відбиток потрібної довжини. Якщо він усе ж не відповість, на екрані буде номер помилки.‖Song recognition on the radio is fixed: Shazam gets a fingerprint of the right length. If it still does not answer, the error number is shown.
-Shazam не ответил (ошибка {})‖Shazam не відповів (помилка {})‖Shazam did not answer (error {})
-Не удалось распознать: нет связи‖Не вдалося розпізнати: немає зв’язку‖Could not recognise: no connection
-Поиск логотипов станций стал намного быстрее: идёт по четыре станции сразу и не ждёт долго тех, что не отвечают.‖Пошук логотипів станцій став набагато швидшим: іде по чотири станції одразу й не чекає довго на ті, що не відповідають.‖The search for station logos is much faster: it works on four stations at once and does not wait long for those that do not answer.
-Стекло интерфейса: в настройках оформления ползунок делает панели и карточки полупрозрачными, а за ними виден размытый фон из обложки. На «Выключено» всё как раньше.‖Скло інтерфейсу: у налаштуваннях оформлення повзунок робить панелі й картки напівпрозорими, а за ними видно розмите тло з обкладинки. На «Вимкнено» усе як раніше.‖Glass interface: a slider in the appearance settings makes panels and cards see-through, with a blurred cover backdrop behind them. At “Off” everything is as before.
-Радио: кнопка «Логотипы» внизу списка станций ищет логотипы получше сразу для всех станций.‖Радіо: кнопка «Логотипи» внизу списку станцій шукає кращі логотипи одразу для всіх станцій.‖Radio: the “Logos” button at the bottom of the station list looks for better logos for all stations at once.
-Стекло интерфейса‖Скло інтерфейсу‖Glass interface
-Прозрачность панелей‖Прозорість панелей‖Panel transparency
-Панели и карточки становятся полупрозрачными, а на главном экране за ними виден размытый фон из обложки. На «Выключено» они непрозрачные.‖Панелі й картки стають напівпрозорими, а на головному екрані за ними видно розмите тло з обкладинки. На «Вимкнено» вони непрозорі.‖Panels and cards become see-through, and on the main screen a blurred backdrop from the cover shows behind them. At “Off” they are solid.
-Логотипы {}/{} · стоп‖Логотипи {}/{} · стоп‖Logos {}/{} · stop
-Логотипов обновлено: {}‖Логотипів оновлено: {}‖Logos updated: {}
-Найти логотипы‖Знайти логотипи‖Find logos
-Найти логотипы получше для станций: {}? Займёт несколько минут и скачает немного данных, лучше по Wi-Fi. Не закрывайте плеер.‖Знайти кращі логотипи для станцій: {}? Займе кілька хвилин і завантажить трохи даних, краще по Wi-Fi. Не закривайте плеєр.‖Find better logos for {} stations? It takes a few minutes and downloads a little data, better on Wi-Fi. Keep the player open.
-Декодеры: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; лицензия BSD, тексты лицензий внутри приложения.‖Декодери: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; ліцензія BSD, тексти ліцензій усередині застосунку.‖Decoders: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; BSD licence, the licence texts are inside the app.
-не удалось разобрать файл‖не вдалося розібрати файл‖could not read the file
-Во вкладке «Исполнители» видны их фото из Deezer. Это выключается там же, в Настройки → Обложки.‖У вкладці «Виконавці» видно їхні фото з Deezer. Це вимикається там само, у Налаштування → Обкладинки.‖The Artists tab shows their photos from Deezer. This is turned off in Settings → Covers too.
-Больше 100% — звук шире, инструменты расходятся по сторонам. Меньше — уже, 0% — почти моно.‖Більше 100% — звук ширший, інструменти розходяться по боках. Менше — вужчий, 0% — майже моно.‖Above 100% the sound is wider, instruments move apart to the sides. Below it is narrower, 0% is almost mono.
-Большой зал‖Великий зал‖Large hall
-Во вкладке «Исполнители» плеер показывает фото из каталога Deezer. Туда отправляется только имя исполнителя. Найденное фото сохраняется на телефоне.‖У вкладці «Виконавці» плеєр показує фото з каталогу Deezer. Туди надсилається лише ім’я виконавця. Знайдене фото зберігається на телефоні.‖The Artists tab shows photos from the Deezer catalogue. Only the artist's name is sent there. A photo found is kept on the phone.
-Выключена‖Вимкнена‖Off
-Высокие‖Високі‖Treble
-Добавляет эхо помещения: от маленькой комнаты до собора.‖Додає луну приміщення: від маленької кімнати до собору.‖Adds the echo of a room: from a small room to a cathedral.
-Зал‖Зал‖Hall
-Искать заново‖Шукати заново‖Search again
-Искать фото исполнителей‖Шукати фото виконавців‖Look for artist photos
-Комната‖Кімната‖Room
-Маленькая комната‖Маленька кімната‖Small room
-Найдено фото: {}‖Знайдено фото: {}‖Photos found: {}
-Пластина‖Пластина‖Plate
-Помещение‖Приміщення‖Room
-Реверберация‖Реверберація‖Reverb
-Сила эха‖Сила луни‖Echo level
-Собор‖Собор‖Cathedral
-Фото исполнителей‖Фото виконавців‖Artist photos
-Ширина стерео‖Ширина стерео‖Stereo width
-высокие ‖високі ‖treble 
-реверберация «{}»‖реверберація «{}»‖reverb “{}”
-ширина ‖ширина ‖width 
-Плейлист с компьютера или из другого плеера (.m3u, .m3u8, .pls, .wpl, .xspf) добавляется через «+», как файл. Песни из него должны уже быть в Волне.‖Плейлист із комп’ютера чи з іншого плеєра (.m3u, .m3u8, .pls, .wpl, .xspf) додається через «+», як файл. Пісні з нього мають уже бути у Волні.‖A playlist from a computer or another player (.m3u, .m3u8, .pls, .wpl, .xspf) is added with "+", like a file. Its songs must already be in Volna.
-Теги и обложка меняются только в Волне, сам файл остаётся как есть. «Вернуть из файла» отменяет правку.‖Теги й обкладинка змінюються лише у Волні, сам файл лишається як є. «Повернути з файлу» скасовує правку.‖Tags and cover change only in Volna, the file itself stays as it is. "Restore from the file" undoes the change.
-Одинаковые песни находит Настройки → Библиотека и файлы → «Найти дубликаты».‖Однакові пісні знаходить Налаштування → Бібліотека та файли → «Знайти дублікати».‖Settings → Library and files → “Find duplicates” finds songs you have twice.
-Песню, альбом, исполнителя, папку или плейлист можно поставить следующими или в конец очереди. Очередь сохраняется как плейлист.‖Пісню, альбом, виконавця, теку чи плейлист можна поставити наступними або в кінець черги. Черга зберігається як плейлист.‖A song, album, artist, folder or playlist can play next or go to the end of the queue. The queue can be saved as a playlist.
- (из тегов ReplayGain)‖ (з тегів ReplayGain)‖ (from the ReplayGain tags)
-, не найдено: {}‖, не знайдено: {}‖, not found: {}
-В конец очереди: ‖У кінець черги: ‖To the end of the queue: 
-В очередь‖У чергу‖To the queue
-В этом файле нет песен‖У цьому файлі немає пісень‖There are no songs in this file
-Выбрать из «Фото»‖Вибрати з «Фото»‖Choose from Photos
-Если громкость уже записана в файле (foobar2000, MusicBrainz Picard и другие программы), Волна возьмёт её оттуда. «По альбому» сохраняет разницу между тихими и громкими песнями одного альбома. Где тегов нет, работает своё измерение.‖Якщо гучність уже записана у файлі (foobar2000, MusicBrainz Picard та інші програми), Волна візьме її звідти. «За альбомом» зберігає різницю між тихими й гучними піснями одного альбому. Де тегів немає, працює власне вимірювання.‖If the loudness is already written in the file (foobar2000, MusicBrainz Picard and other programs), Volna takes it from there. By album keeps the difference between quiet and loud songs of one album. Where there are no tags, the player measures by itself.
-Жанр‖Жанр‖Genre
-Играть следующими‖Грати наступними‖Play next
-Изменить теги и обложку…‖Змінити теги й обкладинку…‖Edit tags and cover…
-Не использовать‖Не використовувати‖Off
-Не удалось открыть картинку‖Не вдалося відкрити картинку‖Could not open the picture
-Номер в альбоме‖Номер в альбомі‖Track number
-Обложка‖Обкладинка‖Cover
-Очередь {}‖Черга {}‖Queue {}
-Очередь очищена‖Чергу очищено‖Queue cleared
-Очистить‖Очистити‖Clear
-Песен из «{}» нет в плеере. Сначала добавьте их файлы или папку‖Пісень із «{}» немає в плеєрі. Спершу додайте їхні файли або теку‖The songs of “{}” are not in the player. Add their files or folder first
-Плейлист «{}»: {}‖Плейлист «{}»: {}‖Playlist “{}”: {}
-По альбому‖За альбомом‖By album
-По песне‖За піснею‖By song
-Сохранить как плейлист‖Зберегти як плейлист‖Save as a playlist
-Сыграют следующими: ‖Заграють наступними: ‖Playing next: 
-Теги ReplayGain‖Теги ReplayGain‖ReplayGain tags
-Теги есть у {} из {}‖Теги є в {} із {}‖Tags in {} of {}
-Убрать обложку‖Прибрати обкладинку‖Remove the cover
-Песен пока нет‖Пісень поки немає‖No songs yet
-Добавьте музыку в Волну на iPhone.‖Додайте музику у Волну на iPhone.‖Add music to Volna on the iPhone.
-Плейлистов пока нет‖Плейлистів поки немає‖No playlists yet
-Станций пока нет‖Станцій поки немає‖No stations yet
-Добавьте станции в Волну на iPhone.‖Додайте станції у Волну на iPhone.‖Add stations to Volna on the iPhone.
-Здесь пока пусто‖Тут поки порожньо‖Nothing here yet
-В машине с CarPlay Волна показывает песни, альбомы, исполнителей, плейлисты и радиостанции. Нажатие включает песню или станцию и открывает экран «Сейчас играет».‖В авто з CarPlay Волна показує пісні, альбоми, виконавців, плейлисти й радіостанції. Натискання вмикає пісню чи станцію і відкриває екран «Зараз грає».‖In a car with CarPlay, Volna shows songs, albums, artists, playlists and radio stations. A tap plays the song or station and opens the Now Playing screen.
-В iTunes и, когда вы ищете текст, на lrclib.net отправятся только исполнитель и название песни. Выключить можно в настройках, в разделе «Обложки».‖В iTunes і, коли ви шукаєте текст, на lrclib.net надішлються лише виконавець і назва пісні. Вимкнути можна в налаштуваннях, у розділі «Обкладинки».‖Only the artist and the song title go to iTunes, and to lrclib.net when you search for the lyrics. You can turn it off in Settings, under Covers.
-Поиск отправит исполнителя и название песни на сайт lrclib.net.‖Пошук надішле виконавця й назву пісні на сайт lrclib.net.‖The search sends the artist and the song title to lrclib.net.
-Когда станция сообщает, какая песня играет, Волна ищет её обложку в iTunes. Текст ищется на lrclib.net, только когда вы нажимаете «Найти в интернете» на экране текста (кнопка с облачком). Отправляются только исполнитель и название. По умолчанию выключено.‖Коли станція повідомляє, яка пісня грає, Волна шукає її обкладинку в iTunes. Текст шукається на lrclib.net, лише коли ви натискаєте «Знайти в інтернеті» на екрані тексту (кнопка з хмаринкою). Надсилаються лише виконавець і назва. Типово вимкнено.‖When a station says what is playing, Volna looks for the cover in iTunes. The lyrics are looked for on lrclib.net only when you tap Find online on the lyrics screen (the speech bubble button). Only the artist and the title are sent. Off by default.
-Не получилось сохранить изменения. Возможно, на iPhone мало места. Попробую ещё раз‖Не вдалося зберегти зміни. Можливо, на iPhone мало місця. Спробую ще раз‖Could not save the changes. The iPhone may be low on space. I will try again
-Нажатие на название включает песню. Нажатие на обложку включает её и открывает плеер.‖Натискання на назву вмикає пісню. Натискання на обкладинку вмикає її й відкриває плеєр.‖Tap the name to play a song. Tap the cover to play it and open the player.
-Нажатие на название включает станцию. Нажатие на логотип включает её и открывает плеер.‖Натискання на назву вмикає станцію. Натискання на логотип вмикає її й відкриває плеєр.‖Tap the name to play a station. Tap the logo to play it and open the player.
-Справка‖Довідка‖Help
-Что умеет Волна и где это найти.‖Що вміє Волна і де це знайти.‖What Volna can do and where to find it.
-Главный экран‖Головний екран‖Main screen
-Смахните обложку влево или вправо, чтобы сменить песню или станцию. Смахните вверх, чтобы открыть настройки, вниз, чтобы закрыть.‖Змахніть обкладинку ліворуч або праворуч, щоб змінити пісню чи станцію. Змахніть угору, щоб відкрити налаштування, униз, щоб закрити.‖Swipe the cover left or right to change the song or station. Swipe up to open the settings, down to close them.
-Двойное нажатие на обложку ставит лайк.‖Подвійне натискання на обкладинку ставить вподобайку.‖Double-tap the cover to like the song.
-Потяните волну песни, чтобы перемотать. Кнопка «A–B» под ней повторяет отрезок: первое нажатие ставит начало, второе — конец, третье выключает повтор.‖Потягніть хвилю пісні, щоб перемотати. Кнопка «A–B» під нею повторює відрізок: перше натискання ставить початок, друге — кінець, третє вимикає повтор.‖Drag the song's waveform to seek. The “A–B” button under it repeats a part: the first tap sets the start, the second the end, the third turns the repeat off.
-Нажатие на визуализацию меняет её вид, долгое нажатие меняет цвета.‖Натискання на візуалізацію змінює її вигляд, довге натискання змінює кольори.‖Tap the visualisation to change it, long-press it to change its colours.
-Вверху: LOSSLESS — файл без потерь. HI-RES закрашен, когда песня выше качества CD идёт на внешний ЦАП без пересчёта; контур — режим включён, но сейчас не используется. Кнопка справа выводит звук на AirPlay.‖Угорі: LOSSLESS — файл без втрат. HI-RES зафарбований, коли пісня, краща за якість CD, йде на зовнішній ЦАП без перерахунку; контур — режим увімкнено, але зараз він не використовується. Кнопка праворуч виводить звук на AirPlay.‖At the top: LOSSLESS means a lossless file. HI-RES is filled when a song better than CD goes to an external DAC without resampling; an outline means the mode is on but not in use now. The button on the right sends the sound to AirPlay.
-Песни, очередь, радио, текст песни, эквалайзер, настройки и громкость.‖Пісні, черга, радіо, текст пісні, еквалайзер, налаштування й гучність.‖Songs, queue, radio, lyrics, equaliser, settings and volume.
-Подсвечена кнопка того, что играет сейчас: песен или радио. Точка у эквалайзера и настроек значит, что там что-то включено.‖Підсвічена кнопка того, що грає зараз: пісень чи радіо. Крапка біля еквалайзера й налаштувань означає, що там щось увімкнено.‖The button of what is playing now lights up: songs or radio. A dot by the equaliser or the settings means something is on there.
-Лишние кнопки убираются в Настройки → Оформление → «Нижнее меню».‖Зайві кнопки прибираються в Налаштування → Оформлення → «Нижнє меню».‖Buttons you do not need can be taken away in Settings → Appearance → “Bottom menu”.
-Как добавить музыку‖Як додати музику‖Adding music
-В списке песен «+» добавляет файлы, кнопка с папкой — папку целиком. Новые песни из добавленной папки появляются сами.‖У списку пісень «+» додає файли, кнопка з текою — теку цілком. Нові пісні з доданої теки з’являються самі.‖In the song list, “+” adds files and the folder button adds a whole folder. New songs in an added folder appear by themselves.
-Файлы не копируются: плеер играет их там, где они лежат, в «Файлах» или iCloud Drive.‖Файли не копіюються: плеєр грає їх там, де вони лежать, у «Файлах» чи iCloud Drive.‖Files are not copied: the player plays them where they are, in Files or iCloud Drive.
-Кнопка Wi-Fi показывает адрес для браузера на компьютере в той же сети: перетащите туда файлы или папки.‖Кнопка Wi-Fi показує адресу для браузера на комп’ютері в тій самій мережі: перетягніть туди файли чи теки.‖The Wi-Fi button shows an address for a browser on a computer in the same network: drag files or folders there.
-Форматы: MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack и TTA. Альбом одним файлом с листом .cue делится на песни.‖Формати: MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack і TTA. Альбом одним файлом із листом .cue ділиться на пісні.‖Formats: MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack and TTA. An album in one file with a .cue sheet is split into songs.
-Значок перед длительностью песни показывает, откуда она: телефон, Wi-Fi, запись радио, iCloud или внешний диск.‖Значок перед тривалістю пісні показує, звідки вона: телефон, Wi-Fi, запис радіо, iCloud чи зовнішній диск.‖The mark before a song's length shows where it comes from: the phone, Wi-Fi, a radio recording, iCloud or an external drive.
-Разделы: песни, альбомы, исполнители, папки. Вверху поиск и сортировка.‖Розділи: пісні, альбоми, виконавці, теки. Угорі пошук і сортування.‖Tabs: songs, albums, artists, folders. Search and sorting are at the top.
-Подборки: избранное, без потерь, недавние, часто играют, давно не слушали. Со временем появляются «Утро», «Вечер» и песни месяца.‖Добірки: улюблене, без втрат, нещодавні, часто грають, давно не слухали. З часом з’являються «Ранок», «Вечір» і пісні місяця.‖Collections: favourites, lossless, recent, often played, not heard for long. Morning, Evening and songs of the month appear with time.
-«…» у песни: добавить в плейлист, найти обложку, изменить теги и обложку, удалить. Удаление убирает песню только из плеера; запись радио и файл, присланный по Wi-Fi, удаляются совсем.‖«…» у пісні: додати в плейлист, знайти обкладинку, змінити теги й обкладинку, видалити. Видалення прибирає пісню лише з плеєра; запис радіо й файл, надісланий через Wi-Fi, видаляються зовсім.‖"…" next to a song: add to a playlist, find a cover, edit the tags and cover, delete. Deleting takes the song out of the player only; a radio recording or a file sent over Wi-Fi is deleted for good.
-Перемешивание и повтор — кнопки по краям. Очередь можно переставлять пальцем.‖Перемішування й повтор — кнопки з країв. Чергу можна переставляти пальцем.‖Shuffle and repeat are the buttons at the sides. The queue can be reordered with a finger.
-Настройки → Воспроизведение: музыка сразу при запуске, кроссфейд, песни без пауз, пропуск тишины, скорость, тональность, буфер радио и таймер сна.‖Налаштування → Відтворення: музика одразу під час запуску, кросфейд, пісні без пауз, пропуск тиші, швидкість, тональність, буфер радіо й таймер сну.‖Settings → Playback: music right at launch, crossfade, gapless songs, skipping silence, speed, pitch, the radio buffer and the sleep timer.
-Таймер сна выключает музыку через 15–60 минут, в конце песни или в нужное время, звук стихает плавно.‖Таймер сну вимикає музику через 15–60 хвилин, наприкінці пісні або в потрібний час, звук стихає плавно.‖The sleep timer stops the music after 15–60 minutes, at the end of the song or at a set time, fading out gently.
-Глобус — каталог станций по странам и жанрам. «Добавить» ставит станции отдельной группой. У добавленного списка в «Добавлено» можно обновить список или убрать станции.‖Глобус — каталог станцій за країнами й жанрами. «Додати» ставить станції окремою групою. У доданого списку в «Додано» можна оновити список або прибрати станції.‖The globe opens the catalog of stations by country and genre. “Add” puts the stations in a group of their own. For an added list, “Added” lets you update it or remove its stations.
-«+» добавляет список .m3u или .pls из «Файлов», цепочка — ссылку на поток или на список.‖«+» додає список .m3u або .pls з «Файлів», ланцюжок — посилання на потік чи на список.‖“+” adds an .m3u or .pls list from Files, the chain adds a link to a stream or a list.
-«Проверить» узнаёт, какие станции отвечают и в каком они формате. Молчащие можно убрать.‖«Перевірити» дізнається, які станції відповідають і в якому вони форматі. Мовчазні можна прибрати.‖“Check” finds out which stations answer and their format. Silent ones can be removed.
-У станции без картинки логотип ищется сам, когда она играет. Можно и вручную: «…» → «Найти логотип».‖Для станції без картинки логотип шукається сам, коли вона грає. Можна й вручну: «…» → «Знайти логотип».‖A station without a picture gets its logo looked up when it plays. You can also do it by hand: “…” → “Find a logo”.
-Буфер — сколько секунд звука набирается до начала. Больше буфер — реже обрывы, но станция дольше включается.‖Буфер — скільки секунд звуку набирається до початку. Більший буфер — рідше обриви, але станція довше вмикається.‖The buffer is how many seconds of sound are collected before playing. A bigger buffer means fewer breaks but a slower start.
-Обложки и тексты песен с радио включаются в Настройки → Тексты песен.‖Обкладинки й тексти пісень з радіо вмикаються в Налаштування → Тексти пісень.‖Covers and lyrics for the radio are turned on in Settings → Lyrics.
-Звук‖Звук‖Sound
-Эквалайзер: 10 полос и готовые настройки. «Подбирать по жанру песни» ставит настройку по жанру из тегов.‖Еквалайзер: 10 смуг і готові налаштування. «Добирати за жанром пісні» ставить налаштування за жанром із тегів.‖Equaliser: 10 bands and ready settings. “Follow the song's genre” picks a setting by the genre in the tags.
-Наушники: профили AutoEq для 6000 с лишним моделей. Профиль меняется сам вместе с наушниками.‖Навушники: профілі AutoEq для понад 6000 моделей. Профіль змінюється сам разом із навушниками.‖Headphones: AutoEq profiles for over 6,000 models. The profile changes by itself with the headphones.
-Обработка звука: бас, высокие, ширина стерео, реверберация, баланс, моно, лимитер. Выравнивание громкости делает песни одинаково громкими и берёт теги ReplayGain, если они есть.‖Обробка звуку: бас, високі, ширина стерео, реверберація, баланс, моно, лімітер. Вирівнювання гучності робить пісні однаково гучними й бере теги ReplayGain, якщо вони є.‖Sound processing: bass, treble, stereo width, reverb, balance, mono, limiter. Loudness levelling makes songs equally loud and uses ReplayGain tags when there are any.
-Путь звука и Hi-res: внешний ЦАП переходит на частоту песни, прямой вывод выключает всю обработку.‖Шлях звуку й Hi-res: зовнішній ЦАП переходить на частоту пісні, прямий вивід вимикає всю обробку.‖Sound path and Hi-res: an external DAC follows the song's sample rate, direct output turns all processing off.
-«Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.‖«Шлях звуку» показує по кроках, що відбувається зі звуком від файлу до навушників.‖“Sound path” shows step by step what happens to the sound from the file to the headphones.
-Тексты и обложки‖Тексти й обкладинки‖Lyrics and covers
-Кнопка с облачком показывает текст вместо обложки. Нажатие на строку перематывает песню к ней.‖Кнопка з хмаринкою показує текст замість обкладинки. Натискання на рядок перемотує пісню до нього.‖The speech-bubble button shows the lyrics instead of the cover. Tapping a line seeks the song to it.
-Текст берётся из файла, из .lrc рядом с ним, с lrclib.net или вставляется вручную.‖Текст береться з файлу, з .lrc поруч із ним, з lrclib.net або вставляється вручну.‖Lyrics come from the file, from an .lrc next to it, from lrclib.net, or are pasted by hand.
-Песням без картинки обложка ищется в iTunes. Это выключается в Настройки → Обложки.‖Пісням без картинки обкладинка шукається в iTunes. Це вимикається в Налаштування → Обкладинки.‖Songs without a picture get a cover from iTunes. This is turned off in Settings → Covers.
-Настройки → Будильник: время, дни недели и звонок — стандартный звук или начало выбранной песни.‖Налаштування → Будильник: час, дні тижня і дзвінок — стандартний звук або початок вибраної пісні.‖Settings → Alarm: the time, the days and the ring — the standard sound or the start of a chosen song.
-Это системный будильник iPhone: он звонит и в беззвучном режиме. «Слушать» на нём открывает Волну и включает музыку или радиостанцию, звук становится громче понемногу.‖Це системний будильник iPhone: він дзвонить і в беззвучному режимі. «Слухати» на ньому відкриває Волну й вмикає музику або радіостанцію, звук стає гучнішим поступово.‖It is a real iPhone alarm: it rings even in silent mode. “Listen” on it opens Volna and plays music or a radio station that grows louder bit by bit.
-Тема, цвет, стекло интерфейса — ползунок прозрачности панелей, на «Выключено» всё как раньше, — вид кнопок — обычные, стекло, матовое или хром — и их прозрачность.‖Тема, колір, скло інтерфейсу — повзунок прозорості панелей, на «Вимкнено» усе як раніше, — вигляд кнопок — звичайні, скло, матове чи хром — і їхня прозорість.‖Theme, colour, glass interface — a slider for the transparency of panels, at “Off” everything is as before — the look of the buttons — classic, glass, frosted or chrome — and their transparency.
-Кнопка «Логотипы» внизу списка станций ищет логотипы получше сразу для всех станций, по четыре за раз. «Стоп» её останавливает.‖Кнопка «Логотипи» внизу списку станцій шукає кращі логотипи одразу для всіх станцій, по чотири за раз. «Стоп» її зупиняє.‖The “Logos” button at the bottom of the station list looks for better logos for all stations at once, four at a time. “Stop” stops it.
-22 визуализации. Если не касаться телефона, включается заставка на весь экран.‖22 візуалізації. Якщо не торкатися телефона, вмикається заставка на весь екран.‖22 visualisations. If you leave the phone alone, a full-screen saver comes on.
-Язык: русский, украинский или английский, отдельно от языка iPhone.‖Мова: російська, українська чи англійська, окремо від мови iPhone.‖Language: Russian, Ukrainian or English, apart from the iPhone's language.
-Вне плеера‖Поза плеєром‖Outside the player
-Экран блокировки, Пункт управления и кнопки наушников управляют музыкой и радио.‖Екран блокування, Пункт керування й кнопки навушників керують музикою та радіо.‖The lock screen, Control Center and the headphone buttons control music and radio.
-Виджет «Сейчас играет» и кнопки Волны для Пункта управления добавляются как у других приложений.‖Віджет «Зараз грає» і кнопки Волни для Пункту керування додаються як в інших застосунків.‖The Now Playing widget and Volna's Control Center buttons are added like those of other apps.
-Siri и «Команды»: например, «Включи избранное в Волне». Все фразы — в Настройки → Siri и команды.‖Siri і «Команди»: наприклад, «Включи избранное в Волне». Усі фрази — в Налаштування → Siri та команди.‖Siri and Shortcuts: for example, “Play favourites in Volna”. All the phrases are in Settings → Siri and Shortcuts.
-Ваши данные‖Ваші дані‖Your data
-Статистика, плейлисты и избранное хранятся на телефоне. Историю прослушиваний Волна отправляет, только если вы подключили ListenBrainz: Настройки → ListenBrainz.‖Статистика, плейлисти й улюблене зберігаються на телефоні. Історію прослуховувань Волна надсилає, лише якщо ви підключили ListenBrainz: Налаштування → ListenBrainz.‖Statistics, playlists and favourites are kept on the phone. Volna sends your listening history only if you connected ListenBrainz: Settings → ListenBrainz.
-Настройки → Статистика: что вы слушаете чаще всего и итоги года картинкой, которой можно поделиться.‖Налаштування → Статистика: що ви слухаєте найчастіше й підсумки року картинкою, якою можна поділитися.‖Settings → Statistics: what you listen to most, and the year in review as a picture to share.
-Настройки → Резервная копия сохраняет всё, кроме самой музыки и обложек, в один небольшой файл.‖Налаштування → Резервна копія зберігає все, крім самої музики й обкладинок, в один невеликий файл.‖Settings → Backup saves everything except the music itself and the covers in one small file.
-Что уходит в интернет, написано в Настройки → О приложении.‖Що надсилається в інтернет, написано в Налаштування → Про застосунок.‖What goes to the internet is written in Settings → About.
-Отзывы‖Відгуки‖Feedback
-Пишите на volna_player@siteprofree.email или прямо из TestFlight: снимок экрана → «Отправить отзыв».‖Пишіть на volna_player@siteprofree.email або просто з TestFlight: знімок екрана → «Надіслати відгук».‖Write to volna_player@siteprofree.email or straight from TestFlight: take a screenshot → “Send feedback”.
-Логотип найден‖Логотип знайдено‖Logo found
-Логотип не найден‖Логотип не знайдено‖No logo found
-Найти логотип‖Знайти логотип‖Find a logo
-Подбирать по жанру песни‖Добирати за жанром пісні‖Follow the song's genre
-Жанр берётся из тегов песни: рок, поп, джаз, классика, электроника, хип-хоп, вокал. Песни без жанра и радио играют с вашей настройкой, она вернётся, когда выключите.‖Жанр береться з тегів пісні: рок, поп, джаз, класика, електроніка, хіп-хоп, вокал. Пісні без жанру й радіо грають з вашим налаштуванням, воно повернеться, коли вимкнете.‖The genre comes from the song's tags: rock, pop, jazz, classical, electronic, hip-hop, vocal. Songs without a genre and the radio play with your own setting, which comes back when you turn this off.
-У этой песни жанр не записан.‖У цієї пісні жанр не записано.‖This song has no genre written.
-Жанр «{}»: своей настройки для него нет.‖Жанр «{}»: окремого налаштування для нього немає.‖Genre “{}”: there is no setting of its own for it.
-Жанр «{}» → «{}».‖Жанр «{}» → «{}».‖Genre “{}” → “{}”.
-Нижнее меню‖Нижнє меню‖Bottom menu
-Песни, радио и настройки остаются всегда. Эквалайзер и текст песни есть и в настройках, громкость меняется кнопками iPhone.‖Пісні, радіо й налаштування лишаються завжди. Еквалайзер і текст пісні є й у налаштуваннях, гучність змінюється кнопками iPhone.‖Songs, radio and settings always stay. The equaliser and lyrics are also in the settings; the iPhone buttons change the volume.
-Спокойная‖Спокійна‖Chill & Relax
-Христианская‖Християнська‖Christian
-Рождество‖Різдво‖Christmas
-Лёгкая музыка‖Легка музика‖Easy Listening
-Фолк‖Фолк‖Folk
-Инструментальная‖Інструментальна‖Instrumental
-Детское‖Дитяче‖Kids
-Новости‖Новини‖News
-Старые хиты‖Старі хіти‖Oldies
-Религиозное‖Релігійне‖Religious
-Спорт‖Спорт‖Sports
-Разговорное‖Розмовне‖Talk
-Хиты‖Хіти‖Top 40 & Hits
-Музыка мира‖Музика світу‖World Music
-Каталог станций‖Каталог станцій‖Station catalog
-Страны‖Країни‖Countries
-Жанры‖Жанри‖Genres
-Поиск жанра…‖Пошук жанру…‖Search genres…
-Поиск страны…‖Пошук країни…‖Search countries…
-Каталог не открылся. Есть ли интернет?‖Каталог не відкрився. Чи є інтернет?‖The catalog did not open. Is there internet?
-Ещё раз‖Ще раз‖Try again
-Списки собраны из открытого каталога Radio Browser и обновляются раз в неделю: github.com/AlonDrilich/radio-playlists. Станции принадлежат их владельцам.‖Списки зібрано з відкритого каталогу Radio Browser, вони оновлюються раз на тиждень: github.com/AlonDrilich/radio-playlists. Станції належать їхнім власникам.‖The lists come from the open Radio Browser directory and are rebuilt every week: github.com/AlonDrilich/radio-playlists. Stations belong to their owners.
-Обновить список‖Оновити список‖Update the list
-Добавлено‖Додано‖Added
-Список не скачался. Есть ли интернет?‖Список не завантажився. Чи є інтернет?‖The list did not download. Is there internet?
-«{}»: новых станций {}, убрано {}‖«{}»: нових станцій {}, прибрано {}‖“{}”: {} new stations, {} removed
-«{}»: добавлено станций {}‖«{}»: додано станцій {}‖“{}”: {} stations added
-Радио: буфер‖Радіо: буфер‖Radio: buffer
-Столько звука плеер набирает, прежде чем заиграть. Больше буфер: реже прерывается при плохой связи, но станция дольше включается.‖Стільки звуку плеєр набирає, перш ніж заграти. Більший буфер: рідше переривається за поганого зв’язку, але станція довше вмикається.‖The player collects this much sound before it plays. A bigger buffer means fewer breaks on a poor connection, but stations take longer to start.
-Связь пропала, подключаюсь снова…‖Зв’язок зник, підключаюся знову…‖Connection lost, connecting again…
-На паузе‖На паузі‖Paused
-буфер {} с‖буфер {} с‖buffer {} s
-Новая станция‖Нова станція‖New station
-Изменить станцию‖Змінити станцію‖Edit the station
-Ссылка‖Посилання‖Link
-Вставить из буфера‖Вставити з буфера‖Paste
-Подходит ссылка на поток (MP3, AAC, HLS) или на целый список .m3u или .pls. Название можно не писать.‖Підійде посилання на потік (MP3, AAC, HLS) або на цілий список .m3u чи .pls. Назву можна не писати.‖A link to a stream (MP3, AAC, HLS) or to a whole .m3u or .pls list will do. The name may be left empty.
-Открываю ссылку…‖Відкриваю посилання…‖Opening the link…
-Станций пока нет. Добавьте список .m3u или .pls из «Файлов» или вставьте ссылку.‖Станцій поки немає. Додайте список .m3u або .pls із «Файлів» чи вставте посилання.‖No stations yet. Add a .m3u or .pls list from Files, or paste a link.
-Станций пока нет. Выберите страну или жанр в каталоге, добавьте список .m3u или .pls из «Файлов» или вставьте ссылку.‖Станцій поки немає. Виберіть країну чи жанр у каталозі, додайте список .m3u або .pls з «Файлів» або вставте посилання.‖No stations yet. Pick a country or a genre in the catalog, add an .m3u or .pls list from Files, or paste a link.
-Поиск станции…‖Пошук станції…‖Search stations…
-станция‖станція‖station
-станции‖станції‖stations
-станций‖станцій‖stations
-Изменить…‖Змінити…‖Edit…
-Убрать станции из плеера: {}?‖Прибрати станції з плеєра: {}?‖Remove stations from the player: {}?
-Убрать станции‖Прибрати станції‖Remove stations
-Список‖Список‖List
-Включи радио … в Волне‖Включи радио … в Волне‖Play the radio … in Volna
-Такой станции нет‖Такої станції немає‖There is no such station
-Станций в плеере пока нет‖Станцій у плеєрі поки немає‖There are no stations in the player yet
-Проверить‖Перевірити‖Check
-Проверить станции‖Перевірити станції‖Check the stations
-не отвечает‖не відповідає‖no answer
-Проверить, какие станции отвечают, и узнать их формат: {}? Займёт до {} мин и скачает до {} МБ, лучше по Wi-Fi. Не закрывайте плеер.‖Перевірити, які станції відповідають, і дізнатися їхній формат: {}? Займе до {} хв і завантажить до {} МБ, краще по Wi-Fi. Не закривайте плеєр.‖Check which stations answer and what they send: {}? Takes up to {} min and downloads up to {} MB, better on Wi-Fi. Keep the player open.
-Убрать из плеера неответившие станции: {}? Они могли не ответить и из-за вашей сети. Избранные останутся.‖Прибрати з плеєра станції, що не відповіли: {}? Вони могли не відповісти й через вашу мережу. Обрані залишаться.‖Remove the stations that did not answer: {}? Your network may be the reason, too. Favourites stay.
-Проверено {} из {}‖Перевірено {} з {}‖Checked {} of {}
-Проверка закончена: {} из {}‖Перевірку завершено: {} з {}‖Check finished: {} of {}
-Ни одна станция не ответила. Есть ли интернет?‖Жодна станція не відповіла. Чи є інтернет?‖No station answered. Is there internet?
-отвечают: {} · молчат: {} · не тот формат: {}‖відповідають: {} · мовчать: {} · не той формат: {}‖answer: {} · silent: {} · wrong format: {}
-Стоп‖Стоп‖Stop
-Убрать ({})‖Прибрати ({})‖Remove ({})
-Убрано станций: {}‖Прибрано станцій: {}‖Stations removed: {}
-Наушники‖Навушники‖Headphones
-Профиль не выбран‖Профіль не вибрано‖No profile
-Сейчас подключено‖Зараз підключено‖Connected now
-Профиль включён‖Профіль увімкнено‖Profile is on
-Включён прямой вывод, поэтому профиль обойдён.‖Увімкнено прямий вивід, тому профіль не діє.‖Direct output is on, so the profile is bypassed.
-С профилем звук тише: он опускает громкость, чтобы не было искажений. Сравнивайте на одинаковой громкости.‖З профілем звук тихіший: він знижує гучність, щоб не було спотворень. Порівнюйте на однаковій гучності.‖With a profile the sound is quieter: it lowers the volume to avoid distortion. Compare at the same loudness.
-Убрать с этого устройства‖Прибрати з цього пристрою‖Remove from this device
-Профиль не выбран. Найдите свою модель ниже.‖Профіль не вибрано. Знайдіть свою модель нижче.‖No profile yet. Find your model below.
-Похоже, это одна из этих моделей:‖Схоже, це одна з цих моделей:‖Looks like one of these models:
-Найти модель‖Знайти модель‖Find a model
-AirPods, Sony, Sennheiser…‖AirPods, Sony, Sennheiser…‖AirPods, Sony, Sennheiser…
-Из файла‖З файлу‖From a file
-Свой профиль‖Свій профіль‖Own profile
-Мой профиль‖Мій профіль‖My profile
-Мои профили‖Мої профілі‖My profiles
-Профиль: {}‖Профіль: {}‖Profile: {}
-Профиль «{}» добавлен‖Профіль «{}» додано‖Profile “{}” added
-Настроить‖Налаштувати‖Adjust
-Другие устройства‖Інші пристрої‖Other devices
-Плеер сам меняет профиль, когда вы подключаете другие наушники.‖Плеєр сам змінює профіль, коли ви підключаєте інші навушники.‖The player changes the profile by itself when you connect other headphones.
-Без профиля‖Без профілю‖No profile
-Забыть устройство‖Забути пристрій‖Forget the device
-Откуда профили‖Звідки профілі‖Where the profiles come from
-Измерения {} моделей из открытого проекта AutoEq (лицензия MIT). Профиль выравнивает звук наушников, поверх него работает обычный эквалайзер.‖Вимірювання {} моделей із відкритого проєкту AutoEq (ліцензія MIT). Профіль вирівнює звук навушників, поверх нього працює звичайний еквалайзер.‖Measurements of {} models from the open AutoEq project (MIT licence). A profile evens out the sound of the headphones, the usual equaliser works on top of it.
-Профили наушников: AutoEq, © Jaakko Pasanen, лицензия MIT.‖Профілі навушників: AutoEq, © Jaakko Pasanen, ліцензія MIT.‖Headphone profiles: AutoEq, © Jaakko Pasanen, MIT licence.
-В этом файле нет фильтров. Подходит файл ParametricEQ из AutoEq.‖У цьому файлі немає фільтрів. Підійде файл ParametricEQ з AutoEq.‖There are no filters in this file. A ParametricEQ file of AutoEq will do.
-фильтр‖фільтр‖filter
-фильтра‖фільтри‖filters
-фильтров‖фільтрів‖filters
-{} Гц‖{} Гц‖{} Hz
-Самое громкое место поднято на {}: возможны искажения.‖Найгучніше місце піднято на {}: можливі спотворення.‖The loudest point is raised by {}: distortion is possible.
-Убавить предусилитель‖Зменшити передпідсилювач‖Lower the preamp
-Добавить фильтр‖Додати фільтр‖Add a filter
-Удалить фильтр‖Видалити фільтр‖Remove the filter
-Вернуть как было‖Повернути як було‖Undo all
-Точный эквалайзер‖Точний еквалайзер‖Precise equaliser
-Готово‖Готово‖Done
-Вид‖Вид‖Kind
-Усиление‖Підсилення‖Gain
-Острота (Q)‖Гострота (Q)‖Sharpness (Q)
-Низкая полка‖Низька полиця‖Low shelf
-Колокол‖Дзвін‖Bell
-Высокая полка‖Висока полиця‖High shelf
-профиль «{}»‖профіль «{}»‖profile “{}”
-разбито по .cue: {}‖розбито за .cue: {}‖cut by .cue: {}
-Выберите вместе с .cue сам музыкальный файл или добавьте папку целиком‖Виберіть разом із .cue сам музичний файл або додайте папку цілком‖Pick the music file together with the .cue, or add the whole folder
-Дорожка {}‖Доріжка {}‖Track {}
-Передача по Wi-Fi‖Передача через Wi-Fi‖Transfer over Wi-Fi
-Музыка с компьютера через браузер‖Музика з комп’ютера через браузер‖Music from a computer in a browser
-Как это работает‖Як це працює‖How it works
-1. Откройте адрес выше в браузере на компьютере: Chrome, Edge, Safari или Firefox.‖1. Відкрийте адресу вище в браузері на комп’ютері: Chrome, Edge, Safari або Firefox.‖1. Open the address above in a browser on the computer: Chrome, Edge, Safari or Firefox.
-2. Перетащите в окно браузера файлы или целые папки с музыкой.‖2. Перетягніть у вікно браузера файли або цілі папки з музикою.‖2. Drag files or whole music folders into the browser window.
-3. Песни появятся в списке, в разделе «Папки» → «Wi-Fi».‖3. Пісні з’являться у списку, в розділі «Папки» → «Wi-Fi».‖3. The songs appear in the list, under Folders → Wi-Fi.
-Приём работает, пока открыт этот экран, телефон при этом не гаснет.‖Приймання працює, поки відкритий цей екран, телефон при цьому не гасне.‖Receiving works while this screen is open, and the phone screen stays on.
-Файлы лежат в «Файлах»: «На iPhone» → «Волна» → «Wi-Fi». Если убрать такую песню из плеера, её файл тоже удалится.‖Файли лежать у «Файлах»: «На iPhone» → «Волна» → «Wi-Fi». Якщо прибрати таку пісню з плеєра, її файл теж видалиться.‖The files are in Files: On My iPhone → Volna → Wi-Fi. Removing such a song from the player deletes its file too.
-Адрес для браузера‖Адреса для браузера‖Address for the browser
-Запускаю приём…‖Запускаю приймання…‖Starting…
-Приём не запустился. Закройте этот экран и откройте снова.‖Приймання не запустилося. Закрийте цей екран і відкрийте знову.‖Receiving did not start. Close this screen and open it again.
-Нет Wi-Fi‖Немає Wi-Fi‖No Wi-Fi
-Подключите телефон к той же сети Wi-Fi, что и компьютер. Адрес появится сам.‖Підключіть телефон до тієї самої мережі Wi-Fi, що й комп’ютер. Адреса з’явиться сама.‖Connect the phone to the same Wi-Fi network as the computer. The address will appear by itself.
-Принимаю: {}‖Приймаю: {}‖Receiving: {}
-Жду файлы с компьютера‖Чекаю файли з комп’ютера‖Waiting for files from the computer
-Телефон и компьютер должны быть в одной сети Wi-Fi.‖Телефон і комп’ютер мають бути в одній мережі Wi-Fi.‖The phone and the computer must be on the same Wi-Fi network.
-Принято‖Отримано‖Received
-Файлов: {}‖Файлів: {}‖Files: {}
-Уже были на телефоне: {}‖Вже були на телефоні: {}‖Already on the phone: {}
-Неподходящее имя файла‖Невідповідна назва файлу‖Unsuitable file name
-Это не музыка‖Це не музика‖This is not music
-на телефоне нет места‖на телефоні немає місця‖no room on the phone
-На телефоне нет места‖На телефоні немає місця‖No room on the phone
-Не получилось сохранить файл‖Не вдалося зберегти файл‖The file could not be saved
-не получилось сохранить‖не вдалося зберегти‖could not be saved
-связь оборвалась‖зв’язок обірвався‖the connection broke
-Волна: передача музыки‖Волна: передача музики‖Volna: music transfer
-Файлы попадут на iPhone и сразу появятся в списке песен.‖Файли потраплять на iPhone і одразу з’являться у списку пісень.‖The files go to the iPhone and appear in the song list right away.
-Перетащите сюда файлы или папки с музыкой‖Перетягніть сюди файли або папки з музикою‖Drop music files or folders here
-Выбрать файлы‖Вибрати файли‖Choose files
-Выбрать папку‖Вибрати папку‖Choose a folder
-Не закрывайте на телефоне экран передачи, пока идёт отправка. Телефон и компьютер должны быть в одной сети Wi-Fi.‖Не закривайте на телефоні екран передачі, поки триває надсилання. Телефон і комп’ютер мають бути в одній мережі Wi-Fi.‖Keep the transfer screen open on the phone while sending. The phone and the computer must be on the same Wi-Fi network.
-ждёт‖чекає‖waiting
-Отправляю: {}‖Надсилаю: {}‖Sending: {}
-на телефоне‖на телефоні‖on the phone
-уже было‖вже було‖already there
-не отправлено‖не надіслано‖not sent
-нет связи с телефоном‖немає зв’язку з телефоном‖no connection to the phone
-Пропущено, не музыка: {}‖Пропущено, не музика: {}‖Skipped, not music: {}
-Уже на телефоне: {}‖Вже на телефоні: {}‖Already on the phone: {}
-МБ‖МБ‖MB
-ГБ‖ГБ‖GB
-Отправка ещё идёт‖Надсилання ще триває‖Still sending
-Выше или ниже на полутоны, скорость при этом не меняется. Удобно, чтобы подпевать в своей тональности.‖Вище або нижче на півтони, швидкість при цьому не змінюється. Зручно, щоб підспівувати у своїй тональності.‖Higher or lower in semitones, the speed stays the same. Handy for singing along in your own key.
-Двойное нажатие: в избранное‖Подвійне натискання: в обране‖Double tap: favourite
-Лёгкая вибрация при нажатиях‖Легка вібрація при натисканнях‖Light vibration on taps
-Обычная тональность‖Звичайна тональність‖Normal pitch
-Остановлю в конце песни‖Зупиню в кінці пісні‖I will stop at the end of the song
-Остановлю через {} минут‖Зупиню через {} хвилин‖I will stop in {} minutes
-Отклик‖Відгук‖Feedback
-Следующая настройка эквалайзера‖Наступне налаштування еквалайзера‖Next equaliser preset
-Таймер сна выключен‖Таймер сну вимкнено‖Sleep timer off
-Такой настройки нет‖Такого налаштування немає‖No such preset
-Телефон слегка отзывается на кнопки плеера, смахивание обложки и лайк.‖Телефон злегка відгукується на кнопки плеєра, змахування обкладинки та лайк.‖The phone responds lightly to the player buttons, cover swipes and likes.
-Тональность‖Тональність‖Pitch
-Эквалайзер выключен‖Еквалайзер вимкнено‖Equaliser off
-Эквалайзер: ‖Еквалайзер: ‖Equaliser:
-обычная‖звичайна‖normal
-тональность {}‖тональність {}‖pitch {}
-Таймер сна 30 минут в Волне‖Таймер сну 30 хвилин у Волні‖Sleep timer 30 minutes in Volna
-Эквалайзер Рок в Волне‖Еквалайзер Рок у Волні‖Equaliser Rock in Volna
-Пункт управления‖Пункт керування‖Control Centre
-Кнопки «Волны» можно добавить в Пункт управления и на экран блокировки: играть или пауза, следующая песня, эквалайзер, избранное, радио, Shazam на радио. Откройте Пункт управления, нажмите «+», затем «Добавить элемент» и найдите «Волна».‖Кнопки «Волни» можна додати в Пункт керування та на екран блокування: грати або пауза, наступна пісня, еквалайзер, улюблене, радіо, Shazam на радіо. Відкрийте Пункт керування, натисніть «+», потім «Додати елемент» і знайдіть «Волна».‖Volna buttons can be added to Control Centre and the Lock Screen: play or pause, next song, equaliser, favourites, radio, Shazam on the radio. Open Control Centre, tap «+», then Add a Control, and look for Volna.
-Включить‖Увімкнути‖Turn on
-Волна может найти текст и обложку песни, которая сейчас играет на радио.‖Волна може знайти текст і обкладинку пісні, що зараз грає на радіо.‖Volna can find the lyrics and the cover of the song playing on the radio now.
-Обложки и тексты для радио‖Обкладинки й тексти для радіо‖Covers and lyrics for the radio
-Станция не сообщает, какая песня сейчас играет.‖Станція не повідомляє, яка пісня зараз грає.‖The station does not say which song is playing.
-Текста для этой песни не нашлось.‖Тексту для цієї пісні не знайшлося.‖No lyrics found for this song.
- из копии пока не найдены в плеере. Когда вы их добавите, Волна вернёт им избранное, плейлисты, тексты и исправленные названия.‖ з копії поки не знайдено в плеєрі. Коли ви їх додасте, Волна поверне їм обране, плейлисти, тексти та виправлені назви.‖ from the backup are not in the player yet. When you add them, Volna gives them back their favourites, playlists, lyrics and corrected names.
-Больше не ждать‖Більше не чекати‖Stop waiting
-В копию попадают настройки, эквалайзер, профили наушников, радиостанции, распознанные песни, статистика, избранное, плейлисты, исправленные названия и тексты песен. Самой музыки и обложек в ней нет, поэтому файл маленький.‖До копії потрапляють налаштування, еквалайзер, профілі навушників, радіостанції, розпізнані пісні, статистика, обране, плейлисти, виправлені назви та тексти пісень. Самої музики й обкладинок у ній немає, тому файл маленький.‖The backup holds the settings, the equaliser, headphone profiles, radio stations, recognised songs, statistics, favourites, playlists, corrected names and lyrics. The music itself and the covers are not in it, so the file is small.
-Волна, копия‖Волна, копія‖Volna backup
-Восстановить‖Відновити‖Restore
-Восстановить из копии‖Відновити з копії‖Restore from a backup
-Восстановить из копии?‖Відновити з копії?‖Restore from the backup?
-Восстановление‖Відновлення‖Restoring
-Всё, кроме музыки и обложек‖Усе, крім музики й обкладинок‖Everything but the music and covers
-Выберите файл копии. Настройки, станции, профили наушников и статистика заменятся теми, что в копии. Избранное, плейлисты и распознанные песни добавятся к нынешним.‖Виберіть файл копії. Налаштування, станції, профілі навушників і статистика заміняться тими, що в копії. Обране, плейлисти та розпізнані пісні додадуться до теперішніх.‖Pick the backup file. The settings, stations, headphone profiles and statistics are replaced with those in the backup. Favourites, playlists and recognised songs are added to the ones you have.
-Ждут своих файлов‖Чекають на свої файли‖Waiting for their files
-Ждут своих файлов: ‖Чекають на свої файли: ‖Waiting for their files: 
-Копия восстановлена‖Копію відновлено‖Backup restored
-Копия восстановлена. Узнано песен: {} из {}‖Копію відновлено. Упізнано пісень: {} з {}‖Backup restored. Songs recognised: {} of {}
-Копия от {}.‖Копія від {}.‖Backup of {}.
-Копия сохранена‖Копію збережено‖Backup saved
-Лучше всего положить файл в iCloud Drive: тогда он не пропадёт вместе с телефоном.‖Найкраще покласти файл в iCloud Drive: тоді він не зникне разом із телефоном.‖iCloud Drive is the best place for the file: then it is not lost with the phone.
-На новом телефоне сначала добавьте музыку, потом восстановите копию. Можно и наоборот: Волна узнает песни, когда вы их добавите.‖На новому телефоні спершу додайте музику, потім відновіть копію. Можна й навпаки: Волна впізнає пісні, коли ви їх додасте.‖On a new phone add the music first, then restore the backup. The other way round works too: Volna recognises the songs when you add them.
-Настройки, станции, профили наушников и статистика будут заменены.‖Налаштування, станції, профілі навушників і статистику буде замінено.‖The settings, stations, headphone profiles and statistics will be replaced.
-Не удалось сохранить копию‖Не вдалося зберегти копію‖Could not save the backup
-Резервная копия‖Резервна копія‖Backup
-Сохранить копию‖Зберегти копію‖Save a backup
-Это не файл копии Волны‖Це не файл копії Волни‖This is not a Volna backup file
-не удалось разобрать файл OGG‖не вдалося розібрати файл OGG‖could not read the OGG file
-Повтор отрезка выключен‖Повтор відрізка вимкнено‖Loop off
-Начало отрезка: {}. Нажмите ещё раз в конце‖Початок відрізка: {}. Натисніть ще раз у кінці‖Loop start: {}. Tap again at the end
-Отрезок слишком короткий, нужна хотя бы секунда‖Відрізок закороткий, потрібна хоча б секунда‖Too short, at least one second is needed
-Повтор отрезка {}–{}‖Повтор відрізка {}–{}‖Looping {}–{}
-Повтор отрезка‖Повтор відрізка‖A-B loop
-включён‖увімкнено‖on
-начало отмечено, нажмите в конце‖початок позначено, натисніть у кінці‖start marked, tap at the end
-Утро‖Ранок‖Morning
-День‖День‖Day
-Вечер‖Вечір‖Evening
-Ночь‖Ніч‖Night
-Здесь появятся песни, которые вы чаще всего слушаете в этом месяце.‖Тут з'являться пісні, які ви найчастіше слухаєте цього місяця.‖The songs you play most this month will appear here.
-Здесь появятся песни, которые вы обычно слушаете в это время суток.‖Тут з'являться пісні, які ви зазвичай слухаєте в цю пору доби.‖The songs you usually play at this time of day will appear here.
-Пропускать тишину в начале и в конце‖Пропускати тишу на початку й у кінці‖Skip silence at the start and the end
-Если в начале или в конце песни есть тишина дольше пары десятых секунды, она не играет, и следующая песня начинается сразу. Тишина находится вместе с волной песни, обычно заранее, но если включить новую песню вручную, может сработать только со второго раза.‖Якщо на початку або в кінці пісні є тиша довша за кілька десятих секунди, вона не грає, і наступна пісня починається одразу. Тиша знаходиться разом із хвилею пісні, зазвичай заздалегідь, але якщо увімкнути нову пісню вручну, може спрацювати лише з другого разу.‖If a song has more than a few tenths of a second of silence at the start or the end, it is not played and the next song starts at once. The silence is found together with the waveform, usually in advance, but when you start a new song yourself it may work only from the second play.
-AirPlay и другие колонки‖AirPlay та інші колонки‖AirPlay and other speakers
-Искать текст сам‖Шукати текст самостійно‖Find lyrics by itself
-Когда начинается песня без текста, Волна один раз спрашивает о ней lrclib.net и сохраняет найденное. Отправляются название, исполнитель и длительность. По умолчанию выключено.‖Коли починається пісня без тексту, Волна один раз питає про неї lrclib.net і зберігає знайдене. Надсилаються назва, виконавець і тривалість. Типово вимкнено.‖When a song without lyrics starts, Volna asks lrclib.net about it once and keeps what it finds. The title, artist and length are sent. Off by default.
-Моно‖Моно‖Mono
-Оба наушника играют одно и то же: удобно с одним наушником или когда одно ухо слышит хуже.‖Обидва навушники грають одне й те саме: зручно з одним навушником або коли одне вухо чує гірше.‖Both earphones play the same: handy with one earphone or when one ear hears less.
-Поиск‖Пошук‖Search
-Добавь в избранное в Волне‖Додай в обране у Волні‖Add to favourites in Volna
-Одинаковых песен не нашлось.‖Однакових пісень не знайшлося.‖No identical songs found.
-Отмечена копия, которая останется. Волна выбрала лучшую: без потерь, с большим битрейтом. Можно отметить другую.‖Позначено копію, яка залишиться. Волна вибрала найкращу: без втрат, з більшим бітрейтом. Можна позначити іншу.‖The marked copy stays. Volna picked the best one: lossless, with a higher bitrate. You can mark another.
-Дубликаты‖Дублікати‖Duplicates
-Убрать лишние‖Прибрати зайві‖Remove extra copies
-Убрать из плеера: ‖Прибрати з плеєра: ‖Remove from the player: 
-Файлы останутся в «Файлах» (кроме записей радио и присланных по Wi-Fi). Лайки, плейлисты и статистика лишних копий перейдут к оставленной.‖Файли залишаться у «Файлах» (крім записів радіо та надісланих по Wi-Fi). Лайки, плейлисти та статистика зайвих копій перейдуть до залишеної.‖The files stay in Files (except radio recordings and those sent over Wi-Fi). Likes, playlists and statistics of the extra copies go to the one that stays.
-Одинаковых песен нет.‖Однакових пісень немає.‖No identical songs.
-Лишних копий: {}.‖Зайвих копій: {}.‖Extra copies: {}.
-Найти дубликаты‖Знайти дублікати‖Find duplicates
-Одинаковые — это те же исполнитель, название и длина. Волна предложит оставить лучшую копию, лишние уберёт из плеера, а их лайки, плейлисты и статистику передаст оставленной.‖Однакові — це ті самі виконавець, назва й тривалість. Волна запропонує залишити найкращу копію, зайві прибере з плеєра, а їхні лайки, плейлисти та статистику передасть залишеній.‖Identical means the same artist, title and length. Volna offers to keep the best copy, removes the extra ones from the player and gives their likes, playlists and statistics to the one that stays.
-В дорогу‖У дорогу‖On the road
-Кнопки плеера‖Кнопки плеєра‖Player buttons
-Обычные‖Звичайні‖Standard
-Стекло‖Скло‖Glass
-Матовое‖Матове‖Frosted
-Хром‖Хром‖Chrome
-Прозрачность‖Прозорість‖Transparency
-Если в настройках iPhone включено «Понижение прозрачности», кнопки становятся непрозрачными.‖Якщо в налаштуваннях iPhone увімкнено «Зменшення прозорості», кнопки стають непрозорими.‖If Reduce Transparency is on in the iPhone settings, the buttons become solid.
-Будильник‖Будильник‖Alarm
-Разрешите Волне будильники: Настройки iPhone → Приложения → Волна.‖Дозвольте Волні будильники: Параметри iPhone → Програми → Волна.‖Allow alarms for Volna: iPhone Settings → Apps → Volna.
-Доброе утро‖Доброго ранку‖Good morning
-Слушать‖Слухати‖Listen
-Не удалось поставить будильник‖Не вдалося поставити будильник‖Could not set the alarm
-Остановить в‖Зупинити о‖Stop at
-Поставить‖Поставити‖Set
-Таймер сна: остановлю в {}‖Таймер сну: зупиню о {}‖Sleep timer: stopping at {}
-один раз‖один раз‖once
-по будням‖у будні‖on weekdays
-по выходным‖у вихідні‖at weekends
-каждый день‖щодня‖every day
-Будить в это время‖Будити в цей час‖Wake me at this time
-Время‖Час‖Time
-Дни не выбраны: будильник прозвонит один раз.‖Дні не вибрано: будильник продзвенить один раз.‖No days chosen: the alarm rings once.
-Звонит как будильник iPhone: и в беззвучном режиме, и в «Не беспокоить».‖Дзвонить як будильник iPhone: і в беззвучному режимі, і в «Не турбувати».‖Rings like the iPhone alarm: in silent mode and in Do Not Disturb too.
-Звонок‖Дзвінок‖Sound
-Стандартный звук‖Стандартний звук‖Standard sound
-Песня, что играет сейчас‖Пісня, що грає зараз‖The song playing now
-Звучат первые 30 секунд песни. Чтобы выбрать другую, включите её и вернитесь сюда.‖Звучать перші 30 секунд пісні. Щоб вибрати іншу, увімкніть її та поверніться сюди.‖The first 30 seconds of the song ring. To choose another, play it and come back here.
-После «Слушать»‖Після «Слухати»‖After Listen
-Песня будильника‖Пісня будильника‖The alarm song
-Вся музыка вперемешку‖Уся музика впереміш‖All music shuffled
-Сразу громко‖Одразу гучно‖Loud at once
-3 минуты‖3 хвилини‖3 minutes
-Нажмите «Слушать» на будильнике: Волна откроется и включит то, что выбрано здесь. Если не выбрано «Сразу громко», громкость будет нарастать плавно.‖Натисніть «Слухати» на будильнику: Волна відкриється й увімкне те, що вибрано тут. Якщо не вибрано «Одразу гучно», гучність наростатиме плавно.‖Tap Listen on the alarm: Volna opens and plays what is chosen here. Unless “Loud at once” is chosen, it grows louder bit by bit.
-Музыка без звонка‖Музика без дзвінка‖Music without an alarm
-Чтобы музыка включалась сама: приложение «Команды» → «Автоматизация» → «Время суток» → «Запускать сразу» → действие Волны «Разбудить музыкой».‖Щоб музика вмикалася сама: програма «Команди» → «Автоматизація» → «Час доби» → «Запускати одразу» → дія Волни «Розбудити музикою».‖For music to start by itself: the Shortcuts app → Automation → Time of Day → Run Immediately → the Volna action Wake me with music.
-Итоги года‖Підсумки року‖Year in review
-Итоги {}‖Підсумки {}‖{} in review
-Песни года‖Пісні року‖Songs of the year
-Исполнитель года‖Виконавець року‖Artist of the year
-Лучший месяц‖Найкращий місяць‖Top month
-Любимое время‖Улюблений час‖Favourite time
-Станция года‖Станція року‖Station of the year
-Разных песен‖Різних пісень‖Different songs
-час музыки‖година музики‖hour of music
-часа музыки‖години музики‖hours of music
-часов музыки‖годин музики‖hours of music
-{} · песни, исполнитель и месяц года — картинкой для сторис‖{} · пісні, виконавець і місяць року — картинкою для сторіс‖{} · the songs, the artist and the month of the year, as a picture for stories
-Итоги года в Статистике: сколько часов музыки, пять песен года, исполнитель, лучший месяц и любимая станция — одной картинкой для сторис и мессенджеров.‖Підсумки року в Статистиці: скільки годин музики, п’ять пісень року, виконавець, найкращий місяць і улюблена станція — однією картинкою для сторіс і месенджерів.‖Year in review in Statistics: the hours of music, the five songs of the year, the artist, the top month and the favourite station, in one picture for stories and messengers.
-Записи радио‖Записи радіо‖Radio recordings
-записана с радио‖записана з радіо‖recorded from the radio
-Кнопка записи радио теперь рядом с Shazam и сердечком, в том же виде. Пока идёт запись, она мигает красным, а время записи видно под надписью «Прямой эфир».‖Кнопка запису радіо тепер поруч із Shazam і сердечком, у тому ж вигляді. Поки йде запис, вона блимає червоним, а час запису видно під написом «Прямий ефір».‖The radio record button now sits next to Shazam and the heart, in the same look. While recording it pulses red, and the recording time shows under «Live».
-Остановить запись‖Зупинити запис‖Stop recording
-Кнопка записи радио рядом с Shazam‖Кнопка запису радіо поруч із Shazam‖Radio record button next to Shazam
-Кнопку записи можно убрать: Настройки → Оформление.‖Кнопку запису можна прибрати: Налаштування → Оформлення.‖The record button can be hidden: Settings → Appearance.
-После восстановления из копии добавленные песни сразу получают свои плейлисты, избранное и исправленные названия.‖Після відновлення з копії додані пісні одразу отримують свої плейлисти, обране й виправлені назви.‖After restoring a backup, newly added songs get their playlists, favourites and edited titles right away.
-Если файл не открылся, пауза или выбор другой песни больше не перебиваются переходом к следующей.‖Якщо файл не відкрився, пауза чи вибір іншої пісні більше не перебиваються переходом до наступної.‖When a file fails to open, a pause or another song you pick is no longer overridden by a skip to the next one.
-Запись радио: песня появляется в списке только когда файл дописан, а недописанные куски после закрытия приложения удаляются при запуске.‖Запис радіо: пісня з’являється у списку лише коли файл дописано, а недописані шматки після закриття застосунку видаляються під час запуску.‖Radio recording: a song shows up in the list only once its file is finished, and pieces left unfinished when the app was closed are removed at launch.
-Записать эфир‖Записати ефір‖Record the broadcast
-Запись остановлена. Песни — в «Папках» → «Записи радио»‖Запис зупинено. Пісні — у «Папках» → «Записи радіо»‖Recording stopped. The songs are in Folders → Radio recordings
-Пишу эфир: каждая песня — отдельным файлом‖Пишу ефір: кожна пісня — окремим файлом‖Recording the broadcast: every song into a file of its own
-Запись остановлена: не удалось записать файл‖Запис зупинено: не вдалося записати файл‖Recording stopped: the file could not be written
-Не удалось сохранить запись радио‖Не вдалося зберегти запис радіо‖Could not save the radio recording
-Запись радио: кнопка «запись» под надписью «Прямой эфир». Каждая песня ложится отдельным файлом с названием от станции или от Shazam, записи появляются в Папках → «Записи радио» и в «Файлах» → «Волна» → Radio.‖Запис радіо: кнопка «запис» під написом «Прямий ефір». Кожна пісня лягає окремим файлом із назвою від станції або від Shazam, записи з’являються в Папках → «Записи радіо» і у «Файлах» → «Волна» → Radio.‖Radio recording: the “record” button under “Live”. Every song goes into a file of its own, named by the station or by Shazam; the recordings appear in Folders → Radio recordings and in Files → Volna → Radio.
-Таймер сна: до конца песни‖Таймер сну: до кінця пісні‖Sleep timer: to the end of the song
-запись эфира‖запис ефіру‖recording
-Идёт запись‖Іде запис‖Recording
-Если удалить запись радио или песню, присланную по Wi-Fi, через «Файлы», она пропадает и из списка песен.‖Якщо видалити запис радіо або пісню, надіслану через Wi-Fi, у «Файлах», вона зникає і зі списку пісень.‖A radio recording or a song sent over Wi-Fi deleted in the Files app now disappears from the song list too.
-Оценить Волну в App Store‖Оцінити Волну в App Store‖Rate Volna in the App Store
-Изредка Волна просит оценить её в App Store: только после нескольких дней с музыкой и не чаще раза за версию. Оценить можно и самому: Настройки → О приложении.‖Зрідка Волна просить оцінити її в App Store: лише після кількох днів із музикою і не частіше разу за версію. Оцінити можна й самому: Налаштування → Про застосунок.‖Now and then Volna asks you to rate it in the App Store: only after several days of music and no more than once per version. You can also rate it yourself: Settings → About.
-Если папку записей радио или Wi-Fi не удалось прочитать, песни из неё больше не пропадают из списка. А если удалить всю папку в «Файлах», её песни уходят из списка.‖Якщо папку записів радіо або Wi-Fi не вдалося прочитати, пісні з неї більше не зникають зі списку. А якщо видалити всю папку у «Файлах», її пісні зникають зі списку.‖If the radio recordings or Wi-Fi folder cannot be read, its songs no longer vanish from the list. Deleting the whole folder in Files removes its songs from the list.
-Что сейчас играет?‖Що зараз грає?‖What’s playing now?
-Что только что играло?‖Що щойно грало?‖What was just playing?
-Что только что играло‖Що щойно грало‖Just played
-Пока нечего искать: эфир идёт меньше десяти секунд‖Поки нічого шукати: ефір триває менше десяти секунд‖Nothing to look for yet: the station has played for less than ten seconds
-Не удалось узнать песни последних полутора минут‖Не вдалося впізнати пісні останніх півтори хвилини‖Couldn’t recognise the songs of the last minute and a half
-сейчас‖зараз‖now
-{} с назад‖{} с тому‖{} s ago
-≈ {} мин назад‖≈ {} хв тому‖≈ {} min ago
-Названия прислала сама станция. Нажатие открывает песню в Apple Music.‖Назви надіслала сама станція. Натискання відкриває пісню в Apple Music.‖The station itself sent these titles. A tap opens the song in Apple Music.
-Shazam послушал последние полторы минуты эфира, которые Волна держит в памяти. Песни добавлены в «Распознанные песни».‖Shazam послухав останні півтори хвилини ефіру, які Волна тримає в пам’яті. Пісні додано до «Розпізнаних пісень».‖Shazam listened to the last minute and a half of the broadcast that Volna keeps in memory. The songs were added to Recognised songs.
-Долгое нажатие на значок Shazam → «Что только что играло?»: песни последних минут. Если станция называет песни, показываются её названия, иначе Shazam слушает последние полторы минуты эфира, которые Волна держит в памяти (на диск ничего не пишется).‖Довге натискання на значок Shazam → «Що щойно грало?»: пісні останніх хвилин. Якщо станція називає пісні, показуються її назви, інакше Shazam слухає останні півтори хвилини ефіру, які Волна тримає в пам’яті (на диск нічого не пишеться).‖Long-press the Shazam icon → “What was just playing?”: the songs of the last minutes. If the station names its songs, its titles are shown; otherwise Shazam listens to the last minute and a half of the broadcast that Volna keeps in memory (nothing is written to disk).
-«Что только что играло?» на радио: долгое нажатие на значок Shazam. Песня уже закончилась, а Волна всё равно её узнает: по названиям от станции или Shazam по последним полутора минутам эфира в памяти.‖«Що щойно грало?» на радіо: довге натискання на значок Shazam. Пісня вже скінчилася, а Волна все одно її впізнає: за назвами від станції або Shazam за останніми півтора хвилинами ефіру в пам’яті.‖“What was just playing?” on the radio: long-press the Shazam icon. The song is already over, yet Volna still finds it: by the station’s titles, or with Shazam on the last minute and a half of the broadcast kept in memory.
-в эфире «{}»‖в ефірі «{}»‖on «{}»
-Кнопка «Поделиться» теперь есть и на радио: карточка с песней в эфире и названием станции.‖Кнопка «Поділитися» тепер є і на радіо: картка з піснею в ефірі та назвою станції.‖The Share button is now on the radio too: a card with the song on the air and the station’s name.
-При запуске‖Під час запуску‖At launch
-Сразу играть то, что играло до закрытия‖Одразу грати те, що грало до закриття‖Play what was on before closing
-Волна откроется и продолжит песню с того же места или включит ту же станцию.‖Волна відкриється й продовжить пісню з того самого місця або увімкне ту саму станцію.‖Volna opens and goes on with the song from the same place, or turns on the same station.
-Кнопки «Песни» и «Радио» внизу переключают звук: «Радио» включает последнюю станцию, «Песни» продолжают песню с того же места. Второе нажатие открывает список.‖Кнопки «Пісні» та «Радіо» внизу перемикають звук: «Радіо» вмикає останню станцію, «Пісні» продовжують пісню з того самого місця. Друге натискання відкриває список.‖The Songs and Radio buttons at the bottom switch the sound: Radio turns on the last station, Songs go on with the song from the same place. A second tap opens the list.
-Новая настройка: сразу играть при запуске то, что играло до закрытия (Настройки → Воспроизведение).‖Нове налаштування: одразу грати під час запуску те, що грало до закриття (Налаштування → Відтворення).‖New setting: play at launch what was on before closing (Settings → Playback).
-Кнопка «Shazam на радио» для Пункта управления и заблокированного экрана: распознаёт песню в эфире, не открывая Волну. Её название появится в плеере на заблокированном экране.‖Кнопка «Shazam на радіо» для Пункту керування й заблокованого екрана: розпізнає пісню в ефірі, не відкриваючи Волну. Її назва з’явиться в плеєрі на заблокованому екрані.‖A “Shazam on the radio” button for Control Centre and the Lock Screen: it recognises the song on the air without opening Volna. Its name then shows in the player on the Lock Screen.
-Кнопка «Shazam на радио» ставится в Пункт управления или на заблокированный экран вместо фонарика и камеры: долгое нажатие на экран блокировки → «Настроить». Песня распознаётся без открытия Волны, её название появится в плеере на экране блокировки.‖Кнопка «Shazam на радіо» ставиться в Пункт керування або на заблокований екран замість ліхтарика й камери: довге натискання на екран блокування → «Налаштувати». Пісня розпізнається без відкриття Волни, її назва з’явиться в плеєрі на екрані блокування.‖The “Shazam on the radio” button goes into Control Centre or onto the Lock Screen in place of the torch and camera: long-press the Lock Screen → Customise. The song is recognised without opening Volna, and its name shows in the player on the Lock Screen.
-Меню долгого нажатия на значок Shazam больше не мигает в такт музыке.‖Меню довгого натискання на значок Shazam більше не блимає в такт музиці.‖The long-press menu of the Shazam icon no longer blinks with the music.
-Радио бережнее к батарее: экран обновляется только когда меняется целая секунда буфера, а не с каждым куском звука.‖Радіо ощадливіше до батареї: екран оновлюється лише тоді, коли змінюється ціла секунда буфера, а не з кожним шматком звуку.‖The radio is easier on the battery: the screen updates only when the buffer changes by a whole second, not with every piece of sound.
-Меню долгого нажатия на Shazam теперь своё, с плотным фоном: системное «стеклянное» меню подстраивало яркость текста под визуализацию и мигало в такт музыке.‖Меню довгого натискання на Shazam тепер своє, зі щільним тлом: системне «скляне» меню підлаштовувало яскравість тексту під візуалізацію і блимало в такт музиці.‖The Shazam long-press menu is now Volna's own, with a solid background: the system glass menu tuned its text to the visualisation and blinked with the music.
-Нижнее меню без чисел: значки с количеством песен на кнопках «Песни» и «Очередь» убраны, все кнопки теперь одинаковые.‖Нижнє меню без чисел: значки з кількістю пісень на кнопках «Пісні» та «Черга» прибрано, усі кнопки тепер однакові.‖The bottom menu without numbers: the song counts on the Songs and Queue buttons are gone, all buttons now look alike.
-«Что уходит в интернет» в Настройки → О приложении дополнено: теперь там есть Shazam, ListenBrainz, фото исполнителей и обложки для радио.‖«Що йде в інтернет» у Налаштування → Про застосунок доповнено: тепер там є Shazam, ListenBrainz, фото виконавців і обкладинки для радіо.‖“What goes online” in Settings → About is now complete: it includes Shazam, ListenBrainz, artist photos and covers for the radio.
-Проверены подсказки, справка и вопросы перед удалением: исправлены неточности, в справку добавлены запись радио, поиск дубликатов и итоги года.‖Перевірено підказки, довідку й запитання перед видаленням: виправлено неточності, до довідки додано запис радіо, пошук дублікатів і підсумки року.‖Hints, Help and the questions before deleting have been checked: inaccuracies are fixed, and Help now covers radio recording, finding duplicates and the year in review.
-«Путь звука» теперь показывает и тональность, и моно, а точка у настроек загорается и от кроссфида.‖«Шлях звуку» тепер показує і тональність, і моно, а крапка біля налаштувань загоряється й від кросфіду.‖“Sound path” now shows pitch and mono too, and the dot at Settings also lights up for crossfeed.
-Таймер сна: если выключить его, пока звук уже затихает, музыка продолжится. А если время вышло на паузе, следующее включение больше не обрывается.‖Таймер сну: якщо вимкнути його, поки звук уже стихає, музика продовжиться. А якщо час вийшов на паузі, наступне ввімкнення більше не обривається.‖Sleep timer: if you turn it off while the sound is already fading, the music goes on. And if the time ran out while paused, the next start is no longer cut short.
-Повтор одной песни с плавным переходом или без «Без пауз» теперь считается в статистике каждый раз.‖Повтор однієї пісні з плавним переходом або без «Без пауз» тепер рахується у статистиці щоразу.‖Repeating one song with crossfade on or gapless off now counts in the statistics every time.
-Меньше памяти и работы для батареи: визуализация больше не накапливает память, библиотека записывает только то, что изменилось, а файлы удалённых записей радио и песен из Wi-Fi сразу освобождают место.‖Менше пам'яті та роботи для батареї: візуалізація більше не накопичує пам'ять, бібліотека записує лише те, що змінилося, а файли видалених записів радіо й пісень із Wi-Fi одразу звільняють місце.‖Less memory and battery: the visualisation no longer piles up memory, the library writes only what has changed, and the files of deleted radio recordings and Wi-Fi songs free their room at once.
-Меню Shazam нарисовано заново: углы и хвостик к кнопке теперь залиты тем же фоном, что и само меню, и в вертикальной, и в горизонтальной ориентации.‖Меню Shazam намальовано заново: кути й хвостик до кнопки тепер залиті тим самим фоном, що й саме меню, і у вертикальній, і в горизонтальній орієнтації.‖The Shazam menu is redrawn: its corners and the little arrow to the button now share the menu's own background, in portrait and in landscape.
-Время записи эфира теперь по центру, с надписью «Идёт запись».‖Час запису ефіру тепер по центру, з написом «Іде запис».‖The recording time now sits in the middle, with the words “Recording”.
-Запись эфира‖Запис ефіру‖Recording the broadcast
-Таймер сна и запись радио — на экране блокировки и в Dynamic Island: видно, сколько осталось до остановки музыки и сколько уже записано.‖Таймер сну і запис радіо — на екрані блокування та в Dynamic Island: видно, скільки лишилося до зупинки музики і скільки вже записано.‖The sleep timer and the radio recording on the lock screen and in the Dynamic Island: how long until the music stops and how much is recorded.
-Подключено: {}‖Підключено: {}‖Connected: {}
-История прослушиваний, выключено‖Історія прослуховувань, вимкнено‖Listening history, off
-ListenBrainz — открытый сервис MusicBrainz: собирает историю прослушиваний, показывает статистику и советует новую музыку. Когда песня прослушана наполовину или четыре минуты, Волна отправляет туда исполнителя, название, альбом и длительность. Радио не отправляется. По умолчанию выключено.‖ListenBrainz — відкритий сервіс MusicBrainz: збирає історію прослуховувань, показує статистику й радить нову музику. Коли пісню прослухано наполовину або чотири хвилини, Волна надсилає туди виконавця, назву, альбом і тривалість. Радіо не надсилається. Типово вимкнено.‖ListenBrainz is the open service of MusicBrainz: it keeps your listening history, shows statistics and suggests new music. When a song has played for half its length or four minutes, Volna sends its artist, title, album and length. The radio is not sent. Off by default.
-Подключено‖Підключено‖Connected
-Отправлено: {}‖Надіслано: {}‖Sent: {}
-Отправлено: {} · ждут интернета: {}‖Надіслано: {} · чекають на інтернет: {}‖Sent: {} · waiting for the internet: {}
-Открыть профиль‖Відкрити профіль‖Open the profile
-Отключить‖Відключити‖Disconnect
-Подключение‖Підключення‖Connecting
-Войдите на listenbrainz.org (подойдёт аккаунт MusicBrainz), откройте «Settings», скопируйте User token и вставьте его сюда. Токен хранится в связке ключей iPhone и не попадает в резервную копию.‖Увійдіть на listenbrainz.org (підійде акаунт MusicBrainz), відкрийте «Settings», скопіюйте User token і вставте його сюди. Токен зберігається у зв’язці ключів iPhone і не потрапляє в резервну копію.‖Sign in at listenbrainz.org (a MusicBrainz account will do), open Settings, copy the User token and paste it here. The token is kept in the iPhone keychain and does not go into the backup.
-Открыть listenbrainz.org‖Відкрити listenbrainz.org‖Open listenbrainz.org
-Токен‖Токен‖Token
-Подключить‖Підключити‖Connect
-ListenBrainz подключён‖ListenBrainz підключено‖ListenBrainz connected
-Нет связи с ListenBrainz. Проверьте интернет‖Немає зв’язку з ListenBrainz. Перевірте інтернет‖No connection to ListenBrainz. Check the internet
-ListenBrainz не принял токен. Скопируйте его ещё раз‖ListenBrainz не прийняв токен. Скопіюйте його ще раз‖ListenBrainz did not take the token. Copy it once more
-ListenBrainz: Волна может отправлять историю прослушиваний на listenbrainz.org — Настройки → Музыка → ListenBrainz. По умолчанию выключено, радио не отправляется.‖ListenBrainz: Волна може надсилати історію прослуховувань на listenbrainz.org — Налаштування → Музика → ListenBrainz. Типово вимкнено, радіо не надсилається.‖ListenBrainz: Volna can send your listening history to listenbrainz.org — Settings → Music → ListenBrainz. Off by default, the radio is not sent.
-Будильник может разбудить радио: Будильник → «После „Слушать“» → станция, которая играет сейчас, или одна из избранных. Громкость растёт плавно, как с музыкой.‖Будильник може розбудити радіо: Будильник → «Після „Слухати“» → станція, що грає зараз, або одна з обраних. Гучність зростає плавно, як із музикою.‖The alarm can wake you with the radio: Alarm → After “Listen” → the station playing now or one of the favourites. The volume grows slowly, as with music.
+файл не найден: его переместили или удалили в «Файлах»‖файл не знайдено: його перемістили або видалили у «Файлах»‖file not found: it was moved or deleted in Files‖nie znaleziono pliku: został przeniesiony lub usunięty w aplikacji Pliki‖Datei nicht gefunden: Sie wurde in „Dateien“ verschoben oder gelöscht‖fichier introuvable : il a été déplacé ou supprimé dans Fichiers
+У всех песен уже есть обложки‖Усі пісні вже мають обкладинки‖All songs already have covers‖Wszystkie piosenki mają już okładki‖Alle Songs haben bereits Cover‖Toutes les chansons ont déjà une pochette
+Ищу обложки: ‖Шукаю обкладинки: ‖Looking for covers:‖Szukam okładek:‖Suche Cover:‖Recherche de pochettes :
+песня‖пісня‖song‖piosenka‖Song‖chanson
+песни‖пісні‖songs‖piosenki‖Songs‖chansons
+песен‖пісень‖songs‖piosenek‖Songs‖chansons
+Добавлено: ‖Додано: ‖Added:‖Dodano:‖Hinzugefügt:‖Ajouté :
+уже в списке: {}‖вже у списку: {}‖already in the list: {}‖już na liście: {}‖bereits in der Liste: {}‖déjà dans la liste : {}
+не удалось: {}‖не вдалося: {}‖failed: {}‖nie udało się: {}‖fehlgeschlagen: {}‖échecs : {}
+Папок пока нет. Добавьте папку целиком‖Папок ще немає. Додайте папку цілком‖No folders yet. Add a whole folder‖Nie ma jeszcze folderów. Dodaj cały folder‖Noch keine Ordner. Füge einen ganzen Ordner hinzu‖Pas encore de dossiers. Ajoutez un dossier entier
+Новые песни в папках: {}‖Нові пісні в папках: {}‖New songs in folders: {}‖Nowe piosenki w folderach: {}‖Neue Songs in Ordnern: {}‖Nouvelles chansons dans les dossiers : {}
+Новых песен в папках нет‖Нових пісень у папках немає‖No new songs in folders‖Brak nowych piosenek w folderach‖Keine neuen Songs in den Ordnern‖Aucune nouvelle chanson dans les dossiers
+Сохранено‖Збережено‖Saved‖Zapisano‖Gesichert‖Enregistré
+Файл не открывается‖Файл не відкривається‖The file cannot be opened‖Nie można otworzyć pliku‖Die Datei lässt sich nicht öffnen‖Impossible d’ouvrir le fichier
+Возвращено из файла‖Повернуто з файлу‖Restored from the file‖Przywrócono z pliku‖Aus der Datei wiederhergestellt‖Rétabli depuis le fichier
+Удалено: «{}»‖Видалено: «{}»‖Removed: “{}”‖Usunięto: „{}”‖Entfernt: „{}“‖Supprimé : « {} »
+Удалено ‖Видалено ‖Removed‖Usunięto:‖Entfernt:‖Supprimé :
+Отменить‖Скасувати‖Undo‖Cofnij‖Widerrufen‖Annuler
+Возвращено‖Повернуто‖Restored‖Przywrócono‖Wiederhergestellt‖Rétabli
+Убрано из избранного‖Прибрано з обраного‖Removed from favourites‖Usunięto z ulubionych‖Aus den Favoriten entfernt‖Retiré des favoris
+Добавлено в избранное‖Додано в обране‖Added to favourites‖Dodano do ulubionych‖Zu den Favoriten hinzugefügt‖Ajouté aux favoris
+Плейлист создан. Добавляйте песни через «⋯»‖Плейлист створено. Додавайте пісні через «⋯»‖Playlist created. Add songs with “⋯”‖Utworzono playlistę. Dodawaj piosenki przez „⋯”‖Playlist erstellt. Füge Songs über „⋯“ hinzu‖Playlist créée. Ajoutez des chansons avec « ⋯ »
+Добавлено в «{}»‖Додано в «{}»‖Added to “{}”‖Dodano do „{}”‖Zu „{}“ hinzugefügt‖Ajouté à « {} »
+Уже есть в «{}»‖Вже є в «{}»‖Already in “{}”‖Już jest w „{}”‖Bereits in „{}“‖Déjà dans « {} »
+Убрано из плейлиста‖Прибрано з плейлиста‖Removed from the playlist‖Usunięto z playlisty‖Aus der Playlist entfernt‖Retiré de la playlist
+Плейлист удалён, песни остались‖Плейлист видалено, пісні залишилися‖Playlist deleted, the songs stay‖Playlista usunięta, piosenki zostają‖Playlist gelöscht, die Songs bleiben‖Playlist supprimée, les chansons restent
+Обложка убрана‖Обкладинку прибрано‖Cover removed‖Okładka usunięta‖Cover entfernt‖Pochette supprimée
+Сыграет следующей‖Зіграє наступною‖Will play next‖Zagra jako następna‖Wird als Nächstes gespielt‖Sera lue ensuite
+Добавлено в очередь‖Додано в чергу‖Added to the queue‖Dodano do kolejki‖Zur Warteschlange hinzugefügt‖Ajouté à la file d’attente
+Перемешивание включено‖Перемішування увімкнено‖Shuffle on‖Losowo: włączone‖Zufallswiedergabe ein‖Lecture aléatoire activée
+Перемешивание выключено‖Перемішування вимкнено‖Shuffle off‖Losowo: wyłączone‖Zufallswiedergabe aus‖Lecture aléatoire désactivée
+Повтор: ‖Повтор: ‖Repeat:‖Powtarzanie:‖Wiederholen:‖Répétition :
+выключен‖вимкнено‖off‖wyłączone‖aus‖désactivée
+вся очередь‖вся черга‖whole queue‖cała kolejka‖ganze Warteschlange‖toute la file
+один трек‖один трек‖one song‖jedna piosenka‖ein Song‖une chanson
+Сначала добавьте музыку: «Песни» → «+»‖Спочатку додайте музику: «Пісні» → «+»‖Add some music first: Songs → “+”‖Najpierw dodaj muzykę: Piosenki → „+”‖Füge zuerst Musik hinzu: Songs → „+“‖Ajoutez d’abord de la musique : Chansons → « + »
+Не удалось включить звук: {}‖Не вдалося увімкнути звук: {}‖Could not start the sound: {}‖Nie udało się włączyć dźwięku: {}‖Der Ton konnte nicht gestartet werden: {}‖Impossible de lancer le son : {}
+Это начало списка‖Це початок списку‖This is the start of the list‖To początek listy‖Das ist der Anfang der Liste‖C’est le début de la liste
+не удалось открыть файл‖не вдалося відкрити файл‖could not open the file‖nie udało się otworzyć pliku‖Datei konnte nicht geöffnet werden‖impossible d’ouvrir le fichier
+Таймер сна: воспроизведение остановлено‖Таймер сну: відтворення зупинено‖Sleep timer: playback stopped‖Wyłącznik czasowy: zatrzymano odtwarzanie‖Sleeptimer: Wiedergabe gestoppt‖Minuteur de veille : lecture arrêtée
+Столбики‖Стовпчики‖Bars‖Słupki‖Balken‖Barres
+Пики‖Піки‖Peaks‖Szczyty‖Spitzen‖Crêtes
+Зеркало‖Дзеркало‖Mirror‖Lustro‖Spiegel‖Miroir
+Индикатор‖Індикатор‖LED meter‖Wskaźnik LED‖LED-Anzeige‖Indicateur LED
+Точки‖Крапки‖Dots‖Kropki‖Punkte‖Points
+Спектр‖Спектр‖Spectrum‖Widmo‖Spektrum‖Spectre
+Ленты‖Стрічки‖Ribbons‖Wstęgi‖Bänder‖Rubans
+Осциллограф‖Осцилограф‖Oscilloscope‖Oscyloskop‖Oszilloskop‖Oscilloscope
+Стереофигура‖Стереофігура‖Stereo figure‖Figura stereo‖Stereofigur‖Figure stéréo
+Горы‖Гори‖Mountains‖Góry‖Berge‖Montagnes
+Потоки‖Потоки‖Streams‖Strumienie‖Ströme‖Flux
+Калейдоскоп‖Калейдоскоп‖Kaleidoscope‖Kalejdoskop‖Kaleidoskop‖Kaléidoscope
+Мозаика‖Мозаїка‖Mosaic‖Mozaika‖Mosaik‖Mosaïque
+Капля‖Крапля‖Drop‖Kropla‖Tropfen‖Goutte
+Сияние‖Сяйво‖Aurora‖Zorza‖Polarlicht‖Aurore
+Конфетти‖Конфеті‖Confetti‖Konfetti‖Konfetti‖Confettis
+Искры‖Іскри‖Sparks‖Iskry‖Funken‖Étincelles
+Пульс‖Пульс‖Pulse‖Puls‖Puls‖Pulsation
+Звёзды‖Зірки‖Stars‖Gwiazdy‖Sterne‖Étoiles
+Лепестки‖Пелюстки‖Petals‖Płatki‖Blüten‖Pétales
+Круг‖Коло‖Ring‖Pierścień‖Ring‖Anneau
+Стрелки L/R‖Стрілки L/R‖VU meters L/R‖Wskaźniki VU L/R‖VU-Meter L/R‖Vumètres G/D
+Выключено‖Вимкнено‖Off‖Wyłączone‖Aus‖Désactivé
+Цвета: ‖Кольори: ‖Colours: ‖Kolory:‖Farben:‖Couleurs :
+Визуализация: ‖Візуалізація: ‖Visualisation:‖Wizualizacja:‖Visualisierung:‖Visualisation :
+Статистика сброшена‖Статистику скинуто‖Statistics reset‖Statystyki wyzerowane‖Statistik zurückgesetzt‖Statistiques réinitialisées
+Пока ничего не прослушано. Статистика копится сама, пока играет музыка.‖Поки нічого не прослухано. Статистика накопичується сама, поки грає музика.‖Nothing played yet. Statistics collect by themselves while music plays.‖Nic jeszcze nie odtworzono. Statystyki zbierają się same, gdy gra muzyka.‖Noch nichts gehört. Die Statistik entsteht von selbst, während Musik läuft.‖Rien n’a encore été écouté. Les statistiques se remplissent toutes seules pendant la lecture.
+Всего {} · {} · сегодня {}‖Усього {} · {} · сьогодні {}‖Total {} · {} · today {}‖Łącznie {} · {} · dziś {}‖Gesamt {} · {} · heute {}‖Total {} · {} · aujourd’hui {}
+прослушивание‖прослуховування‖play‖odtworzenie‖Wiedergabe‖écoute
+прослушивания‖прослуховування‖plays‖odtworzenia‖Wiedergaben‖écoutes
+прослушиваний‖прослуховувань‖plays‖odtworzeń‖Wiedergaben‖écoutes
+Неизвестный исполнитель‖Невідомий виконавець‖Unknown artist‖Nieznany wykonawca‖Unbekannter Künstler‖Artiste inconnu
+ дБ‖ дБ‖ dB‖ dB‖ dB‖ dB
+{} ч {} мин‖{} год {} хв‖{} h {} min‖{} godz. {} min‖{} Std. {} Min.‖{} h {} min
+{} мин‖{} хв‖{} min‖{} min‖{} Min.‖{} min
+{} с‖{} с‖{} s‖{} s‖{} s‖{} s
+%.1f МБ‖%.1f МБ‖%.1f MB‖%.1f MB‖%.1f MB‖%.1f Mo
+{} кбит/с‖{} кбіт/с‖{} kbps‖{} kb/s‖{} kbit/s‖{} kbit/s
+VBR ≈ {} кбит/с‖VBR ≈ {} кбіт/с‖VBR ≈ {} kbps‖VBR ≈ {} kb/s‖VBR ≈ {} kbit/s‖VBR ≈ {} kbit/s
+≈ {} кбит/с‖≈ {} кбіт/с‖≈ {} kbps‖≈ {} kb/s‖≈ {} kbit/s‖≈ {} kbit/s
+ кбит/с‖ кбіт/с‖ kbps‖ kb/s‖ kbit/s‖ kbit/s
+%g кГц‖%g кГц‖%g kHz‖%g kHz‖%g kHz‖%g kHz
+{} бит / {}‖{} біт / {}‖{} bit / {}‖{} bit / {}‖{} Bit / {}‖{} bits / {}
+В тон плеера‖У тон плеєра‖Player accent‖Kolor odtwarzacza‖Farbe des Players‖Couleur du lecteur
+По уровню‖За рівнем‖By level‖Według poziomu‖Nach Pegel‖Selon le niveau
+Радуга‖Веселка‖Rainbow‖Tęcza‖Regenbogen‖Arc-en-ciel
+Огонь‖Вогонь‖Fire‖Ogień‖Feuer‖Feu
+Неон‖Неон‖Neon‖Neon‖Neon‖Néon
+Раздел‖Розділ‖Section‖Sekcja‖Bereich‖Section
+Поиск по названию, артисту…‖Пошук за назвою, артистом…‖Search titles, artists…‖Szukaj tytułu, wykonawcy…‖Titel, Künstler suchen …‖Rechercher un titre, un artiste…
+Очистить поиск‖Очистити пошук‖Clear search‖Wyczyść wyszukiwanie‖Suche löschen‖Effacer la recherche
+Все‖Усі‖All‖Wszystkie‖Alle‖Toutes
+♥ Избранное‖♥ Обране‖♥ Favourites‖♥ Ulubione‖♥ Favoriten‖♥ Favoris
+Без потерь‖Без втрат‖Lossless‖Bezstratne‖Lossless‖Sans perte
+Недавние‖Недавні‖Recent‖Ostatnio dodane‖Neueste‖Récentes
+Часто играют‖Часто грають‖Most played‖Często grane‖Oft gespielt‖Les plus écoutées
+Давно не слушали‖Давно не слухали‖Not played lately‖Dawno niesłuchane‖Lange nicht gehört‖Pas écoutées depuis longtemps
++ Плейлист‖+ Плейлист‖+ Playlist‖+ Playlista‖+ Playlist‖+ Playlist
+Сортировка‖Сортування‖Sort‖Sortowanie‖Sortierung‖Tri
+По добавлению‖За додаванням‖By date added‖Według dodania‖Nach Hinzufügen‖Par ajout
+По названию‖За назвою‖By title‖Według tytułu‖Nach Titel‖Par titre
+По исполнителю‖За виконавцем‖By artist‖Według wykonawcy‖Nach Künstler‖Par artiste
+Разные исполнители‖Різні виконавці‖Various artists‖Różni wykonawcy‖Verschiedene Künstler‖Artistes divers
+Без альбома‖Без альбому‖No album‖Bez albumu‖Ohne Album‖Sans album
+Папок пока нет. Добавьте папку целиком, и новые песни из неё будут появляться сами.‖Папок ще немає. Додайте папку цілком, і нові пісні з неї з’являтимуться самі.‖No folders yet. Add a whole folder, and new songs from it will appear by themselves.‖Nie ma jeszcze folderów. Dodaj cały folder, a nowe piosenki z niego będą pojawiać się same.‖Noch keine Ordner. Füge einen ganzen Ordner hinzu, dann erscheinen neue Songs daraus von selbst.‖Pas encore de dossiers. Ajoutez un dossier entier, et ses nouvelles chansons apparaîtront toutes seules.
+Список пуст. Добавьте файлы или папку.‖Список порожній. Додайте файли або папку.‖The list is empty. Add files or a folder.‖Lista jest pusta. Dodaj pliki lub folder.‖Die Liste ist leer. Füge Dateien oder einen Ordner hinzu.‖La liste est vide. Ajoutez des fichiers ou un dossier.
+Файлы‖Файли‖Files‖Pliki‖Dateien‖Fichiers
+Папку‖Папку‖Folder‖Folder‖Ordner‖Dossier
+альбом‖альбом‖album‖album‖Album‖album
+альбома‖альбоми‖albums‖albumy‖Alben‖albums
+альбомов‖альбомів‖albums‖albumów‖Alben‖albums
+Папка‖Папка‖Folder‖Folder‖Ordner‖Dossier
+Играть‖Грати‖Play‖Odtwórz‖Wiedergeben‖Lire
+Перемешать‖Перемішати‖Shuffle‖Losowo‖Zufällig‖Aléatoire
+Показано {} из {}‖Показано {} з {}‖Showing {} of {}‖Pokazano {} z {}‖{} von {} angezeigt‖{} sur {} affichées
+Переименовать‖Перейменувати‖Rename‖Zmień nazwę‖Umbenennen‖Renommer
+Удалить‖Видалити‖Delete‖Usuń‖Löschen‖Supprimer
+Удалить все‖Видалити всі‖Remove all‖Usuń wszystkie‖Alle entfernen‖Tout supprimer
+Удалить ({})‖Видалити ({})‖Remove ({})‖Usuń ({})‖Entfernen ({})‖Supprimer ({})
+Убрать из плеера: {}? Файлы останутся на месте, а записи радио и песни, присланные по Wi-Fi, удалятся.‖Прибрати з плеєра: {}? Файли залишаться на місці, а записи радіо й пісні, надіслані по Wi-Fi, видаляться.‖Remove from the player: {}? The files stay where they are, but radio recordings and songs sent over Wi-Fi are deleted.‖Usunąć z odtwarzacza: {}? Pliki zostaną na swoim miejscu, ale nagrania radiowe i piosenki przesłane przez Wi-Fi zostaną skasowane.‖Aus dem Player entfernen: {}? Die Dateien bleiben, wo sie sind, aber Radioaufnahmen und per WLAN gesendete Songs werden gelöscht.‖Retirer du lecteur : {} ? Les fichiers restent à leur place, mais les enregistrements radio et les chansons envoyées par Wi-Fi sont supprimés.
+Убрать из плеера‖Прибрати з плеєра‖Remove from the player‖Usuń z odtwarzacza‖Aus dem Player entfernen‖Retirer du lecteur
+Удалить плейлист «{}»? Песни останутся.‖Видалити плейлист «{}»? Пісні залишаться.‖Delete the playlist “{}”? The songs stay.‖Usunąć playlistę „{}”? Piosenki zostaną.‖Playlist „{}“ löschen? Die Songs bleiben.‖Supprimer la playlist « {} » ? Les chansons restent.
+Удалить плейлист‖Видалити плейлист‖Delete playlist‖Usuń playlistę‖Playlist löschen‖Supprimer la playlist
+Ничего не найдено‖Нічого не знайдено‖Nothing found‖Nic nie znaleziono‖Nichts gefunden‖Aucun résultat
+В избранном пока пусто. Нажмите ♥ у песни, чтобы добавить её сюда.‖В обраному поки порожньо. Натисніть ♥ біля пісні, щоб додати її сюди.‖No favourites yet. Tap ♥ next to a song to add it here.‖Nie ma jeszcze ulubionych. Stuknij ♥ przy piosence, aby ją tu dodać.‖Noch keine Favoriten. Tippe auf ♥ neben einem Song, um ihn hier hinzuzufügen.‖Pas encore de favoris. Touchez ♥ à côté d’une chanson pour l’ajouter ici.
+Плейлист пуст. Добавьте песни через «⋯» → «Добавить в плейлист».‖Плейлист порожній. Додайте пісні через «⋯» → «Додати в плейлист».‖The playlist is empty. Add songs with “⋯” → “Add to playlist”.‖Playlista jest pusta. Dodaj piosenki przez „⋯” → „Dodaj do playlisty”.‖Die Playlist ist leer. Füge Songs über „⋯“ → „Zur Playlist hinzufügen“ hinzu.‖La playlist est vide. Ajoutez des chansons avec « ⋯ » → « Ajouter à une playlist ».
+Песен без потерь пока нет. Это файлы FLAC, ALAC, WAV, AIFF, WavPack, APE и TTA.‖Пісень без втрат поки немає. Це файли FLAC, ALAC, WAV, AIFF, WavPack, APE і TTA.‖No lossless songs yet. These are FLAC, ALAC, WAV, AIFF, WavPack, APE and TTA files.‖Nie ma jeszcze piosenek bezstratnych. To pliki FLAC, ALAC, WAV, AIFF, WavPack, APE i TTA.‖Noch keine verlustfreien Songs. Das sind Dateien in FLAC, ALAC, WAV, AIFF, WavPack, APE und TTA.‖Pas encore de chansons sans perte. Ce sont les fichiers FLAC, ALAC, WAV, AIFF, WavPack, APE et TTA.
+Здесь появятся песни, которые вы слушаете чаще всего.‖Тут з’являться пісні, які ви слухаєте найчастіше.‖The songs you play most will appear here.‖Tu pojawią się piosenki, których słuchasz najczęściej.‖Hier erscheinen die Songs, die du am häufigsten hörst.‖Les chansons que vous écoutez le plus apparaîtront ici.
+Название‖Назва‖Title‖Tytuł‖Titel‖Titre
+Исполнитель‖Виконавець‖Artist‖Wykonawca‖Künstler‖Artiste
+Альбом‖Альбом‖Album‖Album‖Album‖Album
+Меняется только в плеере, сам файл «{}» остаётся как есть.‖Змінюється лише в плеєрі, сам файл «{}» залишається як є.‖Changes only in the player, the file “{}” stays as it is.‖Zmiany są tylko w odtwarzaczu, plik „{}” pozostaje bez zmian.‖Die Änderung gilt nur im Player, die Datei „{}“ bleibt unverändert.‖Le changement ne concerne que le lecteur, le fichier « {} » reste tel quel.
+Поменять местами название и исполнителя‖Поміняти місцями назву та виконавця‖Swap title and artist‖Zamień tytuł i wykonawcę‖Titel und Künstler tauschen‖Intervertir titre et artiste
+Вернуть из файла‖Повернути з файлу‖Restore from the file‖Przywróć z pliku‖Aus der Datei wiederherstellen‖Rétablir depuis le fichier
+Изменить‖Змінити‖Edit‖Edytuj‖Bearbeiten‖Modifier
+Отмена‖Скасувати‖Cancel‖Anuluj‖Abbrechen‖Annuler
+Сохранить‖Зберегти‖Save‖Zapisz‖Sichern‖Enregistrer
+текст песни‖текст пісні‖lyrics‖tekst piosenki‖Songtext‖paroles
+Найти в интернете‖Знайти в інтернеті‖Find online‖Znajdź w internecie‖Im Internet suchen‖Chercher sur Internet
+Вставить текст‖Вставити текст‖Paste lyrics‖Wklej tekst‖Text einfügen‖Coller les paroles
+Изменить текст‖Змінити текст‖Edit lyrics‖Edytuj tekst‖Text bearbeiten‖Modifier les paroles
+Удалить текст‖Видалити текст‖Delete lyrics‖Usuń tekst‖Text löschen‖Supprimer les paroles
+Действия с текстом‖Дії з текстом‖Lyrics actions‖Działania na tekście‖Textaktionen‖Actions sur les paroles
+Закрыть текст‖Закрити текст‖Close lyrics‖Zamknij tekst‖Songtext schließen‖Fermer les paroles
+Сначала выберите песню.‖Спочатку виберіть пісню.‖Choose a song first.‖Najpierw wybierz piosenkę.‖Wähle zuerst einen Song.‖Choisissez d’abord une chanson.
+Ищу текст на lrclib.net…‖Шукаю текст на lrclib.net…‖Looking on lrclib.net…‖Szukam na lrclib.net…‖Suche auf lrclib.net …‖Recherche sur lrclib.net…
+Текста для этой песни пока нет.‖Тексту для цієї пісні поки немає.‖No lyrics for this song yet.‖Ta piosenka nie ma jeszcze tekstu.‖Zu diesem Song gibt es noch keinen Text.‖Pas encore de paroles pour cette chanson.
+Поиск отправит название, исполнителя и длительность песни на сайт lrclib.net. Ещё можно добавить вместе с песней файл .lrc с тем же именем.‖Пошук надішле назву, виконавця й тривалість пісні на сайт lrclib.net. Ще можна додати разом із піснею файл .lrc з тим самим ім’ям.‖The search sends the title, artist and length of the song to lrclib.net. You can also add a .lrc file with the same name together with the song.‖Wyszukiwanie wysyła tytuł, wykonawcę i długość piosenki do lrclib.net. Możesz też dodać razem z piosenką plik .lrc o tej samej nazwie.‖Die Suche sendet Titel, Künstler und Länge des Songs an lrclib.net. Du kannst auch eine gleichnamige .lrc-Datei zusammen mit dem Song hinzufügen.‖La recherche envoie le titre, l’artiste et la durée de la chanson à lrclib.net. Vous pouvez aussi ajouter un fichier .lrc du même nom avec la chanson.
+Найден текст с синхронизацией‖Знайдено текст із синхронізацією‖Synced lyrics found‖Znaleziono tekst zsynchronizowany‖Synchronisierter Text gefunden‖Paroles synchronisées trouvées
+Найден текст‖Знайдено текст‖Lyrics found‖Znaleziono tekst‖Text gefunden‖Paroles trouvées
+Текст не найден. Его можно вставить вручную‖Текст не знайдено. Його можна вставити вручну‖No lyrics found. You can paste them by hand‖Nie znaleziono tekstu. Możesz wkleić go ręcznie‖Kein Text gefunden. Du kannst ihn selbst einfügen‖Aucune parole trouvée. Vous pouvez les coller à la main
+Не удалось связаться с lrclib.net. Проверьте интернет‖Не вдалося зв’язатися з lrclib.net. Перевірте інтернет‖Could not reach lrclib.net. Check the internet connection‖Brak połączenia z lrclib.net. Sprawdź internet‖lrclib.net ist nicht erreichbar. Prüfe die Internetverbindung‖lrclib.net est injoignable. Vérifiez la connexion Internet
+Текст удалён‖Текст видалено‖Lyrics deleted‖Tekst usunięty‖Text gelöscht‖Paroles supprimées
+Вставьте текст. Строки вида [01:23.45] будут подсвечиваться в такт песне.‖Вставте текст. Рядки на кшталт [01:23.45] підсвічуватимуться в такт пісні.‖Paste the lyrics. Lines like [01:23.45] light up in time with the song.‖Wklej tekst. Wiersze w rodzaju [01:23.45] będą podświetlane w rytm piosenki.‖Füge den Text ein. Zeilen wie [01:23.45] leuchten passend zum Song auf.‖Collez les paroles. Les lignes du type [01:23.45] s’allument au rythme de la chanson.
+Текст песни‖Текст пісні‖Lyrics‖Tekst piosenki‖Songtext‖Paroles
+Добавить папку‖Додати папку‖Add folder‖Dodaj folder‖Ordner hinzufügen‖Ajouter un dossier
+Добавить файлы‖Додати файли‖Add files‖Dodaj pliki‖Dateien hinzufügen‖Ajouter des fichiers
+Закрыть‖Закрити‖Close‖Zamknij‖Schließen‖Fermer
+Список песен‖Список пісень‖Song list‖Lista piosenek‖Songliste‖Liste des chansons
+Очередь‖Черга‖Queue‖Kolejka‖Warteschlange‖File d’attente
+Эквалайзер‖Еквалайзер‖Equaliser‖Korektor‖Equalizer‖Égaliseur
+Настройки‖Налаштування‖Settings‖Ustawienia‖Einstellungen‖Réglages
+Статистика‖Статистика‖Statistics‖Statystyki‖Statistik‖Statistiques
+Играть следующей‖Грати наступною‖Play next‖Odtwórz jako następną‖Als Nächstes spielen‖Lire ensuite
+В конец очереди‖У кінець черги‖Add to queue‖Na koniec kolejki‖Ans Ende der Warteschlange‖À la fin de la file
+Убрать из избранного‖Прибрати з обраного‖Remove from favourites‖Usuń z ulubionych‖Aus Favoriten entfernen‖Retirer des favoris
+В избранное‖В обране‖Add to favourites‖Do ulubionych‖Zu Favoriten‖Aux favoris
+Добавить в плейлист‖Додати в плейлист‖Add to playlist‖Dodaj do playlisty‖Zur Playlist hinzufügen‖Ajouter à une playlist
+Новый плейлист‖Новий плейлист‖New playlist‖Nowa playlista‖Neue Playlist‖Nouvelle playlist
+Убрать из «{}»‖Прибрати з «{}»‖Remove from “{}”‖Usuń z „{}”‖Aus „{}“ entfernen‖Retirer de « {} »
+Найти другую обложку‖Знайти іншу обкладинку‖Find another cover‖Znajdź inną okładkę‖Anderes Cover suchen‖Trouver une autre pochette
+Найти обложку в интернете‖Знайти обкладинку в інтернеті‖Find a cover online‖Znajdź okładkę w internecie‖Cover im Internet suchen‖Chercher la pochette sur Internet
+Убрать найденную обложку‖Прибрати знайдену обкладинку‖Remove the found cover‖Usuń znalezioną okładkę‖Gefundenes Cover entfernen‖Retirer la pochette trouvée
+Изменить название…‖Змінити назву…‖Edit title…‖Zmień tytuł…‖Titel bearbeiten …‖Modifier le titre…
+Удалить из плеера‖Видалити з плеєра‖Remove from the player‖Usuń z odtwarzacza‖Aus dem Player entfernen‖Retirer du lecteur
+файл не открывается‖файл не відкривається‖the file cannot be opened‖nie można otworzyć pliku‖die Datei lässt sich nicht öffnen‖impossible d’ouvrir le fichier
+без потерь‖без втрат‖lossless‖bezstratny‖verlustfrei‖sans perte
+передана по Wi-Fi‖передана по Wi-Fi‖sent over Wi-Fi‖przesłana przez Wi-Fi‖per WLAN gesendet‖envoyée par Wi-Fi
+в iCloud Drive‖в iCloud Drive‖in iCloud Drive‖w iCloud Drive‖in iCloud Drive‖dans iCloud Drive
+на внешнем диске‖на зовнішньому диску‖on an external drive‖na dysku zewnętrznym‖auf externem Laufwerk‖sur un disque externe
+на iPhone‖на iPhone‖on iPhone‖na iPhonie‖auf dem iPhone‖sur l’iPhone
+Действия с песней‖Дії з піснею‖Song actions‖Działania na piosence‖Songaktionen‖Actions sur la chanson
+Очередь пуста. Откройте «Песни» и выберите трек.‖Черга порожня. Відкрийте «Пісні» та виберіть трек.‖The queue is empty. Open Songs and choose one.‖Kolejka jest pusta. Otwórz Piosenki i wybierz jedną.‖Die Warteschlange ist leer. Öffne „Songs“ und wähle einen aus.‖La file d’attente est vide. Ouvrez Chansons et choisissez-en une.
+Нажатие на песню в списке запускает весь список с этого места. Перетащите строку, чтобы поменять порядок; смахните, чтобы убрать.‖Натискання на пісню у списку запускає весь список із цього місця. Перетягніть рядок, щоб змінити порядок; змахніть, щоб прибрати.‖Tapping a song in a list plays the whole list from there. Drag a row to change the order, swipe to remove it.‖Stuknięcie piosenki na liście odtwarza całą listę od niej. Przeciągnij wiersz, aby zmienić kolejność, przesuń, aby usunąć.‖Tippst du auf einen Song in einer Liste, läuft die ganze Liste ab dort. Ziehe eine Zeile, um die Reihenfolge zu ändern, wische, um sie zu entfernen.‖Toucher une chanson dans une liste lit toute la liste à partir d’elle. Faites glisser une ligne pour changer l’ordre, balayez pour la retirer.
+Эквалайзер включён‖Еквалайзер увімкнено‖Equaliser on‖Korektor włączony‖Equalizer ein‖Égaliseur activé
+Сбросить‖Скинути‖Reset‖Wyzeruj‖Zurücksetzen‖Réinitialiser
+Свой‖Свій‖Custom‖Własny‖Eigene‖Personnalisé
+ герц‖ герц‖ hertz‖ Hz‖ Hertz‖ hertz
+Предусилитель‖Передпідсилювач‖Preamp‖Przedwzmacniacz‖Vorverstärker‖Préampli
+10 полос, ±12 дБ. Двойное нажатие на полосу сбрасывает её в ноль. Крайние полосы поднимают весь самый низ и весь верх, до 20 кГц.‖10 смуг, ±12 дБ. Подвійне натискання на смугу скидає її в нуль. Крайні смуги піднімають увесь найнижчий діапазон і весь верх, до 20 кГц.‖10 bands, ±12 dB. Double-tap a band to set it to zero. The outer bands lift all of the lowest bass and all of the top, up to 20 kHz.‖10 pasm, ±12 dB. Stuknij pasmo dwukrotnie, aby ustawić zero. Skrajne pasma podnoszą cały najniższy bas i całą górę, aż do 20 kHz.‖10 Bänder, ±12 dB. Doppeltippe auf ein Band, um es auf null zu setzen. Die äußeren Bänder heben den gesamten Tiefbass und alle Höhen bis 20 kHz an.‖10 bandes, ±12 dB. Touchez deux fois une bande pour la remettre à zéro. Les bandes extrêmes relèvent tout l’extrême grave et tout l’aigu, jusqu’à 20 kHz.
+всего прослушано‖усього прослухано‖played in total‖łącznie odtworzono‖insgesamt gehört‖écouté au total
+разные песни‖різні пісні‖different songs‖różne piosenki‖verschiedene Songs‖chansons différentes
+разных песен‖різних пісень‖different songs‖różnych piosenek‖verschiedene Songs‖chansons différentes
+сегодня‖сьогодні‖today‖dziś‖heute‖aujourd’hui
+Последние 7 дней, минут в день‖Останні 7 днів, хвилин на день‖Last 7 days, minutes a day‖Ostatnie 7 dni, minuty dziennie‖Letzte 7 Tage, Minuten pro Tag‖7 derniers jours, minutes par jour
+Чаще всего‖Найчастіше‖Most played‖Najczęściej‖Am häufigsten‖Les plus écoutées
+раз‖раз‖time‖raz‖Mal‖fois
+раза‖рази‖times‖razy‖Mal‖fois
+раз#мн‖разів‖times‖razy‖Mal‖fois
+Исполнители‖Виконавці‖Artists‖Wykonawcy‖Künstler‖Artistes
+Пока пусто.‖Поки порожньо.‖Nothing here yet.‖Na razie pusto.‖Noch leer.‖Rien pour l’instant.
+Сбросить статистику‖Скинути статистику‖Reset statistics‖Wyzeruj statystyki‖Statistik zurücksetzen‖Réinitialiser les statistiques
+Сбросить всю статистику прослушиваний? Это нельзя отменить.‖Скинути всю статистику прослуховувань? Це не можна скасувати.‖Reset all listening statistics? This cannot be undone.‖Wyzerować całe statystyki słuchania? Tego nie można cofnąć.‖Die gesamte Hörstatistik zurücksetzen? Das lässt sich nicht widerrufen.‖Réinitialiser toutes les statistiques d’écoute ? C’est irréversible.
+сег.‖сьог.‖today‖dziś‖heute‖auj.
+Нажмите на столбик, чтобы увидеть точное значение.‖Натисніть на стовпчик, щоб побачити точне значення.‖Tap a bar to see the exact value.‖Stuknij słupek, aby zobaczyć dokładną wartość.‖Tippe auf einen Balken, um den genauen Wert zu sehen.‖Touchez une barre pour voir la valeur exacte.
+Вс‖Нд‖Sun‖Nd‖So‖Dim
+Пн‖Пн‖Mon‖Pn‖Mo‖Lun
+Вт‖Вт‖Tue‖Wt‖Di‖Mar
+Ср‖Ср‖Wed‖Śr‖Mi‖Mer
+Чт‖Чт‖Thu‖Cz‖Do‖Jeu
+Пт‖Пт‖Fri‖Pt‖Fr‖Ven
+Сб‖Сб‖Sat‖So‖Sa‖Sam
+Ищу обложку…‖Шукаю обкладинку…‖Looking for a cover…‖Szukam okładki…‖Suche Cover …‖Recherche d’une pochette…
+Выберите обложку‖Виберіть обкладинку‖Choose a cover‖Wybierz okładkę‖Cover auswählen‖Choisissez une pochette
+Обложка не найдена‖Обкладинку не знайдено‖No cover found‖Nie znaleziono okładki‖Kein Cover gefunden‖Aucune pochette trouvée
+iTunes просит подождать минуту, попробуйте позже‖iTunes просить зачекати хвилину, спробуйте пізніше‖iTunes asks to wait a minute, try again later‖iTunes prosi, by chwilę poczekać, spróbuj później‖iTunes bittet um eine Minute Geduld, versuche es später noch einmal‖iTunes demande de patienter une minute, réessayez plus tard
+Не удалось связаться с iTunes. Проверьте интернет‖Не вдалося зв’язатися з iTunes. Перевірте інтернет‖Could not reach iTunes. Check the internet connection‖Brak połączenia z iTunes. Sprawdź internet‖iTunes ist nicht erreichbar. Prüfe die Internetverbindung‖iTunes est injoignable. Vérifiez la connexion Internet
+Обложка сохранена‖Обкладинку збережено‖Cover saved‖Okładka zapisana‖Cover gesichert‖Pochette enregistrée
+Не удалось скачать обложку‖Не вдалося завантажити обкладинку‖Could not download the cover‖Nie udało się pobrać okładki‖Das Cover konnte nicht geladen werden‖Impossible de télécharger la pochette
+Читаю песни…‖Читаю пісні…‖Reading songs…‖Czytam piosenki…‖Songs werden gelesen …‖Lecture des chansons…
+Волна‖Волна‖Volna‖Volna‖Volna‖Volna
+ПРЯМОЙ‖ПРЯМИЙ‖DIRECT‖DIRECT‖DIREKT‖DIRECT
+Файл без потерь‖Файл без втрат‖Lossless file‖Plik bezstratny‖Verlustfreie Datei‖Fichier sans perte
+Прямой вывод‖Прямий вивід‖Direct output‖Wyjście bezpośrednie‖Direktausgabe‖Sortie directe
+Hi-Res: песня идёт без пересчёта частоты‖Hi-Res: пісня йде без перерахунку частоти‖Hi-Res: the song plays at its own sample rate‖Hi-Res: piosenka gra z własną częstotliwością próbkowania‖Hi-Res: Der Song läuft mit seiner eigenen Abtastrate‖Hi-Res : la chanson est lue à sa propre fréquence d’échantillonnage
+Режим Hi-Res включён, сейчас не используется‖Режим Hi-Res увімкнено, зараз не використовується‖Hi-Res mode is on, not in use now‖Tryb Hi-Res włączony, teraz nieużywany‖Hi-Res-Modus ein, derzeit nicht aktiv‖Mode Hi-Res activé, non utilisé en ce moment
+Обложка. Смахивание переключает песню‖Обкладинка. Змахування перемикає пісню‖Cover. Swipe to change the song‖Okładka. Przesunięcie zmienia piosenkę‖Cover. Wischen wechselt den Song‖Pochette. Balayez pour changer de chanson
+Ничего не выбрано‖Нічого не вибрано‖Nothing chosen‖Nic nie wybrano‖Nichts ausgewählt‖Rien de choisi
+Добавить в избранное‖Додати в обране‖Add to favourites‖Dodaj do ulubionych‖Zu Favoriten hinzufügen‖Ajouter aux favoris
+Откройте «Песни» и добавьте музыку‖Відкрийте «Пісні» та додайте музику‖Open Songs and add some music‖Otwórz Piosenki i dodaj muzykę‖Öffne „Songs“ und füge Musik hinzu‖Ouvrez Chansons et ajoutez de la musique
+Откройте «Песни» и выберите трек‖Відкрийте «Пісні» та виберіть трек‖Open Songs and choose one‖Otwórz Piosenki i wybierz utwór‖Öffne „Songs“ und wähle einen Titel‖Ouvrez Chansons et choisissez un titre
+{} из {}‖{} з {}‖{} of {}‖{} z {}‖{} von {}‖{} sur {}
+выравн. ‖вирівн. ‖gain‖wyrówn.‖Pegel‖niveau
+Позиция в треке‖Позиція в треку‖Position in the song‖Pozycja w utworze‖Position im Song‖Position dans la chanson
+Предыдущий‖Попередній‖Previous‖Poprzedni‖Zurück‖Précédent
+Пауза‖Пауза‖Pause‖Pauza‖Pause‖Pause
+Следующий‖Наступний‖Next‖Następny‖Weiter‖Suivant
+Повтор‖Повтор‖Repeat‖Powtarzanie‖Wiederholen‖Répétition
+Таймер сна: остановка после этого трека‖Таймер сну: зупинка після цього треку‖Sleep timer: stops after this song‖Wyłącznik czasowy: zatrzyma po tej piosence‖Sleeptimer: stoppt nach diesem Song‖Minuteur de veille : arrêt après cette chanson
+Таймер сна: ‖Таймер сну: ‖Sleep timer:‖Wyłącznik czasowy:‖Sleeptimer:‖Minuteur de veille :
+Песни‖Пісні‖Songs‖Piosenki‖Songs‖Chansons
+Громкость‖Гучність‖Volume‖Głośność‖Lautstärke‖Volume
+Скрыть громкость‖Сховати гучність‖Hide volume‖Ukryj głośność‖Lautstärke ausblenden‖Masquer le volume
+Плейлист {}‖Плейлист {}‖Playlist {}‖Playlista {}‖Playlist {}‖Playlist {}
+Переименовать плейлист‖Перейменувати плейлист‖Rename playlist‖Zmień nazwę playlisty‖Playlist umbenennen‖Renommer la playlist
+Заставка. Нажмите, чтобы вернуться к плееру‖Заставка. Натисніть, щоб повернутися до плеєра‖Screensaver. Tap to return to the player‖Wygaszacz. Stuknij, aby wrócić do odtwarzacza‖Bildschirmschoner. Tippen, um zum Player zurückzukehren‖Économiseur d’écran. Touchez pour revenir au lecteur
+Обработка звука‖Обробка звуку‖Sound processing‖Przetwarzanie dźwięku‖Klangbearbeitung‖Traitement du son
+Выравнивание громкости‖Вирівнювання гучності‖Loudness levelling‖Wyrównywanie głośności‖Lautstärkeangleich‖Nivellement du volume
+Воспроизведение‖Відтворення‖Playback‖Odtwarzanie‖Wiedergabe‖Lecture
+Оформление‖Оформлення‖Appearance‖Wygląd‖Aussehen‖Apparence
+Визуализация‖Візуалізація‖Visualisation‖Wizualizacja‖Visualisierung‖Visualisation
+Библиотека и файлы‖Бібліотека та файли‖Library and files‖Biblioteka i pliki‖Mediathek und Dateien‖Bibliothèque et fichiers
+Обложки‖Обкладинки‖Covers‖Okładki‖Cover‖Pochettes
+Тексты песен‖Тексти пісень‖Lyrics‖Teksty piosenek‖Songtexte‖Paroles
+О приложении‖Про застосунок‖About‖O aplikacji‖Über die App‖À propos
+Выключен‖Вимкнено‖Off‖Wyłączony‖Aus‖Désactivé
+бас +‖бас +‖bass +‖bas +‖Bass +‖graves +
+лимитер включён‖лімітер увімкнено‖limiter on‖limiter włączony‖Limiter ein‖limiteur activé
+лимитер выключен‖лімітер вимкнено‖limiter off‖limiter wyłączony‖Limiter aus‖limiteur désactivé
+Включено‖Увімкнено‖On‖Włączone‖Ein‖Activé
+кроссфейд {} с‖кросфейд {} с‖crossfade {} s‖przenikanie {} s‖Crossfade {} s‖fondu {} s
+без пауз‖без пауз‖gapless‖bez przerw‖lückenlos‖sans blanc
+без кроссфейда‖без кросфейду‖no crossfade‖bez przenikania‖kein Crossfade‖sans fondu
+таймер сна‖таймер сну‖sleep timer‖wyłącznik czasowy‖Sleeptimer‖minuteur de veille
+Тёмная‖Темна‖Dark‖Ciemny‖Dunkel‖Sombre
+Светлая‖Світла‖Light‖Jasny‖Hell‖Clair
+Как в системе‖Як у системі‖Same as iPhone‖Jak w iPhonie‖Wie iPhone‖Comme l’iPhone
+плейлист‖плейлист‖playlist‖playlista‖Playlist‖playlist
+плейлиста‖плейлисти‖playlists‖playlisty‖Playlists‖playlists
+плейлистов‖плейлистів‖playlists‖playlist‖Playlists‖playlists
+Поиск в iTunes включён‖Пошук в iTunes увімкнено‖iTunes search on‖Wyszukiwanie w iTunes włączone‖iTunes-Suche ein‖Recherche iTunes activée
+Поиск выключен‖Пошук вимкнено‖Search off‖Wyszukiwanie wyłączone‖Suche aus‖Recherche désactivée
+Показан вместо обложки‖Показано замість обкладинки‖Shown instead of the cover‖Zamiast okładki‖Statt des Covers‖Affichées à la place de la pochette
+Открывается кнопкой на главном экране‖Відкривається кнопкою на головному екрані‖Opens with a button on the main screen‖Otwierane przyciskiem na ekranie głównym‖Über eine Taste auf dem Hauptbildschirm‖S’ouvrent avec un bouton de l’écran principal
+Пока ничего не прослушано‖Поки нічого не прослухано‖Nothing played yet‖Nic jeszcze nie odtworzono‖Noch nichts gehört‖Rien n’a encore été écouté
+Всего ‖Усього ‖Total‖Łącznie‖Gesamt‖Total
+Волна ‖Волна ‖Volna‖Volna‖Volna‖Volna
+центр‖центр‖centre‖środek‖Mitte‖centre
+Л ‖Л ‖L‖L‖L‖G
+П ‖П ‖R‖P‖R‖D
+Тембр‖Тембр‖Tone‖Barwa‖Klang‖Tonalité
+Усиление баса‖Підсилення басу‖Bass boost‖Wzmocnienie basu‖Bassverstärkung‖Renfort des graves
+Открыть эквалайзер‖Відкрити еквалайзер‖Open the equaliser‖Otwórz korektor‖Equalizer öffnen‖Ouvrir l’égaliseur
+Стерео‖Стерео‖Stereo‖Stereo‖Stereo‖Stéréo
+Баланс‖Баланс‖Balance‖Balans‖Balance‖Balance
+Защита от искажений‖Захист від спотворень‖Distortion protection‖Ochrona przed zniekształceniami‖Schutz vor Verzerrungen‖Protection contre la distorsion
+Лимитер‖Лімітер‖Limiter‖Limiter‖Limiter‖Limiteur
+Убирает хрип, когда бас или эквалайзер сильно подняты.‖Прибирає хрип, коли бас або еквалайзер сильно підняті.‖Removes crackling when the bass or the equaliser is turned up a lot.‖Usuwa trzaski, gdy bas lub korektor są mocno podkręcone.‖Entfernt Knistern, wenn Bass oder Equalizer stark aufgedreht sind.‖Supprime les craquements quand les graves ou l’égaliseur sont poussés fort.
+Сбросить обработку‖Скинути обробку‖Reset processing‖Wyzeruj przetwarzanie‖Bearbeitung zurücksetzen‖Réinitialiser le traitement
+Выравнивать громкость между песнями‖Вирівнювати гучність між піснями‖Level loudness between songs‖Wyrównuj głośność między piosenkami‖Lautstärke zwischen Songs angleichen‖Niveler le volume entre les chansons
+Плеер один раз измеряет громкость каждой песни и подстраивает её, чтобы тихие и громкие треки звучали одинаково. Сами файлы не меняются.‖Плеєр один раз вимірює гучність кожної пісні та підлаштовує її, щоб тихі й гучні треки звучали однаково. Самі файли не змінюються.‖The player measures every song once and adjusts it, so that quiet and loud songs sound the same. The files do not change.‖Odtwarzacz raz mierzy każdą piosenkę i dostosowuje ją, aby ciche i głośne brzmiały jednakowo. Pliki się nie zmieniają.‖Der Player misst jeden Song einmal und passt ihn an, damit leise und laute Songs gleich klingen. Die Dateien bleiben unverändert.‖Le lecteur mesure chaque chanson une fois et l’ajuste, pour que les chansons calmes et fortes sonnent pareil. Les fichiers ne changent pas.
+Измерения‖Вимірювання‖Measurements‖Pomiary‖Messungen‖Mesures
+Измерено {} из {}‖Виміряно {} з {}‖Measured {} of {}‖Zmierzono {} z {}‖{} von {} gemessen‖{} sur {} mesurées
+ · идёт измерение…‖ · триває вимірювання…‖ · measuring…‖ · trwa pomiar…‖ · Messung läuft …‖ · mesure en cours…
+Текущая песня: ‖Поточна пісня: ‖Current song:‖Bieżąca piosenka:‖Aktueller Song:‖Chanson en cours :
+Измерить всю библиотеку‖Виміряти всю бібліотеку‖Measure the whole library‖Zmierz całą bibliotekę‖Ganze Mediathek messen‖Mesurer toute la bibliothèque
+Вся библиотека уже измерена‖Усю бібліотеку вже виміряно‖The whole library is already measured‖Cała biblioteka jest już zmierzona‖Die ganze Mediathek ist bereits gemessen‖Toute la bibliothèque est déjà mesurée
+Измеряю громкость: ‖Вимірюю гучність: ‖Measuring loudness:‖Mierzę głośność:‖Messe Lautstärke:‖Mesure du volume :
+Переход между песнями‖Перехід між піснями‖Between songs‖Przejście między piosenkami‖Übergang zwischen Songs‖Transition entre les chansons
+Кроссфейд‖Кросфейд‖Crossfade‖Przenikanie‖Crossfade‖Fondu enchaîné
+выкл‖вимк‖off‖wył.‖aus‖non
+Конец песни плавно затухает, а следующая нарастает поверх него. Работает при автоматическом переходе. Кнопки «вперёд» и «назад» и свайп по обложке переключают сразу.‖Кінець пісні плавно згасає, а наступна наростає поверх нього. Працює під час автоматичного переходу. Кнопки «вперед» і «назад» та свайп по обкладинці перемикають одразу.‖The end of a song fades out while the next one fades in over it. Works when songs change by themselves. The next and previous buttons and a swipe on the cover switch at once.‖Koniec piosenki cichnie, a następna w tym czasie narasta. Działa, gdy piosenki zmieniają się same. Przyciski następny i poprzedni oraz przesunięcie okładki przełączają od razu.‖Das Ende eines Songs wird leiser, während der nächste darüber einsetzt. Funktioniert, wenn Songs von selbst wechseln. Die Tasten für vor und zurück und das Wischen über das Cover schalten sofort um.‖La fin d’une chanson s’efface pendant que la suivante monte. Fonctionne quand les chansons s’enchaînent toutes seules. Les boutons suivant et précédent et le balayage de la pochette changent aussitôt.
+Без пауз‖Без пауз‖Gapless‖Bez przerw‖Lückenlos‖Sans blanc
+Песни без пауз между собой‖Пісні без пауз між собою‖No gaps between songs‖Bez pauz między piosenkami‖Keine Pausen zwischen Songs‖Pas de silence entre les chansons
+Следующая песня начинается ровно в конце предыдущей: важно для концертов и альбомов, где музыка не прерывается. Работает, когда кроссфейд выключен и у обеих песен одинаковая частота и число каналов.‖Наступна пісня починається рівно в кінці попередньої: важливо для концертів та альбомів, де музика не переривається. Працює, коли кросфейд вимкнено і в обох пісень однакова частота та кількість каналів.‖The next song starts exactly where the last one ends: it matters for concerts and albums without breaks. Works when crossfade is off and both songs have the same sample rate and number of channels.‖Następna piosenka zaczyna się dokładnie tam, gdzie kończy się poprzednia: to ważne przy koncertach i albumach bez pauz. Działa, gdy przenikanie jest wyłączone, a obie piosenki mają tę samą częstotliwość próbkowania i liczbę kanałów.‖Der nächste Song beginnt genau dort, wo der letzte endet: wichtig bei Konzerten und Alben ohne Pausen. Funktioniert, wenn Crossfade aus ist und beide Songs dieselbe Abtastrate und Kanalzahl haben.‖La chanson suivante commence exactement où la précédente finit : utile pour les concerts et les albums sans pause. Fonctionne quand le fondu est désactivé et que les deux chansons ont la même fréquence d’échantillonnage et le même nombre de canaux.
+Скорость‖Швидкість‖Speed‖Prędkość‖Geschwindigkeit‖Vitesse
+Сохранять высоту тона‖Зберігати висоту тону‖Keep the pitch‖Zachowaj wysokość dźwięku‖Tonhöhe beibehalten‖Conserver la hauteur du son
+Обычная скорость‖Звичайна швидкість‖Normal speed‖Normalna prędkość‖Normale Geschwindigkeit‖Vitesse normale
+Таймер сна‖Таймер сну‖Sleep timer‖Wyłącznik czasowy‖Sleeptimer‖Minuteur de veille
+1 час‖1 година‖1 hour‖1 godzina‖1 Stunde‖1 heure
+{} минут‖{} хвилин‖{} minutes‖{} minut‖{} Minuten‖{} minutes
+Таймер сна: {} минут‖Таймер сну: {} хвилин‖Sleep timer: {} minutes‖Wyłącznik czasowy: {} minut‖Sleeptimer: {} Minuten‖Minuteur de veille : {} minutes
+После трека‖Після треку‖After this song‖Po tej piosence‖Nach diesem Song‖Après cette chanson
+Файл‖Файл‖File‖Plik‖Datei‖Fichier
+{} бит / ‖{} біт / ‖{} bit /‖{} bit /‖{} Bit /‖{} bits /
+Частота‖Частота‖Sample rate‖Częstotliwość‖Abtastrate‖Fréquence
+Подстраивать вывод под файл‖Підлаштовувати вивід під файл‖Match the output to the file‖Dopasuj wyjście do pliku‖Ausgabe an die Datei anpassen‖Adapter la sortie au fichier
+Значок LOSSLESS на главном экране: файл без потерь (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). Он говорит о файле, а не о наушниках.‖Значок LOSSLESS на головному екрані: файл без втрат (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). Він говорить про файл, а не про навушники.‖The LOSSLESS mark on the main screen: a lossless file (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). It is about the file, not the headphones.‖Znak LOSSLESS na ekranie głównym: plik bezstratny (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). Dotyczy pliku, a nie słuchawek.‖Das Zeichen LOSSLESS auf dem Hauptbildschirm: eine verlustfreie Datei (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). Es bezieht sich auf die Datei, nicht auf die Kopfhörer.‖Le badge LOSSLESS sur l’écran principal : un fichier sans perte (FLAC, ALAC, WAV, AIFF, WavPack, APE, TTA). Il concerne le fichier, pas le casque.
+Значок HI-RES на главном экране: контур означает, что режим включён, закрашенный — что песня выше качества CD и идёт на ЦАП без пересчёта.‖Значок HI-RES на головному екрані: контур означає, що режим увімкнено, зафарбований — що пісня вища за якість CD і йде на ЦАП без перерахунку.‖The HI-RES mark on the main screen: an outline means the mode is on, a filled one means the song is better than CD quality and reaches the DAC without resampling.‖Znak HI-RES na ekranie głównym: kontur oznacza, że tryb jest włączony, wypełniony — że piosenka jest lepsza niż jakość CD i dociera do DAC bez przeliczania.‖Das Zeichen HI-RES auf dem Hauptbildschirm: Ein Umriss heißt, der Modus ist an, ausgefüllt heißt, der Song ist besser als CD-Qualität und erreicht den DAC ohne Umrechnung.‖Le badge HI-RES sur l’écran principal : le contour signifie que le mode est activé, le badge plein que la chanson dépasse la qualité CD et arrive au DAC sans rééchantillonnage.
+Работает с внешним ЦАП по USB-C или HDMI: он переключается на частоту песни, и она идёт без пересчёта. Динамик и Bluetooth работают на своей частоте, её поменять нельзя, а Bluetooth к тому же сжимает звук.‖Працює із зовнішнім ЦАП через USB-C або HDMI: він перемикається на частоту пісні, і вона йде без перерахунку. Динамік і Bluetooth працюють на своїй частоті, її змінити не можна, а Bluetooth до того ж стискає звук.‖Works with an external DAC over USB-C or HDMI: it switches to the sample rate of the song, so nothing is resampled. The speaker and Bluetooth have a fixed rate, and Bluetooth compresses the sound as well.‖Działa z zewnętrznym DAC przez USB-C lub HDMI: przełącza się on na częstotliwość piosenki, więc nic nie jest przeliczane. Głośnik i Bluetooth mają stałą częstotliwość, a Bluetooth dodatkowo kompresuje dźwięk.‖Funktioniert mit einem externen DAC über USB-C oder HDMI: Er schaltet auf die Abtastrate des Songs um, sodass nichts umgerechnet wird. Lautsprecher und Bluetooth haben eine feste Rate, und Bluetooth komprimiert den Ton zusätzlich.‖Fonctionne avec un DAC externe en USB-C ou HDMI : il passe à la fréquence de la chanson, rien n’est donc rééchantillonné. Le haut-parleur et le Bluetooth ont une fréquence fixe, et le Bluetooth compresse aussi le son.
+Обработка‖Обробка‖Processing‖Przetwarzanie‖Bearbeitung‖Traitement
+Выключает всё, что меняет звук: эквалайзер, профиль наушников, всю обработку, выравнивание громкости, скорость и тональность. Ваши настройки сохраняются и вернутся, когда вы выключите этот режим.‖Вимикає все, що змінює звук: еквалайзер, профіль навушників, усю обробку, вирівнювання гучності, швидкість і тональність. Ваші налаштування зберігаються й повернуться, коли ви вимкнете цей режим.‖Turns off everything that changes the sound: the equaliser, the headphone profile, all processing, volume levelling, speed and pitch. Your settings are kept and come back when you turn this mode off.‖Wyłącza wszystko, co zmienia dźwięk: korektor, profil słuchawek, całe przetwarzanie, wyrównywanie głośności, prędkość i tonację. Twoje ustawienia są zachowane i wrócą, gdy wyłączysz ten tryb.‖Schaltet alles aus, was den Klang verändert: Equalizer, Kopfhörerprofil, alle Bearbeitung, Lautstärkeangleich, Geschwindigkeit und Tonhöhe. Deine Einstellungen bleiben erhalten und kommen zurück, wenn du diesen Modus ausschaltest.‖Désactive tout ce qui modifie le son : l’égaliseur, le profil du casque, tout le traitement, le nivellement du volume, la vitesse et la tonalité. Vos réglages sont conservés et reviennent quand vous désactivez ce mode.
+Тема‖Тема‖Theme‖Motyw‖Design‖Thème
+Цвет‖Колір‖Colour‖Kolor‖Farbe‖Couleur
+Как выглядит‖Як виглядає‖Preview‖Podgląd‖Vorschau‖Aperçu
+Визуализация выключена.‖Візуалізацію вимкнено.‖Visualisation is off.‖Wizualizacja jest wyłączona.‖Die Visualisierung ist aus.‖La visualisation est désactivée.
+Включите песню, чтобы увидеть движение.‖Увімкніть пісню, щоб побачити рух.‖Play a song to see it move.‖Włącz piosenkę, aby zobaczyć ruch.‖Spiele einen Song, um die Bewegung zu sehen.‖Lancez une chanson pour la voir bouger.
+Цвета‖Кольори‖Colours‖Kolory‖Farben‖Couleurs
+низкие‖низькі‖low‖niskie‖tief‖graves
+тихо‖тихо‖quiet‖cicho‖leise‖faible
+высокие‖високі‖high‖wysokie‖hoch‖aigus
+громко‖гучно‖loud‖głośno‖laut‖fort
+Режим‖Режим‖Mode‖Tryb‖Modus‖Mode
+На главном экране нажатие на визуализацию меняет режим, долгое нажатие — цвета.‖На головному екрані натискання на візуалізацію змінює режим, довге натискання — кольори.‖On the main screen a tap on the visualisation changes the mode, a long press changes the colours.‖Na ekranie głównym stuknięcie wizualizacji zmienia tryb, a przytrzymanie — kolory.‖Auf dem Hauptbildschirm wechselt ein Tippen auf die Visualisierung den Modus, langes Drücken die Farben.‖Sur l’écran principal, toucher la visualisation change le mode, un appui long change les couleurs.
+Заставка‖Заставка‖Screensaver‖Wygaszacz‖Bildschirmschoner‖Économiseur d’écran
+Включать заставку‖Вмикати заставку‖Use the screensaver‖Używaj wygaszacza‖Bildschirmschoner verwenden‖Utiliser l’économiseur d’écran
+Если играет музыка и вы столько не касаетесь экрана, визуализация открывается на весь экран. Нажатие возвращает плеер. Поверх списков, настроек и текста песни заставка не появляется.‖Якщо грає музика і ви стільки не торкаєтеся екрана, візуалізація відкривається на весь екран. Натискання повертає плеєр. Поверх списків, налаштувань і тексту пісні заставка не з’являється.‖When music plays and you do not touch the screen for this long, the visualisation fills the screen. A tap brings the player back. It does not appear over lists, settings or lyrics.‖Gdy gra muzyka, a ty przez ten czas nie dotykasz ekranu, wizualizacja wypełnia cały ekran. Stuknięcie przywraca odtwarzacz. Nie pojawia się nad listami, ustawieniami ani tekstem.‖Wenn Musik läuft und du den Bildschirm so lange nicht berührst, füllt die Visualisierung den Bildschirm. Ein Tippen bringt den Player zurück. Über Listen, Einstellungen und Songtexten erscheint sie nicht.‖Quand la musique joue et que vous ne touchez pas l’écran pendant ce temps, la visualisation remplit l’écran. Touchez pour revenir au lecteur. Elle n’apparaît pas sur les listes, les réglages ni les paroles.
+10 секунд‖10 секунд‖10 seconds‖10 sekund‖10 Sekunden‖10 secondes
+20 секунд‖20 секунд‖20 seconds‖20 sekund‖20 Sekunden‖20 secondes
+30 секунд‖30 секунд‖30 seconds‖30 sekund‖30 Sekunden‖30 secondes
+1 минута‖1 хвилина‖1 minute‖1 minuta‖1 Minute‖1 minute
+Как на главном экране‖Як на головному екрані‖Same as the main screen‖Jak na ekranie głównym‖Wie auf dem Hauptbildschirm‖Comme sur l’écran principal
+Не гасить экран во время заставки‖Не гасити екран під час заставки‖Keep the screen on‖Nie wygaszaj ekranu‖Bildschirm eingeschaltet lassen‖Garder l’écran allumé
+Если выключено, iPhone погаснет сам через время из своих настроек («Экран и яркость → Автоблокировка»), музыка при этом играет дальше. Если включено, экран не гаснет и батарея садится быстрее.‖Якщо вимкнено, iPhone згасне сам через час зі своїх налаштувань («Екран і яскравість → Автоблокування»), музика при цьому грає далі. Якщо увімкнено, екран не гасне і батарея сідає швидше.‖If off, the iPhone dims by its own setting (Display & Brightness → Auto-Lock) and the music goes on. If on, the screen stays lit and the battery drains faster.‖Gdy wyłączone, iPhone przygasa według własnego ustawienia (Ekran i jasność → Autoblokada), a muzyka gra dalej. Gdy włączone, ekran się świeci, a bateria zużywa się szybciej.‖Ist das aus, dimmt das iPhone nach seiner eigenen Einstellung (Anzeige & Helligkeit → Automatische Sperre), und die Musik läuft weiter. Ist es an, bleibt der Bildschirm hell und der Akku leert sich schneller.‖Désactivé, l’iPhone s’éteint selon son propre réglage (Luminosité et affichage → Verrouillage automatique) et la musique continue. Activé, l’écran reste allumé et la batterie se vide plus vite.
+Показать сейчас‖Показати зараз‖Show now‖Pokaż teraz‖Jetzt anzeigen‖Afficher maintenant
+Сейчас в плеере‖Зараз у плеєрі‖In the player now‖Teraz w odtwarzaczu‖Jetzt im Player‖Dans le lecteur
+В избранном‖В обраному‖Favourites‖W ulubionych‖In Favoriten‖Dans les favoris
+Плейлисты‖Плейлисти‖Playlists‖Playlisty‖Playlists‖Playlists
+Общий размер файлов‖Загальний розмір файлів‖Total file size‖Łączny rozmiar plików‖Gesamtgröße der Dateien‖Taille totale des fichiers
+%.0f МБ‖%.0f МБ‖%.0f MB‖%.0f MB‖%.0f MB‖%.0f Mo
+Папки‖Папки‖Folders‖Foldery‖Ordner‖Dossiers
+Искать новые песни при запуске‖Шукати нові пісні під час запуску‖Look for new songs at start‖Szukaj nowych piosenek przy starcie‖Beim Start nach neuen Songs suchen‖Chercher les nouvelles chansons au lancement
+Папок: {}. Песни, которые вы убрали из плеера, при обновлении не возвращаются.‖Папок: {}. Пісні, які ви прибрали з плеєра, під час оновлення не повертаються.‖Folders: {}. Songs you removed from the player do not come back on refresh.‖Foldery: {}. Piosenki usunięte z odtwarzacza nie wracają po odświeżeniu.‖Ordner: {}. Songs, die du aus dem Player entfernt hast, kommen beim Aktualisieren nicht zurück.‖Dossiers : {}. Les chansons retirées du lecteur ne reviennent pas à l’actualisation.
+Ищу…‖Шукаю…‖Looking…‖Szukam…‖Suche …‖Recherche…
+Обновить сейчас‖Оновити зараз‖Refresh now‖Odśwież teraz‖Jetzt aktualisieren‖Actualiser maintenant
+Добавить‖Додати‖Add‖Dodaj‖Hinzufügen‖Ajouter
+Папку целиком‖Папку цілком‖Whole folder‖Cały folder‖Ganzer Ordner‖Dossier entier
+Песни не копируются: плеер играет их там, где они лежат в «Файлах». Удаление из списка эти файлы не трогает; удаляются только записи радио и песни, присланные по Wi-Fi. Если переместить или удалить файл, песня перестанет открываться.‖Пісні не копіюються: плеєр грає їх там, де вони лежать у «Файлах». Видалення зі списку ці файли не чіпає; видаляються лише записи радіо й пісні, надіслані по Wi-Fi. Якщо перемістити або видалити файл, пісня перестане відкриватися.‖Songs are not copied: the player plays them where they are in Files. Removing a song from the list does not touch these files; only radio recordings and songs sent over Wi-Fi are deleted. If a file is moved or deleted, the song stops opening.‖Piosenki nie są kopiowane: odtwarzacz gra je tam, gdzie leżą w aplikacji Pliki. Usunięcie z listy nie rusza tych plików; kasowane są tylko nagrania radiowe i piosenki przesłane przez Wi-Fi. Jeśli plik zostanie przeniesiony lub usunięty, piosenka przestanie się otwierać.‖Songs werden nicht kopiert: Der Player spielt sie dort, wo sie in „Dateien“ liegen. Das Entfernen aus der Liste lässt diese Dateien unberührt; gelöscht werden nur Radioaufnahmen und per WLAN gesendete Songs. Wird eine Datei verschoben oder gelöscht, lässt sich der Song nicht mehr öffnen.‖Les chansons ne sont pas copiées : le lecteur les lit là où elles se trouvent dans Fichiers. Retirer une chanson de la liste ne touche pas à ces fichiers ; seuls les enregistrements radio et les chansons envoyées par Wi-Fi sont supprimés. Si un fichier est déplacé ou supprimé, la chanson ne s’ouvre plus.
+Искать обложки в интернете‖Шукати обкладинки в інтернеті‖Find covers online‖Szukaj okładek w internecie‖Cover im Internet suchen‖Chercher les pochettes sur Internet
+Для песен без своей обложки плеер ищет её в каталоге iTunes. Туда отправляются только исполнитель, альбом и название песни. Найденная обложка сохраняется и дальше видна без интернета.‖Для пісень без власної обкладинки плеєр шукає її в каталозі iTunes. Туди надсилаються лише виконавець, альбом і назва пісні. Знайдена обкладинка зберігається й надалі видно без інтернету.‖For songs without a cover the player looks in the iTunes catalogue. Only the artist, album and song title are sent there. A found cover is saved and then shows without the internet.‖Dla piosenek bez okładki odtwarzacz szuka w katalogu iTunes. Wysyłane są tylko wykonawca, album i tytuł. Znaleziona okładka jest zapisywana i potem widoczna bez internetu.‖Für Songs ohne Cover sucht der Player im iTunes-Katalog. Dorthin werden nur Künstler, Album und Songtitel gesendet. Ein gefundenes Cover wird gesichert und erscheint dann auch ohne Internet.‖Pour les chansons sans pochette, le lecteur cherche dans le catalogue iTunes. Seuls l’artiste, l’album et le titre y sont envoyés. La pochette trouvée est enregistrée et s’affiche ensuite sans Internet.
+Библиотека‖Бібліотека‖Library‖Biblioteka‖Mediathek‖Bibliothèque
+Найдено обложек: {}. Без обложки: ‖Знайдено обкладинок: {}. Без обкладинки: ‖Covers found: {}. Without a cover:‖Znalezione okładki: {}. Bez okładki:‖Gefundene Cover: {}. Ohne Cover:‖Pochettes trouvées : {}. Sans pochette :
+Идёт поиск, осталось {}. iTunes отвечает не чаще раза в 3 секунды, так что это займёт несколько минут.‖Триває пошук, залишилося {}. iTunes відповідає не частіше ніж раз на 3 секунди, тож це займе кілька хвилин.‖Searching, {} left. iTunes answers at most once in 3 seconds, so this takes a few minutes.‖Szukam, zostało {}. iTunes odpowiada najwyżej raz na 3 sekundy, więc potrwa to kilka minut.‖Suche läuft, noch {}. iTunes antwortet höchstens alle 3 Sekunden, das dauert also ein paar Minuten.‖Recherche, encore {}. iTunes répond au plus une fois toutes les 3 secondes, cela prend donc quelques minutes.
+Найти для всей библиотеки‖Знайти для всієї бібліотеки‖Find for the whole library‖Znajdź dla całej biblioteki‖Für die ganze Mediathek suchen‖Chercher pour toute la bibliothèque
+Показывать текст вместо обложки‖Показувати текст замість обкладинки‖Show lyrics instead of the cover‖Pokazuj tekst zamiast okładki‖Songtext statt Cover zeigen‖Afficher les paroles à la place de la pochette
+Текст открывается и кнопкой с облачком внизу главного экрана. Строки с временем подсвечиваются в такт песне, нажатие на строку перематывает к ней.‖Текст відкривається і кнопкою з хмаринкою внизу головного екрана. Рядки з часом підсвічуються в такт пісні, натискання на рядок перемотує до нього.‖The speech bubble button at the bottom of the main screen opens lyrics too. Timed lines light up with the song, a tap on a line jumps to it.‖Przycisk z dymkiem na dole ekranu głównego też otwiera tekst. Wiersze z czasem podświetlają się razem z piosenką, stuknięcie wiersza przechodzi do niego.‖Auch die Sprechblase unten auf dem Hauptbildschirm öffnet den Songtext. Zeilen mit Zeitangabe leuchten mit dem Song auf, ein Tippen springt zu der Zeile.‖Le bouton bulle en bas de l’écran principal ouvre aussi les paroles. Les lignes minutées s’allument avec la chanson, touchez une ligne pour y aller.
+Откуда берётся текст‖Звідки береться текст‖Where lyrics come from‖Skąd pochodzi tekst‖Woher der Text kommt‖D’où viennent les paroles
+Из самого файла, из файла .lrc с тем же именем, с сайта lrclib.net — по нажатию «Найти в интернете» или сам, если включён поиск выше, — или вставленный вручную. На lrclib.net отправляются название, исполнитель и длительность песни.‖Із самого файлу, з файлу .lrc з тим самим ім’ям, із сайту lrclib.net — за натисканням «Знайти в інтернеті» або сам, якщо увімкнено пошук вище, — або вставлений вручну. На lrclib.net надсилаються назва, виконавець і тривалість пісні.‖From the file itself, from a .lrc file with the same name, from lrclib.net — when you tap “Find online”, or by itself if the search above is on — or pasted by hand. The title, artist and length of the song are sent to lrclib.net.‖Z samego pliku, z pliku .lrc o tej samej nazwie, z lrclib.net — gdy stukniesz „Znajdź w internecie” albo samo, jeśli wyszukiwanie powyżej jest włączone — lub wklejony ręcznie. Do lrclib.net wysyłane są tytuł, wykonawca i długość piosenki.‖Aus der Datei selbst, aus einer gleichnamigen .lrc-Datei, von lrclib.net — wenn du auf „Im Internet suchen“ tippst oder von selbst, wenn die Suche oben an ist — oder von Hand eingefügt. An lrclib.net gehen Titel, Künstler und Länge des Songs.‖Du fichier lui-même, d’un fichier .lrc du même nom, de lrclib.net — quand vous touchez « Chercher sur Internet », ou automatiquement si la recherche ci-dessus est activée — ou collées à la main. Le titre, l’artiste et la durée de la chanson sont envoyés à lrclib.net.
+Музыкальный плеер для файлов на вашем iPhone.‖Музичний плеєр для файлів на вашому iPhone.‖A music player for the files on your iPhone.‖Odtwarzacz muzyki dla plików na twoim iPhonie.‖Ein Musikplayer für die Dateien auf deinem iPhone.‖Un lecteur de musique pour les fichiers de votre iPhone.
+Что уходит в интернет‖Що йде в інтернет‖What goes online‖Co trafia do internetu‖Was ins Internet geht‖Ce qui part sur Internet
+Волна обращается к интернету только для того, что вы нажали или включили. Разработчик Волны не получает ничего.‖Волна звертається до інтернету лише для того, що ви натиснули або увімкнули. Розробник Волни не отримує нічого.‖Volna goes online only for what you tapped or turned on. The developer of Volna receives nothing.‖Volna łączy się z internetem tylko w sprawie tego, co stukniesz lub włączysz. Twórca Volny nie otrzymuje niczego.‖Volna geht nur für das ins Internet, was du angetippt oder eingeschaltet hast. Der Entwickler von Volna erhält nichts.‖Volna ne se connecte à Internet que pour ce que vous avez touché ou activé. Le développeur de Volna ne reçoit rien.
+Обложки: исполнитель, альбом и название песни уходят в iTunes, если включён поиск обложек, а для песен на радио — если включены обложки для радио.‖Обкладинки: виконавець, альбом і назва пісні надсилаються в iTunes, якщо увімкнено пошук обкладинок, а для пісень на радіо — якщо увімкнено обкладинки для радіо.‖Covers: the artist, album and song title go to iTunes if cover search is on, and for songs on the radio, if covers for the radio are on.‖Okładki: wykonawca, album i tytuł trafiają do iTunes, jeśli wyszukiwanie okładek jest włączone, a dla piosenek z radia — jeśli włączone są okładki dla radia.‖Cover: Künstler, Album und Songtitel gehen an iTunes, wenn die Coversuche an ist, und bei Songs im Radio, wenn Cover fürs Radio an sind.‖Pochettes : l’artiste, l’album et le titre partent vers iTunes si la recherche de pochettes est activée, et pour les chansons à la radio, si les pochettes pour la radio sont activées.
+Фото исполнителей: имя исполнителя уходит в Deezer, если включён их поиск.‖Фото виконавців: ім’я виконавця надсилається в Deezer, якщо увімкнено їх пошук.‖Artist photos: the artist's name goes to Deezer if their search is on.‖Zdjęcia wykonawców: nazwa wykonawcy trafia do Deezera, jeśli ich wyszukiwanie jest włączone.‖Künstlerfotos: Der Name des Künstlers geht an Deezer, wenn die Suche danach an ist.‖Photos d’artistes : le nom de l’artiste part vers Deezer si leur recherche est activée.
+Тексты: название, исполнитель и длительность песни уходят на lrclib.net, когда вы ищете текст или включён его автопоиск.‖Тексти: назва, виконавець і тривалість пісні надсилаються на lrclib.net, коли ви шукаєте текст або увімкнено його автопошук.‖Lyrics: the song title, artist and length go to lrclib.net when you look for lyrics or their automatic search is on.‖Teksty: tytuł, wykonawca i długość piosenki trafiają do lrclib.net, gdy szukasz tekstu lub włączone jest automatyczne wyszukiwanie.‖Songtexte: Titel, Künstler und Länge gehen an lrclib.net, wenn du nach einem Text suchst oder die automatische Suche an ist.‖Paroles : le titre, l’artiste et la durée partent vers lrclib.net quand vous cherchez des paroles ou si leur recherche automatique est activée.
+Shazam: цифровой отпечаток звука радио, а не сама запись, уходит в Apple, только когда вы просите узнать песню.‖Shazam: цифровий відбиток звуку радіо, а не сам запис, надсилається в Apple, лише коли ви просите впізнати пісню.‖Shazam: a digital fingerprint of the radio's sound, not the recording itself, goes to Apple only when you ask to recognise a song.‖Shazam: cyfrowy odcisk dźwięku radia, a nie samo nagranie, trafia do Apple tylko wtedy, gdy prosisz o rozpoznanie piosenki.‖Shazam: Ein digitaler Fingerabdruck des Radiotons, nicht die Aufnahme selbst, geht nur dann an Apple, wenn du einen Song erkennen lässt.‖Shazam : une empreinte numérique du son de la radio, et non l’enregistrement, part vers Apple uniquement quand vous demandez de reconnaître une chanson.
+ListenBrainz: исполнитель, название, альбом и длительность прослушанных песен уходят на listenbrainz.org, только если вы его подключили. Радио не отправляется.‖ListenBrainz: виконавець, назва, альбом і тривалість прослуханих пісень надсилаються на listenbrainz.org, лише якщо ви його підключили. Радіо не надсилається.‖ListenBrainz: the artist, title, album and length of the songs you listened to go to listenbrainz.org only if you connected it. The radio is not sent.‖ListenBrainz: wykonawca, tytuł, album i długość wysłuchanych piosenek trafiają do listenbrainz.org tylko wtedy, gdy go podłączysz. Radio nie jest wysyłane.‖ListenBrainz: Künstler, Titel, Album und Länge der gehörten Songs gehen nur an listenbrainz.org, wenn du es verbunden hast. Radio wird nicht gesendet.‖ListenBrainz : l’artiste, le titre, l’album et la durée des chansons écoutées partent vers listenbrainz.org uniquement si vous l’avez connecté. La radio n’est pas envoyée.
+Радио: Волна подключается к серверам станций и загружает их логотипы. Каталог станций скачивается с GitHub, когда вы его открываете. Для станции без логотипа адрес её потока уходит в каталог Radio Browser, а значок ищется и на сайте станции.‖Радіо: Волна підключається до серверів станцій і завантажує їхні логотипи. Каталог станцій завантажується з GitHub, коли ви його відкриваєте. Для станції без логотипа адреса її потоку надсилається в каталог Radio Browser, а значок шукається й на сайті станції.‖Radio: Volna connects to the servers of the stations and downloads their logos. The station catalog is downloaded from GitHub when you open it. For a station without a logo, the address of its stream goes to the Radio Browser directory, and the icon is looked for on the station's site too.‖Radio: Volna łączy się z serwerami stacji i pobiera ich logo. Katalog stacji jest pobierany z GitHuba, gdy go otwierasz. Dla stacji bez logo adres jej strumienia trafia do katalogu Radio Browser, a ikona jest szukana także na stronie stacji.‖Radio: Volna verbindet sich mit den Servern der Sender und lädt ihre Logos. Der Senderkatalog wird von GitHub geladen, wenn du ihn öffnest. Bei einem Sender ohne Logo geht die Adresse seines Streams an das Verzeichnis Radio Browser, und das Symbol wird auch auf der Website des Senders gesucht.‖Radio : Volna se connecte aux serveurs des stations et télécharge leurs logos. Le catalogue de stations est téléchargé depuis GitHub quand vous l’ouvrez. Pour une station sans logo, l’adresse de son flux part vers l’annuaire Radio Browser, et l’icône est aussi cherchée sur le site de la station.
+Музыка, записи радио, плейлисты и статистика остаются на телефоне.‖Музика, записи радіо, плейлисти та статистика залишаються на телефоні.‖Music, radio recordings, playlists and statistics stay on the phone.‖Muzyka, nagrania radiowe, playlisty i statystyki zostają na telefonie.‖Musik, Radioaufnahmen, Playlists und Statistik bleiben auf dem Telefon.‖La musique, les enregistrements radio, les playlists et les statistiques restent sur le téléphone.
+Ничего не играет‖Нічого не грає‖Nothing is playing‖Nic nie gra‖Es läuft nichts‖Aucune lecture
+Предыдущая‖Попередня‖Previous‖Poprzednia‖Vorheriger‖Précédente
+Следующая‖Наступна‖Next‖Następna‖Nächster‖Suivante
+Название песни‖Назва пісні‖Song title‖Tytuł piosenki‖Songtitel‖Titre de la chanson
+Ровно‖Рівно‖Flat‖Płasko‖Neutral‖Neutre
+Бас‖Бас‖Bass‖Bas‖Bass‖Graves
+Рок‖Рок‖Rock‖Rock‖Rock‖Rock
+Поп‖Поп‖Pop‖Pop‖Pop‖Pop
+Вокал‖Вокал‖Vocal‖Wokal‖Gesang‖Voix
+Джаз‖Джаз‖Jazz‖Jazz‖Jazz‖Jazz
+Классика‖Класика‖Classical‖Klasyczna‖Klassik‖Classique
+Электроника‖Електроніка‖Electronic‖Elektroniczna‖Elektronisch‖Électronique
+Верха‖Верхи‖Treble‖Soprany‖Höhen‖Aigus
+Янтарь‖Бурштин‖Amber‖Bursztyn‖Bernstein‖Ambre
+Мята‖М’ята‖Mint‖Mięta‖Minze‖Menthe
+Коралл‖Корал‖Coral‖Koral‖Koralle‖Corail
+Лаванда‖Лаванда‖Lavender‖Lawenda‖Lavendel‖Lavande
+Небо‖Небо‖Sky‖Niebo‖Himmel‖Ciel
+Роза‖Троянда‖Rose‖Róż‖Rosa‖Rose
+Альбомы‖Альбоми‖Albums‖Albumy‖Alben‖Albums
+Аудио‖Аудіо‖Audio‖Dźwięk‖Audio‖Audio
+Графика‖Графіка‖Graphics‖Grafika‖Grafik‖Graphismes
+Музыка‖Музика‖Music‖Muzyka‖Musik‖Musique
+Прочее‖Інше‖Other‖Inne‖Sonstiges‖Autres
+файл .lrc‖файл .lrc‖.lrc file‖plik .lrc‖.lrc-Datei‖fichier .lrc
+из файла‖з файлу‖from the file‖z pliku‖aus der Datei‖depuis le fichier
+добавлен вручную‖додано вручну‖added by hand‖dodany ręcznie‖von Hand hinzugefügt‖ajoutées à la main
+lrclib.net · синхронный‖lrclib.net · синхронний‖lrclib.net · synced‖lrclib.net · zsynchronizowany‖lrclib.net · synchronisiert‖lrclib.net · synchronisées
+Язык‖Мова‖Language‖Język‖Sprache‖Langue
+«Как в системе» берёт язык из настроек iPhone.‖«Як у системі» бере мову з налаштувань iPhone.‖“Same as iPhone” takes the language from the iPhone settings.‖„Jak w iPhonie” bierze język z ustawień iPhone’a.‖„Wie iPhone“ übernimmt die Sprache aus den iPhone-Einstellungen.‖« Comme l’iPhone » reprend la langue des réglages de l’iPhone.
+Названия песен и исполнителей не переводятся.‖Назви пісень і виконавців не перекладаються.‖Names of songs and artists are not translated.‖Tytuły piosenek i nazwy wykonawców nie są tłumaczone.‖Namen von Songs und Künstlern werden nicht übersetzt.‖Les noms des chansons et des artistes ne sont pas traduits.
+Путь звука‖Шлях звуку‖Sound path‖Droga dźwięku‖Signalweg‖Trajet du son
+Показывает по шагам, что происходит со звуком от файла до наушников.‖Показує крок за кроком, що відбувається зі звуком від файлу до навушників.‖Shows step by step what happens to the sound from the file to the headphones.‖Pokazuje krok po kroku, co dzieje się z dźwiękiem od pliku do słuchawek.‖Zeigt Schritt für Schritt, was mit dem Klang von der Datei bis zum Kopfhörer passiert.‖Montre étape par étape ce qui arrive au son, du fichier au casque.
+динамики iPhone‖динаміки iPhone‖iPhone speakers‖głośniki iPhone’a‖iPhone-Lautsprecher‖haut-parleurs de l’iPhone
+разговорный динамик‖розмовний динамік‖earpiece‖słuchawka telefonu‖Hörmuschel‖écouteur du téléphone
+наушники по проводу‖навушники по дроту‖wired headphones‖słuchawki przewodowe‖Kabelkopfhörer‖casque filaire
+Bluetooth, режим звонка‖Bluetooth, режим дзвінка‖Bluetooth, call mode‖Bluetooth, tryb rozmowy‖Bluetooth, Telefonmodus‖Bluetooth, mode appel
+машина (CarPlay)‖автомобіль (CarPlay)‖car (CarPlay)‖samochód (CarPlay)‖Auto (CarPlay)‖voiture (CarPlay)
+линейный выход‖лінійний вихід‖line out‖wyjście liniowe‖Line-Ausgang‖sortie ligne
+со сжатием‖зі стисненням‖compressed‖z kompresją‖komprimiert‖compressé
+Распаковка‖Розпакування‖Decoding‖Dekodowanie‖Dekodierung‖Décodage
+внутри плеера звук 32-битный‖усередині плеєра звук 32-бітний‖the player works in 32 bit‖odtwarzacz pracuje w 32 bitach‖der Player arbeitet mit 32 Bit‖le lecteur travaille en 32 bits
+пересчитывается‖перераховується‖resampled‖przeliczana‖wird umgerechnet‖rééchantillonné
+без пересчёта‖без перерахунку‖not resampled‖bez przeliczania‖ohne Umrechnung‖sans rééchantillonnage
+ничего не меняет‖нічого не змінює‖changes nothing‖niczego nie zmienia‖ändert nichts‖ne change rien
+обработка обойдена‖обробку обійдено‖processing bypassed‖przetwarzanie pominięte‖Bearbeitung umgangen‖traitement contourné
+Громкость iPhone‖Гучність iPhone‖iPhone volume‖Głośność iPhone’a‖iPhone-Lautstärke‖Volume de l’iPhone
+Устройство‖Пристрій‖Device‖Urządzenie‖Gerät‖Appareil
+На выходе‖На виході‖At the output‖Na wyjściu‖Am Ausgang‖En sortie
+задержка {} мс‖затримка {} мс‖latency {} ms‖opóźnienie {} ms‖Latenz {} ms‖latence {} ms
+моно‖моно‖mono‖mono‖Mono‖mono
+стерео‖стерео‖stereo‖stereo‖Stereo‖stéréo
+каналов: {}‖каналів: {}‖channels: {}‖kanały: {}‖Kanäle: {}‖canaux : {}
+эквалайзер‖еквалайзер‖equaliser‖korektor‖Equalizer‖égaliseur
+баланс‖баланс‖balance‖balans‖Balance‖balance
+скорость‖швидкість‖speed‖prędkość‖Geschwindigkeit‖vitesse
+лимитер‖лімітер‖limiter‖limiter‖Limiter‖limiteur
+Включите песню, чтобы увидеть весь путь.‖Увімкніть пісню, щоб побачити весь шлях.‖Play a song to see the whole path.‖Włącz piosenkę, aby zobaczyć całą drogę.‖Spiele einen Song, um den ganzen Weg zu sehen.‖Lancez une chanson pour voir tout le trajet.
+По Bluetooth звук сжимается ещё раз перед отправкой, поэтому без потерь он не дойдёт. Каким способом, iPhone приложениям не сообщает (обычно AAC).‖По Bluetooth звук стискається ще раз перед надсиланням, тому без втрат він не дійде. Яким способом, iPhone застосункам не повідомляє (зазвичай AAC).‖Over Bluetooth the sound is compressed once more before it is sent, so it cannot arrive lossless. The iPhone does not tell apps how (usually AAC).‖Przez Bluetooth dźwięk jest przed wysłaniem jeszcze raz kompresowany, więc nie może dotrzeć bez strat. iPhone nie mówi aplikacjom, jak (zwykle AAC).‖Über Bluetooth wird der Ton vor dem Senden noch einmal komprimiert, er kann also nicht verlustfrei ankommen. Das iPhone verrät Apps nicht, wie (meist AAC).‖En Bluetooth, le son est compressé une fois de plus avant l’envoi, il ne peut donc pas arriver sans perte. L’iPhone n’indique pas comment aux apps (en général AAC).
+Наушники в режиме звонка: звук сильно упрощён. Закройте приложение, которое использует микрофон.‖Навушники в режимі дзвінка: звук сильно спрощено. Закрийте застосунок, який використовує мікрофон.‖The headphones are in call mode: the sound is much simpler. Close the app that uses the microphone.‖Słuchawki są w trybie rozmowy: dźwięk jest znacznie gorszy. Zamknij aplikację, która używa mikrofonu.‖Die Kopfhörer sind im Telefonmodus: Der Klang ist viel schlechter. Schließe die App, die das Mikrofon benutzt.‖Le casque est en mode appel : le son est bien plus pauvre. Fermez l’app qui utilise le micro.
+Динамики iPhone работают на своей частоте. Чтобы услышать файл без потерь, нужны наушники по проводу или ЦАП.‖Динаміки iPhone працюють на своїй частоті. Щоб почути файл без втрат, потрібні навушники по дроту або ЦАП.‖The iPhone speakers have their own rate. To hear a lossless file you need wired headphones or a DAC.‖Głośniki iPhone’a mają własną częstotliwość. Aby usłyszeć plik bez strat, potrzebne są słuchawki przewodowe lub DAC.‖Die iPhone-Lautsprecher haben ihre eigene Rate. Um eine Datei verlustfrei zu hören, brauchst du Kabelkopfhörer oder einen DAC.‖Les haut-parleurs de l’iPhone ont leur propre fréquence. Pour entendre un fichier sans perte, il faut un casque filaire ou un DAC.
+По AirPlay звук передаётся по Wi-Fi. В каком виде он доходит, iPhone приложениям не сообщает.‖По AirPlay звук передається через Wi-Fi. У якому вигляді він доходить, iPhone застосункам не повідомляє.‖AirPlay sends the sound over Wi-Fi. The iPhone does not tell apps in what form it arrives.‖AirPlay wysyła dźwięk przez Wi-Fi. iPhone nie mówi aplikacjom, w jakiej postaci dociera.‖AirPlay sendet den Ton über WLAN. Das iPhone verrät Apps nicht, in welcher Form er ankommt.‖AirPlay envoie le son par Wi-Fi. L’iPhone n’indique pas aux apps sous quelle forme il arrive.
+Звук идёт по проводу, но частота пересчитана.‖Звук іде по дроту, але частоту перераховано.‖The sound goes over a wire, but it is resampled.‖Dźwięk idzie po kablu, ale jest przeliczany.‖Der Ton geht über Kabel, wird aber umgerechnet.‖Le son passe par câble, mais il est rééchantillonné.
+Звук идёт по проводу на частоте песни.‖Звук іде по дроту на частоті пісні.‖The sound goes over a wire at the sample rate of the song.‖Dźwięk idzie po kablu z częstotliwością piosenki.‖Der Ton geht über Kabel mit der Abtastrate des Songs.‖Le son passe par câble à la fréquence de la chanson.
+ЦАП работает не на частоте песни, она пересчитывается. Включите «Подстраивать вывод под файл»; если уже включено, ЦАП такую частоту не умеет.‖ЦАП працює не на частоті пісні, вона перераховується. Увімкніть «Підлаштовувати вивід під файл»; якщо вже увімкнено, ЦАП такої частоти не вміє.‖The DAC does not run at the rate of the song, so it is resampled. Turn on “Match the output to the file”; if it is on already, the DAC does not support this rate.‖DAC nie pracuje z częstotliwością piosenki, więc jest ona przeliczana. Włącz „Dopasuj wyjście do pliku”; jeśli już jest włączone, DAC nie obsługuje tej częstotliwości.‖Der DAC läuft nicht mit der Rate des Songs, daher wird umgerechnet. Schalte „Ausgabe an die Datei anpassen“ ein; ist es schon an, unterstützt der DAC diese Rate nicht.‖Le DAC ne fonctionne pas à la fréquence de la chanson, elle est donc rééchantillonnée. Activez « Adapter la sortie au fichier » ; si c’est déjà fait, le DAC ne gère pas cette fréquence.
+Частота песни сохранена, но плеер меняет звук обработкой. Чтобы убрать её, включите «Прямой вывод».‖Частоту пісні збережено, але плеєр змінює звук обробкою. Щоб прибрати її, увімкніть «Прямий вивід».‖The rate of the song is kept, but the player changes the sound. To avoid that, turn on “Direct output”.‖Częstotliwość piosenki jest zachowana, ale odtwarzacz zmienia dźwięk. Aby tego uniknąć, włącz „Wyjście bezpośrednie”.‖Die Rate des Songs bleibt erhalten, aber der Player verändert den Klang. Um das zu vermeiden, schalte „Direktausgabe“ ein.‖La fréquence de la chanson est conservée, mais le lecteur modifie le son. Pour l’éviter, activez « Sortie directe ».
+Песня уходит на ЦАП на своей частоте, плеер ничего не меняет. Разрядность на выходе iPhone не сообщает, громкость лучше держать на 100%.‖Пісня йде на ЦАП на своїй частоті, плеєр нічого не змінює. Розрядність на виході iPhone не повідомляє, гучність краще тримати на 100%.‖The song reaches the DAC at its own rate and the player changes nothing. The iPhone does not report the output bit depth; keep the volume at 100%.‖Piosenka dociera do DAC z własną częstotliwością, a odtwarzacz niczego nie zmienia. iPhone nie podaje głębi bitowej wyjścia; ustaw głośność na 100%.‖Der Song erreicht den DAC mit seiner eigenen Rate, und der Player ändert nichts. Die Bittiefe am Ausgang meldet das iPhone nicht; lass die Lautstärke auf 100%.‖La chanson arrive au DAC à sa propre fréquence et le lecteur ne change rien. L’iPhone n’indique pas la profondeur de bits en sortie ; gardez le volume à 100 %.
+Что получаем‖Що отримуємо‖What you get‖Co otrzymujemy‖Das Ergebnis‖Le résultat
+Выбрать устройство‖Вибрати пристрій‖Choose a device‖Wybierz urządzenie‖Gerät wählen‖Choisir un appareil
+Музыка на паузе: ЦАП переключится на частоту песни, когда она заиграет.‖Музика на паузі: ЦАП перемкнеться на частоту пісні, коли вона заграє.‖The music is paused: the DAC switches to the rate of the song when it plays.‖Muzyka jest wstrzymana: DAC przełącza się na częstotliwość piosenki, gdy ona gra.‖Die Musik ist pausiert: Der DAC wechselt zur Rate des Songs, wenn er läuft.‖La musique est en pause : le DAC passe à la fréquence de la chanson pendant la lecture.
+Плеер ещё не готов‖Плеєр ще не готовий‖The player is not ready yet‖Odtwarzacz nie jest jeszcze gotowy‖Der Player ist noch nicht bereit‖Le lecteur n’est pas encore prêt
+В избранном пока пусто‖В обраному поки порожньо‖There are no favourites yet‖Nie ma jeszcze ulubionych‖Es gibt noch keine Favoriten‖Il n’y a pas encore de favoris
+Играю избранное‖Граю обране‖Playing favourites‖Odtwarzam ulubione‖Favoriten werden gespielt‖Lecture des favoris
+В плеере пока нет песен‖У плеєрі поки немає пісень‖There are no songs in the player yet‖W odtwarzaczu nie ma jeszcze piosenek‖Im Player sind noch keine Songs‖Il n’y a pas encore de chansons dans le lecteur
+Играю вперемешку‖Граю уперемішку‖Shuffling‖Odtwarzam losowo‖Zufallswiedergabe läuft‖Lecture aléatoire
+Продолжаю‖Продовжую‖Resuming‖Wznawiam‖Wird fortgesetzt‖Reprise de la lecture
+Такой песни в плеере нет‖Такої пісні в плеєрі немає‖There is no such song in the player‖Nie ma takiej piosenki w odtwarzaczu‖Diesen Song gibt es im Player nicht‖Cette chanson n’est pas dans le lecteur
+Играю «{}»‖Граю «{}»‖Playing “{}”‖Odtwarzam „{}”‖„{}“ wird gespielt‖Lecture de « {} »
+Такого исполнителя в плеере нет‖Такого виконавця в плеєрі немає‖There is no such artist in the player‖Nie ma takiego wykonawcy w odtwarzaczu‖Diesen Künstler gibt es im Player nicht‖Cet artiste n’est pas dans le lecteur
+Такого плейлиста нет‖Такого плейлиста немає‖There is no such playlist‖Nie ma takiej playlisty‖Diese Playlist gibt es nicht‖Cette playlist n’existe pas
+Плейлист пуст‖Плейлист порожній‖The playlist is empty‖Playlista jest pusta‖Die Playlist ist leer‖La playlist est vide
+Siri и команды‖Siri та команди‖Siri and Shortcuts‖Siri i Skróty‖Siri und Kurzbefehle‖Siri et Raccourcis
+Что можно сказать‖Що можна сказати‖What you can say‖Co można powiedzieć‖Was du sagen kannst‖Ce que vous pouvez dire
+Включи избранное в Волне‖Включи избранное в Волне‖Play favourites in Volna‖Play favourites in Volna‖Spiele Favoriten in Volna‖Lis les favoris dans Volna
+Перемешай музыку в Волне‖Перемешай музыку в Волне‖Shuffle music in Volna‖Shuffle music in Volna‖Mische Musik in Volna‖Mélange la musique dans Volna
+Включи музыку в Волне‖Включи музыку в Волне‖Play music in Volna‖Play music in Volna‖Spiele Musik in Volna‖Lis la musique dans Volna
+Включи песню … в Волне‖Включи песню … в Волне‖Play the song … in Volna‖Play the song … in Volna‖Spiele den Song … in Volna‖Lis la chanson … dans Volna
+Включи исполнителя … в Волне‖Включи исполнителя … в Волне‖Play the artist … in Volna‖Play the artist … in Volna‖Spiele den Künstler … in Volna‖Lis l’artiste … dans Volna
+Включи плейлист … в Волне‖Включи плейлист … в Волне‖Play the playlist … in Volna‖Play the playlist … in Volna‖Spiele die Playlist … in Volna‖Lis la playlist … dans Volna
+Название плеера в фразе обязательно. Пауза, следующая песня и громкость работают и без него, для того, что уже играет.‖Назва плеєра у фразі обов’язкова. Пауза, наступна пісня та гучність працюють і без неї, для того, що вже грає.‖The name of the player has to be in the phrase. Pause, next song and volume work without it for what is already playing.‖W poleceniu musi być nazwa odtwarzacza. Pauza, następna piosenka i głośność działają bez niej dla tego, co już gra.‖Der Name des Players muss im Satz vorkommen. Pause, nächster Song und Lautstärke gehen auch ohne ihn, für das, was gerade läuft.‖Le nom du lecteur doit figurer dans la phrase. Pause, chanson suivante et volume marchent sans lui pour ce qui joue déjà.
+Фразы работают на языке Siri: русском, английском, немецком или французском. Украинского и польского у Siri пока нет.‖Фрази працюють мовою Siri: російською, англійською, німецькою або французькою. Української та польської в Siri поки немає.‖Phrases work in the language of Siri: Russian, English, German or French. Siri has no Ukrainian or Polish yet.‖Polecenia działają w języku Siri: rosyjskim, angielskim, niemieckim lub francuskim. Siri nie zna jeszcze polskiego ani ukraińskiego.‖Die Sätze funktionieren in der Sprache von Siri: Russisch, Englisch, Deutsch oder Französisch. Ukrainisch und Polnisch kann Siri noch nicht.‖Les phrases marchent dans la langue de Siri : russe, anglais, allemand ou français. Siri ne parle pas encore ukrainien ni polonais.
+Команды‖Команди‖Shortcuts‖Skróty‖Kurzbefehle‖Raccourcis
+Эти же действия есть в приложении «Команды»: там их можно повесить на кнопку «Действие» или в автоматизацию.‖Ці ж дії є в застосунку «Команди»: там їх можна призначити кнопці «Дія» або додати в автоматизацію.‖The same actions are in the Shortcuts app, where they can go on the Action button or into an automation.‖Te same działania są w aplikacji Skróty: można je tam przypisać do przycisku czynności lub automatyzacji.‖Dieselben Aktionen gibt es in der App „Kurzbefehle“: Dort lassen sie sich auf die Aktionstaste oder in eine Automation legen.‖Les mêmes actions sont dans l’app Raccourcis, où l’on peut les associer au bouton Action ou à une automatisation.
+Исходный звук уже сжат с потерями, а по Bluetooth звук сжимается ещё раз. Каким способом, iPhone приложениям не сообщает (обычно AAC).‖Вихідний звук уже стиснутий із втратами, а по Bluetooth він стискається ще раз. Яким способом, iPhone застосункам не повідомляє (зазвичай AAC).‖The source is already lossy, and over Bluetooth the sound is compressed once more. The iPhone does not tell apps how (usually AAC).‖Źródło jest już stratne, a przez Bluetooth dźwięk jest kompresowany jeszcze raz. iPhone nie mówi aplikacjom, jak (zwykle AAC).‖Die Quelle ist schon verlustbehaftet, und über Bluetooth wird der Ton noch einmal komprimiert. Das iPhone verrät Apps nicht, wie (meist AAC).‖La source est déjà avec perte, et en Bluetooth le son est compressé une fois de plus. L’iPhone n’indique pas comment aux apps (en général AAC).
+Исходный звук сжат с потерями, лучше него на выходе не станет. Динамики iPhone работают на своей частоте, в таком случае это почти не слышно.‖Вихідний звук стиснутий із втратами, кращим за нього звук на виході не стане. Динаміки iPhone працюють на своїй частоті, у такому разі це майже не чутно.‖The source is lossy, the output cannot be better than it. The iPhone speakers have their own rate, with such sound it can hardly be heard.‖Źródło jest stratne, wyjście nie może być od niego lepsze. Głośniki iPhone’a mają własną częstotliwość, ale przy takim dźwięku prawie tego nie słychać.‖Die Quelle ist verlustbehaftet, die Ausgabe kann nicht besser sein. Die iPhone-Lautsprecher haben ihre eigene Rate, was bei solchem Ton kaum zu hören ist.‖La source est avec perte, la sortie ne peut pas être meilleure. Les haut-parleurs de l’iPhone ont leur propre fréquence, mais avec un tel son cela s’entend à peine.
+Исходный звук сжат с потерями, лучше него на выходе не станет.‖Вихідний звук стиснутий із втратами, кращим за нього звук на виході не стане.‖The source is lossy, the output cannot be better than it.‖Źródło jest stratne, wyjście nie może być od niego lepsze.‖Die Quelle ist verlustbehaftet, die Ausgabe kann nicht besser sein.‖La source est avec perte, la sortie ne peut pas être meilleure.
+Радио‖Радіо‖Radio‖Radio‖Radio‖Radio
+Избранное‖Обране‖Favourites‖Ulubione‖Favoriten‖Favoris
+Станции‖Станції‖Stations‖Stacje‖Sender‖Stations
+Как добавлены‖Як додано‖As added‖Według dodania‖Wie hinzugefügt‖Par ajout
+Стрелки рядом с поиском сортируют станции в каждой группе: как добавлены, по алфавиту или те, что слушаете чаще, — наверх.‖Стрілки поруч із пошуком сортують станції в кожній групі: як додано, за абеткою або ті, що слухаєте найчастіше, — нагору.‖The arrows next to the search sort the stations in each group: as added, A to Z, or the most listened at the top.‖Strzałki obok wyszukiwania sortują stacje w każdej grupie: według dodania, alfabetycznie albo najczęściej słuchane na górze.‖Die Pfeile neben der Suche sortieren die Sender in jeder Gruppe: wie hinzugefügt, alphabetisch oder die meistgehörten oben.‖Les flèches à côté de la recherche trient les stations de chaque groupe : par ajout, par ordre alphabétique ou les plus écoutées en haut.
+Свои группы: «…» у станции → «Перенести в группу» или «Новая группа…». Нажатие на название группы сворачивает её, «…» рядом переименовывает.‖Свої групи: «…» біля станції → «Перенести в групу» або «Нова група…». Натискання на назву групи згортає її, «…» поруч перейменовує.‖Your own groups: «…» by a station → «Move to group» or «New group…». A tap on a group's name folds it; the «…» next to it renames it.‖Własne grupy: „…” przy stacji → „Przenieś do grupy” lub „Nowa grupa…”. Stuknięcie nazwy grupy zwija ją, „…” obok zmienia jej nazwę.‖Eigene Gruppen: „…“ bei einem Sender → „In Gruppe verschieben“ oder „Neue Gruppe …“. Ein Tippen auf den Gruppennamen klappt sie ein, „…“ daneben benennt sie um.‖Vos propres groupes : « … » près d’une station → « Déplacer vers un groupe » ou « Nouveau groupe… ». Toucher le nom d’un groupe le replie, « … » à côté le renomme.
+По алфавиту‖За абеткою‖A to Z‖Alfabetycznie‖Alphabetisch‖Alphabétique
+Чаще слушаю‖Слухаю найчастіше‖Most listened‖Najczęściej słuchane‖Meistgehört‖Les plus écoutées
+Сортировка: {}‖Сортування: {}‖Sort: {}‖Sortowanie: {}‖Sortierung: {}‖Tri : {}
+Переименовать группу‖Перейменувати групу‖Rename the group‖Zmień nazwę grupy‖Gruppe umbenennen‖Renommer le groupe
+Название группы‖Назва групи‖Group name‖Nazwa grupy‖Gruppenname‖Nom du groupe
+Кнопка «Радио» для Пункта управления и экрана блокировки: включает последнюю станцию, а если радио играет — ставит на паузу.‖Кнопка «Радіо» для Пункту керування та екрана блокування: вмикає останню станцію, а якщо радіо грає — ставить на паузу.‖A Radio button for Control Centre and the Lock Screen: plays the last station, or pauses the radio if it is on.‖Przycisk Radio w Centrum sterowania i na ekranie blokady: włącza ostatnią stację albo wstrzymuje radio, jeśli gra.‖Eine Radio-Taste für Kontrollzentrum und Sperrbildschirm: spielt den letzten Sender oder pausiert das Radio, wenn es läuft.‖Un bouton Radio pour le centre de contrôle et l’écran verrouillé : lance la dernière station, ou met la radio en pause si elle joue.
+Радио: группу нельзя переименовать в название другой группы — станции двух групп больше не смешиваются случайно.‖Радіо: групу не можна перейменувати на назву іншої групи — станції двох груп більше не змішуються випадково.‖Radio: a group can no longer be renamed to another group’s name, so the stations of two groups don’t get mixed by accident.‖Radio: grupy nie można już nazwać tak jak innej, więc stacje dwóch grup nie pomieszają się przypadkiem.‖Radio: Eine Gruppe lässt sich nicht mehr wie eine andere benennen, so vermischen sich die Sender zweier Gruppen nicht aus Versehen.‖Radio : un groupe ne peut plus prendre le nom d’un autre, les stations de deux groupes ne se mélangent donc plus par accident.
+Название не должно совпадать с другой группой‖Назва не має збігатися з іншою групою‖The name must differ from the other groups‖Nazwa musi być inna niż pozostałych grup‖Der Name muss sich von den anderen Gruppen unterscheiden‖Le nom doit être différent des autres groupes
+Развернуть группу {}‖Розгорнути групу {}‖Open the group {}‖Rozwiń grupę {}‖Gruppe {} ausklappen‖Déplier le groupe {}
+Свернуть группу {}‖Згорнути групу {}‖Fold the group {}‖Zwiń grupę {}‖Gruppe {} einklappen‖Replier le groupe {}
+Убрать группу‖Прибрати групу‖Remove the group‖Usuń grupę‖Gruppe entfernen‖Supprimer le groupe
+Действия с группой‖Дії з групою‖Group actions‖Działania na grupie‖Gruppenaktionen‖Actions sur le groupe
+Новая группа…‖Нова група…‖New group…‖Nowa grupa…‖Neue Gruppe …‖Nouveau groupe…
+Новая группа‖Нова група‖New group‖Nowa grupa‖Neue Gruppe‖Nouveau groupe
+Без группы‖Без групи‖No group‖Bez grupy‖Ohne Gruppe‖Sans groupe
+Перенести в группу‖Перенести в групу‖Move to group‖Przenieś do grupy‖In Gruppe verschieben‖Déplacer vers un groupe
+Перенести‖Перенести‖Move‖Przenieś‖Verschieben‖Déplacer
+Станция «{}» перейдёт в новую группу.‖Станція «{}» перейде в нову групу.‖The station «{}» will move to the new group.‖Stacja „{}” trafi do nowej grupy.‖Der Sender „{}“ kommt in die neue Gruppe.‖La station « {} » ira dans le nouveau groupe.
+Вернуться к песням‖Повернутися до пісень‖Back to the songs‖Wróć do piosenek‖Zurück zu den Songs‖Revenir aux chansons
+Добавить по ссылке‖Додати за посиланням‖Add by link‖Dodaj przez link‖Per Link hinzufügen‖Ajouter par lien
+Добавить список станций‖Додати список станцій‖Add a list of stations‖Dodaj listę stacji‖Senderliste hinzufügen‖Ajouter une liste de stations
+Это поток HLS, а не список станций‖Це потік HLS, а не список станцій‖This is an HLS stream, not a list of stations‖To strumień HLS, a nie lista stacji‖Das ist ein HLS-Stream, keine Senderliste‖C’est un flux HLS, pas une liste de stations
+В этом списке нет ссылок на станции‖У цьому списку немає посилань на станції‖There are no links to stations in this list‖Na tej liście nie ma linków do stacji‖In dieser Liste sind keine Links zu Sendern‖Cette liste ne contient aucun lien de station
+Добавлено станций: {}‖Додано станцій: {}‖Stations added: {}‖Dodane stacje: {}‖Sender hinzugefügt: {}‖Stations ajoutées : {}
+пропущено строк: {}‖пропущено рядків: {}‖lines skipped: {}‖pominięte wiersze: {}‖übersprungene Zeilen: {}‖lignes ignorées : {}
+Это не похоже на ссылку‖Це не схоже на посилання‖This does not look like a link‖To nie wygląda na link‖Das sieht nicht nach einem Link aus‖Cela ne ressemble pas à un lien
+Станция «{}» добавлена‖Станцію «{}» додано‖Station “{}” added‖Dodano stację „{}”‖Sender „{}“ hinzugefügt‖Station « {} » ajoutée
+Эта станция уже есть‖Така станція вже є‖This station is already there‖Ta stacja już jest‖Diesen Sender gibt es schon‖Cette station est déjà là
+Не удалось открыть ссылку: {}‖Не вдалося відкрити посилання: {}‖Could not open the link: {}‖Nie udało się otworzyć linku: {}‖Der Link konnte nicht geöffnet werden: {}‖Impossible d’ouvrir le lien : {}
+станции по этой ссылке больше нет‖станції за цим посиланням більше немає‖there is no station at this link any more‖pod tym linkiem nie ma już stacji‖unter diesem Link gibt es keinen Sender mehr‖il n’y a plus de station à ce lien
+станция отвечает ошибкой {}‖станція відповідає помилкою {}‖the station answers with error {}‖stacja odpowiada błędem {}‖der Sender antwortet mit Fehler {}‖la station répond par l’erreur {}
+этот вид HLS не поддерживается‖цей вид HLS не підтримується‖this kind of HLS is not supported‖ten rodzaj HLS nie jest obsługiwany‖diese Art von HLS wird nicht unterstützt‖ce type de HLS n’est pas pris en charge
+потоки OGG и Opus пока не поддерживаются‖потоки OGG і Opus поки не підтримуються‖OGG and Opus streams are not supported yet‖strumienie OGG i Opus nie są jeszcze obsługiwane‖OGG- und Opus-Streams werden noch nicht unterstützt‖les flux OGG et Opus ne sont pas encore pris en charge
+это видео, а не радио‖це відео, а не радіо‖this is video, not radio‖to wideo, a nie radio‖das ist Video, kein Radio‖c’est une vidéo, pas une radio
+по этой ссылке не радиопоток‖за цим посиланням не радіопотік‖there is no radio stream at this link‖pod tym linkiem nie ma strumienia radiowego‖unter diesem Link gibt es keinen Radiostream‖il n’y a pas de flux radio à ce lien
+формат этого потока не распознан‖формат цього потоку не розпізнано‖the format of this stream is not recognised‖nie rozpoznano formatu tego strumienia‖das Format dieses Streams wurde nicht erkannt‖le format de ce flux n’est pas reconnu
+станция прервала передачу‖станція перервала передачу‖the station stopped sending‖stacja przerwała nadawanie‖der Sender hat die Übertragung beendet‖la station a interrompu la diffusion
+Прямой эфир‖Прямий ефір‖Live‖Na żywo‖Live‖En direct
+Подключаюсь…‖Підключаюся…‖Connecting…‖Łączenie…‖Verbinde …‖Connexion…
+≈ {} МБ/ч‖≈ {} МБ/год‖≈ {} MB/h‖≈ {} MB/godz.‖≈ {} MB/Std.‖≈ {} Mo/h
+≈ %.1f ГБ/ч‖≈ %.1f ГБ/год‖≈ %.1f GB/h‖≈ %.1f GB/godz.‖≈ %.1f GB/Std.‖≈ %.1f Go/h
+Заполняю буфер: {} из {} с‖Заповнюю буфер: {} з {} с‖Buffering: {} of {} s‖Bufor: {} z {} s‖Puffer: {} von {} s‖Mise en tampon : {} sur {} s
+буфер‖буфер‖buffer‖bufor‖Puffer‖tampon
+Открыть в плеере‖Відкрити в плеєрі‖Open in the player‖Otwórz w odtwarzaczu‖Im Player öffnen‖Ouvrir dans le lecteur
+Что нового‖Що нового‖What's new‖Co nowego‖Neuigkeiten‖Nouveautés
+Путь звука и Hi-res‖Шлях звуку й Hi-res‖Sound path and Hi-res‖Droga dźwięku i Hi-res‖Signalweg und Hi-res‖Trajet du son et Hi-res
+Вывод звука‖Вивід звуку‖Sound output‖Wyjście dźwięku‖Tonausgabe‖Sortie audio
+Версия {}‖Версія {}‖Version {}‖Wersja {}‖Version {}‖Version {}
+Версия ‖Версія ‖Version ‖Wersja‖Version‖Version
+Статистика радио: сколько времени вы слушали каждую станцию. Время радио входит и в общее время, и в график недели.‖Статистика радіо: скільки часу ви слухали кожну станцію. Час радіо входить і до загального часу, і до графіка тижня.‖Radio statistics: how long you listened to each station. Radio time also counts in the total and in the week chart.‖Statystyki radia: ile słuchasz każdej stacji. Czas radia liczy się też do sumy i do wykresu tygodnia.‖Radiostatistik: wie lange du jeden Sender gehört hast. Radiozeit zählt auch zur Gesamtzeit und im Wochendiagramm.‖Statistiques de la radio : combien de temps vous écoutez chaque station. La radio compte aussi dans le total et dans le graphique de la semaine.
+В настройках появился раздел «Что нового».‖У налаштуваннях з’явився розділ «Що нового».‖Settings have a new "What's new" section.‖W ustawieniach jest nowa sekcja „Co nowego”.‖In den Einstellungen gibt es den neuen Bereich „Neuigkeiten“.‖Les réglages ont une nouvelle section « Nouveautés ».
+Справка стоит рядом с разделом «О приложении».‖Довідка стоїть поруч із розділом «Про застосунок».‖Help now sits next to "About".‖Pomoc jest teraz obok „O aplikacji”.‖Die Hilfe steht jetzt neben „Über die App“.‖L’aide est maintenant à côté de « À propos ».
+Раздел «Наушники» переименован в «Вывод звука»: под названием видно, что подключено сейчас.‖Розділ «Навушники» перейменовано на «Вивід звуку»: під назвою видно, що підключено зараз.‖"Headphones" is now "Sound output": under the name you can see what is connected now.‖„Słuchawki” to teraz „Wyjście dźwięku”: pod nazwą widać, co jest teraz podłączone.‖„Kopfhörer“ heißt jetzt „Tonausgabe“: Unter dem Namen siehst du, was gerade verbunden ist.‖« Casque » s’appelle maintenant « Sortie audio » : sous le nom, on voit ce qui est connecté.
+«Путь звука» и «Hi-res и вывод» объединены в один раздел.‖«Шлях звуку» і «Hi-res і вивід» об’єднано в один розділ.‖"Sound path" and "Hi-res and output" are now one section.‖„Droga dźwięku” i „Hi-res i wyjście” to teraz jedna sekcja.‖„Signalweg“ und „Hi-res und Ausgabe“ sind jetzt ein Bereich.‖« Trajet du son » et « Hi-res et sortie » forment maintenant une seule section.
+Открытое меню «…» в списке радио больше не мерцает, пока играет станция.‖Відкрите меню «…» у списку радіо більше не мерехтить, поки грає станція.‖The open "…" menu in the radio list no longer flickers while a station plays.‖Otwarte menu „…” na liście radia nie miga już, gdy gra stacja.‖Das geöffnete Menü „…“ in der Radioliste flackert nicht mehr, während ein Sender läuft.‖Le menu « … » ouvert dans la liste des radios ne clignote plus pendant qu’une station joue.
+CarPlay: если при подключении что-то играет, сразу открывается экран «Сейчас играет».‖CarPlay: якщо під час підключення щось грає, одразу відкривається екран «Зараз грає».‖CarPlay: if something is playing when you connect, the Now Playing screen opens at once.‖CarPlay: jeśli przy podłączeniu coś gra, od razu otwiera się ekran „Teraz odtwarzane”.‖CarPlay: Läuft beim Verbinden etwas, öffnet sich sofort der Bildschirm „Jetzt läuft“.‖CarPlay : si quelque chose joue à la connexion, l’écran « À l’écoute » s’ouvre aussitôt.
+Логотипы станций: поиск берёт самую чёткую картинку, а в меню станции есть пункт «Найти логотип получше».‖Логотипи станцій: пошук бере найчіткіше зображення, а в меню станції є пункт «Знайти кращий логотип».‖Station logos: the search takes the sharpest picture, and the station menu has "Find a better logo".‖Logo stacji: wyszukiwanie bierze najostrzejszy obraz, a w menu stacji jest „Znajdź lepsze logo”.‖Senderlogos: Die Suche nimmt das schärfste Bild, und im Sendermenü gibt es „Besseres Logo suchen“.‖Logos des stations : la recherche prend l’image la plus nette, et le menu de la station propose « Trouver un meilleur logo ».
+Высокие частоты, ширина стерео и реверберация с готовыми помещениями.‖Високі частоти, ширина стерео та реверберація з готовими приміщеннями.‖Treble, stereo width and reverb with ready-made rooms.‖Soprany, szerokość stereo i pogłos z gotowymi pomieszczeniami.‖Höhen, Stereobreite und Hall mit fertigen Räumen.‖Aigus, largeur stéréo et réverbération avec des salles prêtes à l’emploi.
+Новые форматы без конвертации: APE, WavPack, Musepack и TTA.‖Нові формати без конвертації: APE, WavPack, Musepack і TTA.‖New formats without conversion: APE, WavPack, Musepack and TTA.‖Nowe formaty bez konwersji: APE, WavPack, Musepack i TTA.‖Neue Formate ohne Umwandlung: APE, WavPack, Musepack und TTA.‖Nouveaux formats sans conversion : APE, WavPack, Musepack et TTA.
+Фото исполнителей на вкладке «Исполнители» (можно выключить в настройках).‖Фото виконавців на вкладці «Виконавці» (можна вимкнути в налаштуваннях).‖Artist photos on the Artists tab (can be turned off in settings).‖Zdjęcia wykonawców w zakładce Wykonawcy (można je wyłączyć w ustawieniach).‖Künstlerfotos im Tab „Künstler“ (in den Einstellungen abschaltbar).‖Photos d’artistes dans l’onglet Artistes (désactivables dans les réglages).
+Кнопки очереди закреплены вверху и не прокручиваются вместе со списком.‖Кнопки черги закріплені вгорі й не прокручуються разом зі списком.‖The queue buttons are pinned at the top and no longer scroll with the list.‖Przyciski kolejki są przypięte u góry i nie przewijają się już z listą.‖Die Tasten der Warteschlange sind oben angeheftet und scrollen nicht mehr mit der Liste.‖Les boutons de la file sont fixés en haut et ne défilent plus avec la liste.
+Импорт плейлистов .m3u, .m3u8, .pls, .wpl и .xspf.‖Імпорт плейлистів .m3u, .m3u8, .pls, .wpl і .xspf.‖Import of .m3u, .m3u8, .pls, .wpl and .xspf playlists.‖Import playlist .m3u, .m3u8, .pls, .wpl i .xspf.‖Import von Playlists im Format .m3u, .m3u8, .pls, .wpl und .xspf.‖Import des playlists .m3u, .m3u8, .pls, .wpl et .xspf.
+Теги ReplayGain: громкость из файла по треку или по альбому.‖Теги ReplayGain: гучність із файлу за треком або за альбомом.‖ReplayGain tags: loudness from the file, by track or by album.‖Tagi ReplayGain: głośność z pliku, według utworu lub albumu.‖ReplayGain-Tags: Lautstärke aus der Datei, nach Titel oder Album.‖Tags ReplayGain : volume tiré du fichier, par titre ou par album.
+Альбом, исполнителя или плейлист можно поставить в очередь следующим или в конец.‖Альбом, виконавця чи плейлист можна поставити в чергу наступним або в кінець.‖An album, artist or playlist can be queued next or at the end.‖Album, wykonawcę lub playlistę można ustawić jako następne lub na końcu kolejki.‖Album, Künstler oder Playlist lassen sich als Nächstes oder ans Ende der Warteschlange setzen.‖Un album, un artiste ou une playlist peut passer ensuite ou aller à la fin de la file.
+Редактор тегов: номер трека, жанр и своя обложка из фото.‖Редактор тегів: номер треку, жанр і власна обкладинка з фото.‖Tag editor: track number, genre and your own cover from a photo.‖Edytor tagów: numer utworu, gatunek i własna okładka ze zdjęcia.‖Tag-Editor: Titelnummer, Genre und eigenes Cover aus einem Foto.‖Éditeur de tags : numéro de piste, genre et votre propre pochette à partir d’une photo.
+CarPlay: песни, плейлисты и радио на экране машины.‖CarPlay: пісні, плейлисти й радіо на екрані авто.‖CarPlay: songs, playlists and radio on the car screen.‖CarPlay: piosenki, playlisty i radio na ekranie samochodu.‖CarPlay: Songs, Playlists und Radio auf dem Bildschirm im Auto.‖CarPlay : chansons, playlists et radio sur l’écran de la voiture.
+Радио · {}‖Радіо · {}‖Radio · {}‖Radio · {}‖Radio · {}‖Radio · {}
+Здесь появятся станции, которые вы слушаете чаще всего.‖Тут з’являться станції, які ви слухаєте найчастіше.‖The stations you listen to most will show up here.‖Tu pojawią się stacje, których słuchasz najczęściej.‖Hier erscheinen die Sender, die du am häufigsten hörst.‖Les stations que vous écoutez le plus apparaîtront ici.
+Найти логотип получше‖Знайти кращий логотип‖Find a better logo‖Znajdź lepsze logo‖Besseres Logo suchen‖Trouver un meilleur logo
+Логотипы‖Логотипи‖Logos‖Logo‖Logos‖Logos
+Распознать песню‖Розпізнати пісню‖Recognise the song‖Rozpoznaj piosenkę‖Song erkennen‖Reconnaître la chanson
+Распознанные песни‖Розпізнані пісні‖Recognised songs‖Rozpoznane piosenki‖Erkannte Songs‖Chansons reconnues
+Перевести‖Перекласти‖Translate‖Przetłumacz‖Übersetzen‖Traduire
+Кроссфид для наушников (Обработка звука) подмешивает в каждое ухо немного другого канала, как от колонок в комнате: меньше устаёшь от старых записей.‖Кросфід для навушників (Обробка звуку) підмішує в кожне вухо трохи іншого каналу, як від колонок у кімнаті: менше втомлюєшся від старих записів.‖Headphone crossfeed (Sound processing) mixes a little of the other channel into each ear, as from speakers in a room: old recordings are less tiring.‖Crossfeed dla słuchawek (Przetwarzanie dźwięku) dodaje do każdego ucha trochę drugiego kanału, jak z głośników w pokoju: stare nagrania mniej męczą.‖Crossfeed für Kopfhörer (Klangbearbeitung) mischt jedem Ohr etwas vom anderen Kanal bei, wie bei Lautsprechern im Raum: Alte Aufnahmen ermüden weniger.‖Le crossfeed pour casque (Traitement du son) ajoute à chaque oreille un peu de l’autre canal, comme avec des enceintes dans une pièce : les vieux enregistrements fatiguent moins.
+Поделиться карточкой‖Поділитися карткою‖Share as a card‖Udostępnij jako kartę‖Als Karte teilen‖Partager en carte
+Поделиться этой строкой‖Поділитися цим рядком‖Share this line‖Udostępnij ten wiersz‖Diese Zeile teilen‖Partager cette ligne
+Поделиться‖Поділитися‖Share‖Udostępnij‖Teilen‖Partager
+Карточка песни‖Картка пісні‖Song card‖Karta piosenki‖Songkarte‖Carte de la chanson
+Строка из текста песни‖Рядок із тексту пісні‖A line of the lyrics‖Wiersz z tekstu piosenki‖Eine Zeile aus dem Songtext‖Une ligne des paroles
+плеер для iPhone‖плеєр для iPhone‖player for iPhone‖odtwarzacz na iPhone’a‖Player für das iPhone‖lecteur pour iPhone
+Карточка песни для сторис и мессенджеров: кнопка со стрелкой рядом с сердечком на экране плеера, «⋯» у песни → «Поделиться карточкой», или долгое нажатие на строку текста. Картинка рисуется на телефоне.‖Картка пісні для сторіс і месенджерів: кнопка зі стрілкою поруч із сердечком на екрані плеєра, «⋯» біля пісні → «Поділитися карткою», або довге натискання на рядок тексту. Картинка малюється на телефоні.‖A song card for stories and messengers: the arrow button next to the heart on the player screen, “⋯” by the song → “Share as a card”, or a long press on a line of the lyrics. The picture is drawn on the phone.‖Karta piosenki do relacji i komunikatorów: przycisk ze strzałką obok serca na ekranie odtwarzacza, „⋯” przy piosence → „Udostępnij jako kartę” albo długie przytrzymanie wiersza tekstu. Obrazek powstaje na telefonie.‖Eine Songkarte für Storys und Messenger: die Pfeiltaste neben dem Herz auf dem Player-Bildschirm, „⋯“ beim Song → „Als Karte teilen“ oder langes Drücken auf eine Textzeile. Das Bild entsteht auf dem Telefon.‖Une carte de la chanson pour les stories et les messageries : le bouton flèche à côté du cœur sur l’écran du lecteur, « ⋯ » près de la chanson → « Partager en carte », ou un appui long sur une ligne des paroles. L’image est créée sur le téléphone.
+DR — разброс громкости в песне, как у TT DR Meter: чем больше число, тем живее звук. Показывается под названием песни и у альбома, считается вместе с громкостью.‖DR — розкид гучності в пісні, як у TT DR Meter: що більше число, то живіший звук. Показується під назвою пісні та в альбомі, рахується разом із гучністю.‖DR is the dynamic range of a song, as the TT DR Meter gives it: the bigger, the livelier the sound. Shown under the song's title and for albums, measured with the loudness.‖DR to zakres dynamiki piosenki, taki jak podaje TT DR Meter: im większy, tym żywszy dźwięk. Widać go pod tytułem piosenki i przy albumach, jest mierzony razem z głośnością.‖DR ist der Dynamikumfang eines Songs, wie ihn das TT DR Meter angibt: je größer, desto lebendiger der Klang. Er steht unter dem Songtitel und bei Alben und wird zusammen mit der Lautstärke gemessen.‖DR est la plage dynamique de la chanson, telle que la donne le TT DR Meter : plus elle est grande, plus le son est vivant. Elle s’affiche sous le titre et pour les albums, et se mesure en même temps que le volume.
+Скрыть перевод‖Сховати переклад‖Hide the translation‖Ukryj tłumaczenie‖Übersetzung ausblenden‖Masquer la traduction
+Перевожу…‖Перекладаю…‖Translating…‖Tłumaczę…‖Wird übersetzt …‖Traduction…
+Текст уже на языке приложения‖Текст уже мовою застосунку‖The lyrics are already in the app's language‖Tekst jest już w języku aplikacji‖Der Songtext ist bereits in der Sprache der App‖Les paroles sont déjà dans la langue de l’app
+Не удалось перевести текст‖Не вдалося перекласти текст‖Could not translate the lyrics‖Nie udało się przetłumaczyć tekstu‖Der Songtext konnte nicht übersetzt werden‖Impossible de traduire les paroles
+Текст песни можно перевести на язык приложения: «…» → «Перевести». Переводит сам iPhone, без интернета, после скачивания языка.‖Текст пісні можна перекласти мовою застосунку: «…» → «Перекласти». Перекладає сам iPhone, без інтернету, після завантаження мови.‖The lyrics can be translated into the app's language: “…” → “Translate”. The iPhone translates by itself, offline, once the language is downloaded.‖Tekst można przetłumaczyć na język aplikacji: „…” → „Przetłumacz”. iPhone tłumaczy sam, bez internetu, gdy język jest już pobrany.‖Der Songtext lässt sich in die Sprache der App übersetzen: „…“ → „Übersetzen“. Das iPhone übersetzt selbst, ohne Internet, sobald die Sprache geladen ist.‖Les paroles peuvent être traduites dans la langue de l’app : « … » → « Traduire ». L’iPhone traduit lui-même, sans Internet, une fois la langue téléchargée.
+Радио: список распознанных песен — значок Shazam вверху панели радио. Видно станцию и время, нажатие открывает песню в Apple Music или Shazam.‖Радіо: список розпізнаних пісень — значок Shazam угорі панелі радіо. Видно станцію й час, натискання відкриває пісню в Apple Music або Shazam.‖Radio: a list of recognised songs — the Shazam icon at the top of the radio panel. It shows the station and the time; a tap opens the song in Apple Music or Shazam.‖Radio: lista rozpoznanych piosenek — ikona Shazam u góry panelu radia. Widać stację i godzinę; stuknięcie otwiera piosenkę w Apple Music lub Shazam.‖Radio: eine Liste erkannter Songs — das Shazam-Symbol oben im Radiobereich. Sie zeigt Sender und Uhrzeit; ein Tippen öffnet den Song in Apple Music oder Shazam.‖Radio : une liste des chansons reconnues — l’icône Shazam en haut du panneau radio. Elle indique la station et l’heure ; touchez pour ouvrir la chanson dans Apple Music ou Shazam.
+Кроссфид для наушников в настройках звука: немного смешивает каналы, как у колонок, и старые стереозаписи меньше утомляют.‖Кросфід для навушників у налаштуваннях звуку: трохи змішує канали, як у колонок, і старі стереозаписи менше втомлюють.‖Crossfeed for headphones in the sound settings: it blends the channels a little, like speakers do, so old stereo recordings tire you less.‖Crossfeed dla słuchawek w ustawieniach dźwięku: lekko miesza kanały, jak robią to głośniki, więc stare nagrania stereo mniej męczą.‖Crossfeed für Kopfhörer in den Klangeinstellungen: Er mischt die Kanäle leicht, wie es Lautsprecher tun, sodass alte Stereoaufnahmen weniger ermüden.‖Crossfeed pour casque dans les réglages du son : il mélange un peu les canaux, comme le font des enceintes, et les vieux enregistrements stéréo fatiguent moins.
+Меню «…» в тексте песни больше не мигает, пока играет музыка.‖Меню «…» у тексті пісні більше не блимає, поки грає музика.‖The «…» menu in the lyrics no longer flickers while music plays.‖Menu „…” w tekście piosenki nie miga już, gdy gra muzyka.‖Das Menü „…“ im Songtext flackert nicht mehr, während Musik läuft.‖Le menu « … » des paroles ne clignote plus pendant la lecture.
+Кнопка «Поделиться» рядом с сердечком на экране плеера: карточка песни со строкой, которую сейчас поют. Выключается в Оформление → «Кнопки плеера».‖Кнопка «Поділитися» поруч із сердечком на екрані плеєра: картка пісні з рядком, який зараз співають. Вимикається в Оформлення → «Кнопки плеєра».‖A «Share» button next to the heart on the player screen: the song card with the line being sung. Turn it off in Appearance → «Player buttons».‖Przycisk „Udostępnij” obok serca na ekranie odtwarzacza: karta piosenki ze śpiewanym właśnie wierszem. Wyłącza się w Wygląd → „Przyciski odtwarzacza”.‖Eine Taste „Teilen“ neben dem Herz auf dem Player-Bildschirm: die Songkarte mit der gerade gesungenen Zeile. Abschaltbar unter Aussehen → „Player-Tasten“.‖Un bouton « Partager » à côté du cœur sur l’écran du lecteur : la carte de la chanson avec la ligne chantée. Il se désactive dans Apparence → « Boutons du lecteur ».
+Радио: сортировка станций — стрелки рядом с поиском: как добавлены, по алфавиту или чаще слушаю.‖Радіо: сортування станцій — стрілки поруч із пошуком: як додано, за абеткою або найчастіше слухаю.‖Radio: sorting stations — the arrows next to the search: as added, A to Z or most listened.‖Radio: sortowanie stacji — strzałki obok wyszukiwania: według dodania, alfabetycznie lub najczęściej słuchane.‖Radio: Sender sortieren — die Pfeile neben der Suche: wie hinzugefügt, alphabetisch oder meistgehört.‖Radio : tri des stations — les flèches à côté de la recherche : par ajout, alphabétique ou les plus écoutées.
+Радио: свои группы. «…» у станции → «Перенести в группу», группу можно переименовать, а нажатие на её название сворачивает её.‖Радіо: свої групи. «…» біля станції → «Перенести в групу», групу можна перейменувати, а натискання на її назву згортає її.‖Radio: your own groups. «…» by a station → «Move to group»; a group can be renamed, and a tap on its name folds it.‖Radio: własne grupy. „…” przy stacji → „Przenieś do grupy”; grupie można zmienić nazwę, a stuknięcie nazwy ją zwija.‖Radio: eigene Gruppen. „…“ bei einem Sender → „In Gruppe verschieben“; eine Gruppe lässt sich umbenennen, ein Tippen auf ihren Namen klappt sie ein.‖Radio : vos propres groupes. « … » près d’une station → « Déplacer vers un groupe » ; un groupe peut être renommé, et toucher son nom le replie.
+Кнопка «Поделиться» рядом с сердечком‖Кнопка «Поділитися» поруч із сердечком‖The «Share» button next to the heart‖Przycisk „Udostępnij” obok serca‖Taste „Teilen“ neben dem Herz‖Bouton « Partager » à côté du cœur
+Перевод текста песни прямо на телефоне: меню «…» в тексте → «Перевести». Перевод стоит под каждой строкой.‖Переклад тексту пісні просто на телефоні: меню «…» у тексті → «Перекласти». Переклад стоїть під кожним рядком.‖Lyrics translation right on the phone: the «…» menu in the lyrics → «Translate». The translation sits under each line.‖Tłumaczenie tekstu piosenki na telefonie: menu „…” w tekście → „Przetłumacz”. Tłumaczenie jest pod każdym wierszem.‖Songtexte direkt auf dem Telefon übersetzen: das Menü „…“ im Songtext → „Übersetzen“. Die Übersetzung steht unter jeder Zeile.‖Traduction des paroles sur le téléphone : menu « … » des paroles → « Traduire ». La traduction s’affiche sous chaque ligne.
+DR — насколько живой звук у песни: число под названием и в шапке альбома. Чем больше, тем меньше песню «пережали».‖DR — наскільки живий звук у пісні: число під назвою і в шапці альбому. Що більше, то менше пісню «перетиснули».‖DR — how lively a song sounds: a number under the title and in the album header. The higher it is, the less the song was squashed.‖DR — jak żywo brzmi piosenka: liczba pod tytułem i w nagłówku albumu. Im wyższa, tym mniej piosenkę skompresowano.‖DR — wie lebendig ein Song klingt: eine Zahl unter dem Titel und im Albumkopf. Je höher sie ist, desto weniger wurde der Song zusammengepresst.‖DR — la vivacité du son d’une chanson : un nombre sous le titre et dans l’en-tête de l’album. Plus il est élevé, moins la chanson a été compressée.
+Карточка песни для сторис и мессенджеров: обложка, название и строка из текста. Меню песни или текста → «Поделиться карточкой».‖Картка пісні для сторіс і месенджерів: обкладинка, назва й рядок із тексту. Меню пісні або тексту → «Поділитися карткою».‖A song card for stories and messengers: the cover, the title and a line of the lyrics. The song or lyrics menu → «Share card».‖Karta piosenki do relacji i komunikatorów: okładka, tytuł i wiersz tekstu. Menu piosenki lub tekstu → „Udostępnij jako kartę”.‖Eine Songkarte für Storys und Messenger: Cover, Titel und eine Textzeile. Menü des Songs oder Songtextes → „Als Karte teilen“.‖Une carte de la chanson pour les stories et les messageries : pochette, titre et une ligne des paroles. Menu de la chanson ou des paroles → « Partager en carte ».
+Очистить список‖Очистити список‖Clear the list‖Wyczyść listę‖Liste leeren‖Effacer la liste
+Очистить список распознанных песен?‖Очистити список розпізнаних пісень?‖Clear the list of recognised songs?‖Wyczyścić listę rozpoznanych piosenek?‖Liste der erkannten Songs leeren?‖Effacer la liste des chansons reconnues ?
+Скопировать название‖Скопіювати назву‖Copy the title‖Kopiuj tytuł‖Titel kopieren‖Copier le titre
+Здесь появятся песни, которые вы распознали на радио значком Shazam рядом с названием станции.‖Тут з’являться пісні, які ви розпізнали на радіо значком Shazam біля назви станції.‖Songs you recognise on the radio with the Shazam icon next to the station's name will show up here.‖Tu pojawią się piosenki rozpoznane w radiu ikoną Shazam obok nazwy stacji.‖Hier erscheinen Songs, die du im Radio mit dem Shazam-Symbol neben dem Sendernamen erkennen lässt.‖Les chansons reconnues à la radio avec l’icône Shazam à côté du nom de la station apparaîtront ici.
+Нажатие открывает песню в Apple Music или Shazam. Смахните влево, чтобы удалить.‖Натискання відкриває пісню в Apple Music або Shazam. Змахніть ліворуч, щоб видалити.‖A tap opens the song in Apple Music or Shazam. Swipe left to delete.‖Stuknięcie otwiera piosenkę w Apple Music lub Shazam. Przesuń w lewo, aby usunąć.‖Ein Tippen öffnet den Song in Apple Music oder Shazam. Zum Löschen nach links wischen.‖Touchez pour ouvrir la chanson dans Apple Music ou Shazam. Balayez vers la gauche pour supprimer.
+Распознанные песни собираются в список: значок Shazam вверху панели радио. Нажатие открывает песню в Apple Music или Shazam.‖Розпізнані пісні збираються в список: значок Shazam угорі панелі радіо. Натискання відкриває пісню в Apple Music або Shazam.‖Recognised songs are collected in a list: the Shazam icon at the top of the radio panel. A tap opens the song in Apple Music or Shazam.‖Rozpoznane piosenki zbierają się na liście: ikona Shazam u góry panelu radia. Stuknięcie otwiera piosenkę w Apple Music lub Shazam.‖Erkannte Songs werden in einer Liste gesammelt: das Shazam-Symbol oben im Radiobereich. Ein Tippen öffnet den Song in Apple Music oder Shazam.‖Les chansons reconnues sont réunies dans une liste : l’icône Shazam en haut du panneau radio. Touchez pour ouvrir la chanson dans Apple Music ou Shazam.
+Запись эфира: кнопка рядом с Shazam. Каждая песня ложится отдельным файлом в Папки → «Записи радио» и в «Файлы» → «Волна» → Radio. Убрать кнопку: Настройки → Оформление.‖Запис ефіру: кнопка поруч із Shazam. Кожна пісня лягає окремим файлом у Папки → «Записи радіо» та у «Файли» → «Волна» → Radio. Прибрати кнопку: Налаштування → Оформлення.‖Recording: the button next to Shazam. Every song becomes a separate file in Folders → “Radio recordings” and in Files → Volna → Radio. To remove the button: Settings → Appearance.‖Nagrywanie: przycisk obok Shazam. Każda piosenka staje się osobnym plikiem w Foldery → „Nagrania radiowe” oraz w Pliki → Volna → Radio. Aby usunąć przycisk: Ustawienia → Wygląd.‖Aufnahme: die Taste neben Shazam. Jeder Song wird eine eigene Datei unter Ordner → „Radioaufnahmen“ und in „Dateien“ → Volna → Radio. Taste entfernen: Einstellungen → Aussehen.‖Enregistrement : le bouton à côté de Shazam. Chaque chanson devient un fichier séparé dans Dossiers → « Enregistrements radio » et dans Fichiers → Volna → Radio. Pour retirer le bouton : Réglages → Apparence.
+Радио: значок Shazam рядом с названием станции распознаёт песню, если станция её не называет. Плеер слушает около 12 секунд, а потом находит обложку и текст.‖Радіо: значок Shazam біля назви станції розпізнає пісню, якщо станція її не називає. Плеєр слухає близько 12 секунд, а потім знаходить обкладинку й текст.‖Radio: the Shazam icon next to the station's name recognises the song when the station does not name it. The player listens for about 12 seconds, then finds the cover and lyrics.‖Radio: ikona Shazam obok nazwy stacji rozpoznaje piosenkę, gdy stacja jej nie podaje. Odtwarzacz słucha około 12 sekund, a potem znajduje okładkę i tekst.‖Radio: Das Shazam-Symbol neben dem Sendernamen erkennt den Song, wenn der Sender ihn nicht nennt. Der Player hört etwa 12 Sekunden zu und sucht dann Cover und Songtext.‖Radio : l’icône Shazam à côté du nom de la station reconnaît la chanson quand la station ne l’indique pas. Le lecteur écoute environ 12 secondes, puis trouve la pochette et les paroles.
+Лёгкий‖Легкий‖Light‖Lekki‖Leicht‖Léger
+Средний‖Середній‖Medium‖Średni‖Mittel‖Moyen
+Сильный‖Сильний‖Strong‖Mocny‖Stark‖Fort
+кроссфид‖кросфід‖crossfeed‖crossfeed‖Crossfeed‖crossfeed
+Кроссфид для наушников‖Кросфід для навушників‖Headphone crossfeed‖Crossfeed dla słuchawek‖Crossfeed für Kopfhörer‖Crossfeed pour casque
+Каждое ухо слышит и другой канал, тише и мягче, как от колонок в комнате. Голова меньше устаёт от старых записей, где инструменты разведены строго влево и вправо.‖Кожне вухо чує й інший канал, тихіше та м’якше, як від колонок у кімнаті. Голова менше втомлюється від старих записів, де інструменти рознесені строго ліворуч і праворуч.‖Each ear also hears the other channel, quieter and softer, as from speakers in a room. Less tiring with old recordings where instruments are panned hard left and right.‖Każde ucho słyszy też drugi kanał, ciszej i łagodniej, jak z głośników w pokoju. Mniej męczy przy starych nagraniach, gdzie instrumenty są mocno rozsunięte na lewo i prawo.‖Jedes Ohr hört auch den anderen Kanal, leiser und weicher, wie bei Lautsprechern im Raum. Weniger ermüdend bei alten Aufnahmen, in denen die Instrumente ganz links und rechts liegen.‖Chaque oreille entend aussi l’autre canal, plus bas et plus doux, comme avec des enceintes dans une pièce. Moins fatigant avec les vieux enregistrements où les instruments sont placés tout à gauche ou tout à droite.
+Значок Shazam рядом с названием станции распознаёт песню, если станция её не называет: плеер слушает около 12 секунд. Обложка и текст находятся, если включены обложки и тексты для радио.‖Значок Shazam біля назви станції розпізнає пісню, якщо станція її не називає: плеєр слухає близько 12 секунд. Обкладинка й текст знаходяться, якщо увімкнено обкладинки й тексти для радіо.‖The Shazam icon next to the station's name recognises the song when the station does not name it: the player listens for about 12 seconds. The cover and lyrics are found when covers and lyrics for the radio are on.‖Ikona Shazam obok nazwy stacji rozpoznaje piosenkę, gdy stacja jej nie podaje: odtwarzacz słucha około 12 sekund. Okładka i tekst są znajdowane, gdy okładki i teksty dla radia są włączone.‖Das Shazam-Symbol neben dem Sendernamen erkennt den Song, wenn der Sender ihn nicht nennt: Der Player hört etwa 12 Sekunden zu. Cover und Songtext werden gesucht, wenn Cover und Songtexte fürs Radio an sind.‖L’icône Shazam à côté du nom de la station reconnaît la chanson quand la station ne l’indique pas : le lecteur écoute environ 12 secondes. La pochette et les paroles sont cherchées si les pochettes et paroles pour la radio sont activées.
+Песня не распознана‖Пісню не розпізнано‖Song not recognised‖Nie rozpoznano piosenki‖Song nicht erkannt‖Chanson non reconnue
+Распознавание песни на радио исправлено: Shazam получает отпечаток нужной длины. Если он всё же не ответит, на экране будет номер ошибки.‖Розпізнавання пісні на радіо виправлено: Shazam отримує відбиток потрібної довжини. Якщо він усе ж не відповість, на екрані буде номер помилки.‖Song recognition on the radio is fixed: Shazam gets a fingerprint of the right length. If it still does not answer, the error number is shown.‖Naprawiono rozpoznawanie piosenek w radiu: Shazam dostaje odcisk właściwej długości. Jeśli mimo to nie odpowie, pojawi się numer błędu.‖Die Songerkennung im Radio ist repariert: Shazam bekommt einen Fingerabdruck der richtigen Länge. Antwortet es trotzdem nicht, wird die Fehlernummer angezeigt.‖La reconnaissance des chansons à la radio est réparée : Shazam reçoit une empreinte de la bonne longueur. S’il ne répond toujours pas, le numéro de l’erreur s’affiche.
+Shazam не ответил (ошибка {})‖Shazam не відповів (помилка {})‖Shazam did not answer (error {})‖Shazam nie odpowiedział (błąd {})‖Shazam hat nicht geantwortet (Fehler {})‖Shazam n’a pas répondu (erreur {})
+Не удалось распознать: нет связи‖Не вдалося розпізнати: немає зв’язку‖Could not recognise: no connection‖Nie udało się rozpoznać: brak połączenia‖Erkennung nicht möglich: keine Verbindung‖Reconnaissance impossible : pas de connexion
+Поиск логотипов станций стал намного быстрее: идёт по четыре станции сразу и не ждёт долго тех, что не отвечают.‖Пошук логотипів станцій став набагато швидшим: іде по чотири станції одразу й не чекає довго на ті, що не відповідають.‖The search for station logos is much faster: it works on four stations at once and does not wait long for those that do not answer.‖Wyszukiwanie logo stacji jest znacznie szybsze: sprawdza cztery stacje naraz i nie czeka długo na te, które nie odpowiadają.‖Die Suche nach Senderlogos ist viel schneller: Sie bearbeitet vier Sender gleichzeitig und wartet nicht lange auf solche, die nicht antworten.‖La recherche des logos des stations est bien plus rapide : elle traite quatre stations à la fois et n’attend pas longtemps celles qui ne répondent pas.
+Стекло интерфейса: в настройках оформления ползунок делает панели и карточки полупрозрачными, а за ними виден размытый фон из обложки. На «Выключено» всё как раньше.‖Скло інтерфейсу: у налаштуваннях оформлення повзунок робить панелі й картки напівпрозорими, а за ними видно розмите тло з обкладинки. На «Вимкнено» усе як раніше.‖Glass interface: a slider in the appearance settings makes panels and cards see-through, with a blurred cover backdrop behind them. At “Off” everything is as before.‖Szklany interfejs: suwak w ustawieniach wyglądu sprawia, że panele i karty stają się przezroczyste, a za nimi widać rozmytą okładkę. Przy „Wyłączone” wszystko jest jak dawniej.‖Glasoberfläche: Ein Regler unter „Aussehen“ macht Bereiche und Karten durchsichtig, dahinter liegt das unscharfe Cover. Bei „Aus“ ist alles wie vorher.‖Interface en verre : un curseur dans les réglages d’apparence rend les panneaux et les cartes transparents, avec la pochette floutée derrière. Sur « Désactivé », tout est comme avant.
+Радио: кнопка «Логотипы» внизу списка станций ищет логотипы получше сразу для всех станций.‖Радіо: кнопка «Логотипи» внизу списку станцій шукає кращі логотипи одразу для всіх станцій.‖Radio: the “Logos” button at the bottom of the station list looks for better logos for all stations at once.‖Radio: przycisk „Logo” na dole listy stacji szuka lepszych logo dla wszystkich stacji naraz.‖Radio: Die Taste „Logos“ unten in der Senderliste sucht bessere Logos für alle Sender auf einmal.‖Radio : le bouton « Logos » en bas de la liste des stations cherche de meilleurs logos pour toutes les stations à la fois.
+Стекло интерфейса‖Скло інтерфейсу‖Glass interface‖Szklany interfejs‖Glasoberfläche‖Interface en verre
+Прозрачность панелей‖Прозорість панелей‖Panel transparency‖Przezroczystość paneli‖Transparenz der Bereiche‖Transparence des panneaux
+Панели и карточки становятся полупрозрачными, а на главном экране за ними виден размытый фон из обложки. На «Выключено» они непрозрачные.‖Панелі й картки стають напівпрозорими, а на головному екрані за ними видно розмите тло з обкладинки. На «Вимкнено» вони непрозорі.‖Panels and cards become see-through, and on the main screen a blurred backdrop from the cover shows behind them. At “Off” they are solid.‖Panele i karty stają się przezroczyste, a na ekranie głównym widać za nimi rozmyte tło z okładki. Przy „Wyłączone” są jednolite.‖Bereiche und Karten werden durchsichtig, und auf dem Hauptbildschirm erscheint dahinter ein unscharfer Hintergrund aus dem Cover. Bei „Aus“ sind sie deckend.‖Les panneaux et les cartes deviennent transparents, et sur l’écran principal un fond flou tiré de la pochette apparaît derrière. Sur « Désactivé », ils sont opaques.
+Логотипы {}/{} · стоп‖Логотипи {}/{} · стоп‖Logos {}/{} · stop‖Logo {}/{} · stop‖Logos {}/{} · Stopp‖Logos {}/{} · stop
+Логотипов обновлено: {}‖Логотипів оновлено: {}‖Logos updated: {}‖Zaktualizowane logo: {}‖Logos aktualisiert: {}‖Logos mis à jour : {}
+Найти логотипы‖Знайти логотипи‖Find logos‖Znajdź logo‖Logos suchen‖Trouver les logos
+Найти логотипы получше для станций: {}? Займёт несколько минут и скачает немного данных, лучше по Wi-Fi. Не закрывайте плеер.‖Знайти кращі логотипи для станцій: {}? Займе кілька хвилин і завантажить трохи даних, краще по Wi-Fi. Не закривайте плеєр.‖Find better logos for {} stations? It takes a few minutes and downloads a little data, better on Wi-Fi. Keep the player open.‖Poszukać lepszych logo dla {} stacji? Potrwa to kilka minut i pobierze trochę danych, lepiej przez Wi-Fi. Nie zamykaj odtwarzacza.‖Bessere Logos für {} Sender suchen? Das dauert ein paar Minuten und lädt etwas Daten, am besten im WLAN. Lass den Player geöffnet.‖Chercher de meilleurs logos pour {} stations ? Cela prend quelques minutes et télécharge un peu de données, de préférence en Wi-Fi. Gardez le lecteur ouvert.
+Декодеры: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; лицензия BSD, тексты лицензий внутри приложения.‖Декодери: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; ліцензія BSD, тексти ліцензій усередині застосунку.‖Decoders: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; BSD licence, the licence texts are inside the app.‖Dekodery: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; licencja BSD, teksty licencji są w aplikacji.‖Decoder: WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team; BSD-Lizenz, die Lizenztexte liegen in der App.‖Décodeurs : WavPack © David Bryant, Monkey's Audio © Matthew T. Ashland, Musepack © The Musepack Development Team ; licence BSD, les textes des licences sont dans l’app.
+не удалось разобрать файл‖не вдалося розібрати файл‖could not read the file‖nie udało się odczytać pliku‖Datei konnte nicht gelesen werden‖impossible de lire le fichier
+Во вкладке «Исполнители» видны их фото из Deezer. Это выключается там же, в Настройки → Обложки.‖У вкладці «Виконавці» видно їхні фото з Deezer. Це вимикається там само, у Налаштування → Обкладинки.‖The Artists tab shows their photos from Deezer. This is turned off in Settings → Covers too.‖Zakładka Wykonawcy pokazuje ich zdjęcia z Deezera. To też wyłącza się w Ustawienia → Okładki.‖Der Tab „Künstler“ zeigt ihre Fotos von Deezer. Auch das lässt sich unter Einstellungen → Cover ausschalten.‖L’onglet Artistes affiche leurs photos depuis Deezer. Cela se désactive aussi dans Réglages → Pochettes.
+Больше 100% — звук шире, инструменты расходятся по сторонам. Меньше — уже, 0% — почти моно.‖Більше 100% — звук ширший, інструменти розходяться по боках. Менше — вужчий, 0% — майже моно.‖Above 100% the sound is wider, instruments move apart to the sides. Below it is narrower, 0% is almost mono.‖Powyżej 100% dźwięk jest szerszy, instrumenty rozchodzą się na boki. Poniżej jest węższy, 0% to prawie mono.‖Über 100% klingt es breiter, die Instrumente rücken nach außen. Darunter wird es schmaler, 0% ist fast mono.‖Au-dessus de 100 %, le son est plus large, les instruments s’écartent sur les côtés. En dessous, il est plus étroit, 0 % est presque mono.
+Большой зал‖Великий зал‖Large hall‖Duża sala‖Großer Saal‖Grande salle
+Во вкладке «Исполнители» плеер показывает фото из каталога Deezer. Туда отправляется только имя исполнителя. Найденное фото сохраняется на телефоне.‖У вкладці «Виконавці» плеєр показує фото з каталогу Deezer. Туди надсилається лише ім’я виконавця. Знайдене фото зберігається на телефоні.‖The Artists tab shows photos from the Deezer catalogue. Only the artist's name is sent there. A photo found is kept on the phone.‖Zakładka Wykonawcy pokazuje zdjęcia z katalogu Deezera. Wysyłana jest tam tylko nazwa wykonawcy. Znalezione zdjęcie zostaje na telefonie.‖Der Tab „Künstler“ zeigt Fotos aus dem Deezer-Katalog. Dorthin wird nur der Name des Künstlers gesendet. Ein gefundenes Foto bleibt auf dem Telefon.‖L’onglet Artistes affiche des photos du catalogue Deezer. Seul le nom de l’artiste y est envoyé. La photo trouvée est conservée sur le téléphone.
+Выключена‖Вимкнена‖Off‖Wyłączony‖Aus‖Désactivée
+Высокие‖Високі‖Treble‖Soprany‖Höhen‖Aigus
+Добавляет эхо помещения: от маленькой комнаты до собора.‖Додає луну приміщення: від маленької кімнати до собору.‖Adds the echo of a room: from a small room to a cathedral.‖Dodaje echo pomieszczenia: od małego pokoju po katedrę.‖Fügt den Nachhall eines Raums hinzu: vom kleinen Zimmer bis zur Kathedrale.‖Ajoute l’écho d’un lieu : d’une petite pièce à une cathédrale.
+Зал‖Зал‖Hall‖Sala‖Saal‖Salle
+Искать заново‖Шукати заново‖Search again‖Szukaj ponownie‖Erneut suchen‖Chercher à nouveau
+Искать фото исполнителей‖Шукати фото виконавців‖Look for artist photos‖Szukaj zdjęć wykonawców‖Künstlerfotos suchen‖Chercher les photos d’artistes
+Комната‖Кімната‖Room‖Pokój‖Zimmer‖Chambre
+Маленькая комната‖Маленька кімната‖Small room‖Mały pokój‖Kleines Zimmer‖Petite chambre
+Найдено фото: {}‖Знайдено фото: {}‖Photos found: {}‖Znalezione zdjęcia: {}‖Gefundene Fotos: {}‖Photos trouvées : {}
+Пластина‖Пластина‖Plate‖Płyta‖Hallplatte‖Plaque
+Помещение‖Приміщення‖Room‖Pomieszczenie‖Raum‖Lieu
+Реверберация‖Реверберація‖Reverb‖Pogłos‖Hall‖Réverbération
+Сила эха‖Сила луни‖Echo level‖Siła echa‖Hallstärke‖Niveau d’écho
+Собор‖Собор‖Cathedral‖Katedra‖Kathedrale‖Cathédrale
+Фото исполнителей‖Фото виконавців‖Artist photos‖Zdjęcia wykonawców‖Künstlerfotos‖Photos d’artistes
+Ширина стерео‖Ширина стерео‖Stereo width‖Szerokość stereo‖Stereobreite‖Largeur stéréo
+высокие ‖високі ‖treble ‖soprany‖Höhen‖aigus
+реверберация «{}»‖реверберація «{}»‖reverb “{}”‖pogłos „{}”‖Hall „{}“‖réverbération « {} »
+ширина ‖ширина ‖width ‖szerokość‖Breite‖largeur
+Плейлист с компьютера или из другого плеера (.m3u, .m3u8, .pls, .wpl, .xspf) добавляется через «+», как файл. Песни из него должны уже быть в Волне.‖Плейлист із комп’ютера чи з іншого плеєра (.m3u, .m3u8, .pls, .wpl, .xspf) додається через «+», як файл. Пісні з нього мають уже бути у Волні.‖A playlist from a computer or another player (.m3u, .m3u8, .pls, .wpl, .xspf) is added with "+", like a file. Its songs must already be in Volna.‖Playlistę z komputera lub innego odtwarzacza (.m3u, .m3u8, .pls, .wpl, .xspf) dodaje się przez „+”, jak plik. Jej piosenki muszą już być w Volnie.‖Eine Playlist vom Computer oder aus einem anderen Player (.m3u, .m3u8, .pls, .wpl, .xspf) fügst du mit „+“ hinzu, wie eine Datei. Ihre Songs müssen schon in Volna sein.‖Une playlist d’un ordinateur ou d’un autre lecteur (.m3u, .m3u8, .pls, .wpl, .xspf) s’ajoute avec « + », comme un fichier. Ses chansons doivent déjà être dans Volna.
+Теги и обложка меняются только в Волне, сам файл остаётся как есть. «Вернуть из файла» отменяет правку.‖Теги й обкладинка змінюються лише у Волні, сам файл лишається як є. «Повернути з файлу» скасовує правку.‖Tags and cover change only in Volna, the file itself stays as it is. "Restore from the file" undoes the change.‖Tagi i okładka zmieniają się tylko w Volnie, sam plik pozostaje bez zmian. „Przywróć z pliku” cofa zmianę.‖Tags und Cover ändern sich nur in Volna, die Datei selbst bleibt, wie sie ist. „Aus der Datei wiederherstellen“ macht die Änderung rückgängig.‖Les tags et la pochette ne changent que dans Volna, le fichier lui-même reste tel quel. « Rétablir depuis le fichier » annule la modification.
+Одинаковые песни находит Настройки → Библиотека и файлы → «Найти дубликаты».‖Однакові пісні знаходить Налаштування → Бібліотека та файли → «Знайти дублікати».‖Settings → Library and files → “Find duplicates” finds songs you have twice.‖Ustawienia → Biblioteka i pliki → „Znajdź duplikaty” znajduje piosenki, które masz podwójnie.‖Einstellungen → Mediathek und Dateien → „Duplikate suchen“ findet Songs, die du doppelt hast.‖Réglages → Bibliothèque et fichiers → « Trouver les doublons » trouve les chansons que vous avez en double.
+Песню, альбом, исполнителя, папку или плейлист можно поставить следующими или в конец очереди. Очередь сохраняется как плейлист.‖Пісню, альбом, виконавця, теку чи плейлист можна поставити наступними або в кінець черги. Черга зберігається як плейлист.‖A song, album, artist, folder or playlist can play next or go to the end of the queue. The queue can be saved as a playlist.‖Piosenkę, album, wykonawcę, folder lub playlistę można odtworzyć jako następne albo dodać na koniec kolejki. Kolejkę można zapisać jako playlistę.‖Song, Album, Künstler, Ordner oder Playlist können als Nächstes laufen oder ans Ende der Warteschlange gehen. Die Warteschlange lässt sich als Playlist sichern.‖Une chanson, un album, un artiste, un dossier ou une playlist peut passer ensuite ou aller à la fin de la file. La file peut être enregistrée comme playlist.
+ (из тегов ReplayGain)‖ (з тегів ReplayGain)‖ (from the ReplayGain tags)‖ (z tagów ReplayGain)‖ (aus den ReplayGain-Tags)‖ (d’après les tags ReplayGain)
+, не найдено: {}‖, не знайдено: {}‖, not found: {}‖, nie znaleziono: {}‖, nicht gefunden: {}‖, introuvables : {}
+В конец очереди: ‖У кінець черги: ‖To the end of the queue: ‖Na koniec kolejki:‖Ans Ende der Warteschlange:‖À la fin de la file :
+В очередь‖У чергу‖To the queue‖Do kolejki‖In die Warteschlange‖Ajouter à la file
+В этом файле нет песен‖У цьому файлі немає пісень‖There are no songs in this file‖W tym pliku nie ma piosenek‖In dieser Datei sind keine Songs‖Ce fichier ne contient aucune chanson
+Выбрать из «Фото»‖Вибрати з «Фото»‖Choose from Photos‖Wybierz ze Zdjęć‖Aus „Fotos“ wählen‖Choisir dans Photos
+Если громкость уже записана в файле (foobar2000, MusicBrainz Picard и другие программы), Волна возьмёт её оттуда. «По альбому» сохраняет разницу между тихими и громкими песнями одного альбома. Где тегов нет, работает своё измерение.‖Якщо гучність уже записана у файлі (foobar2000, MusicBrainz Picard та інші програми), Волна візьме її звідти. «За альбомом» зберігає різницю між тихими й гучними піснями одного альбому. Де тегів немає, працює власне вимірювання.‖If the loudness is already written in the file (foobar2000, MusicBrainz Picard and other programs), Volna takes it from there. By album keeps the difference between quiet and loud songs of one album. Where there are no tags, the player measures by itself.‖Jeśli głośność jest już zapisana w pliku (foobar2000, MusicBrainz Picard i inne programy), Volna bierze ją stamtąd. „Według albumu” zachowuje różnicę między cichymi a głośnymi piosenkami jednego albumu. Gdzie nie ma tagów, odtwarzacz mierzy sam.‖Steht die Lautstärke schon in der Datei (foobar2000, MusicBrainz Picard und andere Programme), übernimmt Volna sie von dort. „Nach Album“ erhält den Unterschied zwischen leisen und lauten Songs eines Albums. Wo Tags fehlen, misst der Player selbst.‖Si le volume est déjà inscrit dans le fichier (foobar2000, MusicBrainz Picard et d’autres logiciels), Volna le reprend. « Par album » garde l’écart entre les chansons calmes et fortes d’un même album. Sans tags, le lecteur mesure lui-même.
+Жанр‖Жанр‖Genre‖Gatunek‖Genre‖Genre
+Играть следующими‖Грати наступними‖Play next‖Odtwórz jako następne‖Als Nächstes spielen‖Lire ensuite
+Изменить теги и обложку…‖Змінити теги й обкладинку…‖Edit tags and cover…‖Edytuj tagi i okładkę…‖Tags und Cover bearbeiten …‖Modifier les tags et la pochette…
+Не использовать‖Не використовувати‖Off‖Nie używaj‖Nicht verwenden‖Ne pas utiliser
+Не удалось открыть картинку‖Не вдалося відкрити картинку‖Could not open the picture‖Nie udało się otworzyć obrazu‖Das Bild konnte nicht geöffnet werden‖Impossible d’ouvrir l’image
+Номер в альбоме‖Номер в альбомі‖Track number‖Numer na albumie‖Titelnummer‖Numéro de piste
+Обложка‖Обкладинка‖Cover‖Okładka‖Cover‖Pochette
+Очередь {}‖Черга {}‖Queue {}‖Kolejka {}‖Warteschlange {}‖File d’attente {}
+Очередь очищена‖Чергу очищено‖Queue cleared‖Kolejka wyczyszczona‖Warteschlange geleert‖File d’attente vidée
+Очистить‖Очистити‖Clear‖Wyczyść‖Leeren‖Vider
+Песен из «{}» нет в плеере. Сначала добавьте их файлы или папку‖Пісень із «{}» немає в плеєрі. Спершу додайте їхні файли або теку‖The songs of “{}” are not in the player. Add their files or folder first‖Piosenek z „{}” nie ma w odtwarzaczu. Najpierw dodaj ich pliki lub folder‖Die Songs von „{}“ sind nicht im Player. Füge zuerst ihre Dateien oder den Ordner hinzu‖Les chansons de « {} » ne sont pas dans le lecteur. Ajoutez d’abord leurs fichiers ou leur dossier
+Плейлист «{}»: {}‖Плейлист «{}»: {}‖Playlist “{}”: {}‖Playlista „{}”: {}‖Playlist „{}“: {}‖Playlist « {} » : {}
+По альбому‖За альбомом‖By album‖Według albumu‖Nach Album‖Par album
+По песне‖За піснею‖By song‖Według piosenki‖Nach Song‖Par chanson
+Сохранить как плейлист‖Зберегти як плейлист‖Save as a playlist‖Zapisz jako playlistę‖Als Playlist sichern‖Enregistrer comme playlist
+Сыграют следующими: ‖Заграють наступними: ‖Playing next: ‖Zagrają jako następne:‖Als Nächstes:‖À suivre :
+Теги ReplayGain‖Теги ReplayGain‖ReplayGain tags‖Tagi ReplayGain‖ReplayGain-Tags‖Tags ReplayGain
+Теги есть у {} из {}‖Теги є в {} із {}‖Tags in {} of {}‖Tagi ma {} z {}‖Tags bei {} von {}‖Tags présents : {} sur {}
+Убрать обложку‖Прибрати обкладинку‖Remove the cover‖Usuń okładkę‖Cover entfernen‖Retirer la pochette
+Песен пока нет‖Пісень поки немає‖No songs yet‖Nie ma jeszcze piosenek‖Noch keine Songs‖Pas encore de chansons
+Добавьте музыку в Волну на iPhone.‖Додайте музику у Волну на iPhone.‖Add music to Volna on the iPhone.‖Dodaj muzykę do Volny na iPhonie.‖Füge in Volna auf dem iPhone Musik hinzu.‖Ajoutez de la musique à Volna sur l’iPhone.
+Плейлистов пока нет‖Плейлистів поки немає‖No playlists yet‖Nie ma jeszcze playlist‖Noch keine Playlists‖Pas encore de playlists
+Станций пока нет‖Станцій поки немає‖No stations yet‖Nie ma jeszcze stacji‖Noch keine Sender‖Pas encore de stations
+Добавьте станции в Волну на iPhone.‖Додайте станції у Волну на iPhone.‖Add stations to Volna on the iPhone.‖Dodaj stacje do Volny na iPhonie.‖Füge in Volna auf dem iPhone Sender hinzu.‖Ajoutez des stations à Volna sur l’iPhone.
+Здесь пока пусто‖Тут поки порожньо‖Nothing here yet‖Na razie nic tu nie ma‖Hier ist noch nichts‖Rien ici pour l’instant
+В машине с CarPlay Волна показывает песни, альбомы, исполнителей, плейлисты и радиостанции. Нажатие включает песню или станцию и открывает экран «Сейчас играет».‖В авто з CarPlay Волна показує пісні, альбоми, виконавців, плейлисти й радіостанції. Натискання вмикає пісню чи станцію і відкриває екран «Зараз грає».‖In a car with CarPlay, Volna shows songs, albums, artists, playlists and radio stations. A tap plays the song or station and opens the Now Playing screen.‖W samochodzie z CarPlay Volna pokazuje piosenki, albumy, wykonawców, playlisty i stacje radiowe. Stuknięcie włącza piosenkę lub stację i otwiera ekran „Teraz odtwarzane”.‖Im Auto mit CarPlay zeigt Volna Songs, Alben, Künstler, Playlists und Radiosender. Ein Tippen spielt den Song oder Sender und öffnet den Bildschirm „Jetzt läuft“.‖Dans une voiture avec CarPlay, Volna affiche les chansons, albums, artistes, playlists et stations de radio. Touchez pour lancer la chanson ou la station et ouvrir l’écran « À l’écoute ».
+В iTunes и, когда вы ищете текст, на lrclib.net отправятся только исполнитель и название песни. Выключить можно в настройках, в разделе «Обложки».‖В iTunes і, коли ви шукаєте текст, на lrclib.net надішлються лише виконавець і назва пісні. Вимкнути можна в налаштуваннях, у розділі «Обкладинки».‖Only the artist and the song title go to iTunes, and to lrclib.net when you search for the lyrics. You can turn it off in Settings, under Covers.‖Do iTunes trafiają tylko wykonawca i tytuł piosenki, a do lrclib.net — gdy szukasz tekstu. Można to wyłączyć w Ustawieniach, w sekcji „Okładki”.‖Nur Künstler und Songtitel gehen an iTunes und an lrclib.net, wenn du nach dem Songtext suchst. Abschalten kannst du das in den Einstellungen unter „Cover“.‖Seuls l’artiste et le titre partent vers iTunes, et vers lrclib.net quand vous cherchez les paroles. Vous pouvez le désactiver dans Réglages, sous « Pochettes ».
+Поиск отправит исполнителя и название песни на сайт lrclib.net.‖Пошук надішле виконавця й назву пісні на сайт lrclib.net.‖The search sends the artist and the song title to lrclib.net.‖Wyszukiwanie wysyła wykonawcę i tytuł piosenki do lrclib.net.‖Die Suche sendet Künstler und Songtitel an lrclib.net.‖La recherche envoie l’artiste et le titre à lrclib.net.
+Когда станция сообщает, какая песня играет, Волна ищет её обложку в iTunes. Текст ищется на lrclib.net, только когда вы нажимаете «Найти в интернете» на экране текста (кнопка с облачком). Отправляются только исполнитель и название. По умолчанию выключено.‖Коли станція повідомляє, яка пісня грає, Волна шукає її обкладинку в iTunes. Текст шукається на lrclib.net, лише коли ви натискаєте «Знайти в інтернеті» на екрані тексту (кнопка з хмаринкою). Надсилаються лише виконавець і назва. Типово вимкнено.‖When a station says what is playing, Volna looks for the cover in iTunes. The lyrics are looked for on lrclib.net only when you tap Find online on the lyrics screen (the speech bubble button). Only the artist and the title are sent. Off by default.‖Gdy stacja podaje, co gra, Volna szuka okładki w iTunes. Tekst jest szukany na lrclib.net tylko wtedy, gdy stukniesz „Znajdź w internecie” na ekranie tekstu (przycisk z dymkiem). Wysyłane są tylko wykonawca i tytuł. Domyślnie wyłączone.‖Wenn ein Sender sagt, was läuft, sucht Volna das Cover in iTunes. Der Songtext wird auf lrclib.net nur gesucht, wenn du auf dem Songtext-Bildschirm (Taste mit der Sprechblase) auf „Im Internet suchen“ tippst. Gesendet werden nur Künstler und Titel. Standardmäßig aus.‖Quand une station indique ce qui passe, Volna cherche la pochette dans iTunes. Les paroles ne sont cherchées sur lrclib.net que si vous touchez « Chercher sur Internet » sur l’écran des paroles (le bouton bulle). Seuls l’artiste et le titre sont envoyés. Désactivé par défaut.
+Не получилось сохранить изменения. Возможно, на iPhone мало места. Попробую ещё раз‖Не вдалося зберегти зміни. Можливо, на iPhone мало місця. Спробую ще раз‖Could not save the changes. The iPhone may be low on space. I will try again‖Nie udało się zapisać zmian. Na iPhonie może brakować miejsca. Spróbuję ponownie‖Die Änderungen konnten nicht gesichert werden. Vielleicht ist auf dem iPhone wenig Platz. Ich versuche es noch einmal‖Impossible d’enregistrer les modifications. L’iPhone manque peut-être d’espace. Je vais réessayer
+Нажатие на название включает песню. Нажатие на обложку включает её и открывает плеер.‖Натискання на назву вмикає пісню. Натискання на обкладинку вмикає її й відкриває плеєр.‖Tap the name to play a song. Tap the cover to play it and open the player.‖Stuknij nazwę, aby odtworzyć piosenkę. Stuknij okładkę, aby ją odtworzyć i otworzyć odtwarzacz.‖Tippe auf den Namen, um einen Song zu spielen. Tippe auf das Cover, um ihn zu spielen und den Player zu öffnen.‖Touchez le nom pour lire une chanson. Touchez la pochette pour la lire et ouvrir le lecteur.
+Нажатие на название включает станцию. Нажатие на логотип включает её и открывает плеер.‖Натискання на назву вмикає станцію. Натискання на логотип вмикає її й відкриває плеєр.‖Tap the name to play a station. Tap the logo to play it and open the player.‖Stuknij nazwę, aby włączyć stację. Stuknij logo, aby ją włączyć i otworzyć odtwarzacz.‖Tippe auf den Namen, um einen Sender zu spielen. Tippe auf das Logo, um ihn zu spielen und den Player zu öffnen.‖Touchez le nom pour lancer une station. Touchez le logo pour la lancer et ouvrir le lecteur.
+Справка‖Довідка‖Help‖Pomoc‖Hilfe‖Aide
+Что умеет Волна и где это найти.‖Що вміє Волна і де це знайти.‖What Volna can do and where to find it.‖Co potrafi Volna i gdzie to znaleźć.‖Was Volna kann und wo du es findest.‖Ce que Volna sait faire et où le trouver.
+Главный экран‖Головний екран‖Main screen‖Ekran główny‖Hauptbildschirm‖Écran principal
+Смахните обложку влево или вправо, чтобы сменить песню или станцию. Смахните вверх, чтобы открыть настройки, вниз, чтобы закрыть.‖Змахніть обкладинку ліворуч або праворуч, щоб змінити пісню чи станцію. Змахніть угору, щоб відкрити налаштування, униз, щоб закрити.‖Swipe the cover left or right to change the song or station. Swipe up to open the settings, down to close them.‖Przesuń okładkę w lewo lub w prawo, aby zmienić piosenkę lub stację. Przesuń w górę, aby otworzyć ustawienia, w dół — aby je zamknąć.‖Wische das Cover nach links oder rechts, um Song oder Sender zu wechseln. Nach oben öffnet die Einstellungen, nach unten schließt sie.‖Balayez la pochette à gauche ou à droite pour changer de chanson ou de station. Vers le haut pour ouvrir les réglages, vers le bas pour les fermer.
+Двойное нажатие на обложку ставит лайк.‖Подвійне натискання на обкладинку ставить вподобайку.‖Double-tap the cover to like the song.‖Stuknij okładkę dwukrotnie, aby dodać piosenkę do ulubionych.‖Doppeltippe auf das Cover, um den Song zu den Favoriten hinzuzufügen.‖Touchez deux fois la pochette pour ajouter la chanson aux favoris.
+Потяните волну песни, чтобы перемотать. Кнопка «A–B» под ней повторяет отрезок: первое нажатие ставит начало, второе — конец, третье выключает повтор.‖Потягніть хвилю пісні, щоб перемотати. Кнопка «A–B» під нею повторює відрізок: перше натискання ставить початок, друге — кінець, третє вимикає повтор.‖Drag the song's waveform to seek. The “A–B” button under it repeats a part: the first tap sets the start, the second the end, the third turns the repeat off.‖Przeciągnij falę piosenki, aby ją przewinąć. Przycisk „A–B” pod nią powtarza fragment: pierwsze stuknięcie ustawia początek, drugie koniec, trzecie wyłącza powtarzanie.‖Ziehe die Wellenform, um im Song zu spulen. Die Taste „A–B“ darunter wiederholt einen Abschnitt: Das erste Tippen setzt den Anfang, das zweite das Ende, das dritte schaltet die Wiederholung aus.‖Faites glisser la forme d’onde pour vous déplacer dans la chanson. Le bouton « A–B » en dessous répète un passage : le premier appui fixe le début, le deuxième la fin, le troisième arrête la répétition.
+Нажатие на визуализацию меняет её вид, долгое нажатие меняет цвета.‖Натискання на візуалізацію змінює її вигляд, довге натискання змінює кольори.‖Tap the visualisation to change it, long-press it to change its colours.‖Stuknij wizualizację, aby ją zmienić, przytrzymaj, aby zmienić jej kolory.‖Tippe auf die Visualisierung, um sie zu wechseln, halte sie gedrückt, um die Farben zu ändern.‖Touchez la visualisation pour en changer, appuyez longuement pour changer ses couleurs.
+Вверху: LOSSLESS — файл без потерь. HI-RES закрашен, когда песня выше качества CD идёт на внешний ЦАП без пересчёта; контур — режим включён, но сейчас не используется. Кнопка справа выводит звук на AirPlay.‖Угорі: LOSSLESS — файл без втрат. HI-RES зафарбований, коли пісня, краща за якість CD, йде на зовнішній ЦАП без перерахунку; контур — режим увімкнено, але зараз він не використовується. Кнопка праворуч виводить звук на AirPlay.‖At the top: LOSSLESS means a lossless file. HI-RES is filled when a song better than CD goes to an external DAC without resampling; an outline means the mode is on but not in use now. The button on the right sends the sound to AirPlay.‖U góry: LOSSLESS oznacza plik bezstratny. HI-RES jest wypełniony, gdy piosenka lepsza niż CD trafia do zewnętrznego DAC bez przeliczania; kontur oznacza, że tryb jest włączony, ale teraz nieużywany. Przycisk po prawej wysyła dźwięk do AirPlay.‖Oben: LOSSLESS steht für eine verlustfreie Datei. HI-RES ist ausgefüllt, wenn ein Song, der besser als CD ist, ohne Umrechnung an einen externen DAC geht; ein Umriss heißt, der Modus ist an, aber gerade nicht aktiv. Die Taste rechts sendet den Ton an AirPlay.‖En haut : LOSSLESS signale un fichier sans perte. HI-RES est plein quand une chanson de qualité supérieure au CD va vers un DAC externe sans rééchantillonnage ; un contour signifie que le mode est activé mais non utilisé en ce moment. Le bouton de droite envoie le son vers AirPlay.
+Песни, очередь, радио, текст песни, эквалайзер, настройки и громкость.‖Пісні, черга, радіо, текст пісні, еквалайзер, налаштування й гучність.‖Songs, queue, radio, lyrics, equaliser, settings and volume.‖Piosenki, kolejka, radio, tekst, korektor, ustawienia i głośność.‖Songs, Warteschlange, Radio, Songtext, Equalizer, Einstellungen und Lautstärke.‖Chansons, file d’attente, radio, paroles, égaliseur, réglages et volume.
+Подсвечена кнопка того, что играет сейчас: песен или радио. Точка у эквалайзера и настроек значит, что там что-то включено.‖Підсвічена кнопка того, що грає зараз: пісень чи радіо. Крапка біля еквалайзера й налаштувань означає, що там щось увімкнено.‖The button of what is playing now lights up: songs or radio. A dot by the equaliser or the settings means something is on there.‖Świeci przycisk tego, co teraz gra: piosenek lub radia. Kropka przy korektorze lub ustawieniach oznacza, że coś jest tam włączone.‖Es leuchtet die Taste dessen, was gerade läuft: Songs oder Radio. Ein Punkt am Equalizer oder an den Einstellungen heißt, dass dort etwas eingeschaltet ist.‖Le bouton de ce qui joue s’allume : chansons ou radio. Un point près de l’égaliseur ou des réglages signifie que quelque chose y est activé.
+Лишние кнопки убираются в Настройки → Оформление → «Нижнее меню».‖Зайві кнопки прибираються в Налаштування → Оформлення → «Нижнє меню».‖Buttons you do not need can be taken away in Settings → Appearance → “Bottom menu”.‖Niepotrzebne przyciski można usunąć w Ustawienia → Wygląd → „Dolne menu”.‖Tasten, die du nicht brauchst, kannst du unter Einstellungen → Aussehen → „Unteres Menü“ entfernen.‖Les boutons inutiles peuvent être retirés dans Réglages → Apparence → « Menu du bas ».
+Как добавить музыку‖Як додати музику‖Adding music‖Jak dodać muzykę‖Musik hinzufügen‖Ajouter de la musique
+В списке песен «+» добавляет файлы, кнопка с папкой — папку целиком. Новые песни из добавленной папки появляются сами.‖У списку пісень «+» додає файли, кнопка з текою — теку цілком. Нові пісні з доданої теки з’являються самі.‖In the song list, “+” adds files and the folder button adds a whole folder. New songs in an added folder appear by themselves.‖Na liście piosenek „+” dodaje pliki, a przycisk folderu — cały folder. Nowe piosenki w dodanym folderze pojawiają się same.‖In der Songliste fügt „+“ Dateien hinzu und die Ordnertaste einen ganzen Ordner. Neue Songs in einem hinzugefügten Ordner erscheinen von selbst.‖Dans la liste des chansons, « + » ajoute des fichiers et le bouton dossier un dossier entier. Les nouvelles chansons d’un dossier ajouté apparaissent toutes seules.
+Файлы не копируются: плеер играет их там, где они лежат, в «Файлах» или iCloud Drive.‖Файли не копіюються: плеєр грає їх там, де вони лежать, у «Файлах» чи iCloud Drive.‖Files are not copied: the player plays them where they are, in Files or iCloud Drive.‖Pliki nie są kopiowane: odtwarzacz gra je tam, gdzie leżą, w Plikach lub iCloud Drive.‖Dateien werden nicht kopiert: Der Player spielt sie dort, wo sie liegen, in „Dateien“ oder iCloud Drive.‖Les fichiers ne sont pas copiés : le lecteur les lit là où ils sont, dans Fichiers ou iCloud Drive.
+Кнопка Wi-Fi показывает адрес для браузера на компьютере в той же сети: перетащите туда файлы или папки.‖Кнопка Wi-Fi показує адресу для браузера на комп’ютері в тій самій мережі: перетягніть туди файли чи теки.‖The Wi-Fi button shows an address for a browser on a computer in the same network: drag files or folders there.‖Przycisk Wi-Fi pokazuje adres dla przeglądarki na komputerze w tej samej sieci: przeciągnij tam pliki lub foldery.‖Die WLAN-Taste zeigt eine Adresse für den Browser auf einem Computer im selben Netz: Ziehe Dateien oder Ordner dorthin.‖Le bouton Wi-Fi affiche une adresse pour le navigateur d’un ordinateur du même réseau : faites-y glisser fichiers ou dossiers.
+Форматы: MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack и TTA. Альбом одним файлом с листом .cue делится на песни.‖Формати: MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack і TTA. Альбом одним файлом із листом .cue ділиться на пісні.‖Formats: MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack and TTA. An album in one file with a .cue sheet is split into songs.‖Formaty: MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack i TTA. Album w jednym pliku z plikiem .cue jest dzielony na piosenki.‖Formate: MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack und TTA. Ein Album in einer Datei mit .cue wird in Songs aufgeteilt.‖Formats : MP3, AAC, ALAC, FLAC, WAV, AIFF, OGG, Opus, WavPack, APE, Musepack et TTA. Un album en un seul fichier avec un .cue est découpé en chansons.
+Значок перед длительностью песни показывает, откуда она: телефон, Wi-Fi, запись радио, iCloud или внешний диск.‖Значок перед тривалістю пісні показує, звідки вона: телефон, Wi-Fi, запис радіо, iCloud чи зовнішній диск.‖The mark before a song's length shows where it comes from: the phone, Wi-Fi, a radio recording, iCloud or an external drive.‖Znak przed długością piosenki pokazuje, skąd ona pochodzi: telefon, Wi-Fi, nagranie z radia, iCloud lub dysk zewnętrzny.‖Das Zeichen vor der Songlänge zeigt, woher der Song kommt: Telefon, WLAN, Radioaufnahme, iCloud oder externes Laufwerk.‖Le symbole devant la durée indique d’où vient la chanson : téléphone, Wi-Fi, enregistrement radio, iCloud ou disque externe.
+Разделы: песни, альбомы, исполнители, папки. Вверху поиск и сортировка.‖Розділи: пісні, альбоми, виконавці, теки. Угорі пошук і сортування.‖Tabs: songs, albums, artists, folders. Search and sorting are at the top.‖Zakładki: piosenki, albumy, wykonawcy, foldery. Wyszukiwanie i sortowanie są u góry.‖Tabs: Songs, Alben, Künstler, Ordner. Suche und Sortierung sind oben.‖Onglets : chansons, albums, artistes, dossiers. La recherche et le tri sont en haut.
+Подборки: избранное, без потерь, недавние, часто играют, давно не слушали. Со временем появляются «Утро», «Вечер» и песни месяца.‖Добірки: улюблене, без втрат, нещодавні, часто грають, давно не слухали. З часом з’являються «Ранок», «Вечір» і пісні місяця.‖Collections: favourites, lossless, recent, often played, not heard for long. Morning, Evening and songs of the month appear with time.‖Kolekcje: ulubione, bezstratne, ostatnie, często grane, dawno niesłuchane. Poranek, Wieczór i piosenki miesiąca pojawiają się z czasem.‖Sammlungen: Favoriten, Lossless, Neueste, oft gespielt, lange nicht gehört. Morgen, Abend und die Songs des Monats kommen mit der Zeit dazu.‖Sélections : favoris, sans perte, récentes, les plus écoutées, pas écoutées depuis longtemps. Matin, Soir et les chansons du mois apparaissent avec le temps.
+«…» у песни: добавить в плейлист, найти обложку, изменить теги и обложку, удалить. Удаление убирает песню только из плеера; запись радио и файл, присланный по Wi-Fi, удаляются совсем.‖«…» у пісні: додати в плейлист, знайти обкладинку, змінити теги й обкладинку, видалити. Видалення прибирає пісню лише з плеєра; запис радіо й файл, надісланий через Wi-Fi, видаляються зовсім.‖"…" next to a song: add to a playlist, find a cover, edit the tags and cover, delete. Deleting takes the song out of the player only; a radio recording or a file sent over Wi-Fi is deleted for good.‖„…” obok piosenki: dodaj do playlisty, znajdź okładkę, edytuj tagi i okładkę, usuń. Usunięcie zabiera piosenkę tylko z odtwarzacza; nagranie z radia lub plik przesłany przez Wi-Fi jest kasowany na stałe.‖„…“ neben einem Song: zur Playlist hinzufügen, Cover suchen, Tags und Cover bearbeiten, löschen. Löschen nimmt den Song nur aus dem Player; eine Radioaufnahme oder eine per WLAN gesendete Datei wird endgültig gelöscht.‖« … » à côté d’une chanson : ajouter à une playlist, chercher une pochette, modifier les tags et la pochette, supprimer. Supprimer retire la chanson du lecteur seulement ; un enregistrement radio ou un fichier envoyé par Wi-Fi est supprimé définitivement.
+Перемешивание и повтор — кнопки по краям. Очередь можно переставлять пальцем.‖Перемішування й повтор — кнопки з країв. Чергу можна переставляти пальцем.‖Shuffle and repeat are the buttons at the sides. The queue can be reordered with a finger.‖Odtwarzanie losowe i powtarzanie to przyciski po bokach. Kolejność w kolejce można zmieniać palcem.‖Zufallswiedergabe und Wiederholen sind die Tasten an den Seiten. Die Warteschlange lässt sich mit dem Finger umordnen.‖La lecture aléatoire et la répétition sont les boutons sur les côtés. L’ordre de la file se change avec le doigt.
+Настройки → Воспроизведение: музыка сразу при запуске, кроссфейд, песни без пауз, пропуск тишины, скорость, тональность, буфер радио и таймер сна.‖Налаштування → Відтворення: музика одразу під час запуску, кросфейд, пісні без пауз, пропуск тиші, швидкість, тональність, буфер радіо й таймер сну.‖Settings → Playback: music right at launch, crossfade, gapless songs, skipping silence, speed, pitch, the radio buffer and the sleep timer.‖Ustawienia → Odtwarzanie: muzyka od razu po uruchomieniu, przenikanie, piosenki bez przerw, pomijanie ciszy, prędkość, tonacja, bufor radia i wyłącznik czasowy.‖Einstellungen → Wiedergabe: Musik gleich beim Start, Crossfade, lückenlose Songs, Stille überspringen, Geschwindigkeit, Tonhöhe, Radiopuffer und Sleeptimer.‖Réglages → Lecture : musique dès le lancement, fondu enchaîné, chansons sans blanc, saut des silences, vitesse, tonalité, tampon de la radio et minuteur de veille.
+Таймер сна выключает музыку через 15–60 минут, в конце песни или в нужное время, звук стихает плавно.‖Таймер сну вимикає музику через 15–60 хвилин, наприкінці пісні або в потрібний час, звук стихає плавно.‖The sleep timer stops the music after 15–60 minutes, at the end of the song or at a set time, fading out gently.‖Wyłącznik czasowy zatrzymuje muzykę po 15–60 minutach, na końcu piosenki lub o ustawionej godzinie, łagodnie ją wyciszając.‖Der Sleeptimer stoppt die Musik nach 15–60 Minuten, am Ende des Songs oder zu einer festen Zeit und blendet sie sanft aus.‖Le minuteur de veille arrête la musique après 15 à 60 minutes, à la fin de la chanson ou à une heure donnée, en baissant doucement le son.
+Глобус — каталог станций по странам и жанрам. «Добавить» ставит станции отдельной группой. У добавленного списка в «Добавлено» можно обновить список или убрать станции.‖Глобус — каталог станцій за країнами й жанрами. «Додати» ставить станції окремою групою. У доданого списку в «Додано» можна оновити список або прибрати станції.‖The globe opens the catalog of stations by country and genre. “Add” puts the stations in a group of their own. For an added list, “Added” lets you update it or remove its stations.‖Globus otwiera katalog stacji według kraju i gatunku. „Dodaj” umieszcza stacje w osobnej grupie. Przy dodanej liście „Dodano” pozwala ją zaktualizować lub usunąć jej stacje.‖Der Globus öffnet den Senderkatalog nach Land und Genre. „Hinzufügen“ legt die Sender in eine eigene Gruppe. Bei einer hinzugefügten Liste kannst du sie über „Hinzugefügt“ aktualisieren oder ihre Sender entfernen.‖Le globe ouvre le catalogue de stations par pays et par genre. « Ajouter » place les stations dans leur propre groupe. Pour une liste ajoutée, « Ajouté » permet de l’actualiser ou de retirer ses stations.
+«+» добавляет список .m3u или .pls из «Файлов», цепочка — ссылку на поток или на список.‖«+» додає список .m3u або .pls з «Файлів», ланцюжок — посилання на потік чи на список.‖“+” adds an .m3u or .pls list from Files, the chain adds a link to a stream or a list.‖„+” dodaje listę .m3u lub .pls z Plików, łańcuszek dodaje link do strumienia lub listy.‖„+“ fügt eine .m3u- oder .pls-Liste aus „Dateien“ hinzu, die Kette einen Link zu einem Stream oder einer Liste.‖« + » ajoute une liste .m3u ou .pls depuis Fichiers, la chaîne ajoute un lien vers un flux ou une liste.
+«Проверить» узнаёт, какие станции отвечают и в каком они формате. Молчащие можно убрать.‖«Перевірити» дізнається, які станції відповідають і в якому вони форматі. Мовчазні можна прибрати.‖“Check” finds out which stations answer and their format. Silent ones can be removed.‖„Sprawdź” ustala, które stacje odpowiadają i w jakim formacie nadają. Milczące można usunąć.‖„Prüfen“ findet heraus, welche Sender antworten und in welchem Format. Stumme lassen sich entfernen.‖« Vérifier » indique quelles stations répondent et leur format. Les muettes peuvent être retirées.
+У станции без картинки логотип ищется сам, когда она играет. Можно и вручную: «…» → «Найти логотип».‖Для станції без картинки логотип шукається сам, коли вона грає. Можна й вручну: «…» → «Знайти логотип».‖A station without a picture gets its logo looked up when it plays. You can also do it by hand: “…” → “Find a logo”.‖Dla stacji bez obrazka logo jest szukane, gdy ona gra. Można to też zrobić ręcznie: „…” → „Znajdź logo”.‖Für einen Sender ohne Bild wird das Logo gesucht, wenn er läuft. Von Hand geht es auch: „…“ → „Logo suchen“.‖Pour une station sans image, le logo est cherché quand elle joue. Vous pouvez aussi le faire à la main : « … » → « Trouver un logo ».
+Буфер — сколько секунд звука набирается до начала. Больше буфер — реже обрывы, но станция дольше включается.‖Буфер — скільки секунд звуку набирається до початку. Більший буфер — рідше обриви, але станція довше вмикається.‖The buffer is how many seconds of sound are collected before playing. A bigger buffer means fewer breaks but a slower start.‖Bufor to liczba sekund dźwięku zebranych przed odtworzeniem. Większy bufor to mniej przerw, ale wolniejszy start.‖Der Puffer ist, wie viele Sekunden Ton vor dem Abspielen gesammelt werden. Ein größerer Puffer bedeutet weniger Aussetzer, aber einen langsameren Start.‖Le tampon, c’est le nombre de secondes de son accumulées avant la lecture. Un tampon plus grand signifie moins de coupures, mais un démarrage plus lent.
+Обложки и тексты песен с радио включаются в Настройки → Тексты песен.‖Обкладинки й тексти пісень з радіо вмикаються в Налаштування → Тексти пісень.‖Covers and lyrics for the radio are turned on in Settings → Lyrics.‖Okładki i teksty dla radia włącza się w Ustawienia → Teksty piosenek.‖Cover und Songtexte fürs Radio schaltest du unter Einstellungen → Songtexte ein.‖Les pochettes et paroles pour la radio s’activent dans Réglages → Paroles.
+Звук‖Звук‖Sound‖Dźwięk‖Klang‖Son
+Эквалайзер: 10 полос и готовые настройки. «Подбирать по жанру песни» ставит настройку по жанру из тегов.‖Еквалайзер: 10 смуг і готові налаштування. «Добирати за жанром пісні» ставить налаштування за жанром із тегів.‖Equaliser: 10 bands and ready settings. “Follow the song's genre” picks a setting by the genre in the tags.‖Korektor: 10 pasm i gotowe ustawienia. „Dopasuj do gatunku piosenki” wybiera ustawienie według gatunku z tagów.‖Equalizer: 10 Bänder und fertige Einstellungen. „Nach Genre des Songs“ wählt eine Einstellung nach dem Genre in den Tags.‖Égaliseur : 10 bandes et des réglages prêts. « Suivre le genre de la chanson » choisit un réglage selon le genre inscrit dans les tags.
+Наушники: профили AutoEq для 6000 с лишним моделей. Профиль меняется сам вместе с наушниками.‖Навушники: профілі AutoEq для понад 6000 моделей. Профіль змінюється сам разом із навушниками.‖Headphones: AutoEq profiles for over 6,000 models. The profile changes by itself with the headphones.‖Słuchawki: profile AutoEq dla ponad 6000 modeli. Profil zmienia się sam razem ze słuchawkami.‖Kopfhörer: AutoEq-Profile für über 6000 Modelle. Das Profil wechselt von selbst mit den Kopfhörern.‖Casque : profils AutoEq pour plus de 6 000 modèles. Le profil change tout seul avec le casque.
+Обработка звука: бас, высокие, ширина стерео, реверберация, баланс, моно, лимитер. Выравнивание громкости делает песни одинаково громкими и берёт теги ReplayGain, если они есть.‖Обробка звуку: бас, високі, ширина стерео, реверберація, баланс, моно, лімітер. Вирівнювання гучності робить пісні однаково гучними й бере теги ReplayGain, якщо вони є.‖Sound processing: bass, treble, stereo width, reverb, balance, mono, limiter. Loudness levelling makes songs equally loud and uses ReplayGain tags when there are any.‖Przetwarzanie dźwięku: bas, soprany, szerokość stereo, pogłos, balans, mono, limiter. Wyrównywanie głośności sprawia, że piosenki są równie głośne, i korzysta z tagów ReplayGain, jeśli są.‖Klangbearbeitung: Bass, Höhen, Stereobreite, Hall, Balance, Mono, Limiter. Der Lautstärkeangleich macht Songs gleich laut und nutzt ReplayGain-Tags, wenn es welche gibt.‖Traitement du son : graves, aigus, largeur stéréo, réverbération, balance, mono, limiteur. Le nivellement du volume met les chansons au même niveau et utilise les tags ReplayGain s’il y en a.
+Путь звука и Hi-res: внешний ЦАП переходит на частоту песни, прямой вывод выключает всю обработку.‖Шлях звуку й Hi-res: зовнішній ЦАП переходить на частоту пісні, прямий вивід вимикає всю обробку.‖Sound path and Hi-res: an external DAC follows the song's sample rate, direct output turns all processing off.‖Droga dźwięku i Hi-res: zewnętrzny DAC dopasowuje się do częstotliwości piosenki, wyjście bezpośrednie wyłącza całe przetwarzanie.‖Signalweg und Hi-res: Ein externer DAC folgt der Abtastrate des Songs, die Direktausgabe schaltet alle Bearbeitung aus.‖Trajet du son et Hi-res : un DAC externe suit la fréquence de la chanson, la sortie directe désactive tout le traitement.
+«Путь звука» показывает по шагам, что происходит со звуком от файла до наушников.‖«Шлях звуку» показує по кроках, що відбувається зі звуком від файлу до навушників.‖“Sound path” shows step by step what happens to the sound from the file to the headphones.‖„Droga dźwięku” pokazuje krok po kroku, co dzieje się z dźwiękiem od pliku do słuchawek.‖„Signalweg“ zeigt Schritt für Schritt, was mit dem Klang von der Datei bis zum Kopfhörer passiert.‖« Trajet du son » montre étape par étape ce qui arrive au son, du fichier au casque.
+Тексты и обложки‖Тексти й обкладинки‖Lyrics and covers‖Teksty i okładki‖Songtexte und Cover‖Paroles et pochettes
+Кнопка с облачком показывает текст вместо обложки. Нажатие на строку перематывает песню к ней.‖Кнопка з хмаринкою показує текст замість обкладинки. Натискання на рядок перемотує пісню до нього.‖The speech-bubble button shows the lyrics instead of the cover. Tapping a line seeks the song to it.‖Przycisk z dymkiem pokazuje tekst zamiast okładki. Stuknięcie wiersza przewija piosenkę do niego.‖Die Taste mit der Sprechblase zeigt den Songtext statt des Covers. Ein Tippen auf eine Zeile springt im Song dorthin.‖Le bouton bulle affiche les paroles à la place de la pochette. Toucher une ligne amène la chanson à cet endroit.
+Текст берётся из файла, из .lrc рядом с ним, с lrclib.net или вставляется вручную.‖Текст береться з файлу, з .lrc поруч із ним, з lrclib.net або вставляється вручну.‖Lyrics come from the file, from an .lrc next to it, from lrclib.net, or are pasted by hand.‖Tekst pochodzi z pliku, z leżącego obok .lrc, z lrclib.net albo jest wklejany ręcznie.‖Songtexte kommen aus der Datei, aus einer .lrc daneben, von lrclib.net oder werden von Hand eingefügt.‖Les paroles viennent du fichier, d’un .lrc à côté, de lrclib.net, ou sont collées à la main.
+Песням без картинки обложка ищется в iTunes. Это выключается в Настройки → Обложки.‖Пісням без картинки обкладинка шукається в iTunes. Це вимикається в Налаштування → Обкладинки.‖Songs without a picture get a cover from iTunes. This is turned off in Settings → Covers.‖Piosenki bez obrazka dostają okładkę z iTunes. Wyłącza się to w Ustawienia → Okładki.‖Songs ohne Bild bekommen ein Cover von iTunes. Abschaltbar unter Einstellungen → Cover.‖Les chansons sans image reçoivent une pochette d’iTunes. Cela se désactive dans Réglages → Pochettes.
+Настройки → Будильник: время, дни недели и звонок — стандартный звук или начало выбранной песни.‖Налаштування → Будильник: час, дні тижня і дзвінок — стандартний звук або початок вибраної пісні.‖Settings → Alarm: the time, the days and the ring — the standard sound or the start of a chosen song.‖Ustawienia → Budzik: godzina, dni i dzwonek — standardowy dźwięk lub początek wybranej piosenki.‖Einstellungen → Wecker: Uhrzeit, Tage und Klingelton — der Standardton oder der Anfang eines gewählten Songs.‖Réglages → Réveil : l’heure, les jours et la sonnerie — le son standard ou le début d’une chanson choisie.
+Это системный будильник iPhone: он звонит и в беззвучном режиме. «Слушать» на нём открывает Волну и включает музыку или радиостанцию, звук становится громче понемногу.‖Це системний будильник iPhone: він дзвонить і в беззвучному режимі. «Слухати» на ньому відкриває Волну й вмикає музику або радіостанцію, звук стає гучнішим поступово.‖It is a real iPhone alarm: it rings even in silent mode. “Listen” on it opens Volna and plays music or a radio station that grows louder bit by bit.‖To prawdziwy budzik iPhone’a: dzwoni nawet w trybie cichym. „Słuchaj” na nim otwiera Volnę i włącza muzykę lub stację radiową, która stopniowo robi się głośniejsza.‖Es ist ein echter iPhone-Wecker: Er klingelt auch im Stummmodus. „Anhören“ darauf öffnet Volna und spielt Musik oder einen Radiosender, der nach und nach lauter wird.‖C’est un vrai réveil de l’iPhone : il sonne même en mode silencieux. « Écouter » ouvre Volna et lance la musique ou une station de radio dont le son monte peu à peu.
+Тема, цвет, стекло интерфейса — ползунок прозрачности панелей, на «Выключено» всё как раньше, — вид кнопок — обычные, стекло, матовое или хром — и их прозрачность.‖Тема, колір, скло інтерфейсу — повзунок прозорості панелей, на «Вимкнено» усе як раніше, — вигляд кнопок — звичайні, скло, матове чи хром — і їхня прозорість.‖Theme, colour, glass interface — a slider for the transparency of panels, at “Off” everything is as before — the look of the buttons — classic, glass, frosted or chrome — and their transparency.‖Motyw, kolor, szklany interfejs — suwak przezroczystości paneli, przy „Wyłączone” wszystko jest jak dawniej — wygląd przycisków — zwykłe, szklane, matowe lub chromowane — i ich przezroczystość.‖Design, Farbe, Glasoberfläche — ein Regler für die Transparenz der Bereiche, bei „Aus“ ist alles wie vorher — das Aussehen der Tasten — klassisch, Glas, Milchglas oder Chrom — und ihre Transparenz.‖Thème, couleur, interface en verre — un curseur pour la transparence des panneaux, sur « Désactivé » tout est comme avant — l’aspect des boutons — classique, verre, dépoli ou chrome — et leur transparence.
+Кнопка «Логотипы» внизу списка станций ищет логотипы получше сразу для всех станций, по четыре за раз. «Стоп» её останавливает.‖Кнопка «Логотипи» внизу списку станцій шукає кращі логотипи одразу для всіх станцій, по чотири за раз. «Стоп» її зупиняє.‖The “Logos” button at the bottom of the station list looks for better logos for all stations at once, four at a time. “Stop” stops it.‖Przycisk „Logo” na dole listy stacji szuka lepszych logo dla wszystkich stacji naraz, po cztery jednocześnie. „Stop” przerywa.‖Die Taste „Logos“ unten in der Senderliste sucht bessere Logos für alle Sender auf einmal, je vier gleichzeitig. „Stopp“ bricht ab.‖Le bouton « Logos » en bas de la liste des stations cherche de meilleurs logos pour toutes les stations, quatre à la fois. « Stop » arrête la recherche.
+22 визуализации. Если не касаться телефона, включается заставка на весь экран.‖22 візуалізації. Якщо не торкатися телефона, вмикається заставка на весь екран.‖22 visualisations. If you leave the phone alone, a full-screen saver comes on.‖22 wizualizacje. Jeśli nie dotykasz telefonu, włącza się wygaszacz na cały ekran.‖22 Visualisierungen. Wenn du das Telefon nicht berührst, startet ein Bildschirmschoner in voller Größe.‖22 visualisations. Si vous ne touchez pas le téléphone, un économiseur plein écran s’affiche.
+Язык: русский, украинский, английский, польский, немецкий или французский, отдельно от языка iPhone.‖Мова: російська, українська, англійська, польська, німецька чи французька, окремо від мови iPhone.‖Language: Russian, Ukrainian, English, Polish, German or French, apart from the iPhone's language.‖Język: rosyjski, ukraiński, angielski, polski, niemiecki lub francuski, niezależnie od języka iPhone’a.‖Sprache: Russisch, Ukrainisch, Englisch, Polnisch, Deutsch oder Französisch, unabhängig von der Sprache des iPhones.‖Langue : russe, ukrainien, anglais, polonais, allemand ou français, indépendamment de la langue de l’iPhone.
+Вне плеера‖Поза плеєром‖Outside the player‖Poza odtwarzaczem‖Außerhalb des Players‖En dehors du lecteur
+Экран блокировки, Пункт управления и кнопки наушников управляют музыкой и радио.‖Екран блокування, Пункт керування й кнопки навушників керують музикою та радіо.‖The lock screen, Control Center and the headphone buttons control music and radio.‖Ekran blokady, Centrum sterowania i przyciski słuchawek sterują muzyką i radiem.‖Sperrbildschirm, Kontrollzentrum und die Kopfhörertasten steuern Musik und Radio.‖L’écran verrouillé, le centre de contrôle et les boutons du casque commandent la musique et la radio.
+Виджет «Сейчас играет» и кнопки Волны для Пункта управления добавляются как у других приложений.‖Віджет «Зараз грає» і кнопки Волни для Пункту керування додаються як в інших застосунків.‖The Now Playing widget and Volna's Control Center buttons are added like those of other apps.‖Widżet „Teraz odtwarzane” i przyciski Volny w Centrum sterowania dodaje się tak jak w innych aplikacjach.‖Das Widget „Jetzt läuft“ und Volnas Tasten fürs Kontrollzentrum fügst du wie bei anderen Apps hinzu.‖Le widget « À l’écoute » et les boutons de Volna pour le centre de contrôle s’ajoutent comme ceux des autres apps.
+Siri и «Команды»: например, «Включи избранное в Волне». Все фразы — в Настройки → Siri и команды.‖Siri і «Команди»: наприклад, «Включи избранное в Волне». Усі фрази — в Налаштування → Siri та команди.‖Siri and Shortcuts: for example, “Play favourites in Volna”. All the phrases are in Settings → Siri and Shortcuts.‖Siri i Skróty: na przykład „Play favourites in Volna”. Wszystkie polecenia są w Ustawienia → Siri i Skróty.‖Siri und Kurzbefehle: zum Beispiel „Spiele Favoriten in Volna“. Alle Sätze stehen unter Einstellungen → Siri und Kurzbefehle.‖Siri et Raccourcis : par exemple « Lis les favoris dans Volna ». Toutes les phrases sont dans Réglages → Siri et Raccourcis.
+Ваши данные‖Ваші дані‖Your data‖Twoje dane‖Deine Daten‖Vos données
+Статистика, плейлисты и избранное хранятся на телефоне. Историю прослушиваний Волна отправляет, только если вы подключили ListenBrainz: Настройки → ListenBrainz.‖Статистика, плейлисти й улюблене зберігаються на телефоні. Історію прослуховувань Волна надсилає, лише якщо ви підключили ListenBrainz: Налаштування → ListenBrainz.‖Statistics, playlists and favourites are kept on the phone. Volna sends your listening history only if you connected ListenBrainz: Settings → ListenBrainz.‖Statystyki, playlisty i ulubione są na telefonie. Volna wysyła historię słuchania tylko wtedy, gdy podłączysz ListenBrainz: Ustawienia → ListenBrainz.‖Statistik, Playlists und Favoriten bleiben auf dem Telefon. Volna sendet deinen Hörverlauf nur, wenn du ListenBrainz verbunden hast: Einstellungen → ListenBrainz.‖Les statistiques, playlists et favoris restent sur le téléphone. Volna n’envoie votre historique d’écoute que si vous avez connecté ListenBrainz : Réglages → ListenBrainz.
+Настройки → Статистика: что вы слушаете чаще всего и итоги года картинкой, которой можно поделиться.‖Налаштування → Статистика: що ви слухаєте найчастіше й підсумки року картинкою, якою можна поділитися.‖Settings → Statistics: what you listen to most, and the year in review as a picture to share.‖Ustawienia → Statystyki: czego słuchasz najczęściej i podsumowanie roku jako obrazek do udostępnienia.‖Einstellungen → Statistik: was du am meisten hörst, und der Jahresrückblick als Bild zum Teilen.‖Réglages → Statistiques : ce que vous écoutez le plus, et le bilan de l’année en image à partager.
+Настройки → Резервная копия сохраняет всё, кроме самой музыки и обложек, в один небольшой файл.‖Налаштування → Резервна копія зберігає все, крім самої музики й обкладинок, в один невеликий файл.‖Settings → Backup saves everything except the music itself and the covers in one small file.‖Ustawienia → Kopia zapasowa zapisuje w jednym małym pliku wszystko oprócz samej muzyki i okładek.‖Einstellungen → Backup sichert alles außer der Musik selbst und den Covern in einer kleinen Datei.‖Réglages → Sauvegarde enregistre tout, sauf la musique elle-même et les pochettes, dans un seul petit fichier.
+Что уходит в интернет, написано в Настройки → О приложении.‖Що надсилається в інтернет, написано в Налаштування → Про застосунок.‖What goes to the internet is written in Settings → About.‖Co trafia do internetu, opisano w Ustawienia → O aplikacji.‖Was ins Internet geht, steht unter Einstellungen → Über die App.‖Ce qui part sur Internet est indiqué dans Réglages → À propos.
+Отзывы‖Відгуки‖Feedback‖Opinie‖Feedback‖Commentaires
+Пишите на volna_player@siteprofree.email или прямо из TestFlight: снимок экрана → «Отправить отзыв».‖Пишіть на volna_player@siteprofree.email або просто з TestFlight: знімок екрана → «Надіслати відгук».‖Write to volna_player@siteprofree.email or straight from TestFlight: take a screenshot → “Send feedback”.‖Napisz na volna_player@siteprofree.email albo prosto z TestFlight: zrób zrzut ekranu → „Wyślij opinię”.‖Schreib an volna_player@siteprofree.email oder direkt aus TestFlight: Bildschirmfoto machen → „Feedback senden“.‖Écrivez à volna_player@siteprofree.email ou directement depuis TestFlight : faites une capture d’écran → « Envoyer des commentaires ».
+Логотип найден‖Логотип знайдено‖Logo found‖Znaleziono logo‖Logo gefunden‖Logo trouvé
+Логотип не найден‖Логотип не знайдено‖No logo found‖Nie znaleziono logo‖Kein Logo gefunden‖Aucun logo trouvé
+Найти логотип‖Знайти логотип‖Find a logo‖Znajdź logo‖Logo suchen‖Trouver un logo
+Подбирать по жанру песни‖Добирати за жанром пісні‖Follow the song's genre‖Dopasuj do gatunku piosenki‖Nach Genre des Songs‖Suivre le genre de la chanson
+Жанр берётся из тегов песни: рок, поп, джаз, классика, электроника, хип-хоп, вокал. Песни без жанра и радио играют с вашей настройкой, она вернётся, когда выключите.‖Жанр береться з тегів пісні: рок, поп, джаз, класика, електроніка, хіп-хоп, вокал. Пісні без жанру й радіо грають з вашим налаштуванням, воно повернеться, коли вимкнете.‖The genre comes from the song's tags: rock, pop, jazz, classical, electronic, hip-hop, vocal. Songs without a genre and the radio play with your own setting, which comes back when you turn this off.‖Gatunek pochodzi z tagów piosenki: rock, pop, jazz, klasyczna, elektroniczna, hip-hop, wokal. Piosenki bez gatunku i radio grają z twoim własnym ustawieniem, które wróci, gdy to wyłączysz.‖Das Genre kommt aus den Tags des Songs: Rock, Pop, Jazz, Klassik, Elektronisch, Hip-Hop, Gesang. Songs ohne Genre und das Radio laufen mit deiner eigenen Einstellung, die zurückkommt, wenn du das ausschaltest.‖Le genre vient des tags de la chanson : rock, pop, jazz, classique, électronique, hip-hop, voix. Les chansons sans genre et la radio jouent avec votre propre réglage, qui revient quand vous désactivez cette option.
+У этой песни жанр не записан.‖У цієї пісні жанр не записано.‖This song has no genre written.‖Ta piosenka nie ma zapisanego gatunku.‖Bei diesem Song ist kein Genre eingetragen.‖Aucun genre n’est inscrit pour cette chanson.
+Жанр «{}»: своей настройки для него нет.‖Жанр «{}»: окремого налаштування для нього немає.‖Genre “{}”: there is no setting of its own for it.‖Gatunek „{}”: nie ma dla niego osobnego ustawienia.‖Genre „{}“: Dafür gibt es keine eigene Einstellung.‖Genre « {} » : il n’a pas de réglage propre.
+Жанр «{}» → «{}».‖Жанр «{}» → «{}».‖Genre “{}” → “{}”.‖Gatunek „{}” → „{}”.‖Genre „{}“ → „{}“.‖Genre « {} » → « {} ».
+Нижнее меню‖Нижнє меню‖Bottom menu‖Dolne menu‖Unteres Menü‖Menu du bas
+Песни, радио и настройки остаются всегда. Эквалайзер и текст песни есть и в настройках, громкость меняется кнопками iPhone.‖Пісні, радіо й налаштування лишаються завжди. Еквалайзер і текст пісні є й у налаштуваннях, гучність змінюється кнопками iPhone.‖Songs, radio and settings always stay. The equaliser and lyrics are also in the settings; the iPhone buttons change the volume.‖Piosenki, radio i ustawienia zostają zawsze. Korektor i teksty są też w ustawieniach; głośność zmieniają przyciski iPhone’a.‖Songs, Radio und Einstellungen bleiben immer. Equalizer und Songtexte gibt es auch in den Einstellungen; die Lautstärke ändern die iPhone-Tasten.‖Chansons, radio et réglages restent toujours. L’égaliseur et les paroles sont aussi dans les réglages ; les boutons de l’iPhone changent le volume.
+Спокойная‖Спокійна‖Chill & Relax‖Spokojna‖Chill & Entspannung‖Détente
+Христианская‖Християнська‖Christian‖Chrześcijańska‖Christlich‖Chrétienne
+Рождество‖Різдво‖Christmas‖Boże Narodzenie‖Weihnachten‖Noël
+Лёгкая музыка‖Легка музика‖Easy Listening‖Easy listening‖Easy Listening‖Easy listening
+Фолк‖Фолк‖Folk‖Folk‖Folk‖Folk
+Инструментальная‖Інструментальна‖Instrumental‖Instrumentalna‖Instrumental‖Instrumentale
+Детское‖Дитяче‖Kids‖Dla dzieci‖Kinder‖Enfants
+Новости‖Новини‖News‖Wiadomości‖Nachrichten‖Actualités
+Старые хиты‖Старі хіти‖Oldies‖Stare przeboje‖Oldies‖Anciens tubes
+Религиозное‖Релігійне‖Religious‖Religijne‖Religiös‖Religieux
+Спорт‖Спорт‖Sports‖Sport‖Sport‖Sport
+Разговорное‖Розмовне‖Talk‖Rozmowy‖Talk‖Débats
+Хиты‖Хіти‖Top 40 & Hits‖Przeboje‖Hits‖Hits
+Музыка мира‖Музика світу‖World Music‖Muzyka świata‖Weltmusik‖Musiques du monde
+Каталог станций‖Каталог станцій‖Station catalog‖Katalog stacji‖Senderkatalog‖Catalogue de stations
+Страны‖Країни‖Countries‖Kraje‖Länder‖Pays
+Жанры‖Жанри‖Genres‖Gatunki‖Genres‖Genres
+Поиск жанра…‖Пошук жанру…‖Search genres…‖Szukaj gatunku…‖Genre suchen …‖Rechercher un genre…
+Поиск страны…‖Пошук країни…‖Search countries…‖Szukaj kraju…‖Land suchen …‖Rechercher un pays…
+Каталог не открылся. Есть ли интернет?‖Каталог не відкрився. Чи є інтернет?‖The catalog did not open. Is there internet?‖Katalog się nie otworzył. Czy jest internet?‖Der Katalog ließ sich nicht öffnen. Besteht eine Internetverbindung?‖Le catalogue ne s’est pas ouvert. Avez-vous Internet ?
+Ещё раз‖Ще раз‖Try again‖Jeszcze raz‖Erneut versuchen‖Réessayer
+Списки собраны из открытого каталога Radio Browser и обновляются раз в неделю: github.com/AlonDrilich/radio-playlists. Станции принадлежат их владельцам.‖Списки зібрано з відкритого каталогу Radio Browser, вони оновлюються раз на тиждень: github.com/AlonDrilich/radio-playlists. Станції належать їхнім власникам.‖The lists come from the open Radio Browser directory and are rebuilt every week: github.com/AlonDrilich/radio-playlists. Stations belong to their owners.‖Listy pochodzą z otwartego katalogu Radio Browser i są odświeżane co tydzień: github.com/AlonDrilich/radio-playlists. Stacje należą do swoich właścicieli.‖Die Listen stammen aus dem offenen Verzeichnis Radio Browser und werden jede Woche neu erstellt: github.com/AlonDrilich/radio-playlists. Die Sender gehören ihren Eigentümern.‖Les listes viennent de l’annuaire ouvert Radio Browser et sont refaites chaque semaine : github.com/AlonDrilich/radio-playlists. Les stations appartiennent à leurs propriétaires.
+Обновить список‖Оновити список‖Update the list‖Zaktualizuj listę‖Liste aktualisieren‖Actualiser la liste
+Добавлено‖Додано‖Added‖Dodano‖Hinzugefügt‖Ajouté
+Список не скачался. Есть ли интернет?‖Список не завантажився. Чи є інтернет?‖The list did not download. Is there internet?‖Nie udało się pobrać listy. Czy jest internet?‖Die Liste wurde nicht geladen. Besteht eine Internetverbindung?‖La liste n’a pas été téléchargée. Avez-vous Internet ?
+«{}»: новых станций {}, убрано {}‖«{}»: нових станцій {}, прибрано {}‖“{}”: {} new stations, {} removed‖„{}”: nowe stacje: {}, usunięte: {}‖„{}“: neue Sender: {}, entfernt: {}‖« {} » : nouvelles stations : {}, retirées : {}
+«{}»: добавлено станций {}‖«{}»: додано станцій {}‖“{}”: {} stations added‖„{}”: dodane stacje: {}‖„{}“: Sender hinzugefügt: {}‖« {} » : stations ajoutées : {}
+Радио: буфер‖Радіо: буфер‖Radio: buffer‖Radio: bufor‖Radio: Puffer‖Radio : tampon
+Столько звука плеер набирает, прежде чем заиграть. Больше буфер: реже прерывается при плохой связи, но станция дольше включается.‖Стільки звуку плеєр набирає, перш ніж заграти. Більший буфер: рідше переривається за поганого зв’язку, але станція довше вмикається.‖The player collects this much sound before it plays. A bigger buffer means fewer breaks on a poor connection, but stations take longer to start.‖Tyle dźwięku odtwarzacz zbiera przed odtworzeniem. Większy bufor to mniej przerw przy słabym połączeniu, ale stacje startują wolniej.‖So viel Ton sammelt der Player vor dem Abspielen. Ein größerer Puffer bedeutet weniger Aussetzer bei schlechter Verbindung, aber die Sender starten langsamer.‖Le lecteur accumule cette durée de son avant de jouer. Un tampon plus grand réduit les coupures avec une mauvaise connexion, mais les stations démarrent plus lentement.
+Связь пропала, подключаюсь снова…‖Зв’язок зник, підключаюся знову…‖Connection lost, connecting again…‖Utracono połączenie, łączę ponownie…‖Verbindung verloren, verbinde erneut …‖Connexion perdue, reconnexion…
+На паузе‖На паузі‖Paused‖Wstrzymano‖Pausiert‖En pause
+буфер {} с‖буфер {} с‖buffer {} s‖bufor {} s‖Puffer {} s‖tampon {} s
+Новая станция‖Нова станція‖New station‖Nowa stacja‖Neuer Sender‖Nouvelle station
+Изменить станцию‖Змінити станцію‖Edit the station‖Edytuj stację‖Sender bearbeiten‖Modifier la station
+Ссылка‖Посилання‖Link‖Link‖Link‖Lien
+Вставить из буфера‖Вставити з буфера‖Paste‖Wklej‖Einfügen‖Coller
+Подходит ссылка на поток (MP3, AAC, HLS) или на целый список .m3u или .pls. Название можно не писать.‖Підійде посилання на потік (MP3, AAC, HLS) або на цілий список .m3u чи .pls. Назву можна не писати.‖A link to a stream (MP3, AAC, HLS) or to a whole .m3u or .pls list will do. The name may be left empty.‖Może to być link do strumienia (MP3, AAC, HLS) lub do całej listy .m3u albo .pls. Nazwę można zostawić pustą.‖Es geht ein Link zu einem Stream (MP3, AAC, HLS) oder zu einer ganzen .m3u- oder .pls-Liste. Der Name darf leer bleiben.‖Un lien vers un flux (MP3, AAC, HLS) ou vers une liste .m3u ou .pls entière convient. Le nom peut rester vide.
+Открываю ссылку…‖Відкриваю посилання…‖Opening the link…‖Otwieram link…‖Link wird geöffnet …‖Ouverture du lien…
+Станций пока нет. Добавьте список .m3u или .pls из «Файлов» или вставьте ссылку.‖Станцій поки немає. Додайте список .m3u або .pls із «Файлів» чи вставте посилання.‖No stations yet. Add a .m3u or .pls list from Files, or paste a link.‖Nie ma jeszcze stacji. Dodaj listę .m3u lub .pls z Plików albo wklej link.‖Noch keine Sender. Füge eine .m3u- oder .pls-Liste aus „Dateien“ hinzu oder setze einen Link ein.‖Pas encore de stations. Ajoutez une liste .m3u ou .pls depuis Fichiers, ou collez un lien.
+Станций пока нет. Выберите страну или жанр в каталоге, добавьте список .m3u или .pls из «Файлов» или вставьте ссылку.‖Станцій поки немає. Виберіть країну чи жанр у каталозі, додайте список .m3u або .pls з «Файлів» або вставте посилання.‖No stations yet. Pick a country or a genre in the catalog, add an .m3u or .pls list from Files, or paste a link.‖Nie ma jeszcze stacji. Wybierz kraj lub gatunek w katalogu, dodaj listę .m3u lub .pls z Plików albo wklej link.‖Noch keine Sender. Wähle im Katalog ein Land oder Genre, füge eine .m3u- oder .pls-Liste aus „Dateien“ hinzu oder setze einen Link ein.‖Pas encore de stations. Choisissez un pays ou un genre dans le catalogue, ajoutez une liste .m3u ou .pls depuis Fichiers, ou collez un lien.
+Поиск станции…‖Пошук станції…‖Search stations…‖Szukaj stacji…‖Sender suchen …‖Rechercher une station…
+станция‖станція‖station‖stacja‖Sender‖station
+станции‖станції‖stations‖stacje‖Sender‖stations
+станций‖станцій‖stations‖stacji‖Sender‖stations
+Изменить…‖Змінити…‖Edit…‖Edytuj…‖Bearbeiten …‖Modifier…
+Убрать станции из плеера: {}?‖Прибрати станції з плеєра: {}?‖Remove stations from the player: {}?‖Usunąć stacje z odtwarzacza: {}?‖Sender aus dem Player entfernen: {}?‖Retirer des stations du lecteur : {} ?
+Убрать станции‖Прибрати станції‖Remove stations‖Usuń stacje‖Sender entfernen‖Retirer les stations
+Список‖Список‖List‖Lista‖Liste‖Liste
+Включи радио … в Волне‖Включи радио … в Волне‖Play the radio … in Volna‖Play the radio … in Volna‖Spiele das Radio … in Volna‖Lis la radio … dans Volna
+Такой станции нет‖Такої станції немає‖There is no such station‖Nie ma takiej stacji‖Diesen Sender gibt es nicht‖Cette station n’existe pas
+Станций в плеере пока нет‖Станцій у плеєрі поки немає‖There are no stations in the player yet‖W odtwarzaczu nie ma jeszcze stacji‖Im Player sind noch keine Sender‖Il n’y a pas encore de stations dans le lecteur
+Проверить‖Перевірити‖Check‖Sprawdź‖Prüfen‖Vérifier
+Проверить станции‖Перевірити станції‖Check the stations‖Sprawdź stacje‖Sender prüfen‖Vérifier les stations
+не отвечает‖не відповідає‖no answer‖nie odpowiada‖keine Antwort‖pas de réponse
+Проверить, какие станции отвечают, и узнать их формат: {}? Займёт до {} мин и скачает до {} МБ, лучше по Wi-Fi. Не закрывайте плеер.‖Перевірити, які станції відповідають, і дізнатися їхній формат: {}? Займе до {} хв і завантажить до {} МБ, краще по Wi-Fi. Не закривайте плеєр.‖Check which stations answer and what they send: {}? Takes up to {} min and downloads up to {} MB, better on Wi-Fi. Keep the player open.‖Sprawdzić, które stacje odpowiadają i co nadają: {}? Potrwa do {} min i pobierze do {} MB, lepiej przez Wi-Fi. Nie zamykaj odtwarzacza.‖Prüfen, welche Sender antworten und was sie senden: {}? Dauert bis zu {} Min. und lädt bis zu {} MB, am besten im WLAN. Lass den Player geöffnet.‖Vérifier quelles stations répondent et ce qu’elles diffusent : {} ? Cela prend jusqu’à {} min et télécharge jusqu’à {} Mo, de préférence en Wi-Fi. Gardez le lecteur ouvert.
+Убрать из плеера неответившие станции: {}? Они могли не ответить и из-за вашей сети. Избранные останутся.‖Прибрати з плеєра станції, що не відповіли: {}? Вони могли не відповісти й через вашу мережу. Обрані залишаться.‖Remove the stations that did not answer: {}? Your network may be the reason, too. Favourites stay.‖Usunąć stacje, które nie odpowiedziały: {}? Przyczyną może być też twoja sieć. Ulubione zostają.‖Sender entfernen, die nicht geantwortet haben: {}? Es kann auch an deinem Netz liegen. Favoriten bleiben.‖Retirer les stations qui n’ont pas répondu : {} ? Votre réseau peut aussi être en cause. Les favorites restent.
+Проверено {} из {}‖Перевірено {} з {}‖Checked {} of {}‖Sprawdzono {} z {}‖{} von {} geprüft‖{} sur {} vérifiées
+Проверка закончена: {} из {}‖Перевірку завершено: {} з {}‖Check finished: {} of {}‖Sprawdzanie zakończone: {} z {}‖Prüfung beendet: {} von {}‖Vérification terminée : {} sur {}
+Ни одна станция не ответила. Есть ли интернет?‖Жодна станція не відповіла. Чи є інтернет?‖No station answered. Is there internet?‖Żadna stacja nie odpowiedziała. Czy jest internet?‖Kein Sender hat geantwortet. Besteht eine Internetverbindung?‖Aucune station n’a répondu. Avez-vous Internet ?
+отвечают: {} · молчат: {} · не тот формат: {}‖відповідають: {} · мовчать: {} · не той формат: {}‖answer: {} · silent: {} · wrong format: {}‖odpowiadają: {} · milczą: {} · inny format: {}‖antworten: {} · stumm: {} · falsches Format: {}‖répondent : {} · muettes : {} · mauvais format : {}
+Стоп‖Стоп‖Stop‖Stop‖Stopp‖Stop
+Убрать ({})‖Прибрати ({})‖Remove ({})‖Usuń ({})‖Entfernen ({})‖Retirer ({})
+Убрано станций: {}‖Прибрано станцій: {}‖Stations removed: {}‖Usunięte stacje: {}‖Sender entfernt: {}‖Stations retirées : {}
+Наушники‖Навушники‖Headphones‖Słuchawki‖Kopfhörer‖Casque
+Профиль не выбран‖Профіль не вибрано‖No profile‖Nie wybrano profilu‖Kein Profil gewählt‖Aucun profil choisi
+Сейчас подключено‖Зараз підключено‖Connected now‖Teraz podłączone‖Jetzt verbunden‖Connecté en ce moment
+Профиль включён‖Профіль увімкнено‖Profile is on‖Profil włączony‖Profil ein‖Profil activé
+Включён прямой вывод, поэтому профиль обойдён.‖Увімкнено прямий вивід, тому профіль не діє.‖Direct output is on, so the profile is bypassed.‖Wyjście bezpośrednie jest włączone, więc profil jest pomijany.‖Die Direktausgabe ist an, daher wird das Profil umgangen.‖La sortie directe est activée, le profil est donc contourné.
+С профилем звук тише: он опускает громкость, чтобы не было искажений. Сравнивайте на одинаковой громкости.‖З профілем звук тихіший: він знижує гучність, щоб не було спотворень. Порівнюйте на однаковій гучності.‖With a profile the sound is quieter: it lowers the volume to avoid distortion. Compare at the same loudness.‖Z profilem dźwięk jest cichszy: obniża on głośność, by nie było zniekształceń. Porównuj przy tej samej głośności.‖Mit einem Profil ist der Ton leiser: Es senkt die Lautstärke, um Verzerrungen zu vermeiden. Vergleiche bei gleicher Lautstärke.‖Avec un profil, le son est plus faible : il baisse le volume pour éviter la distorsion. Comparez à volume égal.
+Убрать с этого устройства‖Прибрати з цього пристрою‖Remove from this device‖Usuń z tego urządzenia‖Von diesem Gerät entfernen‖Retirer de cet appareil
+Профиль не выбран. Найдите свою модель ниже.‖Профіль не вибрано. Знайдіть свою модель нижче.‖No profile yet. Find your model below.‖Nie ma jeszcze profilu. Znajdź swój model poniżej.‖Noch kein Profil. Suche unten dein Modell.‖Pas encore de profil. Trouvez votre modèle ci-dessous.
+Похоже, это одна из этих моделей:‖Схоже, це одна з цих моделей:‖Looks like one of these models:‖To chyba jeden z tych modeli:‖Vermutlich eines dieser Modelle:‖Sans doute l’un de ces modèles :
+Найти модель‖Знайти модель‖Find a model‖Znajdź model‖Modell suchen‖Trouver un modèle
+AirPods, Sony, Sennheiser…‖AirPods, Sony, Sennheiser…‖AirPods, Sony, Sennheiser…‖AirPods, Sony, Sennheiser…‖AirPods, Sony, Sennheiser …‖AirPods, Sony, Sennheiser…
+Из файла‖З файлу‖From a file‖Z pliku‖Aus Datei‖Depuis un fichier
+Свой профиль‖Свій профіль‖Own profile‖Własny profil‖Eigenes Profil‖Profil personnel
+Мой профиль‖Мій профіль‖My profile‖Mój profil‖Mein Profil‖Mon profil
+Мои профили‖Мої профілі‖My profiles‖Moje profile‖Meine Profile‖Mes profils
+Профиль: {}‖Профіль: {}‖Profile: {}‖Profil: {}‖Profil: {}‖Profil : {}
+Профиль «{}» добавлен‖Профіль «{}» додано‖Profile “{}” added‖Dodano profil „{}”‖Profil „{}“ hinzugefügt‖Profil « {} » ajouté
+Настроить‖Налаштувати‖Adjust‖Dostosuj‖Anpassen‖Ajuster
+Другие устройства‖Інші пристрої‖Other devices‖Inne urządzenia‖Andere Geräte‖Autres appareils
+Плеер сам меняет профиль, когда вы подключаете другие наушники.‖Плеєр сам змінює профіль, коли ви підключаєте інші навушники.‖The player changes the profile by itself when you connect other headphones.‖Odtwarzacz sam zmienia profil, gdy podłączysz inne słuchawki.‖Der Player wechselt das Profil von selbst, wenn du andere Kopfhörer verbindest.‖Le lecteur change de profil tout seul quand vous connectez un autre casque.
+Без профиля‖Без профілю‖No profile‖Bez profilu‖Kein Profil‖Sans profil
+Забыть устройство‖Забути пристрій‖Forget the device‖Zapomnij urządzenie‖Gerät vergessen‖Oublier l’appareil
+Откуда профили‖Звідки профілі‖Where the profiles come from‖Skąd pochodzą profile‖Woher die Profile kommen‖D’où viennent les profils
+Измерения {} моделей из открытого проекта AutoEq (лицензия MIT). Профиль выравнивает звук наушников, поверх него работает обычный эквалайзер.‖Вимірювання {} моделей із відкритого проєкту AutoEq (ліцензія MIT). Профіль вирівнює звук навушників, поверх нього працює звичайний еквалайзер.‖Measurements of {} models from the open AutoEq project (MIT licence). A profile evens out the sound of the headphones, the usual equaliser works on top of it.‖Pomiary {} modeli z otwartego projektu AutoEq (licencja MIT). Profil wyrównuje brzmienie słuchawek, a zwykły korektor działa na jego wierzchu.‖Messungen von {} Modellen aus dem offenen Projekt AutoEq (MIT-Lizenz). Ein Profil gleicht den Klang der Kopfhörer aus, der normale Equalizer wirkt zusätzlich.‖Mesures de {} modèles du projet ouvert AutoEq (licence MIT). Un profil équilibre le son du casque, l’égaliseur habituel agit par-dessus.
+Профили наушников: AutoEq, © Jaakko Pasanen, лицензия MIT.‖Профілі навушників: AutoEq, © Jaakko Pasanen, ліцензія MIT.‖Headphone profiles: AutoEq, © Jaakko Pasanen, MIT licence.‖Profile słuchawek: AutoEq, © Jaakko Pasanen, licencja MIT.‖Kopfhörerprofile: AutoEq, © Jaakko Pasanen, MIT-Lizenz.‖Profils de casque : AutoEq, © Jaakko Pasanen, licence MIT.
+В этом файле нет фильтров. Подходит файл ParametricEQ из AutoEq.‖У цьому файлі немає фільтрів. Підійде файл ParametricEQ з AutoEq.‖There are no filters in this file. A ParametricEQ file of AutoEq will do.‖W tym pliku nie ma filtrów. Pasuje plik ParametricEQ z AutoEq.‖In dieser Datei sind keine Filter. Geeignet ist eine ParametricEQ-Datei von AutoEq.‖Ce fichier ne contient aucun filtre. Un fichier ParametricEQ d’AutoEq convient.
+фильтр‖фільтр‖filter‖filtr‖Filter‖filtre
+фильтра‖фільтри‖filters‖filtry‖Filter‖filtres
+фильтров‖фільтрів‖filters‖filtrów‖Filter‖filtres
+{} Гц‖{} Гц‖{} Hz‖{} Hz‖{} Hz‖{} Hz
+Самое громкое место поднято на {}: возможны искажения.‖Найгучніше місце піднято на {}: можливі спотворення.‖The loudest point is raised by {}: distortion is possible.‖Najgłośniejszy punkt jest podniesiony o {}: możliwe zniekształcenia.‖Der lauteste Punkt ist um {} angehoben: Verzerrungen sind möglich.‖Le point le plus fort est relevé de {} : une distorsion est possible.
+Убавить предусилитель‖Зменшити передпідсилювач‖Lower the preamp‖Obniż przedwzmacniacz‖Vorverstärker absenken‖Baisser le préampli
+Добавить фильтр‖Додати фільтр‖Add a filter‖Dodaj filtr‖Filter hinzufügen‖Ajouter un filtre
+Удалить фильтр‖Видалити фільтр‖Remove the filter‖Usuń filtr‖Filter entfernen‖Supprimer le filtre
+Вернуть как было‖Повернути як було‖Undo all‖Cofnij wszystko‖Alles widerrufen‖Tout annuler
+Точный эквалайзер‖Точний еквалайзер‖Precise equaliser‖Precyzyjny korektor‖Präziser Equalizer‖Égaliseur précis
+Готово‖Готово‖Done‖Gotowe‖Fertig‖OK
+Вид‖Вид‖Kind‖Rodzaj‖Art‖Type
+Усиление‖Підсилення‖Gain‖Wzmocnienie‖Verstärkung‖Gain
+Острота (Q)‖Гострота (Q)‖Sharpness (Q)‖Dobroć (Q)‖Güte (Q)‖Finesse (Q)
+Низкая полка‖Низька полиця‖Low shelf‖Dolna półka‖Tiefen-Shelf‖Plateau grave
+Колокол‖Дзвін‖Bell‖Dzwon‖Glocke‖Cloche
+Высокая полка‖Висока полиця‖High shelf‖Górna półka‖Höhen-Shelf‖Plateau aigu
+профиль «{}»‖профіль «{}»‖profile “{}”‖profil „{}”‖Profil „{}“‖profil « {} »
+разбито по .cue: {}‖розбито за .cue: {}‖cut by .cue: {}‖podzielono według .cue: {}‖nach .cue geteilt: {}‖découpés avec .cue : {}
+Выберите вместе с .cue сам музыкальный файл или добавьте папку целиком‖Виберіть разом із .cue сам музичний файл або додайте папку цілком‖Pick the music file together with the .cue, or add the whole folder‖Wybierz plik muzyczny razem z .cue albo dodaj cały folder‖Wähle die Musikdatei zusammen mit der .cue oder füge den ganzen Ordner hinzu‖Choisissez le fichier musical avec le .cue, ou ajoutez tout le dossier
+Дорожка {}‖Доріжка {}‖Track {}‖Utwór {}‖Titel {}‖Piste {}
+Передача по Wi-Fi‖Передача через Wi-Fi‖Transfer over Wi-Fi‖Przesyłanie przez Wi-Fi‖Übertragung per WLAN‖Transfert par Wi-Fi
+Музыка с компьютера через браузер‖Музика з комп’ютера через браузер‖Music from a computer in a browser‖Muzyka z komputera w przeglądarce‖Musik vom Computer im Browser‖La musique d’un ordinateur via le navigateur
+Как это работает‖Як це працює‖How it works‖Jak to działa‖So funktioniert es‖Comment ça marche
+1. Откройте адрес выше в браузере на компьютере: Chrome, Edge, Safari или Firefox.‖1. Відкрийте адресу вище в браузері на комп’ютері: Chrome, Edge, Safari або Firefox.‖1. Open the address above in a browser on the computer: Chrome, Edge, Safari or Firefox.‖1. Otwórz powyższy adres w przeglądarce na komputerze: Chrome, Edge, Safari lub Firefox.‖1. Öffne die Adresse oben in einem Browser auf dem Computer: Chrome, Edge, Safari oder Firefox.‖1. Ouvrez l’adresse ci-dessus dans un navigateur sur l’ordinateur : Chrome, Edge, Safari ou Firefox.
+2. Перетащите в окно браузера файлы или целые папки с музыкой.‖2. Перетягніть у вікно браузера файли або цілі папки з музикою.‖2. Drag files or whole music folders into the browser window.‖2. Przeciągnij pliki lub całe foldery z muzyką do okna przeglądarki.‖2. Ziehe Dateien oder ganze Musikordner in das Browserfenster.‖2. Faites glisser des fichiers ou des dossiers entiers de musique dans la fenêtre du navigateur.
+3. Песни появятся в списке, в разделе «Папки» → «Wi-Fi».‖3. Пісні з’являться у списку, в розділі «Папки» → «Wi-Fi».‖3. The songs appear in the list, under Folders → Wi-Fi.‖3. Piosenki pojawią się na liście, w Foldery → Wi-Fi.‖3. Die Songs erscheinen in der Liste unter Ordner → Wi-Fi.‖3. Les chansons apparaissent dans la liste, sous Dossiers → Wi-Fi.
+Приём работает, пока открыт этот экран, телефон при этом не гаснет.‖Приймання працює, поки відкритий цей екран, телефон при цьому не гасне.‖Receiving works while this screen is open, and the phone screen stays on.‖Odbiór działa, gdy ten ekran jest otwarty, a ekran telefonu się nie wyłącza.‖Der Empfang läuft, solange dieser Bildschirm offen ist, und das Display bleibt an.‖La réception fonctionne tant que cet écran est ouvert, et l’écran du téléphone reste allumé.
+Файлы лежат в «Файлах»: «На iPhone» → «Волна» → «Wi-Fi». Если убрать такую песню из плеера, её файл тоже удалится.‖Файли лежать у «Файлах»: «На iPhone» → «Волна» → «Wi-Fi». Якщо прибрати таку пісню з плеєра, її файл теж видалиться.‖The files are in Files: On My iPhone → Volna → Wi-Fi. Removing such a song from the player deletes its file too.‖Pliki są w aplikacji Pliki: Na moim iPhonie → Volna → Wi-Fi. Usunięcie takiej piosenki z odtwarzacza kasuje też jej plik.‖Die Dateien liegen in „Dateien“: Auf meinem iPhone → Volna → Wi-Fi. Entfernst du so einen Song aus dem Player, wird auch seine Datei gelöscht.‖Les fichiers sont dans Fichiers : Sur mon iPhone → Volna → Wi-Fi. Retirer une telle chanson du lecteur supprime aussi son fichier.
+Адрес для браузера‖Адреса для браузера‖Address for the browser‖Adres dla przeglądarki‖Adresse für den Browser‖Adresse pour le navigateur
+Запускаю приём…‖Запускаю приймання…‖Starting…‖Uruchamiam odbiór…‖Empfang wird gestartet …‖Démarrage…
+Приём не запустился. Закройте этот экран и откройте снова.‖Приймання не запустилося. Закрийте цей екран і відкрийте знову.‖Receiving did not start. Close this screen and open it again.‖Nie udało się uruchomić odbioru. Zamknij ten ekran i otwórz go ponownie.‖Der Empfang ist nicht gestartet. Schließe diesen Bildschirm und öffne ihn erneut.‖La réception n’a pas démarré. Fermez cet écran et rouvrez-le.
+Нет Wi-Fi‖Немає Wi-Fi‖No Wi-Fi‖Brak Wi-Fi‖Kein WLAN‖Pas de Wi-Fi
+Подключите телефон к той же сети Wi-Fi, что и компьютер. Адрес появится сам.‖Підключіть телефон до тієї самої мережі Wi-Fi, що й комп’ютер. Адреса з’явиться сама.‖Connect the phone to the same Wi-Fi network as the computer. The address will appear by itself.‖Połącz telefon z tą samą siecią Wi-Fi co komputer. Adres pojawi się sam.‖Verbinde das Telefon mit demselben WLAN wie den Computer. Die Adresse erscheint von selbst.‖Connectez le téléphone au même réseau Wi-Fi que l’ordinateur. L’adresse apparaîtra toute seule.
+Принимаю: {}‖Приймаю: {}‖Receiving: {}‖Odbieram: {}‖Empfange: {}‖Réception : {}
+Жду файлы с компьютера‖Чекаю файли з комп’ютера‖Waiting for files from the computer‖Czekam na pliki z komputera‖Warte auf Dateien vom Computer‖En attente des fichiers de l’ordinateur
+Телефон и компьютер должны быть в одной сети Wi-Fi.‖Телефон і комп’ютер мають бути в одній мережі Wi-Fi.‖The phone and the computer must be on the same Wi-Fi network.‖Telefon i komputer muszą być w tej samej sieci Wi-Fi.‖Telefon und Computer müssen im selben WLAN sein.‖Le téléphone et l’ordinateur doivent être sur le même réseau Wi-Fi.
+Принято‖Отримано‖Received‖Odebrano‖Empfangen‖Reçu
+Файлов: {}‖Файлів: {}‖Files: {}‖Pliki: {}‖Dateien: {}‖Fichiers : {}
+Уже были на телефоне: {}‖Вже були на телефоні: {}‖Already on the phone: {}‖Były już na telefonie: {}‖Schon auf dem Telefon: {}‖Déjà sur le téléphone : {}
+Неподходящее имя файла‖Невідповідна назва файлу‖Unsuitable file name‖Nieodpowiednia nazwa pliku‖Ungeeigneter Dateiname‖Nom de fichier inadapté
+Это не музыка‖Це не музика‖This is not music‖To nie jest muzyka‖Das ist keine Musik‖Ce n’est pas de la musique
+на телефоне нет места‖на телефоні немає місця‖no room on the phone‖brak miejsca na telefonie‖kein Platz auf dem Telefon‖plus de place sur le téléphone
+На телефоне нет места‖На телефоні немає місця‖No room on the phone‖Brak miejsca na telefonie‖Kein Platz auf dem Telefon‖Plus de place sur le téléphone
+Не получилось сохранить файл‖Не вдалося зберегти файл‖The file could not be saved‖Nie udało się zapisać pliku‖Die Datei konnte nicht gesichert werden‖Impossible d’enregistrer le fichier
+не получилось сохранить‖не вдалося зберегти‖could not be saved‖nie udało się zapisać‖konnte nicht gesichert werden‖enregistrement impossible
+связь оборвалась‖зв’язок обірвався‖the connection broke‖połączenie zostało zerwane‖die Verbindung ist abgebrochen‖la connexion a été coupée
+Волна: передача музыки‖Волна: передача музики‖Volna: music transfer‖Volna: przesyłanie muzyki‖Volna: Musikübertragung‖Volna : transfert de musique
+Файлы попадут на iPhone и сразу появятся в списке песен.‖Файли потраплять на iPhone і одразу з’являться у списку пісень.‖The files go to the iPhone and appear in the song list right away.‖Pliki trafiają na iPhone’a i od razu pojawiają się na liście piosenek.‖Die Dateien gehen auf das iPhone und erscheinen sofort in der Songliste.‖Les fichiers vont sur l’iPhone et apparaissent aussitôt dans la liste des chansons.
+Перетащите сюда файлы или папки с музыкой‖Перетягніть сюди файли або папки з музикою‖Drop music files or folders here‖Przeciągnij tu pliki lub foldery z muzyką‖Musikdateien oder Ordner hierher ziehen‖Déposez ici des fichiers ou dossiers de musique
+Выбрать файлы‖Вибрати файли‖Choose files‖Wybierz pliki‖Dateien wählen‖Choisir des fichiers
+Выбрать папку‖Вибрати папку‖Choose a folder‖Wybierz folder‖Ordner wählen‖Choisir un dossier
+Не закрывайте на телефоне экран передачи, пока идёт отправка. Телефон и компьютер должны быть в одной сети Wi-Fi.‖Не закривайте на телефоні екран передачі, поки триває надсилання. Телефон і комп’ютер мають бути в одній мережі Wi-Fi.‖Keep the transfer screen open on the phone while sending. The phone and the computer must be on the same Wi-Fi network.‖Podczas wysyłania nie zamykaj na telefonie ekranu przesyłania. Telefon i komputer muszą być w tej samej sieci Wi-Fi.‖Lass beim Senden den Übertragungsbildschirm auf dem Telefon offen. Telefon und Computer müssen im selben WLAN sein.‖Gardez l’écran de transfert ouvert sur le téléphone pendant l’envoi. Le téléphone et l’ordinateur doivent être sur le même réseau Wi-Fi.
+ждёт‖чекає‖waiting‖czeka‖wartet‖en attente
+Отправляю: {}‖Надсилаю: {}‖Sending: {}‖Wysyłam: {}‖Sende: {}‖Envoi : {}
+на телефоне‖на телефоні‖on the phone‖na telefonie‖auf dem Telefon‖sur le téléphone
+уже было‖вже було‖already there‖już było‖schon vorhanden‖déjà présent
+не отправлено‖не надіслано‖not sent‖nie wysłano‖nicht gesendet‖non envoyé
+нет связи с телефоном‖немає зв’язку з телефоном‖no connection to the phone‖brak połączenia z telefonem‖keine Verbindung zum Telefon‖pas de connexion au téléphone
+Пропущено, не музыка: {}‖Пропущено, не музика: {}‖Skipped, not music: {}‖Pominięto, to nie muzyka: {}‖Übersprungen, keine Musik: {}‖Ignorés, pas de la musique : {}
+Уже на телефоне: {}‖Вже на телефоні: {}‖Already on the phone: {}‖Już na telefonie: {}‖Schon auf dem Telefon: {}‖Déjà sur le téléphone : {}
+МБ‖МБ‖MB‖MB‖MB‖Mo
+ГБ‖ГБ‖GB‖GB‖GB‖Go
+Отправка ещё идёт‖Надсилання ще триває‖Still sending‖Wysyłanie jeszcze trwa‖Es wird noch gesendet‖Envoi encore en cours
+Выше или ниже на полутоны, скорость при этом не меняется. Удобно, чтобы подпевать в своей тональности.‖Вище або нижче на півтони, швидкість при цьому не змінюється. Зручно, щоб підспівувати у своїй тональності.‖Higher or lower in semitones, the speed stays the same. Handy for singing along in your own key.‖Wyżej lub niżej w półtonach, prędkość się nie zmienia. Wygodne, by śpiewać we własnej tonacji.‖Höher oder tiefer in Halbtönen, die Geschwindigkeit bleibt gleich. Praktisch, um in der eigenen Tonlage mitzusingen.‖Plus haut ou plus bas en demi-tons, la vitesse reste la même. Pratique pour chanter dans votre tonalité.
+Двойное нажатие: в избранное‖Подвійне натискання: в обране‖Double tap: favourite‖Dwukrotne stuknięcie: do ulubionych‖Doppeltippen: Favorit‖Deux touches : favori
+Лёгкая вибрация при нажатиях‖Легка вібрація при натисканнях‖Light vibration on taps‖Lekka wibracja przy stuknięciach‖Leichte Vibration beim Tippen‖Légère vibration au toucher
+Обычная тональность‖Звичайна тональність‖Normal pitch‖Zwykła tonacja‖Normale Tonhöhe‖Tonalité normale
+Остановлю в конце песни‖Зупиню в кінці пісні‖I will stop at the end of the song‖Zatrzymam na końcu piosenki‖Ich stoppe am Ende des Songs‖J’arrêterai à la fin de la chanson
+Остановлю через {} минут‖Зупиню через {} хвилин‖I will stop in {} minutes‖Zatrzymam za {} minut‖Ich stoppe in {} Minuten‖J’arrêterai dans {} minutes
+Отклик‖Відгук‖Feedback‖Reakcja na dotyk‖Haptik‖Retour haptique
+Следующая настройка эквалайзера‖Наступне налаштування еквалайзера‖Next equaliser preset‖Następne ustawienie korektora‖Nächste Equalizer-Einstellung‖Réglage suivant de l’égaliseur
+Таймер сна выключен‖Таймер сну вимкнено‖Sleep timer off‖Wyłącznik czasowy wyłączony‖Sleeptimer aus‖Minuteur de veille désactivé
+Такой настройки нет‖Такого налаштування немає‖No such preset‖Nie ma takiego ustawienia‖Diese Einstellung gibt es nicht‖Ce réglage n’existe pas
+Телефон слегка отзывается на кнопки плеера, смахивание обложки и лайк.‖Телефон злегка відгукується на кнопки плеєра, змахування обкладинки та лайк.‖The phone responds lightly to the player buttons, cover swipes and likes.‖Telefon lekko reaguje na przyciski odtwarzacza, przesuwanie okładki i dodawanie do ulubionych.‖Das Telefon reagiert leicht auf Player-Tasten, Wischen über das Cover und Favoriten.‖Le téléphone réagit légèrement aux boutons du lecteur, au balayage de la pochette et aux favoris.
+Тональность‖Тональність‖Pitch‖Tonacja‖Tonhöhe‖Tonalité
+Эквалайзер выключен‖Еквалайзер вимкнено‖Equaliser off‖Korektor wyłączony‖Equalizer aus‖Égaliseur désactivé
+Эквалайзер: ‖Еквалайзер: ‖Equaliser:‖Korektor:‖Equalizer:‖Égaliseur :
+обычная‖звичайна‖normal‖zwykła‖normal‖normale
+тональность {}‖тональність {}‖pitch {}‖tonacja {}‖Tonhöhe {}‖tonalité {}
+Таймер сна 30 минут в Волне‖Таймер сну 30 хвилин у Волні‖Sleep timer 30 minutes in Volna‖Sleep timer 30 minutes in Volna‖Sleeptimer 30 Minuten in Volna‖Minuteur de veille 30 minutes dans Volna
+Эквалайзер Рок в Волне‖Еквалайзер Рок у Волні‖Equaliser Rock in Volna‖Equaliser Rock in Volna‖Equalizer Rock in Volna‖Égaliseur Rock dans Volna
+Пункт управления‖Пункт керування‖Control Centre‖Centrum sterowania‖Kontrollzentrum‖Centre de contrôle
+Кнопки «Волны» можно добавить в Пункт управления и на экран блокировки: играть или пауза, следующая песня, эквалайзер, избранное, радио, Shazam на радио. Откройте Пункт управления, нажмите «+», затем «Добавить элемент» и найдите «Волна».‖Кнопки «Волни» можна додати в Пункт керування та на екран блокування: грати або пауза, наступна пісня, еквалайзер, улюблене, радіо, Shazam на радіо. Відкрийте Пункт керування, натисніть «+», потім «Додати елемент» і знайдіть «Волна».‖Volna buttons can be added to Control Centre and the Lock Screen: play or pause, next song, equaliser, favourites, radio, Shazam on the radio. Open Control Centre, tap «+», then Add a Control, and look for Volna.‖Przyciski Volny można dodać do Centrum sterowania i na ekran blokady: odtwórz lub wstrzymaj, następna piosenka, korektor, ulubione, radio, Shazam w radiu. Otwórz Centrum sterowania, stuknij „+”, potem „Dodaj narzędzie” i znajdź Volnę.‖Volna-Tasten lassen sich zum Kontrollzentrum und Sperrbildschirm hinzufügen: Wiedergabe oder Pause, nächster Song, Equalizer, Favoriten, Radio, Shazam im Radio. Öffne das Kontrollzentrum, tippe auf „+“, dann auf „Steuerelement hinzufügen“ und suche Volna.‖Les boutons de Volna peuvent être ajoutés au centre de contrôle et à l’écran verrouillé : lecture ou pause, chanson suivante, égaliseur, favoris, radio, Shazam à la radio. Ouvrez le centre de contrôle, touchez « + », puis « Ajouter une commande » et cherchez Volna.
+Включить‖Увімкнути‖Turn on‖Włącz‖Einschalten‖Activer
+Волна может найти текст и обложку песни, которая сейчас играет на радио.‖Волна може знайти текст і обкладинку пісні, що зараз грає на радіо.‖Volna can find the lyrics and the cover of the song playing on the radio now.‖Volna może znaleźć tekst i okładkę piosenki, która teraz gra w radiu.‖Volna kann Songtext und Cover des Songs finden, der gerade im Radio läuft.‖Volna peut trouver les paroles et la pochette de la chanson qui passe à la radio.
+Обложки и тексты для радио‖Обкладинки й тексти для радіо‖Covers and lyrics for the radio‖Okładki i teksty dla radia‖Cover und Songtexte fürs Radio‖Pochettes et paroles pour la radio
+Станция не сообщает, какая песня сейчас играет.‖Станція не повідомляє, яка пісня зараз грає.‖The station does not say which song is playing.‖Stacja nie podaje, jaka piosenka gra.‖Der Sender sagt nicht, welcher Song läuft.‖La station n’indique pas quelle chanson passe.
+Текста для этой песни не нашлось.‖Тексту для цієї пісні не знайшлося.‖No lyrics found for this song.‖Nie znaleziono tekstu tej piosenki.‖Zu diesem Song wurde kein Text gefunden.‖Aucune parole trouvée pour cette chanson.
+ из копии пока не найдены в плеере. Когда вы их добавите, Волна вернёт им избранное, плейлисты, тексты и исправленные названия.‖ з копії поки не знайдено в плеєрі. Коли ви їх додасте, Волна поверне їм обране, плейлисти, тексти та виправлені назви.‖ from the backup are not in the player yet. When you add them, Volna gives them back their favourites, playlists, lyrics and corrected names.‖ z kopii nie ma jeszcze w odtwarzaczu. Gdy je dodasz, Volna przywróci im ulubione, playlisty, teksty i poprawione tytuły.‖ aus dem Backup sind noch nicht im Player. Wenn du sie hinzufügst, gibt Volna ihnen Favoriten, Playlists, Songtexte und korrigierte Namen zurück.‖ de la sauvegarde ne sont pas encore dans le lecteur. Quand vous les ajouterez, Volna leur rendra favoris, playlists, paroles et titres corrigés.
+Больше не ждать‖Більше не чекати‖Stop waiting‖Nie czekaj dłużej‖Nicht mehr warten‖Ne plus attendre
+В копию попадают настройки, эквалайзер, профили наушников, радиостанции, распознанные песни, статистика, избранное, плейлисты, исправленные названия и тексты песен. Самой музыки и обложек в ней нет, поэтому файл маленький.‖До копії потрапляють налаштування, еквалайзер, профілі навушників, радіостанції, розпізнані пісні, статистика, обране, плейлисти, виправлені назви та тексти пісень. Самої музики й обкладинок у ній немає, тому файл маленький.‖The backup holds the settings, the equaliser, headphone profiles, radio stations, recognised songs, statistics, favourites, playlists, corrected names and lyrics. The music itself and the covers are not in it, so the file is small.‖Kopia zawiera ustawienia, korektor, profile słuchawek, stacje radiowe, rozpoznane piosenki, statystyki, ulubione, playlisty, poprawione tytuły i teksty. Samej muzyki i okładek w niej nie ma, dlatego plik jest mały.‖Das Backup enthält Einstellungen, Equalizer, Kopfhörerprofile, Radiosender, erkannte Songs, Statistik, Favoriten, Playlists, korrigierte Namen und Songtexte. Die Musik selbst und die Cover sind nicht dabei, daher ist die Datei klein.‖La sauvegarde contient les réglages, l’égaliseur, les profils de casque, les stations de radio, les chansons reconnues, les statistiques, les favoris, les playlists, les titres corrigés et les paroles. La musique elle-même et les pochettes n’y sont pas, le fichier est donc petit.
+Волна, копия‖Волна, копія‖Volna backup‖Volna, kopia zapasowa‖Volna-Backup‖Volna, sauvegarde
+Восстановить‖Відновити‖Restore‖Przywróć‖Wiederherstellen‖Restaurer
+Восстановить из копии‖Відновити з копії‖Restore from a backup‖Przywróć z kopii‖Aus Backup wiederherstellen‖Restaurer depuis une sauvegarde
+Восстановить из копии?‖Відновити з копії?‖Restore from the backup?‖Przywrócić z kopii?‖Aus dem Backup wiederherstellen?‖Restaurer depuis la sauvegarde ?
+Восстановление‖Відновлення‖Restoring‖Przywracanie‖Wiederherstellung‖Restauration
+Всё, кроме музыки и обложек‖Усе, крім музики й обкладинок‖Everything but the music and covers‖Wszystko oprócz muzyki i okładek‖Alles außer Musik und Covern‖Tout sauf la musique et les pochettes
+Выберите файл копии. Настройки, станции, профили наушников и статистика заменятся теми, что в копии. Избранное, плейлисты и распознанные песни добавятся к нынешним.‖Виберіть файл копії. Налаштування, станції, профілі навушників і статистика заміняться тими, що в копії. Обране, плейлисти та розпізнані пісні додадуться до теперішніх.‖Pick the backup file. The settings, stations, headphone profiles and statistics are replaced with those in the backup. Favourites, playlists and recognised songs are added to the ones you have.‖Wybierz plik kopii. Ustawienia, stacje, profile słuchawek i statystyki zostaną zastąpione tymi z kopii. Ulubione, playlisty i rozpoznane piosenki zostaną dodane do obecnych.‖Wähle die Backup-Datei. Einstellungen, Sender, Kopfhörerprofile und Statistik werden durch die aus dem Backup ersetzt. Favoriten, Playlists und erkannte Songs kommen zu den vorhandenen hinzu.‖Choisissez le fichier de sauvegarde. Les réglages, stations, profils de casque et statistiques sont remplacés par ceux de la sauvegarde. Les favoris, playlists et chansons reconnues s’ajoutent aux vôtres.
+Ждут своих файлов‖Чекають на свої файли‖Waiting for their files‖Czekają na swoje pliki‖Warten auf ihre Dateien‖En attente de leurs fichiers
+Ждут своих файлов: ‖Чекають на свої файли: ‖Waiting for their files: ‖Czekają na swoje pliki:‖Warten auf ihre Dateien:‖En attente de leurs fichiers :
+Копия восстановлена‖Копію відновлено‖Backup restored‖Kopia przywrócona‖Backup wiederhergestellt‖Sauvegarde restaurée
+Копия восстановлена. Узнано песен: {} из {}‖Копію відновлено. Упізнано пісень: {} з {}‖Backup restored. Songs recognised: {} of {}‖Kopia przywrócona. Rozpoznane piosenki: {} z {}‖Backup wiederhergestellt. Songs erkannt: {} von {}‖Sauvegarde restaurée. Chansons reconnues : {} sur {}
+Копия от {}.‖Копія від {}.‖Backup of {}.‖Kopia z {}.‖Backup vom {}.‖Sauvegarde du {}.
+Копия сохранена‖Копію збережено‖Backup saved‖Kopia zapisana‖Backup gesichert‖Sauvegarde enregistrée
+Лучше всего положить файл в iCloud Drive: тогда он не пропадёт вместе с телефоном.‖Найкраще покласти файл в iCloud Drive: тоді він не зникне разом із телефоном.‖iCloud Drive is the best place for the file: then it is not lost with the phone.‖Plik najlepiej trzymać w iCloud Drive: wtedy nie zginie razem z telefonem.‖Am besten liegt die Datei in iCloud Drive: Dann geht sie nicht mit dem Telefon verloren.‖Le mieux est de garder le fichier dans iCloud Drive : il ne sera pas perdu avec le téléphone.
+На новом телефоне сначала добавьте музыку, потом восстановите копию. Можно и наоборот: Волна узнает песни, когда вы их добавите.‖На новому телефоні спершу додайте музику, потім відновіть копію. Можна й навпаки: Волна впізнає пісні, коли ви їх додасте.‖On a new phone add the music first, then restore the backup. The other way round works too: Volna recognises the songs when you add them.‖Na nowym telefonie najpierw dodaj muzykę, a potem przywróć kopię. Odwrotnie też działa: Volna rozpozna piosenki, gdy je dodasz.‖Füge auf einem neuen Telefon zuerst die Musik hinzu und stelle dann das Backup wieder her. Umgekehrt geht es auch: Volna erkennt die Songs, wenn du sie hinzufügst.‖Sur un nouveau téléphone, ajoutez d’abord la musique, puis restaurez la sauvegarde. L’inverse marche aussi : Volna reconnaît les chansons quand vous les ajoutez.
+Настройки, станции, профили наушников и статистика будут заменены.‖Налаштування, станції, профілі навушників і статистику буде замінено.‖The settings, stations, headphone profiles and statistics will be replaced.‖Ustawienia, stacje, profile słuchawek i statystyki zostaną zastąpione.‖Einstellungen, Sender, Kopfhörerprofile und Statistik werden ersetzt.‖Les réglages, stations, profils de casque et statistiques seront remplacés.
+Не удалось сохранить копию‖Не вдалося зберегти копію‖Could not save the backup‖Nie udało się zapisać kopii‖Das Backup konnte nicht gesichert werden‖Impossible d’enregistrer la sauvegarde
+Резервная копия‖Резервна копія‖Backup‖Kopia zapasowa‖Backup‖Sauvegarde
+Сохранить копию‖Зберегти копію‖Save a backup‖Zapisz kopię‖Backup sichern‖Enregistrer une sauvegarde
+Это не файл копии Волны‖Це не файл копії Волни‖This is not a Volna backup file‖To nie jest plik kopii Volny‖Das ist keine Backup-Datei von Volna‖Ce n’est pas un fichier de sauvegarde de Volna
+не удалось разобрать файл OGG‖не вдалося розібрати файл OGG‖could not read the OGG file‖nie udało się odczytać pliku OGG‖OGG-Datei konnte nicht gelesen werden‖impossible de lire le fichier OGG
+Повтор отрезка выключен‖Повтор відрізка вимкнено‖Loop off‖Powtarzanie fragmentu wyłączone‖Abschnittswiederholung aus‖Répétition du passage désactivée
+Начало отрезка: {}. Нажмите ещё раз в конце‖Початок відрізка: {}. Натисніть ще раз у кінці‖Loop start: {}. Tap again at the end‖Początek fragmentu: {}. Stuknij jeszcze raz na końcu‖Anfang des Abschnitts: {}. Tippe am Ende noch einmal‖Début du passage : {}. Touchez à nouveau à la fin
+Отрезок слишком короткий, нужна хотя бы секунда‖Відрізок закороткий, потрібна хоча б секунда‖Too short, at least one second is needed‖Za krótko, potrzebna jest co najmniej sekunda‖Zu kurz, mindestens eine Sekunde ist nötig‖Trop court, il faut au moins une seconde
+Повтор отрезка {}–{}‖Повтор відрізка {}–{}‖Looping {}–{}‖Powtarzanie fragmentu {}–{}‖Wiederhole Abschnitt {}–{}‖Répétition du passage {}–{}
+Повтор отрезка‖Повтор відрізка‖A-B loop‖Powtarzanie fragmentu‖Abschnitt wiederholen‖Répétition d’un passage
+включён‖увімкнено‖on‖włączone‖ein‖activée
+начало отмечено, нажмите в конце‖початок позначено, натисніть у кінці‖start marked, tap at the end‖początek zaznaczony, stuknij na końcu‖Anfang markiert, am Ende tippen‖début marqué, touchez à la fin
+Утро‖Ранок‖Morning‖Poranek‖Morgen‖Matin
+День‖День‖Day‖Dzień‖Tag‖Journée
+Вечер‖Вечір‖Evening‖Wieczór‖Abend‖Soir
+Ночь‖Ніч‖Night‖Noc‖Nacht‖Nuit
+Здесь появятся песни, которые вы чаще всего слушаете в этом месяце.‖Тут з'являться пісні, які ви найчастіше слухаєте цього місяця.‖The songs you play most this month will appear here.‖Tu pojawią się piosenki najczęściej grane w tym miesiącu.‖Hier erscheinen die Songs, die du diesen Monat am häufigsten spielst.‖Les chansons les plus écoutées ce mois-ci apparaîtront ici.
+Здесь появятся песни, которые вы обычно слушаете в это время суток.‖Тут з'являться пісні, які ви зазвичай слухаєте в цю пору доби.‖The songs you usually play at this time of day will appear here.‖Tu pojawią się piosenki, których zwykle słuchasz o tej porze dnia.‖Hier erscheinen die Songs, die du sonst um diese Tageszeit spielst.‖Les chansons que vous écoutez d’habitude à ce moment de la journée apparaîtront ici.
+Пропускать тишину в начале и в конце‖Пропускати тишу на початку й у кінці‖Skip silence at the start and the end‖Pomijaj ciszę na początku i na końcu‖Stille am Anfang und Ende überspringen‖Sauter le silence au début et à la fin
+Если в начале или в конце песни есть тишина дольше пары десятых секунды, она не играет, и следующая песня начинается сразу. Тишина находится вместе с волной песни, обычно заранее, но если включить новую песню вручную, может сработать только со второго раза.‖Якщо на початку або в кінці пісні є тиша довша за кілька десятих секунди, вона не грає, і наступна пісня починається одразу. Тиша знаходиться разом із хвилею пісні, зазвичай заздалегідь, але якщо увімкнути нову пісню вручну, може спрацювати лише з другого разу.‖If a song has more than a few tenths of a second of silence at the start or the end, it is not played and the next song starts at once. The silence is found together with the waveform, usually in advance, but when you start a new song yourself it may work only from the second play.‖Jeśli na początku lub na końcu piosenki jest cisza dłuższa niż kilka dziesiątych sekundy, nie jest odtwarzana, a następna piosenka zaczyna się od razu. Cisza jest wykrywana razem z falą, zwykle z wyprzedzeniem, ale gdy włączasz nową piosenkę samodzielnie, może zadziałać dopiero za drugim razem.‖Hat ein Song am Anfang oder Ende mehr als ein paar Zehntelsekunden Stille, wird sie nicht abgespielt und der nächste Song beginnt sofort. Die Stille wird zusammen mit der Wellenform ermittelt, meist im Voraus; startest du selbst einen neuen Song, klappt es vielleicht erst beim zweiten Mal.‖Si une chanson a plus de quelques dixièmes de seconde de silence au début ou à la fin, il n’est pas lu et la chanson suivante commence aussitôt. Le silence est repéré en même temps que la forme d’onde, en général à l’avance, mais quand vous lancez vous-même une nouvelle chanson, cela peut ne marcher qu’à la deuxième écoute.
+AirPlay и другие колонки‖AirPlay та інші колонки‖AirPlay and other speakers‖AirPlay i inne głośniki‖AirPlay und andere Lautsprecher‖AirPlay et autres enceintes
+Искать текст сам‖Шукати текст самостійно‖Find lyrics by itself‖Szukaj tekstu automatycznie‖Songtext automatisch suchen‖Chercher les paroles automatiquement
+Когда начинается песня без текста, Волна один раз спрашивает о ней lrclib.net и сохраняет найденное. Отправляются название, исполнитель и длительность. По умолчанию выключено.‖Коли починається пісня без тексту, Волна один раз питає про неї lrclib.net і зберігає знайдене. Надсилаються назва, виконавець і тривалість. Типово вимкнено.‖When a song without lyrics starts, Volna asks lrclib.net about it once and keeps what it finds. The title, artist and length are sent. Off by default.‖Gdy zaczyna się piosenka bez tekstu, Volna raz pyta o nią lrclib.net i zapisuje to, co znajdzie. Wysyłane są tytuł, wykonawca i długość. Domyślnie wyłączone.‖Beginnt ein Song ohne Text, fragt Volna einmal bei lrclib.net nach und behält, was gefunden wird. Gesendet werden Titel, Künstler und Länge. Standardmäßig aus.‖Quand une chanson sans paroles commence, Volna interroge lrclib.net une fois et garde ce qu’elle trouve. Le titre, l’artiste et la durée sont envoyés. Désactivé par défaut.
+Моно‖Моно‖Mono‖Mono‖Mono‖Mono
+Оба наушника играют одно и то же: удобно с одним наушником или когда одно ухо слышит хуже.‖Обидва навушники грають одне й те саме: зручно з одним навушником або коли одне вухо чує гірше.‖Both earphones play the same: handy with one earphone or when one ear hears less.‖Obie słuchawki grają to samo: wygodne z jedną słuchawką lub gdy jedno ucho słyszy gorzej.‖Beide Ohrhörer spielen dasselbe: praktisch mit nur einem Ohrhörer oder wenn ein Ohr schlechter hört.‖Les deux écouteurs jouent la même chose : pratique avec un seul écouteur ou si une oreille entend moins bien.
+Поиск‖Пошук‖Search‖Szukaj‖Suche‖Recherche
+Добавь в избранное в Волне‖Додай в обране у Волні‖Add to favourites in Volna‖Add to favourites in Volna‖Zu Favoriten hinzufügen in Volna‖Ajoute aux favoris dans Volna
+Одинаковых песен не нашлось.‖Однакових пісень не знайшлося.‖No identical songs found.‖Nie znaleziono identycznych piosenek.‖Keine gleichen Songs gefunden.‖Aucune chanson identique trouvée.
+Отмечена копия, которая останется. Волна выбрала лучшую: без потерь, с большим битрейтом. Можно отметить другую.‖Позначено копію, яка залишиться. Волна вибрала найкращу: без втрат, з більшим бітрейтом. Можна позначити іншу.‖The marked copy stays. Volna picked the best one: lossless, with a higher bitrate. You can mark another.‖Zaznaczona kopia zostaje. Volna wybrała najlepszą: bezstratną, z wyższą przepływnością. Możesz zaznaczyć inną.‖Die markierte Kopie bleibt. Volna hat die beste gewählt: verlustfrei, mit höherer Bitrate. Du kannst eine andere markieren.‖La copie cochée reste. Volna a choisi la meilleure : sans perte, avec un débit plus élevé. Vous pouvez en cocher une autre.
+Дубликаты‖Дублікати‖Duplicates‖Duplikaty‖Duplikate‖Doublons
+Убрать лишние‖Прибрати зайві‖Remove extra copies‖Usuń zbędne‖Überzählige entfernen‖Retirer les copies en trop
+Убрать из плеера: ‖Прибрати з плеєра: ‖Remove from the player: ‖Usunąć z odtwarzacza:‖Aus dem Player entfernen:‖Retirer du lecteur :
+Файлы останутся в «Файлах» (кроме записей радио и присланных по Wi-Fi). Лайки, плейлисты и статистика лишних копий перейдут к оставленной.‖Файли залишаться у «Файлах» (крім записів радіо та надісланих по Wi-Fi). Лайки, плейлисти та статистика зайвих копій перейдуть до залишеної.‖The files stay in Files (except radio recordings and those sent over Wi-Fi). Likes, playlists and statistics of the extra copies go to the one that stays.‖Pliki zostają w aplikacji Pliki (oprócz nagrań radiowych i przesłanych przez Wi-Fi). Ulubione, playlisty i statystyki zbędnych kopii przejdą na tę, która zostaje.‖Die Dateien bleiben in „Dateien“ (außer Radioaufnahmen und per WLAN gesendeten). Favoriten, Playlists und Statistik der überzähligen Kopien gehen auf die verbleibende über.‖Les fichiers restent dans Fichiers (sauf les enregistrements radio et ceux envoyés par Wi-Fi). Les favoris, playlists et statistiques des copies en trop passent à celle qui reste.
+Одинаковых песен нет.‖Однакових пісень немає.‖No identical songs.‖Nie ma identycznych piosenek.‖Keine gleichen Songs.‖Aucune chanson identique.
+Лишних копий: {}.‖Зайвих копій: {}.‖Extra copies: {}.‖Zbędne kopie: {}.‖Überzählige Kopien: {}.‖Copies en trop : {}.
+Найти дубликаты‖Знайти дублікати‖Find duplicates‖Znajdź duplikaty‖Duplikate suchen‖Trouver les doublons
+Одинаковые — это те же исполнитель, название и длина. Волна предложит оставить лучшую копию, лишние уберёт из плеера, а их лайки, плейлисты и статистику передаст оставленной.‖Однакові — це ті самі виконавець, назва й тривалість. Волна запропонує залишити найкращу копію, зайві прибере з плеєра, а їхні лайки, плейлисти та статистику передасть залишеній.‖Identical means the same artist, title and length. Volna offers to keep the best copy, removes the extra ones from the player and gives their likes, playlists and statistics to the one that stays.‖Identyczne to ten sam wykonawca, tytuł i długość. Volna proponuje zostawić najlepszą kopię, usuwa zbędne z odtwarzacza, a ich ulubione, playlisty i statystyki przekazuje tej, która zostaje.‖Gleich heißt: derselbe Künstler, Titel und dieselbe Länge. Volna schlägt vor, die beste Kopie zu behalten, entfernt die überzähligen aus dem Player und gibt deren Favoriten, Playlists und Statistik an die verbleibende weiter.‖Identique signifie même artiste, même titre et même durée. Volna propose de garder la meilleure copie, retire les autres du lecteur et transmet leurs favoris, playlists et statistiques à celle qui reste.
+В дорогу‖У дорогу‖On the road‖W drogę‖Für unterwegs‖En route
+Кнопки плеера‖Кнопки плеєра‖Player buttons‖Przyciski odtwarzacza‖Player-Tasten‖Boutons du lecteur
+Обычные‖Звичайні‖Standard‖Zwykłe‖Klassisch‖Classique
+Стекло‖Скло‖Glass‖Szkło‖Glas‖Verre
+Матовое‖Матове‖Frosted‖Matowe‖Milchglas‖Dépoli
+Хром‖Хром‖Chrome‖Chrom‖Chrom‖Chrome
+Прозрачность‖Прозорість‖Transparency‖Przezroczystość‖Transparenz‖Transparence
+Если в настройках iPhone включено «Понижение прозрачности», кнопки становятся непрозрачными.‖Якщо в налаштуваннях iPhone увімкнено «Зменшення прозорості», кнопки стають непрозорими.‖If Reduce Transparency is on in the iPhone settings, the buttons become solid.‖Jeśli w ustawieniach iPhone’a włączona jest opcja „Zmniejszenie przezroczystości”, przyciski stają się jednolite.‖Ist in den iPhone-Einstellungen „Transparenz reduzieren“ an, werden die Tasten deckend.‖Si « Réduire la transparence » est activé dans les réglages de l’iPhone, les boutons deviennent opaques.
+Будильник‖Будильник‖Alarm‖Budzik‖Wecker‖Réveil
+Разрешите Волне будильники: Настройки iPhone → Приложения → Волна.‖Дозвольте Волні будильники: Параметри iPhone → Програми → Волна.‖Allow alarms for Volna: iPhone Settings → Apps → Volna.‖Zezwól Volnie na budziki: Ustawienia iPhone’a → Aplikacje → Volna.‖Erlaube Volna Wecker: iPhone-Einstellungen → Apps → Volna.‖Autorisez les réveils pour Volna : Réglages de l’iPhone → Apps → Volna.
+Доброе утро‖Доброго ранку‖Good morning‖Dzień dobry‖Guten Morgen‖Bonjour
+Слушать‖Слухати‖Listen‖Słuchaj‖Anhören‖Écouter
+Не удалось поставить будильник‖Не вдалося поставити будильник‖Could not set the alarm‖Nie udało się ustawić budzika‖Der Wecker konnte nicht gestellt werden‖Impossible de régler le réveil
+Остановить в‖Зупинити о‖Stop at‖Zatrzymaj o‖Stoppen um‖Arrêter à
+Поставить‖Поставити‖Set‖Ustaw‖Stellen‖Régler
+Таймер сна: остановлю в {}‖Таймер сну: зупиню о {}‖Sleep timer: stopping at {}‖Wyłącznik czasowy: zatrzymam o {}‖Sleeptimer: stoppt um {}‖Minuteur de veille : arrêt à {}
+один раз‖один раз‖once‖jeden raz‖einmalig‖une fois
+по будням‖у будні‖on weekdays‖w dni robocze‖werktags‖en semaine
+по выходным‖у вихідні‖at weekends‖w weekendy‖am Wochenende‖le week-end
+каждый день‖щодня‖every day‖codziennie‖jeden Tag‖tous les jours
+Будить в это время‖Будити в цей час‖Wake me at this time‖Budź o tej godzinie‖Um diese Zeit wecken‖Me réveiller à cette heure
+Время‖Час‖Time‖Godzina‖Uhrzeit‖Heure
+Дни не выбраны: будильник прозвонит один раз.‖Дні не вибрано: будильник продзвенить один раз.‖No days chosen: the alarm rings once.‖Nie wybrano dni: budzik zadzwoni raz.‖Keine Tage gewählt: Der Wecker klingelt einmal.‖Aucun jour choisi : le réveil sonne une seule fois.
+Звонит как будильник iPhone: и в беззвучном режиме, и в «Не беспокоить».‖Дзвонить як будильник iPhone: і в беззвучному режимі, і в «Не турбувати».‖Rings like the iPhone alarm: in silent mode and in Do Not Disturb too.‖Dzwoni jak budzik iPhone’a: także w trybie cichym i „Nie przeszkadzać”.‖Klingelt wie der iPhone-Wecker: auch im Stummmodus und bei „Nicht stören“.‖Sonne comme le réveil de l’iPhone : même en mode silencieux et en « Ne pas déranger ».
+Звонок‖Дзвінок‖Sound‖Dzwonek‖Klingelton‖Sonnerie
+Стандартный звук‖Стандартний звук‖Standard sound‖Standardowy dźwięk‖Standardton‖Son standard
+Песня, что играет сейчас‖Пісня, що грає зараз‖The song playing now‖Piosenka, która teraz gra‖Der Song, der gerade läuft‖La chanson en cours
+Звучат первые 30 секунд песни. Чтобы выбрать другую, включите её и вернитесь сюда.‖Звучать перші 30 секунд пісні. Щоб вибрати іншу, увімкніть її та поверніться сюди.‖The first 30 seconds of the song ring. To choose another, play it and come back here.‖Dzwoni pierwsze 30 sekund piosenki. Aby wybrać inną, włącz ją i wróć tutaj.‖Es klingeln die ersten 30 Sekunden des Songs. Für einen anderen spiele ihn ab und komm hierher zurück.‖Les 30 premières secondes de la chanson servent de sonnerie. Pour en choisir une autre, lancez-la et revenez ici.
+После «Слушать»‖Після «Слухати»‖After Listen‖Po „Słuchaj”‖Nach „Anhören“‖Après « Écouter »
+Песня будильника‖Пісня будильника‖The alarm song‖Piosenka budzika‖Der Wecker-Song‖La chanson du réveil
+Вся музыка вперемешку‖Уся музика впереміш‖All music shuffled‖Cała muzyka losowo‖Alle Musik gemischt‖Toute la musique en aléatoire
+Сразу громко‖Одразу гучно‖Loud at once‖Od razu głośno‖Sofort laut‖Fort tout de suite
+3 минуты‖3 хвилини‖3 minutes‖3 minuty‖3 Minuten‖3 minutes
+Нажмите «Слушать» на будильнике: Волна откроется и включит то, что выбрано здесь. Если не выбрано «Сразу громко», громкость будет нарастать плавно.‖Натисніть «Слухати» на будильнику: Волна відкриється й увімкне те, що вибрано тут. Якщо не вибрано «Одразу гучно», гучність наростатиме плавно.‖Tap Listen on the alarm: Volna opens and plays what is chosen here. Unless “Loud at once” is chosen, it grows louder bit by bit.‖Stuknij „Słuchaj” na budziku: Volna otworzy się i włączy to, co tu wybrano. Jeśli nie wybrano „Od razu głośno”, dźwięk narasta stopniowo.‖Tippe beim Wecker auf „Anhören“: Volna öffnet sich und spielt, was hier gewählt ist. Ist nicht „Sofort laut“ gewählt, wird es nach und nach lauter.‖Touchez « Écouter » sur le réveil : Volna s’ouvre et lance ce qui est choisi ici. Sauf si « Fort tout de suite » est choisi, le son monte peu à peu.
+Музыка без звонка‖Музика без дзвінка‖Music without an alarm‖Muzyka bez dzwonka‖Musik ohne Wecker‖Musique sans sonnerie
+Чтобы музыка включалась сама: приложение «Команды» → «Автоматизация» → «Время суток» → «Запускать сразу» → действие Волны «Разбудить музыкой».‖Щоб музика вмикалася сама: програма «Команди» → «Автоматизація» → «Час доби» → «Запускати одразу» → дія Волни «Розбудити музикою».‖For music to start by itself: the Shortcuts app → Automation → Time of Day → Run Immediately → the Volna action Wake me with music.‖Aby muzyka włączała się sama: aplikacja Skróty → Automatyzacja → Pora dnia → Uruchom natychmiast → działanie Volny „Obudź mnie muzyką”.‖Damit Musik von selbst startet: App „Kurzbefehle“ → Automation → Tageszeit → Sofort ausführen → die Volna-Aktion „Mit Musik wecken“.‖Pour que la musique démarre toute seule : app Raccourcis → Automatisation → Heure de la journée → Exécuter immédiatement → l’action de Volna « Me réveiller en musique ».
+Итоги года‖Підсумки року‖Year in review‖Podsumowanie roku‖Jahresrückblick‖Bilan de l’année
+Итоги {}‖Підсумки {}‖{} in review‖Podsumowanie {}‖Rückblick {}‖Bilan {}
+Песни года‖Пісні року‖Songs of the year‖Piosenki roku‖Songs des Jahres‖Chansons de l’année
+Исполнитель года‖Виконавець року‖Artist of the year‖Wykonawca roku‖Künstler des Jahres‖Artiste de l’année
+Лучший месяц‖Найкращий місяць‖Top month‖Najlepszy miesiąc‖Bester Monat‖Meilleur mois
+Любимое время‖Улюблений час‖Favourite time‖Ulubiona pora‖Liebste Zeit‖Moment préféré
+Станция года‖Станція року‖Station of the year‖Stacja roku‖Sender des Jahres‖Station de l’année
+Разных песен‖Різних пісень‖Different songs‖Różne piosenki‖Verschiedene Songs‖Chansons différentes
+час музыки‖година музики‖hour of music‖godzina muzyki‖Stunde Musik‖heure de musique
+часа музыки‖години музики‖hours of music‖godziny muzyki‖Stunden Musik‖heures de musique
+часов музыки‖годин музики‖hours of music‖godzin muzyki‖Stunden Musik‖heures de musique
+{} · песни, исполнитель и месяц года — картинкой для сторис‖{} · пісні, виконавець і місяць року — картинкою для сторіс‖{} · the songs, the artist and the month of the year, as a picture for stories‖{} · piosenki, wykonawca i miesiąc roku, jako obrazek do relacji‖{} · Songs, Künstler und Monat des Jahres, als Bild für Storys‖{} · les chansons, l’artiste et le mois de l’année, en image pour les stories
+Итоги года в Статистике: сколько часов музыки, пять песен года, исполнитель, лучший месяц и любимая станция — одной картинкой для сторис и мессенджеров.‖Підсумки року в Статистиці: скільки годин музики, п’ять пісень року, виконавець, найкращий місяць і улюблена станція — однією картинкою для сторіс і месенджерів.‖Year in review in Statistics: the hours of music, the five songs of the year, the artist, the top month and the favourite station, in one picture for stories and messengers.‖Podsumowanie roku w Statystykach: godziny muzyki, pięć piosenek roku, wykonawca, najlepszy miesiąc i ulubiona stacja, na jednym obrazku do relacji i komunikatorów.‖Jahresrückblick in der Statistik: die Stunden Musik, die fünf Songs des Jahres, der Künstler, der beste Monat und der Lieblingssender, in einem Bild für Storys und Messenger.‖Bilan de l’année dans les Statistiques : les heures de musique, les cinq chansons de l’année, l’artiste, le meilleur mois et la station préférée, en une image pour les stories et les messageries.
+Записи радио‖Записи радіо‖Radio recordings‖Nagrania radiowe‖Radioaufnahmen‖Enregistrements radio
+записана с радио‖записана з радіо‖recorded from the radio‖nagrana z radia‖aus dem Radio aufgenommen‖enregistrée à la radio
+Кнопка записи радио теперь рядом с Shazam и сердечком, в том же виде. Пока идёт запись, она мигает красным, а время записи видно под надписью «Прямой эфир».‖Кнопка запису радіо тепер поруч із Shazam і сердечком, у тому ж вигляді. Поки йде запис, вона блимає червоним, а час запису видно під написом «Прямий ефір».‖The radio record button now sits next to Shazam and the heart, in the same look. While recording it pulses red, and the recording time shows under «Live».‖Przycisk nagrywania radia jest teraz obok Shazam i serca, w tym samym stylu. Podczas nagrywania pulsuje na czerwono, a czas nagrania widać pod „Na żywo”.‖Die Taste für Radioaufnahmen sitzt jetzt neben Shazam und dem Herz, im selben Stil. Bei der Aufnahme pulsiert sie rot, und die Aufnahmezeit steht unter „Live“.‖Le bouton d’enregistrement de la radio est maintenant à côté de Shazam et du cœur, dans le même style. Pendant l’enregistrement, il pulse en rouge, et la durée s’affiche sous « En direct ».
+Остановить запись‖Зупинити запис‖Stop recording‖Zatrzymaj nagrywanie‖Aufnahme stoppen‖Arrêter l’enregistrement
+Кнопка записи радио рядом с Shazam‖Кнопка запису радіо поруч із Shazam‖Radio record button next to Shazam‖Przycisk nagrywania radia obok Shazam‖Taste für Radioaufnahme neben Shazam‖Bouton d’enregistrement radio à côté de Shazam
+Кнопку записи можно убрать: Настройки → Оформление.‖Кнопку запису можна прибрати: Налаштування → Оформлення.‖The record button can be hidden: Settings → Appearance.‖Przycisk nagrywania można ukryć: Ustawienia → Wygląd.‖Die Aufnahmetaste lässt sich ausblenden: Einstellungen → Aussehen.‖Le bouton d’enregistrement peut être masqué : Réglages → Apparence.
+После восстановления из копии добавленные песни сразу получают свои плейлисты, избранное и исправленные названия.‖Після відновлення з копії додані пісні одразу отримують свої плейлисти, обране й виправлені назви.‖After restoring a backup, newly added songs get their playlists, favourites and edited titles right away.‖Po przywróceniu kopii nowo dodane piosenki od razu odzyskują playlisty, ulubione i poprawione tytuły.‖Nach dem Wiederherstellen eines Backups bekommen neu hinzugefügte Songs ihre Playlists, Favoriten und bearbeiteten Titel sofort zurück.‖Après la restauration d’une sauvegarde, les chansons ajoutées retrouvent aussitôt leurs playlists, favoris et titres modifiés.
+Если файл не открылся, пауза или выбор другой песни больше не перебиваются переходом к следующей.‖Якщо файл не відкрився, пауза чи вибір іншої пісні більше не перебиваються переходом до наступної.‖When a file fails to open, a pause or another song you pick is no longer overridden by a skip to the next one.‖Gdy plik się nie otwiera, pauza lub inna wybrana piosenka nie jest już zastępowana przeskokiem do następnej.‖Lässt sich eine Datei nicht öffnen, wird eine Pause oder ein anderer gewählter Song nicht mehr durch den Sprung zum nächsten übergangen.‖Quand un fichier ne s’ouvre pas, une pause ou une autre chanson choisie n’est plus annulée par le passage à la suivante.
+Запись радио: песня появляется в списке только когда файл дописан, а недописанные куски после закрытия приложения удаляются при запуске.‖Запис радіо: пісня з’являється у списку лише коли файл дописано, а недописані шматки після закриття застосунку видаляються під час запуску.‖Radio recording: a song shows up in the list only once its file is finished, and pieces left unfinished when the app was closed are removed at launch.‖Nagrywanie radia: piosenka pojawia się na liście dopiero, gdy jej plik jest gotowy, a niedokończone fragmenty po zamknięciu aplikacji są usuwane przy starcie.‖Radioaufnahme: Ein Song erscheint erst in der Liste, wenn seine Datei fertig ist, und beim Schließen der App unfertig gebliebene Stücke werden beim Start entfernt.‖Enregistrement radio : une chanson n’apparaît dans la liste qu’une fois son fichier terminé, et les morceaux restés inachevés à la fermeture de l’app sont supprimés au lancement.
+Записать эфир‖Записати ефір‖Record the broadcast‖Nagraj audycję‖Sendung aufnehmen‖Enregistrer la diffusion
+Запись остановлена. Песни — в «Папках» → «Записи радио»‖Запис зупинено. Пісні — у «Папках» → «Записи радіо»‖Recording stopped. The songs are in Folders → Radio recordings‖Nagrywanie zatrzymane. Piosenki są w Foldery → Nagrania radiowe‖Aufnahme gestoppt. Die Songs sind unter Ordner → Radioaufnahmen‖Enregistrement arrêté. Les chansons sont dans Dossiers → Enregistrements radio
+Пишу эфир: каждая песня — отдельным файлом‖Пишу ефір: кожна пісня — окремим файлом‖Recording the broadcast: every song into a file of its own‖Nagrywam audycję: każda piosenka do osobnego pliku‖Sendung wird aufgenommen: jeder Song in eine eigene Datei‖Enregistrement de la diffusion : chaque chanson dans son propre fichier
+Запись остановлена: не удалось записать файл‖Запис зупинено: не вдалося записати файл‖Recording stopped: the file could not be written‖Nagrywanie zatrzymane: nie udało się zapisać pliku‖Aufnahme gestoppt: Die Datei konnte nicht geschrieben werden‖Enregistrement arrêté : impossible d’écrire le fichier
+Не удалось сохранить запись радио‖Не вдалося зберегти запис радіо‖Could not save the radio recording‖Nie udało się zapisać nagrania radiowego‖Die Radioaufnahme konnte nicht gesichert werden‖Impossible d’enregistrer la radio
+Запись радио: кнопка «запись» под надписью «Прямой эфир». Каждая песня ложится отдельным файлом с названием от станции или от Shazam, записи появляются в Папках → «Записи радио» и в «Файлах» → «Волна» → Radio.‖Запис радіо: кнопка «запис» під написом «Прямий ефір». Кожна пісня лягає окремим файлом із назвою від станції або від Shazam, записи з’являються в Папках → «Записи радіо» і у «Файлах» → «Волна» → Radio.‖Radio recording: the “record” button under “Live”. Every song goes into a file of its own, named by the station or by Shazam; the recordings appear in Folders → Radio recordings and in Files → Volna → Radio.‖Nagrywanie radia: przycisk „nagraj” pod „Na żywo”. Każda piosenka trafia do osobnego pliku, nazwanego przez stację lub Shazam; nagrania są w Foldery → Nagrania radiowe oraz w Pliki → Volna → Radio.‖Radioaufnahme: die Taste „Aufnehmen“ unter „Live“. Jeder Song kommt in eine eigene Datei, benannt vom Sender oder von Shazam; die Aufnahmen erscheinen unter Ordner → Radioaufnahmen und in „Dateien“ → Volna → Radio.‖Enregistrement radio : le bouton « enregistrer » sous « En direct ». Chaque chanson va dans son propre fichier, nommé par la station ou par Shazam ; les enregistrements apparaissent dans Dossiers → Enregistrements radio et dans Fichiers → Volna → Radio.
+Таймер сна: до конца песни‖Таймер сну: до кінця пісні‖Sleep timer: to the end of the song‖Wyłącznik czasowy: do końca piosenki‖Sleeptimer: bis zum Ende des Songs‖Minuteur de veille : jusqu’à la fin de la chanson
+запись эфира‖запис ефіру‖recording‖nagrywanie audycji‖Aufnahme der Sendung‖enregistrement en cours
+Идёт запись‖Іде запис‖Recording‖Trwa nagrywanie‖Aufnahme läuft‖Enregistrement en cours
+Если удалить запись радио или песню, присланную по Wi-Fi, через «Файлы», она пропадает и из списка песен.‖Якщо видалити запис радіо або пісню, надіслану через Wi-Fi, у «Файлах», вона зникає і зі списку пісень.‖A radio recording or a song sent over Wi-Fi deleted in the Files app now disappears from the song list too.‖Nagranie z radia lub piosenka przesłana przez Wi-Fi, usunięta w aplikacji Pliki, znika teraz także z listy piosenek.‖Eine Radioaufnahme oder ein per WLAN gesendeter Song, in der App „Dateien“ gelöscht, verschwindet jetzt auch aus der Songliste.‖Un enregistrement radio ou une chanson envoyée par Wi-Fi, supprimé dans l’app Fichiers, disparaît maintenant aussi de la liste des chansons.
+Оценить Волну в App Store‖Оцінити Волну в App Store‖Rate Volna in the App Store‖Oceń Volnę w App Store‖Volna im App Store bewerten‖Noter Volna dans l’App Store
+Изредка Волна просит оценить её в App Store: только после нескольких дней с музыкой и не чаще раза за версию. Оценить можно и самому: Настройки → О приложении.‖Зрідка Волна просить оцінити її в App Store: лише після кількох днів із музикою і не частіше разу за версію. Оцінити можна й самому: Налаштування → Про застосунок.‖Now and then Volna asks you to rate it in the App Store: only after several days of music and no more than once per version. You can also rate it yourself: Settings → About.‖Czasem Volna prosi o ocenę w App Store: dopiero po kilku dniach z muzyką i nie częściej niż raz na wersję. Możesz też ocenić samodzielnie: Ustawienia → O aplikacji.‖Ab und zu bittet Volna um eine Bewertung im App Store: erst nach mehreren Tagen mit Musik und höchstens einmal pro Version. Du kannst auch selbst bewerten: Einstellungen → Über die App.‖De temps en temps, Volna demande une note dans l’App Store : seulement après plusieurs jours de musique et pas plus d’une fois par version. Vous pouvez aussi noter vous-même : Réglages → À propos.
+Если папку записей радио или Wi-Fi не удалось прочитать, песни из неё больше не пропадают из списка. А если удалить всю папку в «Файлах», её песни уходят из списка.‖Якщо папку записів радіо або Wi-Fi не вдалося прочитати, пісні з неї більше не зникають зі списку. А якщо видалити всю папку у «Файлах», її пісні зникають зі списку.‖If the radio recordings or Wi-Fi folder cannot be read, its songs no longer vanish from the list. Deleting the whole folder in Files removes its songs from the list.‖Jeśli folderu nagrań radiowych lub Wi-Fi nie da się odczytać, jego piosenki nie znikają już z listy. Usunięcie całego folderu w Plikach usuwa jego piosenki z listy.‖Lässt sich der Ordner der Radioaufnahmen oder der WLAN-Ordner nicht lesen, verschwinden seine Songs nicht mehr aus der Liste. Löschst du den ganzen Ordner in „Dateien“, verschwinden seine Songs aus der Liste.‖Si le dossier des enregistrements radio ou du Wi-Fi ne peut pas être lu, ses chansons ne disparaissent plus de la liste. Supprimer tout le dossier dans Fichiers retire ses chansons de la liste.
+Что сейчас играет?‖Що зараз грає?‖What’s playing now?‖Co teraz gra?‖Was läuft gerade?‖Qu’est-ce qui passe ?
+Что только что играло?‖Що щойно грало?‖What was just playing?‖Co przed chwilą grało?‖Was lief gerade eben?‖Qu’est-ce qui vient de passer ?
+Что только что играло‖Що щойно грало‖Just played‖Co przed chwilą grało‖Gerade eben gelaufen‖Vient de passer
+Пока нечего искать: эфир идёт меньше десяти секунд‖Поки нічого шукати: ефір триває менше десяти секунд‖Nothing to look for yet: the station has played for less than ten seconds‖Nie ma jeszcze czego szukać: stacja gra krócej niż dziesięć sekund‖Noch nichts zu suchen: Der Sender läuft seit weniger als zehn Sekunden‖Rien à chercher pour l’instant : la station joue depuis moins de dix secondes
+Не удалось узнать песни последних полутора минут‖Не вдалося впізнати пісні останніх півтори хвилини‖Couldn’t recognise the songs of the last minute and a half‖Nie udało się rozpoznać piosenek z ostatnich półtorej minuty‖Die Songs der letzten anderthalb Minuten wurden nicht erkannt‖Impossible de reconnaître les chansons de la dernière minute et demie
+сейчас‖зараз‖now‖teraz‖jetzt‖maintenant
+{} с назад‖{} с тому‖{} s ago‖{} s temu‖vor {} s‖il y a {} s
+≈ {} мин назад‖≈ {} хв тому‖≈ {} min ago‖≈ {} min temu‖vor ≈ {} Min.‖il y a ≈ {} min
+Названия прислала сама станция. Нажатие открывает песню в Apple Music.‖Назви надіслала сама станція. Натискання відкриває пісню в Apple Music.‖The station itself sent these titles. A tap opens the song in Apple Music.‖Te tytuły podała sama stacja. Stuknięcie otwiera piosenkę w Apple Music.‖Diese Titel hat der Sender selbst geschickt. Ein Tippen öffnet den Song in Apple Music.‖C’est la station elle-même qui a envoyé ces titres. Touchez pour ouvrir la chanson dans Apple Music.
+Shazam послушал последние полторы минуты эфира, которые Волна держит в памяти. Песни добавлены в «Распознанные песни».‖Shazam послухав останні півтори хвилини ефіру, які Волна тримає в пам’яті. Пісні додано до «Розпізнаних пісень».‖Shazam listened to the last minute and a half of the broadcast that Volna keeps in memory. The songs were added to Recognised songs.‖Shazam przesłuchał ostatnie półtorej minuty audycji, które Volna trzyma w pamięci. Piosenki dodano do „Rozpoznanych piosenek”.‖Shazam hat die letzten anderthalb Minuten der Sendung gehört, die Volna im Speicher hält. Die Songs stehen jetzt unter „Erkannte Songs“.‖Shazam a écouté la dernière minute et demie de la diffusion, que Volna garde en mémoire. Les chansons ont été ajoutées aux « Chansons reconnues ».
+Долгое нажатие на значок Shazam → «Что только что играло?»: песни последних минут. Если станция называет песни, показываются её названия, иначе Shazam слушает последние полторы минуты эфира, которые Волна держит в памяти (на диск ничего не пишется).‖Довге натискання на значок Shazam → «Що щойно грало?»: пісні останніх хвилин. Якщо станція називає пісні, показуються її назви, інакше Shazam слухає останні півтори хвилини ефіру, які Волна тримає в пам’яті (на диск нічого не пишеться).‖Long-press the Shazam icon → “What was just playing?”: the songs of the last minutes. If the station names its songs, its titles are shown; otherwise Shazam listens to the last minute and a half of the broadcast that Volna keeps in memory (nothing is written to disk).‖Przytrzymaj ikonę Shazam → „Co przed chwilą grało?”: piosenki z ostatnich minut. Jeśli stacja podaje piosenki, widać jej tytuły; jeśli nie, Shazam słucha ostatnich półtorej minuty audycji, które Volna trzyma w pamięci (nic nie jest zapisywane na dysku).‖Halte das Shazam-Symbol gedrückt → „Was lief gerade eben?“: die Songs der letzten Minuten. Nennt der Sender seine Songs, erscheinen dessen Titel; sonst hört Shazam die letzten anderthalb Minuten der Sendung, die Volna im Speicher hält (auf die Festplatte wird nichts geschrieben).‖Appui long sur l’icône Shazam → « Qu’est-ce qui vient de passer ? » : les chansons des dernières minutes. Si la station indique ses chansons, ses titres s’affichent ; sinon, Shazam écoute la dernière minute et demie de la diffusion, que Volna garde en mémoire (rien n’est écrit sur le disque).
+«Что только что играло?» на радио: долгое нажатие на значок Shazam. Песня уже закончилась, а Волна всё равно её узнает: по названиям от станции или Shazam по последним полутора минутам эфира в памяти.‖«Що щойно грало?» на радіо: довге натискання на значок Shazam. Пісня вже скінчилася, а Волна все одно її впізнає: за назвами від станції або Shazam за останніми півтора хвилинами ефіру в пам’яті.‖“What was just playing?” on the radio: long-press the Shazam icon. The song is already over, yet Volna still finds it: by the station’s titles, or with Shazam on the last minute and a half of the broadcast kept in memory.‖„Co przed chwilą grało?” w radiu: przytrzymaj ikonę Shazam. Piosenka już się skończyła, a Volna i tak ją znajdzie: po tytułach stacji lub przez Shazam na ostatnich półtorej minuty audycji z pamięci.‖„Was lief gerade eben?“ im Radio: Halte das Shazam-Symbol gedrückt. Der Song ist schon vorbei, und Volna findet ihn trotzdem: über die Titel des Senders oder mit Shazam in den letzten anderthalb Minuten der Sendung im Speicher.‖« Qu’est-ce qui vient de passer ? » à la radio : appui long sur l’icône Shazam. La chanson est finie, mais Volna la trouve quand même : par les titres de la station, ou avec Shazam sur la dernière minute et demie de diffusion gardée en mémoire.
+в эфире «{}»‖в ефірі «{}»‖on «{}»‖na antenie „{}”‖auf „{}“‖sur « {} »
+Кнопка «Поделиться» теперь есть и на радио: карточка с песней в эфире и названием станции.‖Кнопка «Поділитися» тепер є і на радіо: картка з піснею в ефірі та назвою станції.‖The Share button is now on the radio too: a card with the song on the air and the station’s name.‖Przycisk „Udostępnij” jest teraz także w radiu: karta z piosenką na antenie i nazwą stacji.‖Die Taste „Teilen“ gibt es jetzt auch im Radio: eine Karte mit dem laufenden Song und dem Namen des Senders.‖Le bouton « Partager » est maintenant aussi à la radio : une carte avec la chanson diffusée et le nom de la station.
+При запуске‖Під час запуску‖At launch‖Po uruchomieniu‖Beim Start‖Au lancement
+Сразу играть то, что играло до закрытия‖Одразу грати те, що грало до закриття‖Play what was on before closing‖Od razu graj to, co grało przed zamknięciem‖Sofort spielen, was vor dem Schließen lief‖Reprendre ce qui jouait avant la fermeture
+Волна откроется и продолжит песню с того же места или включит ту же станцию.‖Волна відкриється й продовжить пісню з того самого місця або увімкне ту саму станцію.‖Volna opens and goes on with the song from the same place, or turns on the same station.‖Volna otworzy się i będzie grać piosenkę od tego samego miejsca albo włączy tę samą stację.‖Volna öffnet sich und spielt den Song an derselben Stelle weiter oder schaltet denselben Sender ein.‖Volna s’ouvre et reprend la chanson au même endroit, ou relance la même station.
+Кнопки «Песни» и «Радио» внизу переключают звук: «Радио» включает последнюю станцию, «Песни» продолжают песню с того же места. Второе нажатие открывает список.‖Кнопки «Пісні» та «Радіо» внизу перемикають звук: «Радіо» вмикає останню станцію, «Пісні» продовжують пісню з того самого місця. Друге натискання відкриває список.‖The Songs and Radio buttons at the bottom switch the sound: Radio turns on the last station, Songs go on with the song from the same place. A second tap opens the list.‖Przyciski Piosenki i Radio na dole przełączają dźwięk: Radio włącza ostatnią stację, Piosenki wznawiają piosenkę od tego samego miejsca. Drugie stuknięcie otwiera listę.‖Die Tasten „Songs“ und „Radio“ unten schalten den Ton um: „Radio“ spielt den letzten Sender, „Songs“ den Song an derselben Stelle weiter. Ein zweites Tippen öffnet die Liste.‖Les boutons Chansons et Radio en bas basculent le son : Radio lance la dernière station, Chansons reprend la chanson au même endroit. Un deuxième appui ouvre la liste.
+Новая настройка: сразу играть при запуске то, что играло до закрытия (Настройки → Воспроизведение).‖Нове налаштування: одразу грати під час запуску те, що грало до закриття (Налаштування → Відтворення).‖New setting: play at launch what was on before closing (Settings → Playback).‖Nowe ustawienie: po uruchomieniu graj to, co grało przed zamknięciem (Ustawienia → Odtwarzanie).‖Neue Einstellung: beim Start spielen, was vor dem Schließen lief (Einstellungen → Wiedergabe).‖Nouveau réglage : reprendre au lancement ce qui jouait avant la fermeture (Réglages → Lecture).
+Кнопка «Shazam на радио» для Пункта управления и заблокированного экрана: распознаёт песню в эфире, не открывая Волну. Её название появится в плеере на заблокированном экране.‖Кнопка «Shazam на радіо» для Пункту керування й заблокованого екрана: розпізнає пісню в ефірі, не відкриваючи Волну. Її назва з’явиться в плеєрі на заблокованому екрані.‖A “Shazam on the radio” button for Control Centre and the Lock Screen: it recognises the song on the air without opening Volna. Its name then shows in the player on the Lock Screen.‖Przycisk „Shazam w radiu” dla Centrum sterowania i ekranu blokady: rozpoznaje piosenkę na antenie bez otwierania Volny. Jej tytuł widać potem w odtwarzaczu na ekranie blokady.‖Eine Taste „Shazam im Radio“ für Kontrollzentrum und Sperrbildschirm: Sie erkennt den laufenden Song, ohne Volna zu öffnen. Sein Name steht dann im Player auf dem Sperrbildschirm.‖Un bouton « Shazam à la radio » pour le centre de contrôle et l’écran verrouillé : il reconnaît la chanson diffusée sans ouvrir Volna. Son titre s’affiche ensuite dans le lecteur de l’écran verrouillé.
+Кнопка «Shazam на радио» ставится в Пункт управления или на заблокированный экран вместо фонарика и камеры: долгое нажатие на экран блокировки → «Настроить». Песня распознаётся без открытия Волны, её название появится в плеере на экране блокировки.‖Кнопка «Shazam на радіо» ставиться в Пункт керування або на заблокований екран замість ліхтарика й камери: довге натискання на екран блокування → «Налаштувати». Пісня розпізнається без відкриття Волни, її назва з’явиться в плеєрі на екрані блокування.‖The “Shazam on the radio” button goes into Control Centre or onto the Lock Screen in place of the torch and camera: long-press the Lock Screen → Customise. The song is recognised without opening Volna, and its name shows in the player on the Lock Screen.‖Przycisk „Shazam w radiu” można dodać do Centrum sterowania lub na ekran blokady zamiast latarki i aparatu: przytrzymaj ekran blokady → Dostosuj. Piosenka jest rozpoznawana bez otwierania Volny, a jej tytuł widać w odtwarzaczu na ekranie blokady.‖Die Taste „Shazam im Radio“ kommt ins Kontrollzentrum oder auf den Sperrbildschirm anstelle von Taschenlampe und Kamera: Sperrbildschirm gedrückt halten → Anpassen. Der Song wird erkannt, ohne Volna zu öffnen, und sein Name steht im Player auf dem Sperrbildschirm.‖Le bouton « Shazam à la radio » se place dans le centre de contrôle ou sur l’écran verrouillé à la place de la lampe et de l’appareil photo : appui long sur l’écran verrouillé → Personnaliser. La chanson est reconnue sans ouvrir Volna, et son titre s’affiche dans le lecteur de l’écran verrouillé.
+Меню долгого нажатия на значок Shazam больше не мигает в такт музыке.‖Меню довгого натискання на значок Shazam більше не блимає в такт музиці.‖The long-press menu of the Shazam icon no longer blinks with the music.‖Menu po przytrzymaniu ikony Shazam nie miga już w rytm muzyki.‖Das Menü beim langen Drücken auf das Shazam-Symbol blinkt nicht mehr mit der Musik.‖Le menu de l’appui long sur l’icône Shazam ne clignote plus avec la musique.
+Радио бережнее к батарее: экран обновляется только когда меняется целая секунда буфера, а не с каждым куском звука.‖Радіо ощадливіше до батареї: екран оновлюється лише тоді, коли змінюється ціла секунда буфера, а не з кожним шматком звуку.‖The radio is easier on the battery: the screen updates only when the buffer changes by a whole second, not with every piece of sound.‖Radio mniej obciąża baterię: ekran odświeża się tylko, gdy bufor zmieni się o całą sekundę, a nie przy każdej porcji dźwięku.‖Das Radio schont den Akku: Der Bildschirm wird nur aktualisiert, wenn sich der Puffer um eine ganze Sekunde ändert, nicht bei jedem Stück Ton.‖La radio ménage la batterie : l’écran ne s’actualise que lorsque le tampon change d’une seconde entière, et non à chaque morceau de son.
+Меню долгого нажатия на Shazam теперь своё, с плотным фоном: системное «стеклянное» меню подстраивало яркость текста под визуализацию и мигало в такт музыке.‖Меню довгого натискання на Shazam тепер своє, зі щільним тлом: системне «скляне» меню підлаштовувало яскравість тексту під візуалізацію і блимало в такт музиці.‖The Shazam long-press menu is now Volna's own, with a solid background: the system glass menu tuned its text to the visualisation and blinked with the music.‖Menu po przytrzymaniu Shazam jest teraz własne, z jednolitym tłem: systemowe szklane menu dopasowywało tekst do wizualizacji i migało w rytm muzyki.‖Das Shazam-Menü beim langen Drücken ist jetzt Volnas eigenes, mit deckendem Hintergrund: Das gläserne Systemmenü passte seinen Text an die Visualisierung an und blinkte mit der Musik.‖Le menu de l’appui long sur Shazam est désormais celui de Volna, avec un fond opaque : le menu en verre du système adaptait son texte à la visualisation et clignotait avec la musique.
+Нижнее меню без чисел: значки с количеством песен на кнопках «Песни» и «Очередь» убраны, все кнопки теперь одинаковые.‖Нижнє меню без чисел: значки з кількістю пісень на кнопках «Пісні» та «Черга» прибрано, усі кнопки тепер однакові.‖The bottom menu without numbers: the song counts on the Songs and Queue buttons are gone, all buttons now look alike.‖Dolne menu bez liczb: zniknęły liczniki piosenek na przyciskach Piosenki i Kolejka, wszystkie przyciski wyglądają teraz tak samo.‖Das untere Menü ohne Zahlen: Die Songzähler auf den Tasten „Songs“ und „Warteschlange“ sind weg, alle Tasten sehen jetzt gleich aus.‖Le menu du bas sans chiffres : les compteurs de chansons sur les boutons Chansons et File d’attente ont disparu, tous les boutons se ressemblent maintenant.
+«Что уходит в интернет» в Настройки → О приложении дополнено: теперь там есть Shazam, ListenBrainz, фото исполнителей и обложки для радио.‖«Що йде в інтернет» у Налаштування → Про застосунок доповнено: тепер там є Shazam, ListenBrainz, фото виконавців і обкладинки для радіо.‖“What goes online” in Settings → About is now complete: it includes Shazam, ListenBrainz, artist photos and covers for the radio.‖„Co trafia do internetu” w Ustawienia → O aplikacji jest teraz kompletne: są tam Shazam, ListenBrainz, zdjęcia wykonawców i okładki dla radia.‖„Was ins Internet geht“ unter Einstellungen → Über die App ist jetzt vollständig: mit Shazam, ListenBrainz, Künstlerfotos und Covern fürs Radio.‖« Ce qui part sur Internet » dans Réglages → À propos est maintenant complet : avec Shazam, ListenBrainz, les photos d’artistes et les pochettes pour la radio.
+Проверены подсказки, справка и вопросы перед удалением: исправлены неточности, в справку добавлены запись радио, поиск дубликатов и итоги года.‖Перевірено підказки, довідку й запитання перед видаленням: виправлено неточності, до довідки додано запис радіо, пошук дублікатів і підсумки року.‖Hints, Help and the questions before deleting have been checked: inaccuracies are fixed, and Help now covers radio recording, finding duplicates and the year in review.‖Sprawdzono podpowiedzi, Pomoc i pytania przed usuwaniem: poprawiono nieścisłości, a w Pomocy są teraz nagrywanie radia, szukanie duplikatów i podsumowanie roku.‖Hinweise, Hilfe und die Fragen vor dem Löschen wurden geprüft: Ungenauigkeiten sind behoben, und die Hilfe erklärt jetzt auch Radioaufnahme, Duplikatsuche und Jahresrückblick.‖Les conseils, l’Aide et les questions avant suppression ont été vérifiés : les inexactitudes sont corrigées, et l’Aide décrit maintenant l’enregistrement radio, la recherche de doublons et le bilan de l’année.
+«Путь звука» теперь показывает и тональность, и моно, а точка у настроек загорается и от кроссфида.‖«Шлях звуку» тепер показує і тональність, і моно, а крапка біля налаштувань загоряється й від кросфіду.‖“Sound path” now shows pitch and mono too, and the dot at Settings also lights up for crossfeed.‖„Droga dźwięku” pokazuje teraz także tonację i mono, a kropka przy Ustawieniach świeci również dla crossfeedu.‖„Signalweg“ zeigt jetzt auch Tonhöhe und Mono, und der Punkt an den Einstellungen leuchtet auch bei Crossfeed.‖« Trajet du son » affiche maintenant aussi la tonalité et le mono, et le point des Réglages s’allume aussi pour le crossfeed.
+Таймер сна: если выключить его, пока звук уже затихает, музыка продолжится. А если время вышло на паузе, следующее включение больше не обрывается.‖Таймер сну: якщо вимкнути його, поки звук уже стихає, музика продовжиться. А якщо час вийшов на паузі, наступне ввімкнення більше не обривається.‖Sleep timer: if you turn it off while the sound is already fading, the music goes on. And if the time ran out while paused, the next start is no longer cut short.‖Wyłącznik czasowy: jeśli wyłączysz go, gdy dźwięk już cichnie, muzyka gra dalej. A jeśli czas minął podczas pauzy, następne odtworzenie nie jest już ucinane.‖Sleeptimer: Schaltest du ihn aus, während der Ton schon leiser wird, läuft die Musik weiter. Und ist die Zeit während einer Pause abgelaufen, wird der nächste Start nicht mehr abgeschnitten.‖Minuteur de veille : si vous l’arrêtez alors que le son baisse déjà, la musique continue. Et si le temps s’est écoulé pendant une pause, la lecture suivante n’est plus coupée.
+Повтор одной песни с плавным переходом или без «Без пауз» теперь считается в статистике каждый раз.‖Повтор однієї пісні з плавним переходом або без «Без пауз» тепер рахується у статистиці щоразу.‖Repeating one song with crossfade on or gapless off now counts in the statistics every time.‖Powtarzanie jednej piosenki z włączonym przenikaniem lub wyłączonym trybem bez przerw liczy się teraz w statystykach za każdym razem.‖Wird ein Song mit Crossfade oder ohne lückenlose Wiedergabe wiederholt, zählt er jetzt jedes Mal in der Statistik.‖La répétition d’une chanson avec le fondu activé ou l’enchaînement sans blanc désactivé compte maintenant à chaque fois dans les statistiques.
+Меньше памяти и работы для батареи: визуализация больше не накапливает память, библиотека записывает только то, что изменилось, а файлы удалённых записей радио и песен из Wi-Fi сразу освобождают место.‖Менше пам'яті та роботи для батареї: візуалізація більше не накопичує пам'ять, бібліотека записує лише те, що змінилося, а файли видалених записів радіо й пісень із Wi-Fi одразу звільняють місце.‖Less memory and battery: the visualisation no longer piles up memory, the library writes only what has changed, and the files of deleted radio recordings and Wi-Fi songs free their room at once.‖Mniej pamięci i baterii: wizualizacja nie gromadzi już pamięci, biblioteka zapisuje tylko to, co się zmieniło, a pliki usuniętych nagrań radiowych i piosenek z Wi-Fi od razu zwalniają miejsce.‖Weniger Speicher und Akku: Die Visualisierung sammelt keinen Speicher mehr an, die Mediathek schreibt nur, was sich geändert hat, und die Dateien gelöschter Radioaufnahmen und WLAN-Songs geben ihren Platz sofort frei.‖Moins de mémoire et de batterie : la visualisation n’accumule plus de mémoire, la bibliothèque n’écrit que ce qui a changé, et les fichiers des enregistrements radio et chansons Wi-Fi supprimés libèrent aussitôt leur place.
+Меню Shazam нарисовано заново: углы и хвостик к кнопке теперь залиты тем же фоном, что и само меню, и в вертикальной, и в горизонтальной ориентации.‖Меню Shazam намальовано заново: кути й хвостик до кнопки тепер залиті тим самим фоном, що й саме меню, і у вертикальній, і в горизонтальній орієнтації.‖The Shazam menu is redrawn: its corners and the little arrow to the button now share the menu's own background, in portrait and in landscape.‖Menu Shazam narysowano od nowa: rogi i strzałka do przycisku mają teraz to samo tło co menu, w pionie i w poziomie.‖Das Shazam-Menü ist neu gezeichnet: Ecken und der kleine Pfeil zur Taste haben jetzt denselben Hintergrund wie das Menü, im Hoch- und Querformat.‖Le menu Shazam est redessiné : ses coins et la petite flèche vers le bouton ont maintenant le même fond que le menu, en portrait comme en paysage.
+Время записи эфира теперь по центру, с надписью «Идёт запись».‖Час запису ефіру тепер по центру, з написом «Іде запис».‖The recording time now sits in the middle, with the words “Recording”.‖Czas nagrania jest teraz pośrodku, z napisem „Trwa nagrywanie”.‖Die Aufnahmezeit steht jetzt in der Mitte, mit den Worten „Aufnahme läuft“.‖La durée d’enregistrement est maintenant au milieu, avec les mots « Enregistrement en cours ».
+Запись эфира‖Запис ефіру‖Recording the broadcast‖Nagrywanie audycji‖Aufnahme der Sendung‖Enregistrement de la diffusion
+Таймер сна и запись радио — на экране блокировки и в Dynamic Island: видно, сколько осталось до остановки музыки и сколько уже записано.‖Таймер сну і запис радіо — на екрані блокування та в Dynamic Island: видно, скільки лишилося до зупинки музики і скільки вже записано.‖The sleep timer and the radio recording on the lock screen and in the Dynamic Island: how long until the music stops and how much is recorded.‖Wyłącznik czasowy i nagrywanie radia na ekranie blokady i w Dynamic Island: ile zostało do zatrzymania muzyki i ile już nagrano.‖Sleeptimer und Radioaufnahme auf dem Sperrbildschirm und in der Dynamic Island: wie lange die Musik noch läuft und wie viel aufgenommen ist.‖Le minuteur de veille et l’enregistrement radio sur l’écran verrouillé et dans la Dynamic Island : le temps avant l’arrêt de la musique et la durée enregistrée.
+Подключено: {}‖Підключено: {}‖Connected: {}‖Podłączono: {}‖Verbunden: {}‖Connecté : {}
+История прослушиваний, выключено‖Історія прослуховувань, вимкнено‖Listening history, off‖Historia słuchania, wyłączone‖Hörverlauf, aus‖Historique d’écoute, désactivé
+ListenBrainz — открытый сервис MusicBrainz: собирает историю прослушиваний, показывает статистику и советует новую музыку. Когда песня прослушана наполовину или четыре минуты, Волна отправляет туда исполнителя, название, альбом и длительность. Радио не отправляется. По умолчанию выключено.‖ListenBrainz — відкритий сервіс MusicBrainz: збирає історію прослуховувань, показує статистику й радить нову музику. Коли пісню прослухано наполовину або чотири хвилини, Волна надсилає туди виконавця, назву, альбом і тривалість. Радіо не надсилається. Типово вимкнено.‖ListenBrainz is the open service of MusicBrainz: it keeps your listening history, shows statistics and suggests new music. When a song has played for half its length or four minutes, Volna sends its artist, title, album and length. The radio is not sent. Off by default.‖ListenBrainz to otwarty serwis MusicBrainz: przechowuje historię słuchania, pokazuje statystyki i podpowiada nową muzykę. Gdy piosenka zagra do połowy lub przez cztery minuty, Volna wysyła jej wykonawcę, tytuł, album i długość. Radio nie jest wysyłane. Domyślnie wyłączone.‖ListenBrainz ist der offene Dienst von MusicBrainz: Er speichert deinen Hörverlauf, zeigt Statistiken und schlägt neue Musik vor. Lief ein Song zur Hälfte oder vier Minuten lang, sendet Volna Künstler, Titel, Album und Länge. Radio wird nicht gesendet. Standardmäßig aus.‖ListenBrainz est le service ouvert de MusicBrainz : il garde votre historique d’écoute, affiche des statistiques et suggère de nouvelles musiques. Quand une chanson a été lue à moitié ou pendant quatre minutes, Volna envoie son artiste, son titre, son album et sa durée. La radio n’est pas envoyée. Désactivé par défaut.
+Подключено‖Підключено‖Connected‖Podłączono‖Verbunden‖Connecté
+Отправлено: {}‖Надіслано: {}‖Sent: {}‖Wysłano: {}‖Gesendet: {}‖Envoyées : {}
+Отправлено: {} · ждут интернета: {}‖Надіслано: {} · чекають на інтернет: {}‖Sent: {} · waiting for the internet: {}‖Wysłano: {} · czeka na internet: {}‖Gesendet: {} · warten auf Internet: {}‖Envoyées : {} · en attente d’Internet : {}
+Открыть профиль‖Відкрити профіль‖Open the profile‖Otwórz profil‖Profil öffnen‖Ouvrir le profil
+Отключить‖Відключити‖Disconnect‖Odłącz‖Trennen‖Déconnecter
+Подключение‖Підключення‖Connecting‖Podłączanie‖Verbindung‖Connexion
+Войдите на listenbrainz.org (подойдёт аккаунт MusicBrainz), откройте «Settings», скопируйте User token и вставьте его сюда. Токен хранится в связке ключей iPhone и не попадает в резервную копию.‖Увійдіть на listenbrainz.org (підійде акаунт MusicBrainz), відкрийте «Settings», скопіюйте User token і вставте його сюди. Токен зберігається у зв’язці ключів iPhone і не потрапляє в резервну копію.‖Sign in at listenbrainz.org (a MusicBrainz account will do), open Settings, copy the User token and paste it here. The token is kept in the iPhone keychain and does not go into the backup.‖Zaloguj się na listenbrainz.org (wystarczy konto MusicBrainz), otwórz Settings, skopiuj User token i wklej go tutaj. Token jest przechowywany w pęku kluczy iPhone’a i nie trafia do kopii zapasowej.‖Melde dich bei listenbrainz.org an (ein MusicBrainz-Konto genügt), öffne „Settings“, kopiere den „User token“ und setze ihn hier ein. Das Token liegt im Schlüsselbund des iPhones und kommt nicht ins Backup.‖Connectez-vous à listenbrainz.org (un compte MusicBrainz suffit), ouvrez Settings, copiez le User token et collez-le ici. Le jeton est conservé dans le trousseau de l’iPhone et n’entre pas dans la sauvegarde.
+Открыть listenbrainz.org‖Відкрити listenbrainz.org‖Open listenbrainz.org‖Otwórz listenbrainz.org‖listenbrainz.org öffnen‖Ouvrir listenbrainz.org
+Токен‖Токен‖Token‖Token‖Token‖Jeton
+Подключить‖Підключити‖Connect‖Podłącz‖Verbinden‖Connecter
+ListenBrainz подключён‖ListenBrainz підключено‖ListenBrainz connected‖ListenBrainz podłączony‖ListenBrainz verbunden‖ListenBrainz connecté
+Нет связи с ListenBrainz. Проверьте интернет‖Немає зв’язку з ListenBrainz. Перевірте інтернет‖No connection to ListenBrainz. Check the internet‖Brak połączenia z ListenBrainz. Sprawdź internet‖ListenBrainz ist nicht erreichbar. Prüfe die Internetverbindung‖ListenBrainz est injoignable. Vérifiez la connexion Internet
+ListenBrainz не принял токен. Скопируйте его ещё раз‖ListenBrainz не прийняв токен. Скопіюйте його ще раз‖ListenBrainz did not take the token. Copy it once more‖ListenBrainz nie przyjął tokenu. Skopiuj go jeszcze raz‖ListenBrainz hat das Token nicht angenommen. Kopiere es noch einmal‖ListenBrainz n’a pas accepté le jeton. Copiez-le encore une fois
+ListenBrainz: Волна может отправлять историю прослушиваний на listenbrainz.org — Настройки → Музыка → ListenBrainz. По умолчанию выключено, радио не отправляется.‖ListenBrainz: Волна може надсилати історію прослуховувань на listenbrainz.org — Налаштування → Музика → ListenBrainz. Типово вимкнено, радіо не надсилається.‖ListenBrainz: Volna can send your listening history to listenbrainz.org — Settings → Music → ListenBrainz. Off by default, the radio is not sent.‖ListenBrainz: Volna może wysyłać historię słuchania do listenbrainz.org — Ustawienia → Muzyka → ListenBrainz. Domyślnie wyłączone, radio nie jest wysyłane.‖ListenBrainz: Volna kann deinen Hörverlauf an listenbrainz.org senden — Einstellungen → Musik → ListenBrainz. Standardmäßig aus, Radio wird nicht gesendet.‖ListenBrainz : Volna peut envoyer votre historique d’écoute à listenbrainz.org — Réglages → Musique → ListenBrainz. Désactivé par défaut, la radio n’est pas envoyée.
+Будильник может разбудить радио: Будильник → «После „Слушать“» → станция, которая играет сейчас, или одна из избранных. Громкость растёт плавно, как с музыкой.‖Будильник може розбудити радіо: Будильник → «Після „Слухати“» → станція, що грає зараз, або одна з обраних. Гучність зростає плавно, як із музикою.‖The alarm can wake you with the radio: Alarm → After “Listen” → the station playing now or one of the favourites. The volume grows slowly, as with music.‖Budzik może budzić radiem: Budzik → Po „Słuchaj” → stacja, która teraz gra, lub jedna z ulubionych. Głośność rośnie powoli, jak przy muzyce.‖Der Wecker kann dich mit Radio wecken: Wecker → Nach „Anhören“ → der gerade laufende Sender oder einer der Favoriten. Die Lautstärke steigt langsam, wie bei Musik.‖Le réveil peut vous réveiller avec la radio : Réveil → Après « Écouter » → la station en cours ou l’une des favorites. Le volume monte lentement, comme avec la musique.
+Три новых языка: польский, немецкий и французский. Выбрать: Настройки → Язык, или как в iPhone.‖Три нові мови: польська, німецька та французька. Вибрати: Налаштування → Мова, або як в iPhone.‖Three new languages: Polish, German and French. Choose one in Settings → Language, or follow the iPhone.‖Trzy nowe języki: polski, niemiecki i francuski. Wybór: Ustawienia → Język albo jak w iPhonie.‖Drei neue Sprachen: Polnisch, Deutsch und Französisch. Auswahl unter Einstellungen → Sprache oder wie auf dem iPhone.‖Trois nouvelles langues : polonais, allemand et français. À choisir dans Réglages → Langue, ou comme l’iPhone.
 """#
 }

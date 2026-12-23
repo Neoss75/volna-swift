@@ -594,6 +594,13 @@ enum Demo {
         check("English", tr("Песни") == "Songs" && plural(21, tr("песня"), tr("песни"), tr("песен")) == "21 songs" && tr("{} из {}", "2", "46") == "2 of 46", plural(1, tr("песня"), tr("песни"), tr("песен")))
         settings.v.language = "uk"
         check("Ukrainian", plural(5, tr("раз"), tr("раза"), tr("раз#мн")) == "5 разів" && formatSpan(3700) == "1 год 1 хв", formatDb(-3))
+        settings.v.language = "pl"
+        let songs = { (n: Int) in plural(n, tr("песня"), tr("песни"), tr("песен")) }
+        check("Polish", songs(1) == "1 piosenka" && songs(3) == "3 piosenki" && songs(12) == "12 piosenek" && songs(21) == "21 piosenek" && songs(22) == "22 piosenki" && tr("Песни") == "Piosenki", songs(21))
+        settings.v.language = "de"
+        check("German", songs(1) == "1 Song" && songs(21) == "21 Songs" && tr("{} из {}", "2", "46") == "2 von 46" && formatSpan(3700) == "1 Std. 1 Min.", formatSpan(3700))
+        settings.v.language = "fr"
+        check("French", songs(0) == "0 chanson" && songs(2) == "2 chansons" && tr("Песни") == "Chansons" && tr("Ищу обложки: ").hasSuffix(" : "), songs(0))
         settings.v.language = "ru"
         check("Russian", plural(5, tr("раз"), tr("раза"), tr("раз#мн")) == "5 раз" && tr("Песни") == "Песни", "")
         pathTest(check)

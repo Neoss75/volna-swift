@@ -9,6 +9,9 @@
 		<string>ru</string>
 		<string>uk</string>
 		<string>en</string>
+		<string>pl</string>
+		<string>de</string>
+		<string>fr</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Волна</string>

@@ -1,4 +1,4 @@
-"""Checks that every tr("…") text has a Ukrainian and an English translation and that nothing Russian is left outside tr()."""
+"""Checks that every tr("…") text is translated into every language and that nothing Russian is left outside tr()."""
 import os
 import re
 import sys
@@ -9,8 +9,8 @@ body = read("Shared/Translations.swift").split('#"""\n')[1].split('\n"""#')[0]
 table, bad = {}, []
 for line in body.split("\n"):
     p = line.split("‖")
-    if len(p) != 3:
-        bad.append("three parts expected: " + line)
+    if len(p) != 6:
+        bad.append("six parts expected: " + line)
         continue
     if p[0] in table:
         bad.append("twice: " + p[0])
@@ -22,8 +22,8 @@ for line in body.split("\n"):
             bad.append("different values: " + line)
         if t.startswith(" ") != p[0].startswith(" ") or (t.endswith(" ") and not p[0].endswith(" ")):
             bad.append("different spaces at the ends: " + line)
-    if re.search("[а-яё]", p[2], re.I):
-        bad.append("Russian letters in English: " + line)
+    if any(re.search("[а-яёіїєґ]", t, re.I) for t in p[2:]):
+        bad.append("Cyrillic letters in English, Polish, German or French: " + line)
     if re.search("[ыэъё]", p[1], re.I) and "Волне" not in p[1]:  # what is said to Siri stays Russian
         bad.append("Russian letters in Ukrainian: " + line)
 
@@ -52,7 +52,7 @@ siri = read("Sources/Volna/Siri.swift") + read("Shared/WidgetState.swift") + rea
 names = set(re.findall(r'(?:LocalizedStringResource = |shortTitle: |\(title: |\(name: |Label\(|displayName\(|description\()"([А-Яа-яЁё][^"]*)"', siri))
 phrases = {re.sub(r"\\\(\.applicationName\)", "${applicationName}", re.sub(r"\\\(\\\.\$(\w+)\)", r"${\1}", x))
            for x in re.findall(r'^\s+"(.*applicationName\))",$', siri, re.M)}
-for code in ("ru", "uk", "en"):
+for code in ("ru", "uk", "en", "pl", "de", "fr"):
     for path, need in ((f"Shared/{code}.lproj/Localizable.strings", names), (f"Resources/{code}.lproj/AppShortcuts.strings", phrases)):
         have = set(re.findall(r'^"(.*?)" = ', read(path), re.M))
         bad += [f"no text in {path}: {k}" for k in sorted(need - have)]
