@@ -90,6 +90,11 @@ func plural(_ n: Int, _ one: String, _ few: String, _ many: String) -> String {
     "\(n) " + pluralWord(n, one, few, many)
 }
 
+extension String {
+    /// A name inside a line of text: a small letter, except in German, where nouns keep the capital one.
+    var midSentence: String { Lang.current == .de ? self : lowercased() }
+}
+
 func hue(_ s: String) -> Double {
     var h: UInt32 = 0
     for c in s.unicodeScalars { h = (h * 31 + c.value) % 360 }

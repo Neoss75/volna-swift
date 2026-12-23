@@ -160,7 +160,7 @@ VBR ≈ {} кбит/с‖VBR ≈ {} кбіт/с‖VBR ≈ {} kbps‖VBR ≈ {} k
 Добавить папку‖Додати папку‖Add folder‖Dodaj folder‖Ordner hinzufügen‖Ajouter un dossier
 Добавить файлы‖Додати файли‖Add files‖Dodaj pliki‖Dateien hinzufügen‖Ajouter des fichiers
 Закрыть‖Закрити‖Close‖Zamknij‖Schließen‖Fermer
-Список песен‖Список пісень‖Song list‖Lista piosenek‖Songliste‖Liste des chansons
+Список песен‖Список пісень‖Song list‖Piosenki‖Songliste‖Chansons
 Очередь‖Черга‖Queue‖Kolejka‖Warteschlange‖File d’attente
 Эквалайзер‖Еквалайзер‖Equaliser‖Korektor‖Equalizer‖Égaliseur
 Настройки‖Налаштування‖Settings‖Ustawienia‖Einstellungen‖Réglages

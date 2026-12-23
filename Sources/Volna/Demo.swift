@@ -598,7 +598,7 @@ enum Demo {
         let songs = { (n: Int) in plural(n, tr("песня"), tr("песни"), tr("песен")) }
         check("Polish", songs(1) == "1 piosenka" && songs(3) == "3 piosenki" && songs(12) == "12 piosenek" && songs(21) == "21 piosenek" && songs(22) == "22 piosenki" && tr("Песни") == "Piosenki", songs(21))
         settings.v.language = "de"
-        check("German", songs(1) == "1 Song" && songs(21) == "21 Songs" && tr("{} из {}", "2", "46") == "2 von 46" && formatSpan(3700) == "1 Std. 1 Min.", formatSpan(3700))
+        check("German", songs(1) == "1 Song" && songs(21) == "21 Songs" && tr("{} из {}", "2", "46") == "2 von 46" && formatSpan(3700) == "1 Std. 1 Min." && tr("Прямой вывод").midSentence == "Direktausgabe", formatSpan(3700))
         settings.v.language = "fr"
         check("French", songs(0) == "0 chanson" && songs(2) == "2 chansons" && tr("Песни") == "Chansons" && tr("Ищу обложки: ").hasSuffix(" : "), songs(0))
         settings.v.language = "ru"

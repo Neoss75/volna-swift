@@ -160,8 +160,8 @@ private struct SettingsRoot: View {
             if v.bass > 0 { p.append(tr("бас +") + String(format: "%g", v.bass) + tr(" дБ")) }
             if v.treble != 0 { p.append(tr("высокие ") + formatDb(v.treble)) }
             if v.width != 100 { p.append(tr("ширина ") + FXFormat.width(v.width)) }
-            if let c = Crossfeed(rawValue: v.crossfeed), c != .off, !v.mono { p.append(tr("кроссфид") + " " + c.name.lowercased()) }
-            if let r = ReverbRoom(rawValue: v.reverb) { p.append(r.name.lowercased()) }
+            if let c = Crossfeed(rawValue: v.crossfeed), c != .off, !v.mono { p.append(tr("кроссфид") + " " + c.name.midSentence) }
+            if let r = ReverbRoom(rawValue: v.reverb) { p.append(r.name.midSentence) }
             if v.balance != 0 { p.append(FXFormat.balance(v.balance)) }
             if v.mono { p.append(tr("моно")) }
             p.append(v.limiter ? tr("лимитер включён") : tr("лимитер выключен"))
@@ -176,15 +176,15 @@ private struct SettingsRoot: View {
             return p.joined(separator: " · ")
         case .path:
             let o = SoundPath.Output.now()
-            return o.name + " · " + OutputInfo.khz(o.rate) + (v.direct ? " · " + tr("Прямой вывод").lowercased() : "")
+            return o.name + " · " + OutputInfo.khz(o.rate) + (v.direct ? " · " + tr("Прямой вывод").midSentence : "")
         case .alarm:
             return AlarmPage.summary(v)
         case .theme:
             let mode = ["dark": tr("Тёмная"), "light": tr("Светлая")][v.themeMode] ?? tr("Как в системе")
             let look = ButtonLook.of(v.buttons)
-            return mode + " · " + tr(Accent.all.first { $0.id == v.accent }?.name ?? "") + (look == .classic ? "" : " · " + look.name.lowercased())
+            return mode + " · " + tr(Accent.all.first { $0.id == v.accent }?.name ?? "") + (look == .classic ? "" : " · " + look.name.midSentence)
         case .viz:
-            return v.viz == .off ? v.viz.name : v.viz.name + " · " + v.vizPalette.name.lowercased()
+            return v.viz == .off ? v.viz.name : v.viz.name + " · " + v.vizPalette.name.midSentence
         case .library:
             return plural(library.tracks.count, tr("песня"), tr("песни"), tr("песен")) + " · " + plural(library.playlists.count, tr("плейлист"), tr("плейлиста"), tr("плейлистов"))
         case .wifi:
