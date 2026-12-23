@@ -22,6 +22,24 @@ enum StoreDemo {
         ("Sora Lane", "Echoes", "Afterglow", 241),
     ]
 
+    /// The names on the screen. The Cyrillic ones mean nothing to a Polish, German or French buyer: they get their own.
+    static var shown: [(String, String, String, Double)] {
+        let local: [(String, String, String)]
+        switch Lang.current {
+        case .pl: local = [("Północna Bryza", "Nad morzem", "Latarnie"), ("Cicha Zatoka", "Świt", "Świt"), ("Miasto Lamp", "Ostatni tramwaj", "Nocne ulice"),
+                           ("Zimowe Niebo", "Kilometry", "Północ"), ("Nocny Peron", "Neon", "Nocne ulice"), ("Ciepłe Lampy", "Winyl", "Płyty")]
+        case .de: local = [("Nordbrise", "Am Meer", "Leuchttürme"), ("Stille Bucht", "Morgenrot", "Morgenrot"), ("Laternenstadt", "Die letzte Bahn", "Nachtstraßen"),
+                           ("Winterhimmel", "Kilometer", "Norden"), ("Bahnsteig Neun", "Neon", "Nachtstraßen"), ("Warme Lampen", "Vinyl", "Schallplatten")]
+        case .fr: local = [("Brise du Nord", "Sur la mer", "Phares"), ("Baie Calme", "L’aube", "L’aube"), ("Ville Lanterne", "Le dernier tram", "Rues de nuit"),
+                           ("Ciel d’Hiver", "Kilomètres", "Le nord"), ("Quai de Minuit", "Néon", "Rues de nuit"), ("Lampes Douces", "Vinyle", "Disques")]
+        case .ru, .uk, .en: return songs
+        }
+        // every second song of the list is a Cyrillic one
+        return songs.enumerated().map { i, s in i % 2 == 0 ? (local[i / 2].0, local[i / 2].1, local[i / 2].2, s.3) : s }
+    }
+
+    static var isLocal: Bool { [.pl, .de, .fr].contains(Lang.current) }
+
     static var folder: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Store", isDirectory: true) }
 
     static func build(library: Library, player: Player, settings: Settings) async {
@@ -41,7 +59,6 @@ enum StoreDemo {
             let ids = order(library)
             for (i, id) in ids.enumerated() {
                 if i > 0 { library.update(id) { $0.duration = songs[i].3 } }
-                library.edit(id, title: songs[i].1, artist: songs[i].0, album: songs[i].2)
                 if let art = cover(i) { library.setCover(art, for: [id]) }
             }
             for i in [0, 3, 5, 8] where !library.isFavourite(ids[i]) { library.toggleFavourite(ids[i]) }
@@ -51,6 +68,10 @@ enum StoreDemo {
         }
         let ids = order(library)
         guard ids.count == songs.count else { return }
+        // at every start: the language may be another one now
+        let shown = shown
+        for (i, id) in ids.enumerated() { library.edit(id, title: shown[i].1, artist: shown[i].0, album: shown[i].2) }
+        Toaster.shared.dismiss()
 
         // listening statistics: the lists of the month and of the time of day show up
         var d = Stats.Data()
@@ -60,7 +81,7 @@ enum StoreDemo {
             var parts = [Double](repeating: 0, count: 4)
             parts[part] = seconds * 0.7
             parts[(part + 2) % 4] = seconds * 0.3
-            d.songs[id.uuidString] = Stats.Entry(plays: 12 - i, seconds: seconds, title: songs[i].1, artist: songs[i].0, last: Date(),
+            d.songs[id.uuidString] = Stats.Entry(plays: 12 - i, seconds: seconds, title: shown[i].1, artist: shown[i].0, last: Date(),
                                                  months: [Stats.monthKey(): seconds], parts: parts)
         }
         d.total = 6 * 3600
@@ -79,7 +100,49 @@ enum StoreDemo {
     }
 
     /// Made-up words, timed so that the middle of the screen is at 1:11.
-    static let lyrics = """
+    static var lyrics: String {
+        switch Lang.current {
+        case .pl: """
+        [00:58.00]Wiatr łapie białe żagle
+        [01:02.00]Nad wodą świeci blask
+        [01:06.00]Ja liczę ciche głosy
+        [01:10.00]Tych, co mijali nas
+        [01:14.00]Nad morzem, nad morzem
+        [01:18.00]Jaśnieje horyzont
+        [01:22.00]A wszystko, co minęło
+        [01:26.00]Zabiera z sobą wiatr
+        [01:30.00]Nad morzem, nad morzem
+        [01:34.00]Prowadzi droga w świt
+        """
+        case .de: """
+        [00:58.00]Der Wind füllt weiße Segel
+        [01:02.00]Ein Leuchtturm ruft uns zu
+        [01:06.00]Ich zähle leise Stimmen
+        [01:10.00]Die gingen so wie du
+        [01:14.00]Am Meer, am Meer
+        [01:18.00]Wird hell der Horizont
+        [01:22.00]Und alles, was gewesen
+        [01:26.00]Trägt fort der Morgenwind
+        [01:30.00]Am Meer, am Meer
+        [01:34.00]Führt unser Weg ins Licht
+        """
+        case .fr: """
+        [00:58.00]Le vent gonfle les voiles
+        [01:02.00]Un phare chante au loin
+        [01:06.00]Je compte les voix douces
+        [01:10.00]Qui croisaient mon chemin
+        [01:14.00]Sur la mer, sur la mer
+        [01:18.00]S’éclaire l’horizon
+        [01:22.00]Et tout ce qui nous reste
+        [01:26.00]S’envole avec le vent
+        [01:30.00]Sur la mer, sur la mer
+        [01:34.00]La route va vers l’aube
+        """
+        case .ru, .uk, .en: russianLyrics
+        }
+    }
+
+    private static let russianLyrics = """
     [00:58.00]Ветер ловит паруса
     [01:02.00]Над водой гудит маяк
     [01:06.00]Я считаю голоса
@@ -124,11 +187,15 @@ enum StoreDemo {
 
     /// Stations with made-up names on the test server.
     static func radio(_ player: Player, _ stations: Stations, _ settings: Settings, _ server: TestServer) {
-        let list = [("Волна FM", "/live", "Поп"), ("Lounge 24", "/mp3", "Lounge"), ("Ретро Хиты", "/mp3", "Ретро"), ("Jazz Corner", "/mp3", "Jazz"),
-                    ("Рок Волна", "/mp3", "Рок"), ("Classic Hall", "/mp3", "Классика")].map { Station(name: $0.0, url: server.url($0.1), group: $0.2) }
+        let names = isLocal ? [("Volna FM", "/live", "Pop"), ("Lounge 24", "/mp3", "Lounge"), ("Retro Hits", "/mp3", "Retro"), ("Jazz Corner", "/mp3", "Jazz"),
+                               ("Rock Wave", "/mp3", "Rock"), ("Classic Hall", "/mp3", "Classic")]
+            : [("Волна FM", "/live", "Поп"), ("Lounge 24", "/mp3", "Lounge"), ("Ретро Хиты", "/mp3", "Ретро"), ("Jazz Corner", "/mp3", "Jazz"),
+                    ("Рок Волна", "/mp3", "Рок"), ("Classic Hall", "/mp3", "Классика")]
+        let list = names.map { Station(name: $0.0, url: server.url($0.1), group: $0.2) }
         var first = list
         first[0].favourite = true
         first[3].favourite = true
+        stations.replace([]) // the ones of the last screenshot
         stations.add(first)
         settings.v.radioExtras = true
         RadioExtras.fakeAuto = true

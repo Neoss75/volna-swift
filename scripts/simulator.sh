@@ -83,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='91-(pl|fr)-list|92-(de|pl)-settings|93-pl-playback'
+ONLY='^store$|store-(pl|de|fr)-'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 shot() { # shot <name> <arguments…>
@@ -102,7 +102,7 @@ if [[ "store" =~ $ONLY ]]; then
   say "store showcase"
   t 120 xcrun simctl launch "$DEV" $ID -demo -store > /dev/null; sleep 60; t 30 xcrun simctl terminate "$DEV" $ID > /dev/null 2>&1 || true
 fi
-for l in ru uk en; do
+for l in ru uk en pl de fr; do
   shot store-$l-1-player -store -lang $l
   shot store-$l-2-list -store -lang $l -panel list
   shot store-$l-3-eq -store -lang $l -panel eq -eqrock -buds "AirPods Pro" -profile

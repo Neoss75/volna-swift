@@ -107,8 +107,8 @@ enum Demo {
             stations.sort = value("-radiosort").flatMap(RadioSort.init(rawValue:)) ?? .added
             stations.folded = Set(value("-fold").map { [$0] } ?? [])
             if store {
-                TestServer.stationName = "Волна FM"
-                TestServer.songTitle = "Северный Ветер - Над морем"
+                TestServer.stationName = StoreDemo.isLocal ? "Volna FM" : "Волна FM"
+                TestServer.songTitle = StoreDemo.shown[0].0 + " - " + StoreDemo.shown[0].1
             }
             // a station that does not say what is playing: Shazam (pretend) recognises the song
             if args.contains("-shazam") {
