@@ -93,6 +93,9 @@ func plural(_ n: Int, _ one: String, _ few: String, _ many: String) -> String {
 extension String {
     /// A name inside a line of text: a small letter, except in German, where nouns keep the capital one.
     var midSentence: String { Lang.current == .de ? self : lowercased() }
+
+    /// In the quotation marks of the current language: «Rock», “Rock”, „Rock”, „Rock“.
+    var quoted: String { tr("«{}»", self) }
 }
 
 func hue(_ s: String) -> Double {

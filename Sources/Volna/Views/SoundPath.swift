@@ -118,7 +118,7 @@ struct SoundPath: Equatable {
         guard !v.direct else { return [] }
         var c: [String] = []
         if let headphones { c.append(tr("профиль «{}»", "\(headphones)")) }
-        if v.eqOn, v.preamp != 0 || v.bands.contains(where: { $0 != 0 }) { c.append(tr("эквалайзер") + (preset.map { " «" + tr($0) + "»" } ?? "")) }
+        if v.eqOn, v.preamp != 0 || v.bands.contains(where: { $0 != 0 }) { c.append(tr("эквалайзер") + (preset.map { " " + tr($0).quoted } ?? "")) }
         if v.bass != 0 { c.append(tr("бас +") + String(format: "%g", v.bass) + tr(" дБ")) }
         if v.treble != 0 { c.append(tr("высокие ") + formatDb(v.treble)) }
         if v.width != 100, !v.mono { c.append(tr("ширина ") + FXFormat.width(v.width)) }

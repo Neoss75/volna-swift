@@ -90,7 +90,7 @@ struct ShareCard: View {
                 if let quote, !quote.isEmpty {
                     HStack(alignment: .top, spacing: 26) {
                         RoundedRectangle(cornerRadius: 4).fill(accent).frame(width: 8)
-                        Text("«" + quote + "»")
+                        Text(quote.quoted)
                             .font(.system(size: 50, weight: .semibold).italic())
                             .foregroundStyle(.white)
                             .lineLimit(3)

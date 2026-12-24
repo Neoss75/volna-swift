@@ -24,6 +24,10 @@ for line in body.split("\n"):
             bad.append("different spaces at the ends: " + line)
     if any(re.search("[а-яёіїєґ]", t, re.I) for t in p[2:]):
         bad.append("Cyrillic letters in English, Polish, German or French: " + line)
+    # “ ” in English, „ ” in Polish, „ “ in German, « » in French
+    for t, wrong in ((p[2], "«»„"), (p[3], "«»“"), (p[4], "«»”"), (p[5], "“”„")):
+        if any(c in t for c in wrong):
+            bad.append("quotation marks of another language: " + t)
     if re.search("[ыэъё]", p[1], re.I) and "Волне" not in p[1]:  # what is said to Siri stays Russian
         bad.append("Russian letters in Ukrainian: " + line)
 

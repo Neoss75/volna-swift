@@ -548,7 +548,7 @@ final class Player: ObservableObject {
         cancelFailureSkip()
         deck.halt()
         library.update(t.id) { $0.bad = true }
-        toast("«\(t.title)»: \(error is OpenError ? error.localizedDescription : tr("не удалось открыть файл"))")
+        toast("\(t.title.quoted): \(error is OpenError ? error.localizedDescription : tr("не удалось открыть файл"))")
         failures += 1
         let wasPlaying = isPlaying
         if wasPlaying, queue.count > 1, failures < queue.count, qi + 1 < queue.count {
@@ -716,7 +716,7 @@ final class Player: ObservableObject {
     private func radioEnded(_ why: String?) {
         guard let s = radio else { return }
         stations.problems[s.id] = why
-        if let why { toast("«\(s.name)»: \(why)") }
+        if let why { toast("\(s.name.quoted): \(why)") }
         if isPlaying {
             pause()
         } else {
