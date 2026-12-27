@@ -258,7 +258,8 @@ final class Stats: ObservableObject {
         /// Minutes in each month, January first.
         var months: [Double] = Array(repeating: 0, count: 12)
 
-        var isEmpty: Bool { seconds < 60 }
+        /// An hour is enough to sum up: the button and the choice of the year ask the same.
+        var isEnough: Bool { seconds >= 3600 }
     }
 
     func year(_ y: Int) -> Year {
@@ -305,11 +306,11 @@ final class Stats: ObservableObject {
         return out
     }
 
-    /// The year to sum up: the last one in January while it has something, otherwise this one.
-    var summedYear: Int {
-        let now = Calendar.current.dateComponents([.year, .month], from: Date())
+    /// The year to sum up: the last one in January if it has enough, otherwise this one.
+    func summedYear(_ date: Date = Date()) -> Int {
+        let now = Calendar.current.dateComponents([.year, .month], from: date)
         let y = now.year ?? 2026
-        return now.month == 1 && !year(y - 1).isEmpty ? y - 1 : y
+        return now.month == 1 && year(y - 1).isEnough ? y - 1 : y
     }
 
     /// «Ноябрь» for "2026-11".

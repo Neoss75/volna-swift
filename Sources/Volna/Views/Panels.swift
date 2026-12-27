@@ -544,10 +544,10 @@ struct StatsPanel: View {
 
     private struct ShownYear: Identifiable { let id: Int }
 
-    /// The year in one card, once there is an hour or so to sum up.
+    /// The year in one card, once there is an hour to sum up.
     @ViewBuilder private var yearButton: some View {
-        let y = stats.summedYear, s = stats.year(y)
-        if s.seconds >= 3600 {
+        let y = stats.summedYear(), s = stats.year(y)
+        if s.isEnough {
             Button { yearShown = y } label: {
                 HStack(spacing: 12) {
                     Image(systemName: "sparkles").font(.system(size: 22, weight: .semibold)).foregroundStyle(settings.accent)

@@ -40,6 +40,15 @@ extension Demo {
               && y.songCount == 2 && y.stations.first?.name == "Станция" && y.bestMonth?.key == Stats.monthKey()
               && stats.year(2001).seconds == 300 + 3600 && abs(y.months.reduce(0, +) - (930 + 3600) / 60) < 0.1,
               "\(Int(y.seconds)) \(y.songCount) \(y.bestMonth?.key ?? "-")")
+        // January sums up the last year only when it has an hour, or the button would vanish until February
+        func summed(_ month: Int) -> Int {
+            stats.summedYear(Calendar.current.date(from: DateComponents(year: 2002, month: month, day: 15)) ?? Date())
+        }
+        let full = [summed(1), summed(2)]
+        d.radio = nil
+        d.songs[ids[1].uuidString]?.months = ["2001-12": 1800, "2002-01": 3660]
+        stats.replace(d)
+        check("year in review: which year", full == [2001, 2002] && summed(1) == 2002 && stats.year(2002).isEnough, "\(full) \(summed(1))")
         let card = YearCard.image(y, cover: library.track(ids[1]), accent: .orange)
         check("year card", card?.size == YearCard.size, "\(card?.size ?? .zero)")
         stats.replace(saved)
