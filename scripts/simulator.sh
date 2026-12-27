@@ -83,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='^store$|store-(en|pl|de|fr)-6-path|14c-'
+ONLY='02n-|05w-'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 shot() { # shot <name> <arguments…>
@@ -123,6 +123,11 @@ shot 02-list -panel list
 shot 02a-albums -folder -panel list -tab albums
 shot 02b-album -folder -panel list -tab albums -album
 shot 02c-artists -folder -panel list -tab artists
+# their photos come from the real Deezer: the first start asks, the second one shows them all
+if [[ "02n-names" =~ $ONLY ]]; then
+  t 60 xcrun simctl launch "$DEV" $ID -demo -folder -panel list -tab artists -names > /dev/null; sleep 20; t 30 xcrun simctl terminate "$DEV" $ID > /dev/null 2>&1 || true
+fi
+shot 02n-names -folder -panel list -tab artists -names
 shot 02d-folders -folder -panel list -tab folders
 shot 02e-lossless -lossless
 shot 02f-lossless-list -lossless -panel list
@@ -146,6 +151,8 @@ shot 05k-help -panel fx -page help
 shot 05m-loudness -panel fx -page loudness
 shot 05l-help-en -lang en -panel fx -page help
 shot 05m-about -panel fx -page about
+shot 05w-whatsnew -panel fx -page whatsNew
+shot 05w-whatsnew-de -lang de -panel fx -page whatsNew
 shot 06-stats -panel stats
 shot 07-lyrics -lyrics
 shot 07b-lyrics-translated -lyrics -translate -lang en

@@ -28,6 +28,15 @@ struct SongReading: Equatable {
     /// The name in Latin letters, the loose way: «Океан Ельзи» → "okean elzi".
     static func latin(_ s: String) -> String { normal(s).map { letters[$0] ?? String($0) }.joined() }
 
+    /// `latin` with the usual ways to spell one sound made equal: "Jamala" and "Джамала", "Serhii" and «Сергій», "Troy" and "Troi".
+    static func folded(_ s: String) -> String {
+        var t = latin(s)
+        for (a, b) in [("dzh", "j"), ("kh", "h"), ("ts", "c"), ("x", "ks"), ("w", "v"), ("y", "i"), ("g", "h"), (" ", "")] {
+            t = t.replacingOccurrences(of: a, with: b)
+        }
+        return t.reduce(into: "") { if $0.last != $1 { $0.append($1) } }
+    }
+
     /// The same name spelled in another alphabet or a little differently: a letter or two may differ ("elzi" and "elzy").
     static func sameName(_ a: String, _ b: String) -> Bool {
         let x = Array(latin(a)), y = Array(latin(b))

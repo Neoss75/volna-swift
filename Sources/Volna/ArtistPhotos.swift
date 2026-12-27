@@ -21,12 +21,20 @@ final class ArtistPhotos: ObservableObject {
     static var fake: ((String) -> Data?)?
     #endif
 
+    /// Grows when the search learns to find more.
+    private static let search = 2
+
     private init() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         folder = dir.appendingPathComponent("Artists", isDirectory: true)
         list = dir.appendingPathComponent("artists.json")
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        tried = (try? JSONDecoder().decode([String: Bool].self, from: Data(contentsOf: list))) ?? [:]
+        let known = (try? JSONDecoder().decode([String: Bool].self, from: Data(contentsOf: list))) ?? [:]
+        // the search got better: those not found before are looked for once more
+        let old = UserDefaults.standard.integer(forKey: "artistSearch") < Self.search
+        tried = old ? known.filter(\.value) : known
+        UserDefaults.standard.set(Self.search, forKey: "artistSearch")
+        if old { save() }
         cache.countLimit = 60
     }
 
@@ -69,7 +77,10 @@ final class ArtistPhotos: ObservableObject {
         Task {
             while !queue.isEmpty, on {
                 let (k, name) = queue.removeFirst()
-                guard let data = await fetch(name) else { continue } // no internet: tried again another time
+                guard let data = await fetch(name) else { // no internet or Deezer is busy: tried again another time
+                    try? await Task.sleep(for: .milliseconds(400))
+                    continue
+                }
                 if let small = data.isEmpty ? nil : MetadataReader.downscale(data, limit: 400),
                    (try? small.write(to: file(k), options: .atomic)) != nil {
                     tried[k] = true
@@ -86,13 +97,48 @@ final class ArtistPhotos: ObservableObject {
         }
     }
 
-    private struct Answer: Decodable {
-        struct Artist: Decodable {
-            let name: String
-            let picture_xl: String?
-            let picture_big: String?
-        }
-        let data: [Artist]
+    struct Artist: Decodable {
+        let name: String
+        var nb_fan: Int?
+        var picture_xl: String?
+        var picture_big: String?
+
+        /// Deezer's grey placeholder has no picture id in its address.
+        var photo: URL? { (picture_xl ?? picture_big).flatMap { $0.contains("/artist//") ? nil : URL(string: $0) } }
+    }
+
+    private struct Answer: Decodable { let data: [Artist] }
+
+    /// How surely `a` is the artist called `name`: 0 is the same spelling, 3 a letter or two apart, nil someone else or no photo.
+    /// Other spellings need listeners: a namesake nobody knows is likelier to be a stranger.
+    static func rank(_ a: Artist, _ name: String) -> Int? {
+        guard a.photo != nil else { return nil }
+        let key = SongReading.normal(name), fans = a.nb_fan ?? 0
+        if SongReading.normal(a.name) == key { return 0 }
+        guard key.count > 2, fans >= 100 else { return nil }
+        if SongReading.latin(a.name) == SongReading.latin(name) { return 1 }
+        if SongReading.folded(a.name) == SongReading.folded(name) { return 2 }
+        guard fans >= 1000, min(SongReading.latin(a.name).count, SongReading.latin(name).count) >= 6 else { return nil }
+        return SongReading.sameName(a.name, name) ? 3 : nil
+    }
+
+    static func best(_ list: [Artist], _ name: String) -> (artist: Artist, rank: Int)? {
+        list.compactMap { a in rank(a, name).map { (artist: a, rank: $0) } }
+            .enumerated().min { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) }?.element
+    }
+
+    /// The name to ask for in Latin letters, nil when it already is: «Монатик» → "monatik".
+    static func latinQuery(_ name: String) -> String? {
+        let l = SongReading.latin(name)
+        return l == SongReading.normal(name) ? nil : l.replacingOccurrences(of: "dzh", with: "j")
+    }
+
+    /// Nil when Deezer could not be asked or said it is busy.
+    private func ask(_ q: String) async -> [Artist]? {
+        var c = URLComponents(string: "https://api.deezer.com/search/artist")!
+        c.queryItems = [URLQueryItem(name: "q", value: q), URLQueryItem(name: "limit", value: "10")]
+        guard let url = c.url, let got = try? await URLSession.shared.data(from: url), (got.1 as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        return (try? JSONDecoder().decode(Answer.self, from: got.0))?.data
     }
 
     /// The picture, empty data when Deezer has no such artist or no photo, nil when it could not be asked.
@@ -100,13 +146,14 @@ final class ArtistPhotos: ObservableObject {
         #if DEBUG
         if let fake = Self.fake { return fake(name) ?? Data() }
         #endif
-        var c = URLComponents(string: "https://api.deezer.com/search/artist")!
-        c.queryItems = [URLQueryItem(name: "q", value: name), URLQueryItem(name: "limit", value: "5")]
-        guard let url = c.url, let got = try? await URLSession.shared.data(from: url), (got.1 as? HTTPURLResponse)?.statusCode == 200 else { return nil }
-        guard let answer = try? JSONDecoder().decode(Answer.self, from: got.0) else { return Data() }
-        // the same artist, and a real photo: Deezer's grey placeholder has no picture id in its address
-        guard let a = answer.data.first(where: { SongReading.normal($0.name) == Self.key(name) }) ?? answer.data.first(where: { SongReading.sameName($0.name, name) }),
-              let link = a.picture_xl ?? a.picture_big, !link.contains("/artist//"), let pic = URL(string: link) else { return Data() }
+        guard let list = await ask(name) else { return nil }
+        var found = Self.best(list, name)
+        // Deezer doesn't look for a Cyrillic name among Latin ones by itself
+        if (found?.rank ?? 3) == 3, let q = Self.latinQuery(name) {
+            guard let more = await ask(q) else { return nil }
+            if let b = Self.best(more, name), b.rank < (found?.rank ?? 4) { found = b }
+        }
+        guard let pic = found?.artist.photo else { return Data() }
         guard let img = try? await URLSession.shared.data(from: pic), (img.1 as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         return img.0
     }

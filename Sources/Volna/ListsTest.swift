@@ -173,6 +173,18 @@ extension Demo {
 
         check("artist photos: names in two alphabets", SongReading.sameName("Okean Elzy", "Океан Ельзи") && SongReading.sameName("Кино", "Kino")
               && !SongReading.sameName("Okean Elzy", "Ocean") && !SongReading.sameName("ABBA", "Abbey"), "")
+        let deezer = { (n: String, fans: Int, photo: Bool) in
+            ArtistPhotos.Artist(name: n, nb_fan: fans, picture_xl: photo ? "https://x/images/artist/1/a.jpg" : "https://x/images/artist//a.jpg")
+        }
+        let pairs = [("Монатик", "MONATIK"), ("Джамала", "Jamala"), ("Дзідзьо", "DZIDZIO"), ("Сергій Бабкін", "Serhii Babkin"), ("Го_А", "Go_A"),
+                     ("Океан Ельзи", "Okean Elzy"), ("Владимир Высоцкий", "Vladimir Vysotsky"), ("Хардкисс", "The Hardkiss")]
+        let missed = pairs.filter { ArtistPhotos.best([deezer($0.1, 5000, true)], $0.0) == nil }
+        check("artist photos: Cyrillic names Deezer has in Latin", missed.isEmpty, "\(missed)")
+        check("artist photos: strangers stay out", ArtistPhotos.best([deezer("Oksimoron", 5, true), deezer("Vv", 3722, true)], "Оксимирон") == nil
+              && ArtistPhotos.best([deezer("Vv", 3722, true)], "ВВ") == nil, "")
+        check("artist photos: a namesake with a photo wins over one without",
+              ArtistPhotos.best([deezer("Тимати", 43, false), deezer("Timati", 178697, true)], "Тимати")?.artist.name == "Timati", "")
+        check("artist photos: asked in Latin", ArtistPhotos.latinQuery("Джамала") == "jamala" && ArtistPhotos.latinQuery("ABBA") == nil, "")
         // photos of artists, with a pretend Deezer
         let photos = ArtistPhotos.shared
         ArtistPhotos.fake = { $0 == "Океан Ельзи" ? UIImageMaker.square() : nil }

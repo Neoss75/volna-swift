@@ -75,6 +75,12 @@ enum Demo {
             await library.add(urls: [makeFolder()])
             if let t = library.tracks.first { library.edit(t.id, title: t.title, artist: t.artist, album: "Земля") }
         }
+        // real names for the real Deezer: Cyrillic ones it has in Latin letters
+        if args.contains("-names") {
+            for (t, name) in zip(library.tracks, ["Монатик", "Дзідзьо", "Джамала", "Калуш", "Хардкисс", "Океан Ельзи", "Сергій Бабкін"]) {
+                library.edit(t.id, title: t.title, artist: name, album: t.album)
+            }
+        }
         if args.contains("-lossless"), let t = await addFormats(library).first {
             settings.v.direct = true
             settings.v.matchRate = true
