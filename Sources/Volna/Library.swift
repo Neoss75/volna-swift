@@ -52,10 +52,17 @@ final class Library: ObservableObject {
     /// Songs recorded from the radio, «Files» → «Volna» → «Radio»; watched like the Wi-Fi folder.
     static let recordedID = UUID(uuidString: "5A1F0000-0000-4000-8000-00000000AD10")!
 
+    /// Songs other apps gave through «Share», «Files» → «Volna» → «Shared»; see `SharedFiles`.
+    static let sharedID = UUID(uuidString: "5A1F0000-0000-4000-8000-000000005A4E")!
+    nonisolated static var sharedFolder: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Shared", isDirectory: true)
+    }
+
     /// Folders inside the player: their files go with their songs.
     static func ownFolder(_ id: UUID?) -> URL? {
         if id == wifiID { return wifiFolder }
         if id == recordedID { return RadioRecorder.folder }
+        if id == sharedID { return sharedFolder }
         return nil
     }
 
@@ -277,12 +284,8 @@ final class Library: ObservableObject {
             }
         }
         if added > 0 { adopt() }
-        var parts = [tr("Добавлено: ") + plural(added, tr("песня"), tr("песни"), tr("песен"))]
-        if duplicates > 0 { parts.append(tr("уже в списке: {}", "\(duplicates)")) }
-        if failed > 0 { parts.append(tr("не удалось: {}", "\(failed)")) }
-        if cut > 0 { parts.append(tr("разбито по .cue: {}", "\(cut)")) }
         if lonely > 0, added == 0 { return toast(tr("Выберите вместе с .cue сам музыкальный файл или добавьте папку целиком")) }
-        toast(parts.joined(separator: ", "))
+        report(added: added, duplicates: duplicates, failed: failed, cut: cut)
     }
 
     private enum AddResult: Equatable { case added, duplicate, failed, cut(Int) }
@@ -470,10 +473,10 @@ final class Library: ObservableObject {
         onRemove?(ids)
     }
 
-    /// Only the folders inside the player (radio recordings, Wi-Fi), for when the other folders are not refreshed.
+    /// Only the folders inside the player (radio recordings, Wi-Fi, other apps), for when the other folders are not refreshed.
     func refreshOwn() async {
         while refreshing || importing { try? await Task.sleep(for: .milliseconds(300)) }
-        for id in [Self.wifiID, Self.recordedID] where folders.contains(where: { $0.id == id }) {
+        for id in [Self.wifiID, Self.recordedID, Self.sharedID] where folders.contains(where: { $0.id == id }) {
             await refreshFolders(quiet: true, only: id)
         }
     }
@@ -500,6 +503,44 @@ final class Library: ObservableObject {
         hidden = hidden.filter { !$0.hasPrefix(Self.recordedID.uuidString + "/") }
         while refreshing || importing { try? await Task.sleep(for: .milliseconds(300)) }
         return await refreshFolders(quiet: true, only: Self.recordedID)
+    }
+
+    /// Songs from other apps, see `SharedFiles`.
+    func receive(_ urls: [URL]) async {
+        let stay = urls.filter(SharedFiles.staysInPlace), copy = urls.filter { !SharedFiles.staysInPlace($0) }
+        if !copy.isEmpty {
+            let folder = Self.sharedFolder
+            let taken = await Task.detached { copy.map { SharedFiles.take($0, into: folder) } }.value
+            if !folders.contains(where: { $0.id == Self.sharedID }) {
+                folders.append(FolderRef(id: Self.sharedID, bookmark: Data(), path: folder.path, name: tr("Из других приложений")))
+                saveNow()
+            }
+            // a removed song takes its file along, so a file there now is a new one, even under an old name
+            hidden = hidden.filter { !$0.hasPrefix(Self.sharedID.uuidString + "/") }
+            while refreshing || importing { try? await Task.sleep(for: .milliseconds(300)) }
+            await refreshFolders(quiet: true, only: Self.sharedID)
+            var added = 0, same = 0, failed = 0
+            for t in taken {
+                switch t {
+                case .new: added += 1
+                case .same: same += 1
+                case .failed: failed += 1
+                }
+            }
+            if stay.isEmpty { report(added: added, duplicates: same, failed: failed) }
+        }
+        if !stay.isEmpty {
+            while refreshing || importing { try? await Task.sleep(for: .milliseconds(300)) }
+            await add(urls: stay)
+        }
+    }
+
+    private func report(added: Int, duplicates: Int, failed: Int, cut: Int = 0) {
+        var parts = [tr("Добавлено: ") + plural(added, tr("песня"), tr("песни"), tr("песен"))]
+        if duplicates > 0 { parts.append(tr("уже в списке: {}", "\(duplicates)")) }
+        if failed > 0 { parts.append(tr("не удалось: {}", "\(failed)")) }
+        if cut > 0 { parts.append(tr("разбито по .cue: {}", "\(cut)")) }
+        toast(parts.joined(separator: ", "))
     }
 
     /// A song removed earlier is sent again: it comes back.
@@ -628,7 +669,7 @@ final class Library: ObservableObject {
         reindex()
         onRemove?(ids)
         scheduleSave()
-        // a song sent over Wi-Fi or recorded from the radio takes room inside the player: its file goes too (and comes back with Undo)
+        // a song sent over Wi-Fi, given by another app or recorded from the radio takes room inside the player: its file goes too (and comes back with Undo)
         var moved: [(from: URL, to: URL)] = []
         let bin = Self.bin
         let own = Set(removed.compactMap { Self.ownFile($0.element) })

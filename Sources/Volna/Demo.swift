@@ -389,6 +389,7 @@ enum Demo {
         await cueTest(library, player, settings, check, wait)
         await headphoneTest(player, settings, headphones, check, wait)
         await wifiTest(library, settings, check, wait)
+        await sharedTest(library, check, wait)
         await oggTest(library, player, stations, check, wait)
         await smartTest(library, player, check, wait)
         await fourTest(library, player, settings, check, wait)

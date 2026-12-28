@@ -103,6 +103,7 @@ struct VolnaApp: App {
                 .environmentObject(Toaster.shared)
                 .preferredColorScheme(settings.colorScheme)
                 .tint(settings.accent)
+                .onOpenURL { SharedFiles.open($0, library) }
             #if DEBUG
                 .task { await Demo.run(library: library, player: player, settings: settings, ui: ui, stations: stations, headphones: headphones) }
             #endif
