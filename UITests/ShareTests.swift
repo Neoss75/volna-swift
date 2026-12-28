@@ -11,7 +11,8 @@ final class ShareTests: XCTestCase {
         let files = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
         files.launch()
         sleep(5)
-        let song = files.cells.containing(NSPredicate(format: "label CONTAINS 'Обійми'")).firstMatch
+        // the .lrc next to another song has its name too: this one has no lyrics
+        let song = files.cells.containing(NSPredicate(format: "label CONTAINS 'Бас'")).firstMatch
         for name in ["Continue", "Browse", "On My iPhone", "Волна", "Volna"] where !song.exists {
             let e = files.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ",")).allElementsBoundByIndex.last { $0.isHittable }
             e?.tap()
@@ -29,9 +30,10 @@ final class ShareTests: XCTestCase {
         share.tap()
         sleep(5)
         snap("2-sheet")
-        let volna = files.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Волна' OR label CONTAINS 'Volna'")).allElementsBoundByIndex.last { $0.isHittable && $0.elementType != .navigationBar }
+        let volna = files.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Волна' OR label CONTAINS 'Volna'")).allElementsBoundByIndex.last { $0.isHittable && $0.frame.minY > 250 }
         print(files.debugDescription)
-        volna?.tap()
+        guard let volna else { return XCTFail("Volna is not in the sheet") }
+        volna.tap()
         sleep(4)
         snap("3-after")
         XCTAssertEqual(XCUIApplication(bundleIdentifier: "com.neoss75.volna.swift").state, .runningForeground, "Volna did not open")
