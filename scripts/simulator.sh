@@ -83,7 +83,7 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='05w-|05k-help|05l-help|05e-library'
+ONLY='05w-whatsnew$'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 # Volna in the share sheet of the real «Files» app: SHARE=1 when opening files from other apps changes
@@ -305,10 +305,13 @@ done
 if [ "$SHARE" = 1 ]; then
   say "share sheet of Files"
   rm -f /tmp/volna-share-*.png
+  DATA="$(xcrun simctl get_app_container "$DEV" $ID data)"
+  cp build/tone.wav "$DATA/Documents/From Files.wav"
   t 420 xcodebuild test-without-building -xctestrun "$(ls build/dd/Build/Products/*.xctestrun | head -n 1)" \
     -destination "id=$DEV" -only-testing:VolnaUITests/ShareTests > shots/sharetest.txt 2>&1 || { echo "::error::Files does not offer Volna"; RESULT=1; }
   grep -E "error:|Test Case .*(passed|failed)|TEST EXECUTE" shots/sharetest.txt
   cp /tmp/volna-share-*.png shots/ 2>/dev/null
+  if grep -q "From Files" "$DATA/Library/Application Support/library.json"; then echo "the song from Files is in the list"; else echo "::error::the song from Files is not in the list"; RESULT=1; fi
 fi
 if [ "$TOUCH" = 1 ]; then
   say "real touches"

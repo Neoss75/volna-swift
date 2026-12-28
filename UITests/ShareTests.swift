@@ -11,8 +11,8 @@ final class ShareTests: XCTestCase {
         let files = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
         files.launch()
         sleep(5)
-        // the .lrc next to another song has its name too: this one has no lyrics
-        let song = files.cells.containing(NSPredicate(format: "label CONTAINS 'Бас'")).firstMatch
+        // put there by scripts/simulator.sh, which then looks for it in the list of the player
+        let song = files.cells.containing(NSPredicate(format: "label CONTAINS 'From Files'")).firstMatch
         for name in ["Continue", "Browse", "On My iPhone", "Волна", "Volna"] where !song.exists {
             let e = files.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ",")).allElementsBoundByIndex.last { $0.isHittable }
             e?.tap()
@@ -36,6 +36,11 @@ final class ShareTests: XCTestCase {
         volna.tap()
         sleep(4)
         snap("3-after")
-        XCTAssertEqual(XCUIApplication(bundleIdentifier: "com.neoss75.volna.swift").state, .runningForeground, "Volna did not open")
+        let player = XCUIApplication(bundleIdentifier: "com.neoss75.volna.swift")
+        XCTAssertEqual(player.state, .runningForeground, "Volna did not open")
+        // started by the share itself: the first start in the simulator is slow
+        XCTAssertTrue(player.buttons.firstMatch.waitForExistence(timeout: 90), "Volna shows nothing")
+        sleep(5)
+        snap("4-player")
     }
 }
