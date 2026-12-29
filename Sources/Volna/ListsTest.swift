@@ -114,6 +114,33 @@ extension Demo {
             player.pause()
         }
 
+        // new songs join the queue of all the songs, but not a shorter one
+        if ids.count == 5 {
+            let shuffled = player.shuffle
+            func bring(_ name: String) async -> UUID? {
+                let url = FileManager.default.temporaryDirectory.appendingPathComponent(name + ".wav")
+                synth(url, rate: 44100, channels: 1, seconds: 1)
+                await library.receive([url])
+                await wait(1)
+                return library.tracks.first { $0.relPath == name + ".wav" }?.id
+            }
+            if player.shuffle { player.toggleShuffle() }
+            player.play(ids[1], from: library.tracks.map(\.id))
+            let a = await bring("Черга А")
+            check("queue: a new song joins all the songs", a != nil && player.queue.last == a && player.queue.count == library.tracks.count && player.current?.id == ids[1], "\(player.queue.count) \(library.tracks.count)")
+            player.toggleShuffle()
+            let b = await bring("Черга Б")
+            check("queue: joins when shuffled", b.map { (player.queue.firstIndex(of: $0) ?? -1) > player.qi } == true && Set(player.queue) == Set(library.tracks.map(\.id)) && player.current?.id == ids[1], "\(player.queue.count) \(library.tracks.count)")
+            player.toggleShuffle()
+            check("queue: not shuffled any more", player.queue.last == b && player.queue.count == library.tracks.count, "\(player.queue.count)")
+            player.play(ids[0], from: [ids[0], ids[1]])
+            let c = await bring("Черга В")
+            check("queue: a short one stays", c != nil && player.queue == [ids[0], ids[1]], "\(player.queue.count)")
+            player.pause()
+            library.remove(Set([a, b, c].compactMap { $0 }))
+            if player.shuffle != shuffled { player.toggleShuffle() }
+        }
+
         // tags corrected by hand stay; "Back from the file" brings the file's own
         if let s = library.tracks.first(where: { $0.cueStart == nil && $0.edited != true }) {
             library.edit(s.id, title: "Своё", artist: "Кто-то", album: "Альбом", trackNo: 7, genre: "Jazz")

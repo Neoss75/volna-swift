@@ -39,6 +39,7 @@ final class Library: ObservableObject {
     private var saveWarned = false
 
     var onRemove: ((Set<UUID>) -> Void)?
+    var onAdd: (([UUID]) -> Void)?
 
     nonisolated static let audioExtensions: Set<String> = ["mp3", "m4a", "m4b", "aac", "flac", "wav", "aif", "aiff", "alac", "caf", "opus", "ogg", "oga",
                                                                   "wv", "ape", "mpc", "mp+", "mpp", "tta"]
@@ -337,6 +338,7 @@ final class Library: ObservableObject {
         tracks.insert(contentsOf: fresh, at: min(at, tracks.count))
         reindex()
         if !whole.isEmpty { onRemove?(whole) }
+        onAdd?(fresh.map(\.id))
         scheduleSave()
         return .cut(fresh.count)
     }
@@ -358,6 +360,7 @@ final class Library: ObservableObject {
         apply(meta, to: &t)
         tracks.append(t)
         index[t.id] = tracks.count - 1
+        onAdd?([t.id])
         if let text = meta.lyrics { LyricsStore.save(Lyrics(text: text, source: "из файла"), id: t.id) }
         scheduleSave()
         return .added
@@ -699,6 +702,7 @@ final class Library: ObservableObject {
             for m in moved { try? FileManager.default.moveItem(at: m.to, to: m.from) }
             self.hidden.subtract(hiddenNow)
             self.reindex()
+            self.onAdd?(removed.map(\.element.id))
             self.scheduleSave()
             toast(tr("Возвращено"))
         }

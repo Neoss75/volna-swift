@@ -87,6 +87,7 @@ final class Player: ObservableObject {
             self.graph.correct(self.headphones.active, direct: self.settings.v.direct)
         }
         library.onRemove = { [weak self] in self?.removed($0) }
+        library.onAdd = { [weak self] in self?.added($0) }
         scrobbler.flush()
         live.recorder.onSaved = { [weak library] in Task { await library?.addRecorded() } }
         activity.watch(self, title: { [weak self] in self?.widgetState.title ?? "" }, accent: { [weak settings] in settings?.v.accent ?? "" })
@@ -316,6 +317,32 @@ final class Player: ObservableObject {
         repeatMode = repeatMode == .off ? .all : repeatMode == .all ? .one : .off
         toast(tr("Повтор: ") + (repeatMode == .off ? tr("выключен") : repeatMode == .all ? tr("вся очередь") : tr("один трек")))
         save()
+    }
+
+    private var newSongs: [UUID] = []
+    private var newSongsTask: Task<Void, Never>?
+
+    /// While all the songs are played, new ones join them; an album or a playlist stays as it is.
+    /// A folder brings its songs one by one: they are taken together.
+    private func added(_ ids: [UUID]) {
+        newSongs += ids
+        newSongsTask?.cancel()
+        newSongsTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled, let self else { return }
+            let known = Set(self.queue), new = self.newSongs.filter { !known.contains($0) && self.library.track($0) != nil }
+            self.newSongs = []
+            guard !new.isEmpty, self.qi >= 0, known.count + new.count == self.library.tracks.count else { return }
+            let next = self.qi + 1
+            // shuffled: somewhere among the songs still to come
+            let place = { self.shuffle ? Int.random(in: next...max(next, self.queue.count)) : self.queue.count }
+            let places = new.map { _ in place() }.sorted(by: >)
+            // the song after this one may be prepared already
+            if places.contains(next) || next >= self.queue.count { self.dropChain() }
+            for (id, at) in zip(new.reversed(), places) { self.queue.insert(id, at: min(at, self.queue.count)) }
+            self.orig.append(contentsOf: new)
+            self.save()
+        }
     }
 
     private func removed(_ ids: Set<UUID>) {
