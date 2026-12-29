@@ -18,6 +18,8 @@ final class UIState: ObservableObject {
     @Published var panel: Panel? { didSet { if panel != .fx { settingsPath = [] } } }
     @Published var settingsPath: [SettingsPage] = []
     @Published var importing: ImportKind?
+    /// The videos of Photos, to take the sound from.
+    @Published var pickingVideo = false
     @Published var prompt: Prompt?
     @Published var coverFor: UUID?
     @Published var editing: UUID?
@@ -36,7 +38,7 @@ final class UIState: ObservableObject {
     private(set) var lastTouch = Date()
     private(set) var touching = false
 
-    var nothingOpen: Bool { panel == nil && importing == nil && prompt == nil && coverFor == nil && editing == nil && stationSheet == nil && !catalog }
+    var nothingOpen: Bool { panel == nil && importing == nil && !pickingVideo && prompt == nil && coverFor == nil && editing == nil && stationSheet == nil && !catalog }
 
     func touch(_ down: Bool) {
         touching = down

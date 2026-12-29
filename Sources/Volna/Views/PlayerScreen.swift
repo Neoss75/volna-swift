@@ -1,4 +1,5 @@
 import MediaPlayer
+import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -887,6 +888,7 @@ struct Dialogs: ViewModifier {
     @State private var name = ""
     /// The picker closes before it tells what was picked.
     @State private var kind: ImportKind?
+    @State private var videos: [PhotosPickerItem] = []
 
     func body(content: Content) -> some View {
         content
@@ -902,7 +904,9 @@ struct Dialogs: ViewModifier {
                 // a list of stations goes to the radio, a list of songs becomes a playlist
                 let radio = kind == .stations ? lists : lists.filter { Self.isRadio($0) }
                 if !radio.isEmpty { stations.add(files: radio) }
-                let music = lists.filter { !radio.contains($0) }, songs = urls.filter { !lists.contains($0) }
+                let films = urls.filter(SharedFiles.isVideo)
+                if !films.isEmpty { Task { await library.receive(films) } }
+                let music = lists.filter { !radio.contains($0) }, songs = urls.filter { !lists.contains($0) && !films.contains($0) }
                 if !songs.isEmpty || !music.isEmpty {
                     Task {
                         if !songs.isEmpty { await library.add(urls: songs) }
@@ -911,6 +915,21 @@ struct Dialogs: ViewModifier {
                             ui.collection = .playlist(p.id)
                         }
                     }
+                }
+            }
+            .photosPicker(isPresented: Binding(get: { active && ui.pickingVideo }, set: { if !$0 { ui.pickingVideo = false } }),
+                          selection: $videos, maxSelectionCount: 20, matching: .videos, preferredItemEncoding: .current)
+            .onChange(of: videos) { _, items in
+                guard !items.isEmpty else { return }
+                videos = []
+                // a video may have to come from iCloud first
+                toast(tr("Достаю звук из видео…"))
+                Task {
+                    var urls: [URL] = []
+                    for i in items { if let v = try? await i.loadTransferable(type: PickedVideo.self) { urls.append(v.url) } }
+                    if urls.isEmpty { return toast(tr("Не удалось достать звук из этого видео")) }
+                    await library.receive(urls)
+                    for u in urls { try? FileManager.default.removeItem(at: u.deletingLastPathComponent()) }
                 }
             }
             .alert(promptTitle, isPresented: Binding(get: { active && ui.prompt != nil }, set: { if !$0 { ui.prompt = nil } }), presenting: ui.prompt) { prompt in
@@ -958,7 +977,7 @@ struct Dialogs: ViewModifier {
         case .folder?: return [.folder]
         case .profile?: return [.plainText]
         case .stations?: return [.m3uPlaylist] + ext(["m3u", "m3u8", "pls"])
-        default: return [.audio, .m3uPlaylist] + ext(["lrc", "cue", "ogg", "oga", "opus", "wv", "ape", "mpc", "tta", "m3u", "m3u8", "pls", "wpl", "xspf"])
+        default: return [.audio, .movie, .m3uPlaylist] + ext(["lrc", "cue", "ogg", "oga", "opus", "wv", "ape", "mpc", "tta", "m3u", "m3u8", "pls", "wpl", "xspf"])
         }
     }
 

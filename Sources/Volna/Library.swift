@@ -507,10 +507,18 @@ final class Library: ObservableObject {
 
     /// Songs from other apps, see `SharedFiles`.
     func receive(_ urls: [URL]) async {
-        let stay = urls.filter(SharedFiles.staysInPlace), copy = urls.filter { !SharedFiles.staysInPlace($0) }
+        let stay = urls.filter { SharedFiles.staysInPlace($0) && !SharedFiles.isVideo($0) }, copy = urls.filter { !stay.contains($0) }
         if !copy.isEmpty {
             let folder = Self.sharedFolder
-            let taken = await Task.detached { copy.map { SharedFiles.take($0, into: folder) } }.value
+            if copy.contains(where: SharedFiles.isVideo) { toast(tr("Достаю звук из видео…")) }
+            let name = tr("Звук из видео")
+            let taken = await Task.detached {
+                var out: [SharedFiles.Taken] = []
+                for u in copy {
+                    out.append(SharedFiles.isVideo(u) ? await SharedFiles.takeSound(u, into: folder, name: name) : SharedFiles.take(u, into: folder))
+                }
+                return out
+            }.value
             if !folders.contains(where: { $0.id == Self.sharedID }) {
                 folders.append(FolderRef(id: Self.sharedID, bookmark: Data(), path: folder.path, name: tr("Из других приложений")))
                 saveNow()
@@ -527,6 +535,12 @@ final class Library: ObservableObject {
                 case .failed: failed += 1
                 }
             }
+            // the file of a video says nothing about the song: Shazam may know it, but only if the user asks
+            if urls.count == 1, SharedFiles.isVideo(urls[0]), case .new(let rel)? = taken.first,
+               let t = tracks.first(where: { $0.folderID == Self.sharedID && $0.relPath == rel }) {
+                return Toaster.shared.show(tr("Звук из видео добавлен"), action: tr("Распознать песню")) { Task { await SongFinder.find(t.id, self) } }
+            }
+            if urls.count == 1, SharedFiles.isVideo(urls[0]), failed == 1 { return toast(tr("Не удалось достать звук из этого видео")) }
             if stay.isEmpty { report(added: added, duplicates: same, failed: failed) }
         }
         if !stay.isEmpty {

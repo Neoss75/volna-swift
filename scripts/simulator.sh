@@ -64,6 +64,11 @@ ffmpeg -loglevel error -y -i build/mix.wav -c:a wavpack -metadata title="Фор�
 ffmpeg -loglevel error -y -i build/mix.wav -c:a tta -metadata title="Формат TTA" -metadata artist="Волна" "$DOCS/Формат.tta" || echo "::warning::no TTA file"
 mac build/mix.wav "$DOCS/Формат.ape" -c2000 -t "Artist=Волна|Title=Формат APE" > /dev/null 2>&1 || mac build/mix.wav "$DOCS/Формат.ape" -c2000 > /dev/null 2>&1 || echo "::warning::no APE file"
 mpcenc --silent --overwrite --artist "Волна" --title "Формат MPC" build/mix.wav "$DOCS/Формат.mpc" > /dev/null 2>&1 || echo "::warning::no MPC file"
+# videos: AAC sound, uncompressed sound, no sound; twelve seconds each
+ffmpeg -loglevel error -y -f lavfi -i testsrc=size=320x240:rate=15:duration=12 -stream_loop 3 -i build/mix.wav -t 12 -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k build/clip.mp4 || echo "::warning::no video"
+ffmpeg -loglevel error -y -i build/clip.mp4 -c:v copy -c:a pcm_s16le build/camera.mov
+ffmpeg -loglevel error -y -i build/clip.mp4 -c:v copy -an build/mute.mp4
+cp build/clip.mp4 "$DOCS/Клип.mp4"; cp build/camera.mov "$DOCS/Камера.mov"; cp build/mute.mp4 "$DOCS/Немое.mp4"
 ls -l "$DOCS"
 
 say self-test
@@ -83,11 +88,11 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='05w-'
+ONLY='05w-whatsnew(-de|-fr)?$|02-list|91-(pl|de)-list|05m-about'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 # Volna in the share sheet of the real «Files» app: SHARE=1 when opening files from other apps changes
-SHARE=0
+SHARE=1
 shot() { # shot <name> <arguments…>
   local name="$1"; shift
   [[ "$name" =~ $ONLY ]] || return 0
@@ -307,11 +312,15 @@ if [ "$SHARE" = 1 ]; then
   rm -f /tmp/volna-share-*.png
   DATA="$(xcrun simctl get_app_container "$DEV" $ID data)"
   cp build/tone.wav "$DATA/Documents/From Files.wav"
-  t 420 xcodebuild test-without-building -xctestrun "$(ls build/dd/Build/Products/*.xctestrun | head -n 1)" \
-    -destination "id=$DEV" -only-testing:VolnaUITests/ShareTests > shots/sharetest.txt 2>&1 || { echo "::error::Files does not offer Volna"; RESULT=1; }
-  grep -E "error:|Test Case .*(passed|failed)|TEST EXECUTE" shots/sharetest.txt
+  ffmpeg -loglevel error -y -i build/clip.mp4 -t 8 -c copy build/short.mp4
+  xcrun simctl addmedia "$DEV" build/clip.mp4 build/short.mp4
+  t 1500 xcodebuild test-without-building -xctestrun "$(ls build/dd/Build/Products/*.xctestrun | head -n 1)" \
+    -destination "id=$DEV" -only-testing:VolnaUITests/ShareTests > shots/sharetest.txt 2>&1 || { echo "::error::sharing with Volna failed"; RESULT=1; }
+  grep -E "error:|^videos:|Test Case .*(passed|failed)|TEST EXECUTE" shots/sharetest.txt
   cp /tmp/volna-share-*.png shots/ 2>/dev/null
   if grep -q "From Files" "$DATA/Library/Application Support/library.json"; then echo "the song from Files is in the list"; else echo "::error::the song from Files is not in the list"; RESULT=1; fi
+  ls -l "$DATA/Documents/Shared"
+  [ "$(ls "$DATA/Documents/Shared" | grep -c m4a)" -ge 2 ] || { echo "::error::the sound of both videos must be there"; RESULT=1; }
 fi
 if [ "$TOUCH" = 1 ]; then
   say "real touches"

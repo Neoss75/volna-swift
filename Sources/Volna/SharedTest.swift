@@ -1,4 +1,5 @@
 #if DEBUG
+import AVFoundation
 import Foundation
 import UniformTypeIdentifiers
 
@@ -60,9 +61,54 @@ extension Demo {
         await library.receive([sent])
         check("shared: sent again", songs().contains("Лист.wav"), "\(songs())")
 
+        await videoTest(library, check, songs)
+
         library.remove(Set(library.tracks.filter { $0.folderID == Library.sharedID }.map(\.id)))
         try? fm.removeItem(at: folder)
         try? fm.removeItem(at: other)
+    }
+
+    /// Only the sound of a video; the files are made by scripts/simulator.sh.
+    private static func videoTest(_ library: Library, _ check: (String, Bool, String) -> Void, _ songs: () -> [String]) async {
+        let fm = FileManager.default, docs = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let clip = docs.appendingPathComponent("Клип.mp4"), pcm = docs.appendingPathComponent("Камера.mov"), mute = docs.appendingPathComponent("Немое.mp4")
+        guard fm.fileExists(atPath: clip.path), fm.fileExists(atPath: pcm.path), fm.fileExists(atPath: mute.path) else {
+            return check("video: test files", false, "")
+        }
+        func song(_ rel: String) -> Track? { library.tracks.first { $0.folderID == Library.sharedID && $0.relPath == rel } }
+        await library.receive([clip])
+        let t = song("Клип.m4a")
+        let left = t.flatMap { library.open($0) }.map { AVURLAsset(url: $0.url) }
+        let pictures = (try? await left?.loadTracks(withMediaType: .video))?.count ?? -1
+        check("video: only the sound", t != nil && abs((t?.duration ?? 0) - 12) < 0.3 && pictures == 0, "\(songs()) \(t?.duration ?? 0) \(pictures)")
+        check("video: the video stays", fm.fileExists(atPath: clip.path), "")
+        // passed as it is, not compressed again: about the 128 kbit/s it had
+        check("video: the sound is not made anew", (t?.kbps ?? 0) > 90 && (t?.kbps ?? 0) < 160, "\(t?.kbps ?? 0)")
+        await library.receive([clip])
+        check("video: the same one once", !songs().contains("Клип (2).m4a"), "\(songs())")
+        await library.receive([pcm])
+        check("video: uncompressed sound", abs((song("Камера.m4a")?.duration ?? 0) - 12) < 0.3, "\(song("Камера.m4a")?.duration ?? 0)")
+        let before = songs().count
+        await library.receive([mute])
+        check("video: no sound in it", songs().count == before, "\(songs())")
+        let coded = fm.temporaryDirectory.appendingPathComponent("v14044g50000c8a1b2c3d4e5f6.mp4")
+        try? fm.copyItem(at: clip, to: coded)
+        await library.receive([coded])
+        check("video: a name instead of a code", song("Звук из видео.m4a") != nil, "\(songs())")
+        try? fm.removeItem(at: coded)
+
+        guard let t else { return }
+        check("video: pieces for Shazam", library.open(t).map { SongFinder.signatures($0.url).count } == 1, "")
+        SongFinder.fake = .notFound
+        await SongFinder.find(t.id, library)
+        check("video: not recognised", library.track(t.id)?.title == t.title, "")
+        SongFinder.fake = .song(artist: "Гурт", title: "Справжня назва")
+        await SongFinder.find(t.id, library)
+        let named = library.track(t.id)
+        check("video: recognised", named?.title == "Справжня назва" && named?.artist == "Гурт" && named?.album == "" && named?.edited == true, "\(named?.title ?? "")")
+        Toaster.shared.message?.run?()
+        check("video: recognition undone", library.track(t.id)?.title == t.title && library.track(t.id)?.edited != true, "\(library.track(t.id)?.title ?? "")")
+        SongFinder.fake = nil
     }
 }
 #endif

@@ -32,6 +32,7 @@ struct PanelView: View {
                                 ui.panel = .fx
                                 ui.settingsPath = [.wifi]
                             }
+                            addButton(tr("Звук из видео"), "film") { ui.pickingVideo = true }
                             addButton(tr("Добавить папку"), "folder.badge.plus") { ui.add(.folder) }
                             addButton(tr("Добавить файлы"), "plus") { ui.add(.files) }
                         }
@@ -207,6 +208,9 @@ struct TrackActions: View {
         }
         if track.hasArtwork, track.artOnline == true {
             Button(tr("Убрать найденную обложку"), systemImage: "xmark.circle") { library.dropCover(track.id) }
+        }
+        if SongFinder.canRead(track) {
+            Button(tr("Распознать песню"), systemImage: "shazam.logo") { Task { await SongFinder.find(track.id, library) } }
         }
         Button(tr("Изменить теги и обложку…"), systemImage: "pencil") { ui.editing = track.id }
         Button(tr("Поделиться карточкой"), systemImage: "square.and.arrow.up") { ui.sharing = ShareRequest(track: track.id) }
