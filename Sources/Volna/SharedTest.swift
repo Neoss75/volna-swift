@@ -83,7 +83,8 @@ extension Demo {
         check("video: only the sound", t != nil && abs((t?.duration ?? 0) - 12) < 0.3 && pictures == 0, "\(songs()) \(t?.duration ?? 0) \(pictures)")
         check("video: the video stays", fm.fileExists(atPath: clip.path), "")
         // passed as it is, not compressed again: about the 128 kbit/s it had
-        check("video: the sound is not made anew", (t?.kbps ?? 0) > 90 && (t?.kbps ?? 0) < 160, "\(t?.kbps ?? 0)")
+        let kbps = Double(t?.size ?? 0) * 8 / max(1, t?.duration ?? 0) / 1000
+        check("video: the sound is not made anew", kbps > 90 && kbps < 160, "\(kbps)")
         await library.receive([clip])
         check("video: the same one once", !songs().contains("Клип (2).m4a"), "\(songs())")
         await library.receive([pcm])
