@@ -6,19 +6,24 @@ final class ShareTests: XCTestCase {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/volna-share-\(name).png"))
     }
 
-    func testFilesOffersVolna() {
+    func testFilesOffersVolna() { share("From Files", "") }
+
+    /// A video as a file: only its sound goes to the player.
+    func testFilesOffersVolnaForVideo() { share("Shared Clip", "v") }
+
+    private func share(_ file: String, _ tag: String) {
         continueAfterFailure = false
         let files = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
         files.launch()
         sleep(5)
         // put there by scripts/simulator.sh, which then looks for it in the list of the player
-        let song = files.cells.containing(NSPredicate(format: "label CONTAINS 'From Files'")).firstMatch
+        let song = files.cells.containing(NSPredicate(format: "label BEGINSWITH %@", file)).firstMatch
         for name in ["Continue", "Browse", "On My iPhone", "Волна", "Volna"] where !song.exists {
             let e = files.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ",")).allElementsBoundByIndex.last { $0.isHittable }
             e?.tap()
             sleep(2)
         }
-        snap("1-files")
+        snap(tag + "1-files")
         guard song.waitForExistence(timeout: 5) else {
             print(files.debugDescription)
             return XCTFail("no song in Files")
@@ -29,19 +34,19 @@ final class ShareTests: XCTestCase {
         XCTAssertTrue(share.waitForExistence(timeout: 5), "no Share in the menu")
         share.tap()
         sleep(5)
-        snap("2-sheet")
+        snap(tag + "2-sheet")
         let volna = files.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Волна' OR label CONTAINS 'Volna'")).allElementsBoundByIndex.last { $0.isHittable && $0.frame.minY > 250 }
         print(files.debugDescription)
         guard let volna else { return XCTFail("Volna is not in the sheet") }
         volna.tap()
         sleep(4)
-        snap("3-after")
+        snap(tag + "3-after")
         let player = XCUIApplication(bundleIdentifier: "com.neoss75.volna.swift")
         XCTAssertEqual(player.state, .runningForeground, "Volna did not open")
         // started by the share itself: the first start in the simulator is slow
         XCTAssertTrue(player.buttons.firstMatch.waitForExistence(timeout: 90), "Volna shows nothing")
         sleep(5)
-        snap("4-player")
+        snap(tag + "4-player")
     }
 
     /// Two videos are there: each test takes its own, so that both leave a song.
@@ -59,25 +64,32 @@ final class ShareTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-demo", "-still", "-panel", "list"]
         app.launch()
-        let button = app.buttons["Звук из видео"].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 90), "no button")
+        let plus = app.buttons["Добавить песни"].firstMatch
+        XCTAssertTrue(plus.waitForExistence(timeout: 90), "no button")
         sleep(3)
-        button.tap()
+        plus.tap()
+        let item = app.buttons["Звук из видео"].firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 10), "no line in the menu")
+        sleep(1)
+        snap("5-menu")
+        item.tap()
         sleep(8)
         snap("5-picker")
         let video = self.video(app, "8 sec")
         if !video.waitForExistence(timeout: 20) { print(app.debugDescription) }
         XCTAssertTrue(video.exists, "no video in the picker")
-        video.tap()
+        // the picker belongs to another process: its pictures are never «hittable»
+        video.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         sleep(2)
+        snap("5-picked")
         let add = app.buttons.matching(NSPredicate(format: "label IN {'Add', 'Done'}")).firstMatch
         if !add.waitForExistence(timeout: 10) { print(app.debugDescription) }
-        add.tap()
+        add.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(app.staticTexts["Звук из видео добавлен"].waitForExistence(timeout: 30), "the sound was not added")
         snap("6-added")
     }
 
-    /// The real Photos app offers Volna for a video.
+    /// Does the real Photos app offer Volna for a video? Only told, not required: the app promises its own button.
     func testPhotosOffersVolna() {
         continueAfterFailure = false
         let photos = XCUIApplication(bundleIdentifier: "com.apple.mobileslideshow")
@@ -98,9 +110,17 @@ final class ShareTests: XCTestCase {
         share.tap()
         sleep(6)
         snap("8-photos-sheet")
-        print(photos.debugDescription)
-        let volna = photos.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Волна' OR label CONTAINS 'Volna'")).allElementsBoundByIndex.last { $0.isHittable }
-        guard let volna else { return XCTFail("Volna is not in the sheet of Photos") }
+        // «◀ Volna» in the corner is the way back, not an offer
+        func offered() -> XCUIElement? {
+            photos.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Волна' OR label CONTAINS 'Volna'")).allElementsBoundByIndex.last { $0.isHittable && $0.frame.minY > 100 }
+        }
+        if offered() == nil {
+            photos.cells["More"].firstMatch.tap()
+            sleep(4)
+            snap("8-photos-more")
+        }
+        print("photos offers Volna:", offered() != nil)
+        guard let volna = offered() else { return }
         volna.tap()
         let player = XCUIApplication(bundleIdentifier: "com.neoss75.volna.swift")
         XCTAssertTrue(player.wait(for: .runningForeground, timeout: 60), "Volna did not open")

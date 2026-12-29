@@ -32,9 +32,14 @@ struct PanelView: View {
                                 ui.panel = .fx
                                 ui.settingsPath = [.wifi]
                             }
-                            addButton(tr("Звук из видео"), "film") { ui.pickingVideo = true }
                             addButton(tr("Добавить папку"), "folder.badge.plus") { ui.add(.folder) }
-                            addButton(tr("Добавить файлы"), "plus") { ui.add(.files) }
+                            Menu {
+                                Button(tr("Добавить файлы"), systemImage: "music.note") { ui.add(.files) }
+                                Button(tr("Звук из видео"), systemImage: "film") { ui.pickingVideo = true }
+                            } label: { addIcon("plus") }
+                                .buttonStyle(.glass)
+                                .buttonBorderShape(.circle)
+                                .accessibilityLabel(tr("Добавить песни"))
                         }
                         Button { ui.panel = nil } label: {
                             Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.fg).frame(width: 26, height: 26)
@@ -71,11 +76,15 @@ struct PanelView: View {
 
     private func addButton(_ label: String, _ icon: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).foregroundStyle(settings.accent).frame(width: 26, height: 26)
+            addIcon(icon)
         }
         .buttonStyle(.glass)
         .buttonBorderShape(.circle)
         .accessibilityLabel(label)
+    }
+
+    private func addIcon(_ icon: String) -> some View {
+        Image(systemName: icon).font(.system(size: 15, weight: .semibold)).foregroundStyle(settings.accent).frame(width: 26, height: 26)
     }
 
     private var title: String {

@@ -44,8 +44,11 @@ enum SharedFiles {
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         let temp = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".m4a")
         defer { try? FileManager.default.removeItem(at: temp) }
+        // a track does not keep its asset: without this one it has nothing to read
+        let video = AVURLAsset(url: url)
+        defer { withExtendedLifetime(video) {} }
         let sound = AVMutableComposition()
-        guard let track = try? await AVURLAsset(url: url).loadTracks(withMediaType: .audio).first,
+        guard let track = try? await video.loadTracks(withMediaType: .audio).first,
               let range = try? await track.load(.timeRange), range.duration.seconds > 0,
               let line = sound.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid),
               (try? line.insertTimeRange(range, of: track, at: .zero)) != nil else { return .failed }
@@ -55,7 +58,7 @@ enum SharedFiles {
                 try await export.export(to: temp, as: .m4a)
                 // whatever got into the file, the player must be able to play it
                 if (try? AVAudioFile(forReading: temp))?.length ?? 0 > 0 { break }
-            } catch {}
+            } catch { NSLog("video sound, %@: %@", preset, "\(error)") }
             try? FileManager.default.removeItem(at: temp)
         }
         guard FileManager.default.fileExists(atPath: temp.path) else { return .failed }

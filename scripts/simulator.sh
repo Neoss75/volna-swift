@@ -313,14 +313,17 @@ if [ "$SHARE" = 1 ]; then
   DATA="$(xcrun simctl get_app_container "$DEV" $ID data)"
   cp build/tone.wav "$DATA/Documents/From Files.wav"
   ffmpeg -loglevel error -y -i build/clip.mp4 -t 8 -c copy build/short.mp4
+  cp build/short.mp4 "$DATA/Documents/Shared Clip.mp4"
   xcrun simctl addmedia "$DEV" build/clip.mp4 build/short.mp4
   t 1500 xcodebuild test-without-building -xctestrun "$(ls build/dd/Build/Products/*.xctestrun | head -n 1)" \
     -destination "id=$DEV" -only-testing:VolnaUITests/ShareTests > shots/sharetest.txt 2>&1 || { echo "::error::sharing with Volna failed"; RESULT=1; }
-  grep -E "error:|^videos:|Test Case .*(passed|failed)|TEST EXECUTE" shots/sharetest.txt
+  grep -E "error:|^videos:|^photos offers|Test Case .*(passed|failed)|TEST EXECUTE" shots/sharetest.txt
   cp /tmp/volna-share-*.png shots/ 2>/dev/null
+  # the tests install the app anew, and its folder moves
+  DATA="$(xcrun simctl get_app_container "$DEV" $ID data)"
   if grep -q "From Files" "$DATA/Library/Application Support/library.json"; then echo "the song from Files is in the list"; else echo "::error::the song from Files is not in the list"; RESULT=1; fi
   ls -l "$DATA/Documents/Shared"
-  [ "$(ls "$DATA/Documents/Shared" | grep -c m4a)" -ge 2 ] || { echo "::error::the sound of both videos must be there"; RESULT=1; }
+  [ -f "$DATA/Documents/Shared/Shared Clip.m4a" ] && [ "$(ls "$DATA/Documents/Shared" | grep -c m4a)" -ge 2 ] || { echo "::error::the sound of both videos must be there"; RESULT=1; }
 fi
 if [ "$TOUCH" = 1 ]; then
   say "real touches"
