@@ -129,6 +129,10 @@ final class Settings: ObservableObject {
         var shareButton = true
         /// At launch, play what was on when the player was closed.
         var playAtLaunch = false
+        /// The same when headphones are connected.
+        var playOnConnect = false
+        /// Music that starts by itself begins quietly and grows to the volume of the iPhone.
+        var softStart = false
         /// The radio record button next to Shazam and the heart.
         var recordButton = true
         /// The equaliser follows the genre in the song's tags.

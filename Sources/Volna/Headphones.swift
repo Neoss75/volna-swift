@@ -183,13 +183,21 @@ final class Headphones: ObservableObject {
     /// What is heard now.
     var active: HeadphoneProfile? { data.on ? chosen : nil }
 
+    private static var output: (port: AVAudioSession.Port, name: String, uid: String)? {
+        #if DEBUG
+            if let fake { return fake }
+        #endif
+        return AVAudioSession.sharedInstance().currentRoute.outputs.first.map { (port: $0.portType, name: $0.portName, uid: $0.uid) }
+    }
+
+    /// Is the sound going to headphones? iOS does not tell a Bluetooth speaker or a car without CarPlay from them.
+    static var plugged: Bool {
+        output.map { [.headphones, .bluetoothA2DP, .bluetoothLE, .usbAudio].contains($0.port) } ?? false
+    }
+
     /// What is the sound going to?
     func look() {
-        var port = AVAudioSession.sharedInstance().currentRoute.outputs.first.map { (port: $0.portType, name: $0.portName, uid: $0.uid) }
-        #if DEBUG
-            if let fake = Self.fake { port = fake }
-        #endif
-        guard let port else { return }
+        guard let port = Self.output else { return }
         let own: Set<AVAudioSession.Port> = [.bluetoothA2DP, .bluetoothLE, .bluetoothHFP, .usbAudio]
         // the same headphones have other marks for music and for calls
         let mark = port.uid.replacingOccurrences(of: "-tacl", with: "").replacingOccurrences(of: "-tsco", with: "")

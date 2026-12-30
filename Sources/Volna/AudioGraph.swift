@@ -343,17 +343,23 @@ final class AudioGraph {
         rebuild()
     }
 
-    func start() throws {
+    /// Asks iOS for the sound; refused, for example, during a call.
+    @discardableResult
+    func claim() -> Bool {
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .default)
-        try? session.setActive(true)
+        return (try? session.setActive(true)) != nil
+    }
+
+    func start() throws {
+        claim()
         if !engine.isRunning {
             rebuild()
             try engine.start()
         }
     }
 
-    /// Volume of everything, used only to fade out when the sleep timer fires.
+    /// Volume of everything, used to fade out when the sleep timer fires and to start quietly.
     var master: Float {
         get { out.outputVolume }
         set { out.outputVolume = newValue }

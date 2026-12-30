@@ -167,8 +167,8 @@ struct ResumeIntent: AudioPlaybackIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard let lib = SiriBridge.library, let player = SiriBridge.player, !lib.tracks.isEmpty else { return .result(dialog: "\(tr("В плеере пока нет песен"))") }
-        player.resume()
+        guard let lib = SiriBridge.library, let player = SiriBridge.player, !lib.tracks.isEmpty || player.radio != nil else { return .result(dialog: "\(tr("В плеере пока нет песен"))") }
+        player.resumeSoftly()
         return .result(dialog: "\(tr("Продолжаю"))")
     }
 }

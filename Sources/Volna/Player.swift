@@ -55,6 +55,10 @@ final class Player: ObservableObject {
     private var fadeTask: Task<Void, Never>?
     private var sleepFade: Task<Void, Never>?
     private var riseTask: Task<Void, Never>?
+    private var connectTask: Task<Void, Never>?
+    private var backTask: Task<Void, Never>?
+    /// Since when Volna is in the background without playing: iOS puts it to sleep a few seconds later.
+    var leftAt: Date?
     private var observers: [NSObjectProtocol] = []
     private var lastSave = Date.distantPast
     private var chainIndex: Int?
@@ -414,6 +418,7 @@ final class Player: ObservableObject {
         endFade()
         forgetChain()
         guard isPlaying else { return }
+        if leftAt != nil { leftAt = Date() } // awake until now
         live.stop()
         deck.halt()
         graph.engine.pause()
@@ -647,8 +652,33 @@ final class Player: ObservableObject {
 
     /// «Play at launch»: what was on when the player was closed, the station or the song from its place.
     func playAtLaunch() {
-        guard !isPlaying, radio != nil || queued != nil else { return }
+        guard radio != nil || queued != nil else { return }
+        resumeSoftly()
+    }
+
+    static let softSeconds = 10.0
+
+    /// Music that starts without a touch on the player: quietly at first, if that is chosen.
+    func resumeSoftly() {
+        guard !isPlaying else { return }
+        if settings.v.softStart { rise(over: Self.softSeconds, from: 0.08) }
         resume()
+    }
+
+    /// Headphones appeared: go on with what was on, if that is chosen.
+    private func headphonesConnected() {
+        guard settings.v.playOnConnect, !isPlaying, radio != nil || queued != nil else { return }
+        // a sleeping app hears about it only when it is opened again, maybe hours later
+        if let leftAt, Date().timeIntervalSince(leftAt) > 60 { return }
+        let since = Date()
+        connectTask?.cancel()
+        connectTask = Task { [weak self] in
+            // Bluetooth needs a moment: at first the sound may still go to the speaker
+            try? await Task.sleep(for: .seconds(1))
+            guard let self, !Task.isCancelled, Date().timeIntervalSince(since) < 10, !self.isPlaying, Headphones.plugged,
+                  !AVAudioSession.sharedInstance().isOtherAudioPlaying, self.graph.claim() else { return }
+            self.resumeSoftly()
+        }
     }
 
     func play(_ s: Station, from list: [UUID]) {
@@ -904,23 +934,33 @@ final class Player: ObservableObject {
     }
 
     /// Wakes softly: the sound grows from almost silence to the full volume.
-    func rise(over seconds: Double) {
+    func rise(over seconds: Double, from start: Double = 0.02) {
         riseTask?.cancel()
         riseTask = nil
         guard seconds > 0 else {
             graph.master = 1
             return
         }
-        graph.master = 0.02
+        graph.master = Float(start)
         riseTask = Task { [weak self] in
             let steps = max(1, Int(seconds * 10))
-            for i in 1...steps {
+            var i = 0, silent = 0
+            // a station first fills its buffer: only what is heard counts, but not longer than a minute of silence
+            while i < steps, silent < 600 {
                 try? await Task.sleep(for: .milliseconds(100))
-                if Task.isCancelled { return }
+                guard !Task.isCancelled, let self else { return }
+                guard self.isPlaying, self.radio == nil || self.live.state == .playing else {
+                    silent += 1
+                    continue
+                }
+                silent = 0
+                i += 1
                 let k = Double(i) / Double(steps)
-                self?.graph.master = Float(0.02 + 0.98 * k * k)
+                self.graph.master = Float(start + (1 - start) * k * k)
             }
-            self?.riseTask = nil
+            guard let self, !Task.isCancelled else { return }
+            self.graph.master = 1
+            self.riseTask = nil
         }
     }
 
@@ -1068,8 +1108,26 @@ final class Player: ObservableObject {
         observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
             let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt ?? 0
             // headphones unplugged or Bluetooth gone: pause, like every player does
-            if AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable {
-                MainActor.assumeIsolated { self?.pause() }
+            switch AVAudioSession.RouteChangeReason(rawValue: raw) {
+            case .oldDeviceUnavailable?: MainActor.assumeIsolated { self?.pause() }
+            case .newDeviceAvailable?: MainActor.assumeIsolated { self?.headphonesConnected() }
+            default: break
+            }
+        })
+        observers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.backTask?.cancel()
+                self?.leftAt = Date()
+            }
+        })
+        observers.append(center.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.backTask?.cancel()
+                // the old news, kept while asleep, come in the first moments
+                self?.backTask = Task { [weak self] in
+                    try? await Task.sleep(for: .seconds(2))
+                    if !Task.isCancelled { self?.leftAt = nil }
+                }
             }
         })
         observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: graph.engine, queue: .main) { [weak self] _ in

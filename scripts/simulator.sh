@@ -88,11 +88,11 @@ xcrun simctl uninstall "$DEV" $ID
 xcrun simctl install "$DEV" "$APP"
 
 # Only the screens touched by the current change, all of them take 20 minutes: ONLY='.'
-ONLY='05w-whatsnew(-de|-fr)?$|02-list|91-(pl|de)-list|05m-about'
+ONLY='05w-whatsnew(-de|-fr)?$|05b-playback|(63-(uk|en)|93-(pl|de|fr))-playback'
 # The touch tests take 4-8 minutes: TOUCH=1 only when buttons or gestures change
 TOUCH=0
 # Volna in the share sheet of the real «Files» app: SHARE=1 when opening files from other apps changes
-SHARE=1
+SHARE=0
 shot() { # shot <name> <arguments…>
   local name="$1"; shift
   [[ "$name" =~ $ONLY ]] || return 0
