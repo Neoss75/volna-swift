@@ -392,7 +392,6 @@ private struct LoudnessPage: View {
 }
 
 private struct PlaybackPage: View {
-    @Environment(\.openURL) private var openURL
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var player: Player
 
@@ -401,20 +400,9 @@ private struct PlaybackPage: View {
             SwitchRow(label: tr("Сразу играть то, что играло до закрытия"), on: $settings.v.playAtLaunch)
             Hint(tr("Волна откроется и продолжит песню с того же места или включит ту же станцию."))
         }
-        Block(tr("Наушники")) {
-            SwitchRow(label: tr("Играть при подключении наушников"), on: $settings.v.playOnConnect)
-            Hint(tr("Работает, пока Волна открыта на экране: она продолжит песню или станцию. Во время звонка и когда играет другое приложение, она не включится. Колонку Bluetooth и машину без CarPlay iPhone не отличает от наушников."))
-        }
-        Block(tr("Если Волна свёрнута или закрыта")) {
-            Hint(tr("Волну на паузе iPhone усыпляет, и подключения наушников она не видит. Музыку включит сам iPhone, если один раз настроить автоматизацию:"))
-            Hint(tr("1. В приложении «Команды» откройте «Автоматизация», нажмите «+» и выберите «Bluetooth»."))
-            Hint(tr("2. Выберите свои наушники и отметьте «Запускать сразу»."))
-            Hint(tr("3. Нажмите «Далее» и добавьте действие Волны «Продолжить музыку»."))
-            Button(tr("Открыть «Команды»")) { openURL(URL(string: "shortcuts://")!) }.buttonStyle(.glass)
-        }
         Block(tr("Тихий старт")) {
             SwitchRow(label: tr("Начинать тихо и плавно прибавлять звук"), on: $settings.v.softStart)
-            Hint(tr("Когда музыка включается сама: при запуске, при подключении наушников или действием «Продолжить музыку». За 10 секунд звук дорастает до громкости, которая стоит на iPhone."))
+            Hint(tr("Когда музыка включается сама: при запуске или действием «Продолжить музыку». За 10 секунд звук дорастает до громкости, которая стоит на iPhone."))
         }
         Block(tr("Переход между песнями")) {
             SliderRow(label: tr("Кроссфейд"), value: $settings.v.crossfade, range: 0...12, step: 1) { $0 == 0 ? tr("выкл") : tr("{} с", "\(Int($0))") }

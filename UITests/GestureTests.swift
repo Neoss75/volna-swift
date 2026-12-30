@@ -68,22 +68,6 @@ final class GestureTests: XCTestCase {
         XCTAssertFalse(app.navigationBars["Настройки"].exists, "songs opened the settings")
     }
 
-    func testButtonOpensShortcuts() {
-        // the open settings hide the player's buttons, so start() cannot be used
-        app = XCUIApplication()
-        app.launchArguments = ["-demo", "-still", "-panel", "fx", "-page", "playback"]
-        app.launch()
-        let button = app.buttons["Открыть «Команды»"]
-        XCTAssertTrue(button.waitForExistence(timeout: 90), "no button in the settings")
-        sleep(4)
-        for _ in 0..<4 where !(button.exists && button.isHittable) { app.swipeUp(velocity: .slow) }
-        XCTAssertTrue(button.isHittable, "the button is not on the page")
-        button.tap()
-        let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        XCTAssertTrue(shortcuts.wait(for: .runningForeground, timeout: 20), "Shortcuts did not open")
-        shortcuts.terminate()
-    }
-
     func testDoubleTapLikes() {
         start()
         XCTAssertTrue(app.buttons["Добавить в избранное"].exists, "the song is not a favourite at the start")

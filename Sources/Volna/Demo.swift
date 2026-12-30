@@ -394,7 +394,7 @@ enum Demo {
         await smartTest(library, player, check, wait)
         await fourTest(library, player, settings, check, wait)
         await alarmTest(library, player, settings, check, wait)
-        await connectTest(library, player, settings, headphones, check, wait)
+        await softStartTest(library, player, settings, check, wait)
         await carPlayTest(library, player, stations, check, wait)
         await listsTest(library, player, settings, check, wait)
         await effectsTest(library, player, settings, check, wait)

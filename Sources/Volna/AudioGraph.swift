@@ -343,16 +343,10 @@ final class AudioGraph {
         rebuild()
     }
 
-    /// Asks iOS for the sound; refused, for example, during a call.
-    @discardableResult
-    func claim() -> Bool {
+    func start() throws {
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .default)
-        return (try? session.setActive(true)) != nil
-    }
-
-    func start() throws {
-        claim()
+        try? session.setActive(true)
         if !engine.isRunning {
             rebuild()
             try engine.start()
