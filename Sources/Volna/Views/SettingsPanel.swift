@@ -392,6 +392,7 @@ private struct LoudnessPage: View {
 }
 
 private struct PlaybackPage: View {
+    @Environment(\.openURL) private var openURL
     @EnvironmentObject private var settings: Settings
     @EnvironmentObject private var player: Player
 
@@ -402,8 +403,14 @@ private struct PlaybackPage: View {
         }
         Block(tr("Наушники")) {
             SwitchRow(label: tr("Играть при подключении наушников"), on: $settings.v.playOnConnect)
-            Hint(tr("Волна продолжит песню или станцию, если она открыта или только что свёрнута. Во время звонка и когда играет другое приложение, она не включится. Колонку Bluetooth и машину без CarPlay iPhone не отличает от наушников."))
-            Hint(tr("Чтобы музыка включалась и при закрытой Волне: приложение «Команды» → «Автоматизация» → «Bluetooth» → ваши наушники → «Запускать сразу» → действие Волны «Продолжить музыку»."))
+            Hint(tr("Работает, пока Волна открыта на экране: она продолжит песню или станцию. Во время звонка и когда играет другое приложение, она не включится. Колонку Bluetooth и машину без CarPlay iPhone не отличает от наушников."))
+        }
+        Block(tr("Если Волна свёрнута или закрыта")) {
+            Hint(tr("Волну на паузе iPhone усыпляет, и подключения наушников она не видит. Музыку включит сам iPhone, если один раз настроить автоматизацию:"))
+            Hint(tr("1. В приложении «Команды» откройте «Автоматизация», нажмите «+» и выберите «Bluetooth»."))
+            Hint(tr("2. Выберите свои наушники и отметьте «Запускать сразу»."))
+            Hint(tr("3. Нажмите «Далее» и добавьте действие Волны «Продолжить музыку»."))
+            Button(tr("Открыть «Команды»")) { openURL(URL(string: "shortcuts://")!) }.buttonStyle(.glass)
         }
         Block(tr("Тихий старт")) {
             SwitchRow(label: tr("Начинать тихо и плавно прибавлять звук"), on: $settings.v.softStart)

@@ -16,7 +16,9 @@ enum RepeatMode: String { case off, all, one }
 final class Player: ObservableObject {
     @Published private(set) var queue: [UUID] = []
     @Published private(set) var qi = -1
-    @Published private(set) var isPlaying = false
+    @Published private(set) var isPlaying = false {
+        didSet { if isPlaying { letSleep() } }
+    }
     @Published private(set) var duration: Double = 0
     @Published private(set) var shuffle = false
     @Published private(set) var repeatMode = RepeatMode.off
@@ -59,6 +61,8 @@ final class Player: ObservableObject {
     private var backTask: Task<Void, Never>?
     /// Since when Volna is in the background without playing: iOS puts it to sleep a few seconds later.
     var leftAt: Date?
+    /// Asks iOS not to put the paused player to sleep at once.
+    private(set) var awake = UIBackgroundTaskIdentifier.invalid
     private var observers: [NSObjectProtocol] = []
     private var lastSave = Date.distantPast
     private var chainIndex: Int?
@@ -427,6 +431,7 @@ final class Player: ObservableObject {
         if radio == nil { clock.time = position }
         publish()
         save()
+        if leftAt != nil { stayAwake() }
     }
 
     func next() {
@@ -663,6 +668,20 @@ final class Player: ObservableObject {
         guard !isPlaying else { return }
         if settings.v.softStart { rise(over: Self.softSeconds, from: 0.08) }
         resume()
+    }
+
+    /// Paused in the background: about 30 more seconds, all that iOS gives, to notice headphones.
+    private func stayAwake() {
+        guard settings.v.playOnConnect, !isPlaying, awake == .invalid else { return }
+        awake = UIApplication.shared.beginBackgroundTask(withName: "headphones") { [weak self] in
+            MainActor.assumeIsolated { self?.letSleep() }
+        }
+    }
+
+    private func letSleep() {
+        guard awake != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(awake)
+        awake = .invalid
     }
 
     /// Headphones appeared: go on with what was on, if that is chosen.
@@ -1118,11 +1137,13 @@ final class Player: ObservableObject {
             MainActor.assumeIsolated {
                 self?.backTask?.cancel()
                 self?.leftAt = Date()
+                self?.stayAwake()
             }
         })
         observers.append(center.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.backTask?.cancel()
+                self?.letSleep()
                 // the old news, kept while asleep, come in the first moments
                 self?.backTask = Task { [weak self] in
                     try? await Task.sleep(for: .seconds(2))

@@ -1,6 +1,7 @@
 #if DEBUG
 import AVFoundation
 import Foundation
+import UIKit
 
 extension Demo {
     /// Music goes on when headphones are connected; it may start quietly.
@@ -37,6 +38,18 @@ extension Demo {
         await plug(.bluetoothA2DP)
         // the pause in plug() found nothing to stop, so the time stays old
         check("connect: old news do not start music", !player.isPlaying, "")
+        // left a moment ago: awake while paused, not while playing and not without the switch
+        player.resume()
+        await wait(0.3)
+        player.leftAt = Date()
+        player.pause()
+        let awake = player.awake != .invalid
+        player.resume()
+        let playing = player.awake != .invalid
+        settings.v.playOnConnect = false
+        player.pause()
+        check("connect: awake after the pause", awake && !playing && player.awake == .invalid, "\(awake) \(playing) \(player.awake != .invalid)")
+        settings.v.playOnConnect = true
         player.leftAt = nil
 
         settings.v.softStart = true
